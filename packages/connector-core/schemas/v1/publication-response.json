@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editorialorbit.com/schemas/connector/v1/publication-response.json",
+  "title": "201/200 answer to PUT /connector/publications/{remote_id} and the resolve route",
+  "type": "object",
+  "required": [ "post_id", "url", "status", "content_hash", "slug", "unchanged", "warnings" ],
+  "properties": {
+    "post_id": { "type": "integer", "minimum": 1 },
+    "url": { "type": "string" },
+    "status": { "type": "string" },
+    "content_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "slug": { "type": "string" },
+    "unchanged": { "type": "boolean" },
+    "featured_image_id": { "type": [ "integer", "null" ] },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [ "code", "field" ],
+        "properties": {
+          "code": { "enum": [ "media_failed", "seo_write_failed", "mapping_broken", "field_ignored", "slug_conflict" ] },
+          "field": { "type": "string" },
+          "message": { "type": "string" }
+        }
+      }
+    }
+  }
+}

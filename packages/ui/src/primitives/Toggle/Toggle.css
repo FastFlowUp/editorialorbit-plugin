@@ -1,0 +1,124 @@
+/*
+ * Toggle (components/toggle.md, mockups #ds-toggle): 34×20 track, 16px knob.
+ * Off track --eo-color-line-input, on track --eo-color-accent.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-toggle {
+		--eo-toggle-width: calc(var(--eo-size-control-md) - var(--eo-space-0-5));
+		--eo-toggle-height: var(--eo-space-5);
+		--eo-toggle-knob: var(--eo-size-icon-md);
+
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: flex-start;
+		min-height: var(--eo-size-target-min);
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		line-height: var(--eo-font-line-height-normal);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toggle--sm {
+		--eo-toggle-width: var(--eo-size-control-sm);
+		--eo-toggle-height: var(--eo-size-icon-md);
+		--eo-toggle-knob: var(--eo-space-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toggle--trailing {
+		flex-direction: row-reverse;
+		justify-content: space-between;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toggle__track {
+		position: relative;
+		flex: none;
+		box-sizing: border-box;
+		width: var(--eo-toggle-width);
+		height: var(--eo-toggle-height);
+		margin: calc((var(--eo-size-target-min) - var(--eo-toggle-height)) / 2) 0;
+		padding: 0;
+		border: 0;
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-line-input);
+		box-shadow: none;
+		cursor: pointer;
+		transition: background-color var(--eo-motion-duration-base) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toggle__knob {
+		position: absolute;
+		inset-block-start: calc((var(--eo-toggle-height) - var(--eo-toggle-knob)) / 2);
+		inset-inline-start: calc((var(--eo-toggle-height) - var(--eo-toggle-knob)) / 2);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--eo-toggle-knob);
+		height: var(--eo-toggle-knob);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-segment);
+		color: var(--eo-color-accent);
+		transition: transform var(--eo-motion-duration-base) var(--eo-motion-easing-spring);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toggle__spinner .eo-spinner__ring {
+		width: var(--eo-space-3);
+		height: var(--eo-space-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toggle:not([data-disabled]):hover .eo-toggle__track {
+		background: var(--eo-color-ink-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toggle__track[aria-checked="true"],
+	:is(.eo-root, .eo-portal) .eo-toggle[data-checked] .eo-toggle__track {
+		background: var(--eo-color-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toggle[data-checked]:not([data-disabled]):hover .eo-toggle__track {
+		background: var(--eo-color-accent-hover);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toggle[data-checked] .eo-toggle__knob {
+		transform: translateX(calc(var(--eo-toggle-width) - var(--eo-toggle-height)));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toggle[data-checked]:dir(rtl) .eo-toggle__knob {
+		transform: translateX(calc((var(--eo-toggle-width) - var(--eo-toggle-height)) * -1));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toggle__text {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-0-5);
+		padding-block-start: var(--eo-space-0-5);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toggle__label {
+		margin: 0;
+		font-weight: var(--eo-font-weight-medium);
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toggle__description {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toggle__description--error {
+		color: var(--eo-color-danger-hover);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	/* The description stays readable: it says why the switch is off limits. */
+	:is(.eo-root, .eo-portal) .eo-toggle[data-disabled] :is(.eo-toggle__track, .eo-toggle__label) {
+		opacity: 0.45;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toggle[data-disabled] :is(.eo-toggle__track, .eo-toggle__label) {
+		cursor: not-allowed;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toggle[data-busy] .eo-toggle__track {
+		cursor: progress;
+	}
+}

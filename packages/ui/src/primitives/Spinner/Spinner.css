@@ -1,0 +1,71 @@
+/*
+ * Spinner (components/spinner.md): 2px track in --eo-color-line, arc in currentColor.
+ * Under reduced motion the arc stops rotating and pulses instead.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-spinner {
+		display: inline-flex;
+		flex: none;
+		gap: var(--eo-space-2);
+		align-items: center;
+		vertical-align: middle;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-spinner__ring {
+		flex: none;
+		animation: eo-spinner-rotate calc(var(--eo-motion-duration-shimmer) / 2) linear infinite;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-spinner--sm .eo-spinner__ring {
+		width: var(--eo-size-icon-sm);
+		height: var(--eo-size-icon-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-spinner--md .eo-spinner__ring {
+		width: var(--eo-size-icon-md);
+		height: var(--eo-size-icon-md);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-spinner--lg .eo-spinner__ring {
+		width: var(--eo-space-6);
+		height: var(--eo-space-6);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-spinner__track {
+		stroke: var(--eo-color-line);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-spinner__arc {
+		stroke: currentcolor;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-spinner__label {
+		font-size: var(--eo-font-size-sm);
+		color: var(--eo-color-ink-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-spinner--page {
+		display: flex;
+		justify-content: center;
+		padding: var(--eo-space-8) var(--eo-space-4);
+		color: var(--eo-color-accent);
+	}
+
+	@keyframes eo-spinner-rotate {
+		to {
+			transform: rotate(1turn);
+		}
+	}
+
+	@keyframes eo-spinner-pulse {
+		50% {
+			opacity: 0.4;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is(.eo-root, .eo-portal) .eo-spinner__ring {
+			animation: eo-spinner-pulse calc(var(--eo-motion-delay-tooltip) * 2) var(--eo-motion-easing-standard) infinite;
+		}
+	}
+}

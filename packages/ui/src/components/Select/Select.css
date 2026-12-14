@@ -1,0 +1,106 @@
+/*
+ * Select (components/select.md, mockups #ds-select): an input-styled trigger with a
+ * chevron; the list is the shared floating list (FloatingList.css).
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-select {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		box-sizing: border-box;
+		min-width: calc(var(--eo-space-16) * 2);
+		height: var(--eo-size-control-md);
+		margin: 0;
+		padding: 0 var(--eo-space-3);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line-field);
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-control);
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-md);
+		line-height: 1;
+		text-align: start;
+		vertical-align: middle;
+		cursor: pointer;
+		transition:
+			border-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard),
+			box-shadow var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-select--sm {
+		height: var(--eo-size-control-sm);
+		padding: 0 var(--eo-space-2);
+		border-radius: var(--eo-radius-xs);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-select--compact {
+		min-width: 0;
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-select--ghost {
+		min-width: 0;
+		padding-inline: var(--eo-space-1);
+		border-color: transparent;
+		background: transparent;
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-select:not(:disabled, [aria-disabled="true"]):hover {
+		border-color: var(--eo-color-line-field-hover);
+	}
+
+
+	:is(.eo-root, .eo-portal) .eo-select[aria-invalid="true"] {
+		border-color: var(--eo-color-danger-hover);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-select:is(:disabled, [aria-disabled="true"]) {
+		border-color: var(--eo-color-line);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-2);
+		cursor: not-allowed;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-select__inline-label {
+		flex: none;
+		color: var(--eo-color-ink-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-select__value {
+		display: inline-flex;
+		flex: 1 1 auto;
+		gap: var(--eo-space-2);
+		align-items: center;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-select--placeholder .eo-select__value {
+		color: var(--eo-color-ink-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-select__chevron {
+		flex: none;
+		margin-inline-start: auto;
+		color: var(--eo-color-ink-3);
+		transition: transform var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-select[aria-expanded="true"] .eo-select__chevron {
+		transform: rotate(180deg);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-select__check {
+		inline-size: var(--eo-size-icon-md);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-select__option[data-active-item] {
+		background: var(--eo-color-accent-tint);
+	}
+}

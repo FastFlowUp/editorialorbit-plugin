@@ -1,0 +1,91 @@
+{
+	"root": true,
+	"extends": [
+		"plugin:@wordpress/eslint-plugin/recommended"
+	],
+	"rules": {
+		"jsdoc/require-param": "off"
+	},
+	"overrides": [
+		{
+			"files": [
+				"src/**"
+			],
+			"excludedFiles": [
+				"src/wp/**"
+			],
+			"rules": {
+				"no-restricted-imports": [
+					"error",
+					{
+						"patterns": [
+							{
+								"group": [
+									"@wordpress/*"
+								],
+								"message": "Only src/wp/ may import @wordpress/* (EO-DS-013): Orbit UI must run outside WordPress."
+							}
+						]
+					}
+				],
+				"no-restricted-globals": [
+					"error",
+					{
+						"name": "wp",
+						"message": "Only src/wp/ may use the wp global (EO-DS-013)."
+					}
+				],
+				"no-restricted-properties": [
+					"error",
+					{
+						"object": "window",
+						"property": "wp",
+						"message": "Only src/wp/ may use window.wp (EO-DS-013)."
+					}
+				]
+			}
+		},
+		{
+			"files": [
+				"src/tokens.ts"
+			],
+			"rules": {
+				"prettier/prettier": "off"
+			}
+		},
+		{
+			"files": [
+				"config/**",
+				"scripts/**",
+				"*.cjs"
+			],
+			"env": {
+				"node": true
+			},
+			"rules": {
+				"no-console": "off"
+			}
+		},
+		{
+			"files": [
+				"tests/**",
+				"**/*.test.ts",
+				"**/*.test.tsx"
+			],
+			"extends": [
+				"plugin:@wordpress/eslint-plugin/test-unit"
+			],
+			"rules": {
+				"jsdoc/check-tag-names": [
+					"error",
+					{
+						"definedTags": [
+							"jest-environment",
+							"covers"
+						]
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,223 @@
+// Settings › Redirects (SCR-SET-19). Layout only: components style
+// themselves (Orbit UI). Tokens only, scoped under .eo-root, in Orbit
+// UI's pattern layer. Light only.
+@layer eo.patterns {
+
+	.eo-root .eo-redirects {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-6);
+	}
+
+	// Filters on the left, actions on the right; they stack on narrow
+	// screens and the buttons wrap.
+	.eo-root .eo-redirects__bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-redirects__filters {
+		flex: 1 1 320px;
+		min-width: 0;
+	}
+
+	.eo-root .eo-redirects__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+	}
+
+	// Nothing to search yet: only Import, at the end.
+	.eo-root .eo-redirects__bar--empty {
+		justify-content: flex-end;
+	}
+
+	// First run: a raised card with the section's tile, a title, one
+	// sentence and the page's one primary action (R869, R864 surfaces).
+	.eo-root .eo-redirects__empty {
+		display: flex;
+		align-items: center;
+		gap: var(--eo-space-5);
+		padding: var(--eo-space-6);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	.eo-root .eo-redirects__empty-text {
+		flex: 1 1 auto;
+		min-width: 0;
+
+		p {
+			max-width: 60ch;
+			margin: var(--eo-space-1) 0 0;
+			color: var(--eo-color-ink-2);
+		}
+	}
+
+	.eo-root .eo-redirects__empty-title {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-lg);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	@media (max-width: 781px) {
+
+		.eo-root .eo-redirects__empty {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: var(--eo-space-4);
+			padding: var(--eo-space-5);
+		}
+	}
+
+	.eo-root .eo-redirects__from,
+	.eo-root .eo-redirects__target {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--eo-space-1);
+		min-width: 0;
+	}
+
+	// The source opens the redirect: a quiet link in mono (paths are
+	// slugs, list-page.md "Numbers").
+	.eo-root .eo-redirects__source {
+		padding: 0;
+		border: 0;
+		background: none;
+		font: var(--eo-text-mono);
+		font-weight: var(--eo-font-weight-medium);
+		color: var(--eo-color-ink);
+		text-align: start;
+		overflow-wrap: anywhere;
+		cursor: pointer;
+
+		&:hover {
+			color: var(--eo-color-accent);
+			text-decoration: underline;
+		}
+
+		&:focus-visible {
+			outline: var(--eo-focus-width) solid var(--eo-focus-color);
+			outline-offset: var(--eo-focus-offset);
+			border-radius: var(--eo-radius-sm);
+		}
+	}
+
+	.eo-root .eo-redirects__origin {
+		font: var(--eo-text-sm);
+		color: var(--eo-color-ink-3);
+	}
+
+	.eo-root .eo-redirects__target a {
+		color: var(--eo-color-ink);
+		overflow-wrap: anywhere;
+		text-decoration: underline;
+		text-decoration-color: var(--eo-color-line-input);
+		text-decoration-thickness: 1px;
+
+		&:hover {
+			color: var(--eo-color-accent);
+		}
+	}
+
+	.eo-root .eo-redirects__footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: flex-end;
+		gap: var(--eo-space-3);
+		font: var(--eo-text-sm);
+		color: var(--eo-color-ink-2);
+
+		> span {
+			margin-inline-end: auto;
+		}
+	}
+
+	.eo-root .eo-redirects__form,
+	.eo-root .eo-redirects__import,
+	.eo-root .eo-redirects__switches {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-redirects__switches {
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-redirects__settings .eo-card__body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-5);
+	}
+
+	.eo-root .eo-redirects__settings-actions {
+		display: flex;
+		justify-content: flex-end;
+	}
+
+	.eo-root .eo-redirects__report {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-redirects__import-note {
+		margin: 0;
+		font: var(--eo-text-sm);
+		color: var(--eo-color-ink-2);
+	}
+
+	.eo-root .eo-redirects__report-summary {
+		margin: 0;
+		font: var(--eo-text-base);
+		font-weight: var(--eo-font-weight-medium);
+		color: var(--eo-color-ink);
+	}
+
+	.eo-root .eo-redirects__report-list,
+	.eo-root .eo-redirects__report-errors {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font: var(--eo-text-sm);
+		color: var(--eo-color-ink-2);
+	}
+
+	.eo-root .eo-redirects__report-list li {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-1);
+		overflow-wrap: anywhere;
+	}
+
+	.eo-root .eo-redirects__report-list code {
+		font: var(--eo-text-mono);
+		color: var(--eo-color-ink);
+	}
+
+	.eo-root .eo-redirects__report-action {
+		margin-inline-start: auto;
+		color: var(--eo-color-ink-3);
+	}
+
+	@media (max-width: 600px) {
+
+		.eo-root .eo-redirects__actions {
+			width: 100%;
+
+			> * {
+				flex: 1 1 auto;
+			}
+		}
+	}
+}

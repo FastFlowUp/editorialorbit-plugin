@@ -1,0 +1,392 @@
+// The Write tab (SCR-WF-05): one raised surface with the editor strip, the
+// toolbar and the canvas; a panel (Brief, SEO, AI) beside it. Layout only:
+// components style themselves (Orbit UI). Tokens only, under .eo-root.
+@layer eo.patterns {
+
+	.eo-root .eo-write {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-write__notices {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-write__notices:empty {
+		display: none;
+	}
+
+	// Who reads along while you edit (M1-T80): quiet, not a notice.
+	.eo-root .eo-write__presence {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-write__layout {
+		display: flex;
+		gap: var(--eo-space-6);
+		align-items: flex-start;
+	}
+
+	// The writing sheet (R866): a tall sheet of paper with real presence.
+	.eo-root .eo-write__surface {
+		flex: 1 1 auto;
+		min-width: 0;
+		min-height: 72vh;
+		border-radius: var(--eo-radius-xl);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	.eo-root .eo-write__surface .eo-editor__toolbar {
+		top: calc(var(--wp-admin--admin-bar--height, 32px) + var(--eo-space-2));
+	}
+
+	// The sheet's title and byline (R873), on the editor measure.
+	.eo-root .eo-write__surface .eo-editor__header {
+		padding: var(--eo-space-12) var(--eo-space-8) 0;
+	}
+
+	.eo-root .eo-write__surface .eo-editor__header + .eo-editor__canvas {
+		padding-block-start: var(--eo-space-8);
+	}
+
+	.eo-root .eo-write__head {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		max-width: var(--eo-size-layout-editor-measure);
+		margin-inline: auto;
+		padding-block-end: var(--eo-space-6);
+		border-block-end: 1px solid var(--eo-color-line);
+	}
+
+	.eo-root .eo-write__title {
+		display: block;
+		box-sizing: border-box;
+		width: calc(100% + var(--eo-space-4));
+		margin: 0 calc(var(--eo-space-2) * -1);
+		padding: var(--eo-space-1) var(--eo-space-2);
+		overflow: hidden;
+		border: 0;
+		border-radius: var(--eo-radius-sm);
+		background: transparent;
+		box-shadow: none;
+		color: var(--eo-color-ink);
+		font: var(--eo-text-editor-title);
+		font-feature-settings: var(--eo-font-feature-inter), "ss02" 1;
+		letter-spacing: var(--eo-font-letter-spacing-display);
+		resize: none;
+		text-wrap: pretty;
+	}
+
+	.eo-root textarea.eo-write__title {
+		min-height: 0;
+	}
+
+	.eo-root textarea.eo-write__title::placeholder {
+		color: var(--eo-color-ink-3);
+	}
+
+	.eo-root textarea.eo-write__title:hover {
+		background: var(--eo-color-surface-2);
+	}
+
+	.eo-root textarea.eo-write__title:focus {
+		background: transparent;
+		box-shadow: var(--eo-shadow-focus);
+		outline: none;
+	}
+
+	.eo-root .eo-write__byline {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-1) var(--eo-space-2);
+		align-items: center;
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-write__author {
+		display: inline-flex;
+		gap: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		align-items: center;
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-write__byline-part::before {
+		margin-inline-end: var(--eo-space-2);
+		color: var(--eo-color-ink-3);
+		content: "·";
+	}
+
+	@media (max-width: 781px) {
+
+		.eo-root .eo-write__surface .eo-editor__header {
+			padding: var(--eo-space-8) var(--eo-space-4) 0;
+		}
+
+		// The page title is right above on a phone: keep only the byline.
+		.eo-root .eo-write__title {
+			display: none;
+		}
+
+		.eo-root .eo-write__head {
+			padding-block-end: var(--eo-space-4);
+		}
+	}
+
+	// Brief · AI · SEO, then the word count (SCR-WF-05
+	// "Editor strip"). It sits on the canvas above the
+	// sheet (R283), so the sheet carries one toolbar.
+	.eo-root .eo-write__strip {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-1);
+		align-items: center;
+		min-height: var(--eo-size-control-sm);
+		margin-block-end: calc(var(--eo-space-1) * -1);
+		margin-inline-start: calc(var(--eo-space-3) * -1);
+	}
+
+	.eo-root .eo-write__strip-button[aria-pressed="true"] {
+		background: var(--eo-color-accent-tint);
+		color: var(--eo-color-accent);
+	}
+
+	.eo-root .eo-write__words {
+		margin-inline-start: auto;
+		padding-inline: var(--eo-space-3) var(--eo-space-1);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-write__skeleton {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+		max-width: var(--eo-size-layout-editor-measure);
+		margin-inline: auto;
+		padding: var(--eo-space-12) var(--eo-space-6);
+	}
+
+	// A panel beside the draft (Brief side by side, EO-BRF-002).
+	.eo-root .eo-write__panel {
+		position: sticky;
+		top: calc(var(--wp-admin--admin-bar--height, 32px) + var(--eo-space-4));
+		flex: 0 0 clamp(280px, 30%, 400px);
+		box-sizing: border-box;
+		// A long brief scrolls inside the panel, so its end stays
+		// reachable while it sticks.
+		--eo-write-panel-gap: calc(var(--eo-space-8) + 32px);
+		max-block-size: calc(100vh - var(--eo-write-panel-gap));
+		overflow-y: auto;
+		padding: var(--eo-space-4) var(--eo-space-5) var(--eo-space-6);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	.eo-root .eo-write__panel-head {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: space-between;
+		margin-block-end: var(--eo-space-3);
+	}
+
+	.eo-root .eo-write__panel-title {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	// The SEO panel's folds (M1-T88); FormField spaces the fields itself.
+	.eo-root .eo-seo-panel__fold {
+		margin-block-start: var(--eo-space-5);
+	}
+
+	// Narrow: the panel stacks above the draft.
+	@media (max-width: 1023px) {
+
+		.eo-root .eo-write__layout {
+			flex-direction: column-reverse;
+			align-items: stretch;
+		}
+
+		.eo-root .eo-write__panel {
+			position: static;
+			flex-basis: auto;
+			max-block-size: none;
+		}
+	}
+
+	// "Comment on this text" (M1-T81): the quote above the composer.
+	:is(.eo-root, .eo-portal) .eo-inline-comment__quote {
+		margin: 0 0 var(--eo-space-3);
+		padding-inline-start: var(--eo-space-2);
+		border-inline-start: var(--eo-space-0-5) solid var(--eo-color-status-in-review-dot);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		line-height: var(--eo-font-line-height-body);
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+
+	// Comments anchored to text in the Comments panel (M1-T81, EO-WF-025).
+	.eo-root .eo-comments-panel__filter {
+		margin-block-end: var(--eo-space-3);
+	}
+
+	.eo-root .eo-comments-panel__anchored {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		margin-block-end: var(--eo-space-3);
+	}
+
+	.eo-root .eo-comments-panel__anchor-head {
+		display: flex;
+		justify-content: flex-end;
+		min-height: var(--eo-space-5);
+	}
+
+	.eo-root .eo-comments-panel__orphan {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+		font-weight: 600;
+	}
+
+	.eo-root .eo-comments-panel__anchored--orphan .eo-comment-thread__quote {
+		text-decoration: line-through;
+		border-inline-start-color: var(--eo-color-line);
+	}
+
+	.eo-root .eo-comments-panel__resolved {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.eo-root .eo-comments-panel__none {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	// Suggested edits (M1-T82, EO-WF-026): the Suggestions panel.
+	.eo-root .eo-write__strip-count {
+		margin-inline-start: var(--eo-space-1);
+	}
+
+	.eo-root .eo-suggestions {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-suggestions__count {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-suggestions__all,
+	.eo-root .eo-suggestions__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-suggestions__list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-suggestions__item {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		margin: 0;
+		padding: var(--eo-space-3);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface);
+	}
+
+	.eo-root .eo-suggestions__item[data-active] {
+		border-color: var(--eo-color-focus);
+		box-shadow: 0 0 0 1px var(--eo-color-focus);
+	}
+
+	.eo-root .eo-suggestions__who {
+		display: flex;
+		align-items: center;
+		gap: var(--eo-space-2);
+		min-width: 0;
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-suggestions__name {
+		overflow: hidden;
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-medium);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-suggestions__time {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	.eo-root .eo-suggestions__text {
+		display: block;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--eo-color-ink);
+		font: inherit;
+		font-size: var(--eo-font-size-sm);
+		text-align: start;
+		overflow-wrap: anywhere;
+		cursor: pointer;
+	}
+
+	.eo-root .eo-suggestions__text:focus-visible {
+		outline: var(--eo-focus-width) solid var(--eo-color-focus);
+		outline-offset: 2px;
+	}
+
+	.eo-root .eo-suggestions__kind {
+		color: var(--eo-color-ink-2);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-suggestions__text ins {
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-notice-success-bg);
+		color: var(--eo-color-notice-success-text);
+		text-decoration: underline;
+	}
+
+	.eo-root .eo-suggestions__text del {
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-notice-error-bg);
+		color: var(--eo-color-notice-error-text);
+		text-decoration: line-through;
+	}
+}

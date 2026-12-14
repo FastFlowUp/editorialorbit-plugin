@@ -1,0 +1,100 @@
+{
+  "name": "editorialorbit/editorialorbit",
+  "description": "EditorialOrbit: editorial operations for WordPress.",
+  "type": "wordpress-plugin",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://editorialorbit.com",
+  "authors": [
+    {
+      "name": "Rhythm Shahriar",
+      "email": "me@rhy.io",
+      "homepage": "https://rhy.io"
+    }
+  ],
+  "repositories": [
+    {
+      "type": "path",
+      "url": "../packages/connector-core",
+      "options": {
+        "symlink": false
+      }
+    }
+  ],
+  "require": {
+    "php": ">=8.1",
+    "editorialorbit/connector-core": "^1.0",
+    "enshrined/svg-sanitize": "^1.1",
+    "onelogin/php-saml": "^4.2",
+    "opis/json-schema": "^2.3",
+    "phpoffice/phpword": "^1.4",
+    "woocommerce/action-scheduler": "^3.8"
+  },
+  "require-dev": {
+    "brain/monkey": "^2.6",
+    "brianhenryie/strauss": "^0.19",
+    "php-stubs/wp-cli-stubs": "^2.11",
+    "phpcompatibility/phpcompatibility-wp": "^2.1",
+    "phpstan/phpstan": "^1.12",
+    "phpunit/phpunit": "^9.6",
+    "szepeviktor/phpstan-wordpress": "^1.3",
+    "wp-coding-standards/wpcs": "^3.1",
+    "yoast/phpunit-polyfills": "^2.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "EditorialOrbit\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "EditorialOrbit\\Tests\\": "tests/php/"
+    }
+  },
+  "config": {
+    "sort-packages": true,
+    "optimize-autoloader": true,
+    "platform": {
+      "php": "8.1.0",
+      "ext-gd": "8.1.0"
+    },
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    }
+  },
+  "extra": {
+    "strauss": {
+      "target_directory": "vendor-prefixed",
+      "namespace_prefix": "EditorialOrbit\\Vendor\\",
+      "classmap_prefix": "EditorialOrbit_Vendor_",
+      "constant_prefix": "EDITORIALORBIT_VENDOR_",
+      "exclude_from_prefix": {
+        "packages": [
+          "woocommerce/action-scheduler"
+        ]
+      },
+      "delete_vendor_packages": false
+    }
+  },
+  "scripts": {
+    "lint": "phpcs",
+    "lint:fix": "phpcbf",
+    "analyse": "phpstan analyse --memory-limit=3G",
+    "test": "phpunit --testsuite unit",
+    "test:integration": "phpunit --testsuite integration",
+    "prefix": [
+      "strauss",
+      "@php ../bin/strauss-fixes.php"
+    ],
+    "post-install-cmd": [
+      "@prefix"
+    ],
+    "post-update-cmd": [
+      "@prefix"
+    ],
+    "ci": [
+      "@lint",
+      "@analyse",
+      "@test"
+    ]
+  }
+}

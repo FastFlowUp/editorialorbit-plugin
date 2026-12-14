@@ -1,0 +1,324 @@
+/**
+ * The light "EditorialOrbit" admin colour scheme
+ * (EO-CORE-014, R27, R29, tokens.md §7).
+ *
+ * Built to build/admin-scheme.css (and admin-scheme-rtl.css) and registered
+ * by Core/Admin/ColorScheme.php with wp_admin_css_color( 'editorialorbit' ).
+ *
+ * How it is made:
+ * 1. The values come from packages/ui/scss/_admin-scheme.scss, generated
+ *    from tokens.json by packages/ui/scripts/build-tokens.mjs (M1-T118).
+ *    Never type a colour here.
+ * 2. Core's scheme rules come from wp-admin/css/colors/_admin.scss,
+ *    vendored verbatim in ./core/ (WordPress doesn't publish them as a
+ *    package). Core's _admin.scss lets a scheme configure only some
+ *    variables through `@use … with`, so this file configures core's
+ *    _variables.scss first; _admin.scss then reuses that configured module.
+ * 3. The overrides tokens.md §7 lists after compiling: hairline borders,
+ *    the 3px accent marker on current items, 38px / 32px rows and light
+ *    submenus.
+ *
+ * Author: Rhythm Shahriar · me@rhy.io · rhy.io
+ */
+
+@use "sass:color";
+@use "sass:list";
+@use "sass:math";
+@use "../../../../packages/ui/scss/admin-scheme" as eo;
+
+// Swatch 2 of the profile picker is color.page, the canvas behind every
+// screen (tokens.md §7).
+$eo-page: list.nth(eo.$eo-admin-scheme-swatches, 2);
+
+// White text on the red bubble and on the accent (color.surface is the
+// same white).
+$eo-on-colour: eo.$base-color;
+
+@use "core/variables" with (
+	$scheme-name: "editorialorbit",
+	$base-color: eo.$base-color,
+	$text-color: eo.$text-color,
+	$icon-color: eo.$icon-color,
+	$highlight-color: eo.$highlight-color,
+	$notification-color: eo.$notification-color,
+
+	$body-background: $eo-page,
+
+	$link: eo.$link,
+	$link-focus: eo.$link-focus,
+	$button-color: eo.$button-color,
+	$button-text-color: $eo-on-colour,
+	$form-checked: eo.$form-checked,
+
+	$menu-text: eo.$text-color,
+	$menu-icon: eo.$icon-color,
+	$menu-background: eo.$base-color,
+
+	$menu-highlight-text: eo.$menu-highlight-text,
+	$menu-highlight-icon: eo.$menu-highlight-text,
+	$menu-highlight-background: eo.$menu-highlight-background,
+
+	$menu-current-text: eo.$menu-current-text,
+	$menu-current-icon: eo.$menu-current-icon,
+	$menu-current-background: eo.$menu-current-background,
+
+	$menu-submenu-text: eo.$menu-submenu-text,
+	$menu-submenu-background: eo.$menu-submenu-background,
+	$menu-submenu-background-alt: eo.$menu-highlight-background,
+	$menu-submenu-focus-text: eo.$menu-submenu-focus-text,
+	$menu-submenu-current-text: eo.$menu-submenu-current-text,
+
+	$menu-bubble-text: $eo-on-colour,
+	$menu-bubble-background: eo.$menu-bubble-background,
+	$menu-bubble-current-text: $eo-on-colour,
+	$menu-bubble-current-background: eo.$menu-bubble-background,
+
+	$menu-collapse-text: eo.$icon-color,
+	$menu-collapse-icon: eo.$icon-color,
+	$menu-collapse-focus-text: eo.$menu-highlight-text,
+	$menu-collapse-focus-icon: eo.$menu-highlight-text,
+
+	$adminbar-avatar-frame: eo.$eo-menu-border,
+	$adminbar-input-background: eo.$adminbar-background,
+	$adminbar-recovery-exit-text: $eo-on-colour,
+	$adminbar-recovery-exit-background: eo.$menu-bubble-background,
+
+	$custom-welcome-panel: "false"
+);
+@use "core/admin";
+
+/*
+ * --wp-admin-theme-color and friends, as core's admin-schemes.css does for
+ * its own schemes.
+ */
+
+@function eo-channel($colour, $channel) {
+	$value: color.channel($colour, $channel, $space: rgb);
+
+	@return math.round($value);
+}
+
+@function eo-rgb($colour) {
+	$r: eo-channel($colour, "red");
+	$g: eo-channel($colour, "green");
+	$b: eo-channel($colour, "blue");
+
+	@return $r, $g, $b;
+}
+
+body.admin-color-editorialorbit {
+	--wp-admin-theme-color: #{eo.$eo-wp-admin-theme-color};
+	--wp-admin-theme-color--rgb: #{eo-rgb(eo.$eo-wp-admin-theme-color)};
+	--wp-admin-theme-color-darker-10: #{eo.$eo-wp-admin-theme-color-darker-10};
+	--wp-admin-theme-color-darker-10--rgb: #{eo-rgb(eo.$eo-wp-admin-theme-color-darker-10)};
+	--wp-admin-theme-color-darker-20: #{eo.$eo-wp-admin-theme-color-darker-20};
+	--wp-admin-theme-color-darker-20--rgb: #{eo-rgb(eo.$eo-wp-admin-theme-color-darker-20)};
+	--wp-admin-border-width-focus: 2px;
+
+	@media (min-resolution: 192dpi) {
+		--wp-admin-border-width-focus: 1.5px;
+	}
+}
+
+/* Overrides after compiling (tokens.md §7). */
+
+// The menu: white with a 1px hairline on its inner edge, no shadows.
+#adminmenuback {
+	border-right: 1px solid eo.$eo-menu-border;
+}
+
+#adminmenu a:hover,
+#adminmenu a:focus,
+.folded #adminmenu .wp-submenu-head:hover {
+	box-shadow: none;
+}
+
+#adminmenu a:focus-visible {
+	box-shadow: inset 0 0 0 2px eo.$highlight-color;
+	outline: 2px solid transparent;
+}
+
+// Top-level rows are 38px tall: 10px + 18px line + 10px.
+#adminmenu a.menu-top {
+	font-weight: 500;
+	line-height: 18px;
+}
+
+#adminmenu li.menu-top {
+	min-height: 38px;
+}
+
+#adminmenu div.wp-menu-name {
+	padding-top: 10px;
+	padding-bottom: 10px;
+}
+
+#adminmenu div.wp-menu-image {
+	height: 38px;
+}
+
+#adminmenu div.wp-menu-image::before {
+	padding: 9px 0;
+}
+
+#adminmenu .wp-menu-image img {
+	padding-top: 11px;
+}
+
+// The parent of the current page: accent text and icon only; its current
+// child carries the tint and the marker (mockups: `.am .mi.par`).
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
+#adminmenu li.wp-has-current-submenu .wp-submenu .wp-submenu-head {
+	color: eo.$menu-current-text;
+	background: transparent;
+}
+
+// The current top-level item (no submenu, or the folded menu): accent text
+// and icon on the tint, with the 3px marker.
+#adminmenu li.current a.menu-top,
+.folded #adminmenu li.current.menu-top,
+.folded #adminmenu li.wp-has-current-submenu a.wp-has-current-submenu {
+	color: eo.$menu-current-text;
+	background: eo.$menu-current-background;
+	box-shadow: inset 3px 0 0 eo.$eo-menu-current-marker;
+}
+
+// No arrow notch next to the current item: the marker does that job.
+ul#adminmenu a.wp-has-current-submenu::after,
+ul#adminmenu > li.current > a.current::after,
+#adminmenu li.wp-has-submenu.wp-not-current-submenu:hover::after,
+#adminmenu li.wp-has-submenu.wp-not-current-submenu:focus-within::after {
+	display: none;
+}
+
+// The inline submenu: 32px rows, indented to the label (36px), 13px ink-2.
+#adminmenu .wp-has-current-submenu .wp-submenu {
+	padding: 2px 0 10px;
+}
+
+#adminmenu .wp-has-current-submenu ul > li > a {
+	padding: 7px 12px 7px 36px;
+	line-height: 18px;
+}
+
+// Flyout submenus (hover on other items, and the folded menu) stay light:
+// white with a hairline, never the dark core flyout.
+#adminmenu .wp-not-current-submenu .wp-submenu,
+.folded #adminmenu .wp-has-current-submenu .wp-submenu {
+	border: 1px solid eo.$eo-menu-border;
+	border-radius: 0 8px 8px 0;
+	box-shadow: none;
+}
+
+// Core's own selectors, matched as they are.
+// stylelint-disable-next-line no-descending-specificity
+#adminmenu .wp-not-current-submenu li > a,
+.folded #adminmenu .wp-has-current-submenu li > a {
+	padding: 7px 16px 7px 14px;
+	line-height: 18px;
+}
+
+#adminmenu .wp-submenu li.current a,
+#adminmenu .wp-has-current-submenu .wp-submenu li.current a,
+#adminmenu .wp-has-current-submenu.opensub .wp-submenu li.current a {
+	font-weight: 500;
+	background: eo.$menu-current-background;
+	box-shadow: inset 3px 0 0 eo.$eo-menu-current-marker;
+}
+
+// Inset rows (R855): on the full-width desktop menu every row is a rounded pill
+// 8px in from both edges, like a modern app sidebar; the current item is the
+// accent tint without the 3px edge marker. The folded and mobile menus keep the
+// edge marker above.
+@media screen and (min-width: 961px) {
+
+	body:not(.folded) #adminmenu {
+		margin-top: 8px;
+	}
+
+	body:not(.folded) #adminmenu li.menu-top > a.menu-top {
+		margin: 0 8px;
+		border-radius: 8px;
+	}
+
+	body:not(.folded) #adminmenu li.menu-top {
+		min-height: 36px;
+	}
+
+	body:not(.folded) #adminmenu div.wp-menu-name {
+		padding-top: 9px;
+		padding-bottom: 9px;
+		padding-left: 32px;
+	}
+
+	body:not(.folded) #adminmenu div.wp-menu-image {
+		width: 32px;
+		height: 36px;
+	}
+
+	body:not(.folded) #adminmenu div.wp-menu-image::before {
+		padding: 8px 0;
+		font-size: 18px;
+	}
+
+	body:not(.folded) #adminmenu .wp-has-current-submenu ul > li > a {
+		margin: 0 8px;
+		padding: 7px 12px 7px 32px;
+		border-radius: 8px;
+	}
+
+	body:not(.folded) #adminmenu li.current a.menu-top,
+	body:not(.folded) #adminmenu .wp-submenu li.current a,
+	body:not(.folded) #adminmenu .wp-has-current-submenu .wp-submenu li.current a {
+		box-shadow: none;
+	}
+
+	body:not(.folded) #adminmenu .wp-has-current-submenu .wp-submenu {
+		padding: 2px 0 8px;
+	}
+
+	body:not(.folded) #adminmenu li.wp-menu-separator {
+		height: 1px;
+		margin: 8px 16px;
+		background: eo.$eo-menu-border;
+	}
+
+	body:not(.folded) #collapse-button {
+		margin: 0 8px;
+		border-radius: 8px;
+	}
+}
+
+// Admin bar: white with a 1px bottom hairline; ink text and ink-2 icons.
+#wpadminbar {
+	color: eo.$adminbar-text;
+	background: eo.$adminbar-background;
+	box-shadow: 0 1px 0 eo.$eo-menu-border;
+}
+
+#wpadminbar .ab-item,
+#wpadminbar a.ab-item,
+#wpadminbar > #wp-toolbar span.ab-label,
+#wpadminbar > #wp-toolbar span.noticon,
+#wpadminbar #wp-admin-bar-user-info .display-name {
+	color: eo.$adminbar-text;
+}
+
+#wpadminbar .ab-icon,
+#wpadminbar .ab-icon::before,
+#wpadminbar .ab-item::before,
+#wpadminbar .ab-item::after,
+#wpadminbar #adminbarsearch::before,
+#wpadminbar .quicklinks li .blavatar,
+#wpadminbar .menupop .menupop > .ab-item::before,
+#wpadminbar.mobile .quicklinks .ab-icon::before,
+#wpadminbar.mobile .quicklinks .ab-item::before,
+div#wp-responsive-toggle a::before {
+	color: eo.$adminbar-icon;
+}
+
+#wpadminbar .menupop .ab-sub-wrapper {
+	background: eo.$adminbar-submenu-background;
+	border: 1px solid eo.$eo-menu-border;
+	border-top: 0;
+}

@@ -1,0 +1,214 @@
+// Settings › Activity log (SCR-CORE-03). Layout only: components
+// style themselves (Orbit UI). Tokens only, scoped under .eo-root,
+// in Orbit UI's pattern layer.
+@layer eo.patterns {
+
+	.eo-root .eo-activity-log {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-6);
+	}
+
+	// Filters on the left, Download CSV on the right; they stack
+	// on narrow screens.
+	.eo-root .eo-activity-log__bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-activity-log__filters {
+		flex: 1 1 320px;
+		min-width: 0;
+	}
+
+	.eo-root .eo-activity-log__download {
+		flex: 0 0 auto;
+	}
+
+	.eo-root .eo-activity-log__group {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-activity-log__day {
+		margin: 0;
+		font: var(--eo-text-section-title);
+		color: var(--eo-color-ink);
+	}
+
+	.eo-root .eo-activity-log__date {
+		margin-inline-start: var(--eo-space-2);
+		font: var(--eo-text-sm);
+		color: var(--eo-color-ink-3);
+	}
+
+	.eo-root .eo-activity-log__table .eo-table__cell {
+		vertical-align: top;
+	}
+
+	// What changed links in ink with a quiet underline,
+	// so a page of entries isn't a wall of violet; hover
+	// turns it violet (R282).
+	.eo-root .eo-activity-log__sentence a {
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-medium);
+		text-decoration: underline;
+		text-decoration-color: var(--eo-color-line-input);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+	}
+
+	.eo-root .eo-activity-log__sentence a:hover {
+		color: var(--eo-color-accent);
+		text-decoration-color: currentcolor;
+	}
+
+	// Time, Who and Type stay narrow; the event sentence takes the rest.
+	.eo-root .eo-activity-log__table .eo-table__header:first-child,
+	.eo-root .eo-activity-log__table .eo-table__cell:first-child {
+		width: 72px;
+	}
+
+	.eo-root .eo-activity-log__table .eo-table__header:nth-child(2),
+	.eo-root .eo-activity-log__table .eo-table__cell:nth-child(2) {
+		width: 184px;
+	}
+
+	.eo-root .eo-activity-log__table .eo-table__header:last-child,
+	.eo-root .eo-activity-log__table .eo-table__cell:last-child {
+		width: 112px;
+	}
+
+	.eo-root .eo-activity-log__table .eo-table__cell:nth-child(3) {
+		white-space: normal;
+	}
+
+	.eo-root .eo-activity-log__time {
+		color: var(--eo-color-ink-3);
+	}
+
+	.eo-root .eo-activity-log__who {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--eo-space-2);
+		min-width: 0;
+	}
+
+	.eo-root .eo-activity-log__who-name {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-activity-log__type {
+		color: var(--eo-color-ink-2);
+	}
+
+	.eo-root .eo-activity-log__sentence {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--eo-space-1);
+		row-gap: var(--eo-space-0-5);
+	}
+
+	.eo-root .eo-activity-log__ref {
+		font: var(--eo-text-mono);
+		color: var(--eo-color-ink-3);
+	}
+
+	.eo-root .eo-activity-log__reason {
+		color: var(--eo-color-ink-2);
+	}
+
+	// The type is its own column; on phones it moves under the event.
+	.eo-root .eo-activity-log__type-inline {
+		display: none;
+	}
+
+	.eo-root .eo-activity-log__details {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		margin-top: var(--eo-space-2);
+		padding: var(--eo-space-3);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface-2);
+	}
+
+	.eo-root .eo-activity-log__values,
+	.eo-root .eo-activity-log__support {
+		display: grid;
+		grid-template-columns: max-content minmax(0, 1fr);
+		gap: var(--eo-space-1) var(--eo-space-3);
+		margin: 0;
+	}
+
+	.eo-root .eo-activity-log__values > div,
+	.eo-root .eo-activity-log__support > div {
+		display: contents;
+	}
+
+	.eo-root .eo-activity-log__values dt,
+	.eo-root .eo-activity-log__support dt {
+		color: var(--eo-color-ink-3);
+	}
+
+	.eo-root .eo-activity-log__values dd,
+	.eo-root .eo-activity-log__support dd {
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.eo-root .eo-activity-log__none {
+		margin: 0;
+		color: var(--eo-color-ink-3);
+	}
+
+	.eo-root .eo-activity-log__footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--eo-space-3);
+		color: var(--eo-color-ink-2);
+	}
+
+	// Phones: the avatar stands for the person (the name stays for
+	// screen readers) and the type moves into the event column.
+	@media (max-width: 600px) {
+
+		.eo-root .eo-activity-log__table .eo-table__header:first-child,
+		.eo-root .eo-activity-log__table .eo-table__cell:first-child {
+			width: 56px;
+		}
+
+		.eo-root .eo-activity-log__table .eo-table__header:nth-child(2),
+		.eo-root .eo-activity-log__table .eo-table__cell:nth-child(2) {
+			width: 40px;
+		}
+
+		.eo-root .eo-activity-log__table .eo-table__header:last-child,
+		.eo-root .eo-activity-log__table .eo-table__cell:last-child {
+			display: none;
+		}
+
+		.eo-root .eo-activity-log__who-name {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+
+		.eo-root .eo-activity-log__type-inline {
+			display: inline;
+			color: var(--eo-color-ink-3);
+			font: var(--eo-text-sm);
+		}
+	}
+}

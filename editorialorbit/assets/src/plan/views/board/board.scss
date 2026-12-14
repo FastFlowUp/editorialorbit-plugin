@@ -1,0 +1,130 @@
+// Plan › Board (SCR-PLAN-02): the toolbar row, swimlanes and
+// TaskCard inside Orbit UI's board card shell. Orbit UI's Board
+// brings columns, trays, drag and the drop line.
+// Tokens only, inside Orbit UI's layers.
+@layer eo.patterns {
+
+	.eo-root .eo-plan-kanban-view {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+		min-width: 0;
+	}
+
+	// Swimlanes on the left, "Card fields" on the right.
+	.eo-root .eo-plan-kanban__toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.eo-root .eo-plan-kanban__fields {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-plan-kanban {
+		min-width: 0;
+	}
+
+	// The board scrolls inside its own region, never the page.
+	.eo-root .eo-plan-kanban .eo-board__scroll {
+		padding-block-end: var(--eo-space-3);
+	}
+
+	// Board already draws the white raised card: TaskCard only lays out its rows.
+	.eo-root .eo-plan-kanban .eo-board__card .eo-task-card {
+		padding: 0;
+		border: 0;
+		background: none;
+		box-shadow: none;
+
+		&:hover {
+			box-shadow: none;
+		}
+
+		&:focus-within,
+		&:focus-within:has(:focus-visible) {
+			outline: none;
+			box-shadow: none;
+		}
+	}
+
+	.eo-root .eo-plan-kanban .eo-task-card__link {
+		-webkit-user-drag: none;
+	}
+
+	// Leave room for the card's ⋯ "Move to…" button at the top right.
+	.eo-root .eo-plan-kanban .eo-board__card .eo-task-card__title {
+		padding-inline-end: var(--eo-space-6);
+	}
+
+	// No hover peek while a card is pressed or dragged (BoardCanvas).
+	.eo-plan-kanban-pressing :is(.eo-root, .eo-portal) .eo-task-peek {
+		display: none;
+	}
+
+	.eo-root .eo-plan-kanban__add {
+		align-self: flex-start;
+	}
+
+	// Swimlanes: a group per campaign, assignee or site,
+	// each with its own heading.
+	.eo-root .eo-plan-kanban--lanes {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-plan-kanban__lane {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		min-width: 0;
+	}
+
+	.eo-root .eo-plan-kanban__lane-heading {
+		margin: 0;
+		font: var(--eo-text-md);
+	}
+
+	.eo-root .eo-plan-kanban__lane-toggle {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		min-height: var(--eo-size-target-min);
+		padding: 0 var(--eo-space-2);
+		border: 0;
+		border-radius: var(--eo-radius-sm);
+		background: none;
+		color: var(--eo-color-ink);
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+
+		&:hover {
+			background: var(--eo-color-surface-2);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--eo-color-focus);
+			outline-offset: 1px;
+		}
+	}
+
+	.eo-root .eo-plan-kanban__lane-swatch {
+		display: inline-block;
+		width: 10px;
+		height: 10px;
+		border-radius: var(--eo-radius-xs);
+	}
+
+	.eo-root .eo-plan-kanban__lane-count {
+		color: var(--eo-color-ink-2);
+		font-weight: 400;
+		font-variant-numeric: tabular-nums;
+	}
+}

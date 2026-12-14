@@ -1,0 +1,170 @@
+/**
+ * What's new (SCR-CLD-07): the admin bar button, the panel, the important
+ * notice on EditorialOrbit screens and the dashboard widget.
+ */
+
+// The admin bar button (outside .eo-root, like the bell).
+#wpadminbar #wp-admin-bar-eo-whats-new .ab-icon::before {
+	content: "\f488";
+	top: 2px;
+}
+
+// The count matches the bell's pill (R881): brighter violet on dark bars,
+// the accent on the light EditorialOrbit bar, white semibold figures.
+#wpadminbar #wp-admin-bar-eo-whats-new .eo-whats-new__count {
+	display: inline-block;
+	box-sizing: border-box;
+	min-width: 17px;
+	height: 17px;
+	margin-left: 6px;
+	padding: 0 5px;
+	border-radius: 9px;
+	background: #7c4dff;
+	color: #fff;
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	line-height: 17px;
+	text-align: center;
+	vertical-align: 1px;
+}
+
+body.admin-color-editorialorbit #wpadminbar #wp-admin-bar-eo-whats-new .eo-whats-new__count {
+	background: #6d3fd6;
+}
+
+@media screen and (max-width: 782px) {
+
+	#wpadminbar #wp-admin-bar-eo-whats-new .eo-whats-new__label {
+		display: none;
+	}
+}
+
+@layer eo.patterns {
+
+	.eo-root .eo-whats-new-panel__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-whats-new-panel__item {
+		margin: 0;
+		padding: var(--eo-space-4, 16px) 0;
+		border-bottom: 1px solid var(--eo-color-line, #e5e7eb);
+	}
+
+	.eo-root .eo-whats-new-panel__meta {
+		display: flex;
+		align-items: center;
+		gap: var(--eo-space-2, 8px);
+		margin: 0 0 var(--eo-space-2, 8px);
+		color: var(--eo-color-ink-3, #5f6e85);
+		font-size: 12px;
+	}
+
+	.eo-root .eo-whats-new-panel__title {
+		margin: 0 0 var(--eo-space-1, 4px);
+		font-size: 15px;
+		font-weight: 600;
+		color: var(--eo-color-ink, #0f172a);
+	}
+
+	.eo-root .eo-whats-new-panel__body {
+		color: var(--eo-color-ink-2, #566881);
+		line-height: 1.55;
+	}
+
+	.eo-root .eo-whats-new-panel__body p,
+	.eo-root .eo-whats-new-panel__body ul {
+		margin: 0 0 var(--eo-space-2, 8px);
+	}
+
+	.eo-root .eo-whats-new-panel__actions {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--eo-space-3, 12px);
+		margin-top: var(--eo-space-2, 8px);
+	}
+
+	.eo-root .eo-whats-new-panel__foot {
+		margin: var(--eo-space-4, 16px) 0 0;
+		color: var(--eo-color-ink-3, #5f6e85);
+		font-size: 13px;
+	}
+}
+
+// The important notice at the top of EditorialOrbit screens.
+.eo-cloud-notice {
+	margin: 12px 20px 0 2px;
+}
+
+.eo-cloud-notice__inner {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 12px 14px;
+	border: 1px solid #c9d9f7;
+	border-radius: 10px;
+	background: #f1f6ff;
+	color: #1e3a6e;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.eo-cloud-notice__text {
+	flex: 1;
+}
+
+.eo-cloud-notice__title {
+	display: block;
+}
+
+.eo-cloud-notice__text p {
+	margin: 2px 0 0;
+}
+
+.eo-cloud-notice__dismiss {
+	padding: 2px 6px;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.eo-cloud-notice__dismiss:focus-visible {
+	outline: 2px solid #6d3fd6;
+	outline-offset: 2px;
+}
+
+// The dashboard widget.
+.eo-cloud-widget__list {
+	margin: 0;
+}
+
+.eo-cloud-widget__item {
+	margin: 0;
+	padding: 10px 0;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.eo-cloud-widget__item:last-child {
+	border-bottom: 0;
+}
+
+.eo-cloud-widget__meta {
+	margin: 0;
+	color: #646970;
+	font-size: 12px;
+}
+
+.eo-cloud-widget__title {
+	margin: 2px 0 4px;
+	font-size: 14px;
+}
+
+.eo-cloud-widget__body p {
+	margin: 0 0 6px;
+}

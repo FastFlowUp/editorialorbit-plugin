@@ -1,0 +1,233 @@
+/*
+ * FilterBar, FilterChip and FilterPanel (components/filter-bar.md, mockups #ds-filter-bar).
+ * Values only from --eo-* tokens.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-filter-bar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2) var(--eo-space-3);
+		align-items: center;
+		min-width: 0;
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-filter-bar__search {
+		flex: 0 1 calc(var(--eo-space-16) * 4 + var(--eo-space-6));
+		min-width: calc(var(--eo-space-16) * 2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-filter-bar__chips {
+		display: flex;
+		flex: 1 1 auto;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		min-width: 0;
+	}
+
+	/* Chip: 32px, radius 8, accent tint; the field name bold. */
+	:is(.eo-root, .eo-portal) .eo-filter-chip {
+		display: inline-flex;
+		align-items: center;
+		height: var(--eo-space-8);
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-accent-tint);
+		color: var(--eo-color-accent-hover);
+		white-space: nowrap;
+		transition: background-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-filter-chip:hover {
+		background: var(--eo-color-accent-tint-strong);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-filter-chip__button {
+		display: inline-flex;
+		align-items: center;
+		height: 100%;
+		margin: 0;
+		padding: 0 var(--eo-space-1) 0 var(--eo-space-3);
+		border: 0;
+		border-radius: var(--eo-radius-sm);
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		white-space: pre;
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-filter-chip__button--static {
+		cursor: default;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-filter-chip__field {
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-filter-chip__value {
+		overflow: hidden;
+		max-width: calc(var(--eo-space-16) * 3);
+		text-overflow: ellipsis;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-filter-chip__remove {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--eo-size-target-min);
+		height: var(--eo-size-target-min);
+		margin-inline-end: var(--eo-space-1);
+		padding: 0;
+		border: 0;
+		border-radius: var(--eo-radius-xs);
+		background: transparent;
+		color: inherit;
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-filter-chip__remove:hover {
+		background: var(--eo-color-accent-tint);
+	}
+
+	/* + Add filter: a quiet 32px tertiary button; the fill on hover is its edge. */
+	:is(.eo-root, .eo-portal) .eo-filter-bar__add {
+		display: inline-flex;
+		gap: var(--eo-space-1);
+		align-items: center;
+		height: var(--eo-space-8);
+		margin: 0;
+		padding: 0 var(--eo-space-3);
+		border: 0;
+		border-radius: var(--eo-radius-sm);
+		background: transparent;
+		color: var(--eo-color-ink-2);
+		font: inherit;
+		font-weight: var(--eo-font-weight-medium);
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-filter-bar__add:hover {
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink);
+	}
+
+	/* The panel trigger shows with `panel`, and always under 600px (chips fold into it). */
+	:is(.eo-root, .eo-portal) .eo-filter-bar__panel-trigger {
+		display: none;
+		margin-inline-start: auto;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-filter-bar__panel-trigger--always {
+		display: inline-flex;
+	}
+
+	@media (max-width: 599px) {
+		:is(.eo-root, .eo-portal) .eo-filter-bar__chips {
+			display: none;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-filter-bar__search {
+			flex: 1 1 auto;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-filter-bar__panel-trigger {
+			display: inline-flex;
+		}
+	}
+
+	/* Value editors (in a chip's popover and in the panel). */
+	:is(.eo-root, .eo-portal) .eo-filter-bar__checks {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-filter-bar__fieldset {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		overflow-y: auto;
+		max-height: calc(var(--eo-space-16) * 4);
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-filter-bar__none {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-filter-bar__range {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--eo-space-2);
+		align-items: start;
+	}
+
+	/* The popover title or panel heading already names a single-choice group. */
+	:is(.eo-root, .eo-portal) .eo-filter-bar__group-label > legend {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-filter-panel {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-5);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-filter-panel__section {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+
+	/* One filter in a group: its name, then its choices; filters in a group breathe apart. */
+	:is(.eo-root, .eo-portal) .eo-filter-panel__filter {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-filter-panel__filter + .eo-filter-panel__filter:has(> .eo-filter-panel__label) {
+		margin-block-start: var(--eo-space-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-filter-panel__header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		min-height: var(--eo-size-target-min);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-filter-panel__title {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-filter-panel__label {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is(.eo-root, .eo-portal) .eo-filter-chip {
+			transition: none;
+		}
+	}
+}

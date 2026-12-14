@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 80" onload="alert('onload')">
+  <script>alert('script')</script>
+  <rect width="120" height="80" fill="#2060c0" onclick="alert('click')"/>
+  <use xlink:href="https://evil.example/sprite.svg#icon"/>
+  <foreignObject width="10" height="10"><iframe xmlns="http://www.w3.org/1999/xhtml" src="javascript:alert(1)"></iframe></foreignObject>
+</svg>

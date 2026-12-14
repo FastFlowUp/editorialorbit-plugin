@@ -1,0 +1,180 @@
+/*
+ * Card (components/card.md, mockups #ds-card). Raised surface, no border (R63), radius
+ * 12 (R65). Values only from --eo-* tokens.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+		box-sizing: border-box;
+		min-width: 0;
+		padding: var(--eo-space-6);
+		border: var(--eo-border-width-hairline) solid transparent;
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+		color: var(--eo-color-ink);
+		font: var(--eo-text-md);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-card--padding-sm {
+		padding: var(--eo-space-4);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-card--padding-none {
+		padding: 0;
+		overflow: hidden;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-card--padding-none > .eo-card__header {
+		padding: var(--eo-space-5) var(--eo-space-6) 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-card--selected {
+		border-color: var(--eo-color-accent);
+		background: var(--eo-color-accent-tint);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-card--dashed {
+		border: var(--eo-border-width-hairline) dashed var(--eo-color-line-strong);
+		box-shadow: none;
+	}
+
+	/* Interactive: the title link is stretched over the card. */
+	:is(.eo-root, .eo-portal) .eo-card--interactive {
+		cursor: pointer;
+		transition:
+			box-shadow var(--eo-motion-duration-base) var(--eo-motion-easing-standard),
+			transform var(--eo-motion-duration-base) var(--eo-motion-easing-standard),
+			border-color var(--eo-motion-duration-base) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-card--interactive:hover {
+		box-shadow: var(--eo-shadow-raised-hover);
+		transform: translateY(calc(var(--eo-space-0-5) * -1));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-card--interactive:active {
+		background: var(--eo-color-surface-2);
+		transform: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-card__link {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-align: start;
+		text-decoration: none;
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-card__link:focus-visible {
+		outline: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-card__link::after {
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		content: "";
+	}
+
+	/* Inner controls sit above the stretched link. */
+	:is(.eo-root, .eo-portal) .eo-card--interactive :is(.eo-card__actions, .eo-card__footer) {
+		position: relative;
+		z-index: var(--eo-z-raised);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-card__header {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: flex-start;
+		justify-content: space-between;
+	}
+
+	/* A titled card's header sits over a hairline, so sections read as sections (R864). */
+	:is(.eo-root, .eo-portal) .eo-card:not(.eo-card--padding-none) > .eo-card__header:has(.eo-card__title):not(:last-child) {
+		margin-inline: calc(var(--eo-space-6) * -1);
+		padding: 0 var(--eo-space-6) var(--eo-space-4);
+		border-block-end: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-card--padding-sm > .eo-card__header:has(.eo-card__title):not(:last-child) {
+		margin-inline: calc(var(--eo-space-4) * -1);
+		padding-inline: var(--eo-space-4);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-card__heading {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		min-width: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-card__title {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font: var(--eo-text-section-title);
+		letter-spacing: var(--eo-font-letter-spacing-tight);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-card__description {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-md);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-card__actions {
+		display: flex;
+		flex: none;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-card__body {
+		min-width: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-card__footer {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: flex-end;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is(.eo-root, .eo-portal) .eo-card--interactive {
+			transition: none;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-card--interactive:hover {
+			transform: none;
+		}
+	}
+
+	/* Narrow screens: the page already has its own padding, so cards keep 16px, not 24px. */
+	@media (max-width: 599px) {
+		:is(.eo-root, .eo-portal) .eo-card {
+			padding: var(--eo-space-4);
+		}
+
+		:is(.eo-root, .eo-portal) .eo-card--padding-none {
+			padding: 0;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-card--padding-none > .eo-card__header {
+			padding: var(--eo-space-4) var(--eo-space-4) 0;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-card:not(.eo-card--padding-none) > .eo-card__header:has(.eo-card__title):not(:last-child) {
+			margin-inline: calc(var(--eo-space-4) * -1);
+			padding-inline: var(--eo-space-4);
+		}
+	}
+}

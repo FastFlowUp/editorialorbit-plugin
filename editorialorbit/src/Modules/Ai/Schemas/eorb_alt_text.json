@@ -1,0 +1,1 @@
+{"type":"object","additionalProperties":false,"required":["alt_text"],"properties":{"alt_text":{"type":"string","maxLength":125}}}

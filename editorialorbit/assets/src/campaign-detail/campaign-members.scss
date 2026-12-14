@@ -1,0 +1,40 @@
+// Campaign page › Members card (M1-T102, EO-PLAN-024). Layout only; tokens
+// only.
+@layer eo.patterns {
+
+	.eo-root .eo-campaign-members {
+		display: grid;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-campaign-members__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-campaign-members__title {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-campaign-members__who {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--eo-space-2);
+		min-width: 0;
+	}
+
+	.eo-root .eo-campaign-members__summary {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		overflow-wrap: anywhere;
+	}
+}

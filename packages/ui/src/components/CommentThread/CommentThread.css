@@ -1,0 +1,220 @@
+/*
+ * CommentThread, Comment and CommentComposer (components/comment-thread.md,
+ * mockups #ds-comment-thread). Values only from --eo-* tokens.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-comment-thread {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		box-sizing: border-box;
+		min-width: 0;
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	/* One thread card (R870): white, raised, radius 14, padding 16. */
+	:is(.eo-root, .eo-portal) :is(.eo-comment-thread--thread, .eo-comment-thread--resolved) {
+		padding: var(--eo-space-4);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment-thread--resolved {
+		background: var(--eo-color-surface-2);
+		box-shadow: inset 0 0 0 1px var(--eo-color-line);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment-thread--active {
+		border-color: var(--eo-color-notice-warning-border);
+		box-shadow: 0 0 0 var(--eo-border-width-focus) var(--eo-color-notice-warning-bg);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment-thread__quote {
+		margin: 0;
+		padding: var(--eo-space-2) var(--eo-space-3);
+		border-inline-start: var(--eo-space-0-5) solid var(--eo-color-status-in-review-dot);
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-tint-yellow);
+		color: var(--eo-color-tint-yellow-ink);
+		font-size: var(--eo-font-size-xs);
+		line-height: var(--eo-font-line-height-body);
+	}
+
+	:is(.eo-root, .eo-portal) :is(.eo-comment-thread__comments, .eo-comment-thread__feed) {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment-thread__footer {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: flex-start;
+		padding-inline-start: calc(var(--eo-size-avatar-md) + var(--eo-space-2));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment-thread__footer > .eo-comment-composer {
+		flex: 1 1 auto;
+	}
+
+	:is(.eo-root, .eo-portal) :is(.eo-comment-thread__empty, .eo-comment-thread__read-only, .eo-comment-thread__folded) {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment-thread--resolved:has(.eo-comment-thread__folded) {
+		padding-block: var(--eo-space-2);
+	}
+
+	/* One comment: 28px avatar, then the byline and the body in a soft bubble (R870). */
+	:is(.eo-root, .eo-portal) .eo-comment {
+		display: grid;
+		grid-template-columns: var(--eo-size-avatar-md) minmax(0, 1fr);
+		column-gap: var(--eo-space-2);
+		line-height: var(--eo-font-line-height-body);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment > :not(.eo-comment__avatar, .eo-comment__main) {
+		grid-column: 2;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment--pending {
+		opacity: 0.6;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment--skeleton {
+		row-gap: var(--eo-space-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment--skeleton .eo-comment__main {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment__main {
+		min-width: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment__byline {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		min-height: var(--eo-size-avatar-md);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment__author {
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	:is(.eo-root, .eo-portal) :is(.eo-comment__time, .eo-comment__edited) {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		font-feature-settings: var(--eo-font-feature-numeric);
+	}
+
+	/* The ⋯ menu shows on hover and focus (always on touch). */
+	:is(.eo-root, .eo-portal) .eo-comment__menu {
+		margin-inline-start: auto;
+		opacity: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment:is(:hover, :focus-within) .eo-comment__menu,
+	:is(.eo-root, .eo-portal) .eo-comment__menu[aria-expanded="true"] {
+		opacity: 1;
+	}
+
+	@media (hover: none) {
+		:is(.eo-root, .eo-portal) .eo-comment__menu {
+			opacity: 1;
+		}
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment__body {
+		width: fit-content;
+		max-width: 100%;
+		box-sizing: border-box;
+		margin: var(--eo-space-1) 0 0;
+		padding: var(--eo-space-2) var(--eo-space-3);
+		border-radius: var(--eo-radius-xs) var(--eo-radius-md) var(--eo-radius-md) var(--eo-radius-md);
+		background: var(--eo-color-surface-2);
+		font-size: var(--eo-font-size-sm);
+		overflow-wrap: anywhere;
+		white-space: pre-wrap;
+	}
+
+	:is(.eo-root, .eo-portal) div.eo-comment__body {
+		white-space: normal;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment__body :is(p, ul, ol, blockquote) {
+		margin: 0 0 var(--eo-space-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment__body > :last-child {
+		margin-block-end: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment__body a {
+		color: var(--eo-color-accent);
+	}
+
+	/* Mentions: accent-tint chips (server markup `<span class="eo-mention">`). */
+	:is(.eo-root, .eo-portal) .eo-comment__body .eo-mention {
+		padding: 0 var(--eo-space-1);
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-accent-tint);
+		color: var(--eo-color-accent-hover);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment__stub {
+		grid-column: 1 / -1;
+		margin: 0;
+		color: var(--eo-color-ink-3);
+		font-style: italic;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment__replies {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		margin-block-start: var(--eo-space-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment__reply {
+		justify-self: start;
+	}
+
+	/* The composer: auto-growing textarea, mention field, Send. */
+	:is(.eo-root, .eo-portal) .eo-comment-composer {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		min-width: 0;
+		margin: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment-composer__input {
+		width: 100%;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment-composer__actions {
+		display: flex;
+		gap: var(--eo-space-2);
+		justify-content: flex-end;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-comment-composer__error {
+		display: flex;
+		gap: var(--eo-space-1);
+		align-items: center;
+		margin: 0;
+		color: var(--eo-color-notice-error-text);
+		font-size: var(--eo-font-size-sm);
+	}
+}

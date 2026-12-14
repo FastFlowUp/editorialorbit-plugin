@@ -1,0 +1,197 @@
+/*
+ * Dialog (components/dialog.md, mockups #ds-dialog): floating level over the scrim,
+ * above the admin bar (99999) and below the WordPress media modal (160000).
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-dialog-backdrop {
+		position: fixed;
+		z-index: var(--eo-z-dialog);
+		inset: 0;
+		background: color-mix(in srgb, var(--eo-color-violet-950) 16%, transparent);
+		backdrop-filter: blur(var(--eo-space-0-5)) saturate(1.1);
+		transition: opacity var(--eo-motion-duration-base) var(--eo-motion-easing-exit);
+		animation: eo-overlay-fade var(--eo-motion-duration-moderate) var(--eo-motion-easing-enter);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-dialog {
+		position: fixed;
+		z-index: var(--eo-z-dialog);
+		inset-block-start: var(--eo-space-16);
+		inset-inline: 0;
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		width: min(var(--eo-size-layout-dialog), calc(100% - var(--eo-space-8)));
+		max-height: calc(100dvh - var(--eo-space-16) * 2);
+		margin-inline: auto;
+		overflow: hidden;
+		border-radius: var(--eo-radius-xl);
+		background:
+			radial-gradient(120% calc(var(--eo-space-16) * 2) at 0% 0%, var(--eo-color-glow-soft), transparent 70%),
+			var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-overlay);
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+		transition:
+			opacity var(--eo-motion-duration-base) var(--eo-motion-easing-exit),
+			transform var(--eo-motion-duration-base) var(--eo-motion-easing-exit);
+		animation: eo-dialog-in var(--eo-motion-duration-moderate) var(--eo-motion-easing-enter);
+	}
+
+	/* Enters with a keyframe (rise 8px, scale from 0.98); leaves with a transition that
+	   Ariakit waits for. Reduced motion makes both durations 0 (motion.md §3.2). */
+	:is(.eo-root, .eo-portal) .eo-dialog[data-leave] {
+		opacity: 0;
+		transform: translateY(var(--eo-motion-distance-dialog)) scale(var(--eo-motion-scale-dialog));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-dialog-backdrop[data-leave] {
+		opacity: 0;
+	}
+
+	@keyframes eo-dialog-in {
+		from {
+			opacity: 0;
+			transform: translateY(var(--eo-motion-distance-dialog)) scale(var(--eo-motion-scale-dialog));
+		}
+	}
+
+	@keyframes eo-overlay-fade {
+		from {
+			opacity: 0;
+		}
+	}
+
+	:is(.eo-root, .eo-portal) .eo-dialog:focus {
+		outline: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-dialog--sm {
+		width: min(calc(var(--eo-size-layout-notifications) + var(--eo-space-6)), calc(100% - var(--eo-space-8)));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-dialog--lg {
+		width: min(var(--eo-size-layout-dialog-wide), calc(100% - var(--eo-space-8)));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-dialog__header {
+		display: flex;
+		flex: none;
+		gap: var(--eo-space-3);
+		align-items: flex-start;
+		justify-content: space-between;
+		padding: var(--eo-space-6) var(--eo-space-8) 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-dialog__title {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-xl-modal);
+		font-weight: var(--eo-font-weight-semibold);
+		line-height: var(--eo-font-line-height-snug);
+		letter-spacing: var(--eo-font-letter-spacing-tight);
+		text-transform: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-dialog__close {
+		margin-block-start: calc(var(--eo-space-1) * -1);
+		margin-inline-end: calc(var(--eo-space-3) * -1);
+		border-radius: var(--eo-radius-pill);
+		color: var(--eo-color-ink-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-dialog__close:hover {
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-dialog__description {
+		flex: none;
+		margin: var(--eo-space-2) 0 0;
+		padding: 0 var(--eo-space-8);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-md);
+		line-height: var(--eo-font-line-height-body);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-dialog__description > p {
+		margin: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-dialog__body {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+		min-height: 0;
+		padding: var(--eo-space-4) var(--eo-space-8) var(--eo-space-2);
+		overflow-y: auto;
+		font-size: var(--eo-font-size-md);
+		line-height: var(--eo-font-line-height-body);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-dialog__body:empty {
+		padding-block: var(--eo-space-2) 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-dialog__body .eo-banner {
+		margin: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-dialog__footer {
+		display: flex;
+		flex: none;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: flex-end;
+		margin-block-start: var(--eo-space-4);
+		padding: var(--eo-space-4) var(--eo-space-8);
+		border-block-start: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		background: color-mix(in srgb, var(--eo-color-surface-2) 60%, var(--eo-color-surface));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-dialog__footer-start {
+		margin-inline-end: auto;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-dialog__reason {
+		flex-basis: 100%;
+		margin: 0;
+		color: var(--eo-color-danger);
+		font-size: var(--eo-font-size-sm);
+		text-align: end;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-dialog__primary {
+		display: inline-flex;
+	}
+
+	/* Under 600px: full screen with a sticky footer; buttons stack (overlays.md). */
+	@media (max-width: 599px) {
+		:is(.eo-root, .eo-portal) :is(.eo-dialog, .eo-dialog--sm, .eo-dialog--lg) {
+			inset: 0;
+			width: 100%;
+			max-height: none;
+			border-radius: 0;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-dialog__header,
+		:is(.eo-root, .eo-portal) .eo-dialog__description,
+		:is(.eo-root, .eo-portal) .eo-dialog__body,
+		:is(.eo-root, .eo-portal) .eo-dialog__footer {
+			padding-inline: var(--eo-space-4);
+		}
+
+		:is(.eo-root, .eo-portal) .eo-dialog__footer {
+			flex-direction: column-reverse;
+			align-items: stretch;
+			border-block-start: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		}
+
+		:is(.eo-root, .eo-portal) .eo-dialog__footer .eo-button,
+		:is(.eo-root, .eo-portal) .eo-dialog__primary {
+			width: 100%;
+		}
+	}
+}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Two suites, two speeds.
+	PHPUnit 9.6: the WordPress test library does not run on PHPUnit 10 (R72).
+	unit:        plain PHP with Brain Monkey standing in for WordPress. Runs in seconds on the host.
+	integration: real WordPress inside wp-env (npm run env:test-php).
+-->
+<phpunit
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.6/phpunit.xsd"
+	bootstrap="tests/php/bootstrap.php"
+	colors="true"
+	cacheResultFile=".phpunit.cache/test-results"
+	failOnRisky="true"
+	failOnWarning="true"
+>
+	<testsuites>
+		<testsuite name="unit">
+			<directory>tests/php/Unit</directory>
+		</testsuite>
+		<testsuite name="integration">
+			<directory>tests/php/Integration</directory>
+		</testsuite>
+	</testsuites>
+	<extensions>
+		<extension class="EditorialOrbit\Tests\Support\ContainerReset"/>
+	</extensions>
+	<coverage>
+		<include>
+			<directory suffix=".php">src</directory>
+		</include>
+	</coverage>
+</phpunit>

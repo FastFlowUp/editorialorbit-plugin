@@ -1,0 +1,29 @@
+/*
+ * The inline "Discard changes?" question of Dialog and Drawer (overlays.md "Esc").
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-discard {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2) var(--eo-space-3);
+		align-items: center;
+		justify-content: space-between;
+		margin: 0;
+		padding: var(--eo-space-3) var(--eo-space-4);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-notice-warning-border);
+		border-radius: var(--eo-radius-tray);
+		background: var(--eo-color-notice-warning-bg);
+		color: var(--eo-color-notice-warning-text);
+		font-size: var(--eo-font-size-md);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-discard__text {
+		margin: 0;
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-discard__actions {
+		display: flex;
+		gap: var(--eo-space-2);
+	}
+}

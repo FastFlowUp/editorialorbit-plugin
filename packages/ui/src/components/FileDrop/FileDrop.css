@@ -1,0 +1,155 @@
+/*
+ * FileDrop (components/file-drop.md, mockups #ds-file-drop): a 96px dashed zone with
+ * the Choose files button; rows with size, progress and remove under it.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-file-drop {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-file-drop__zone {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-1) var(--eo-space-2);
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		min-height: calc(var(--eo-space-16) + var(--eo-space-8));
+		padding: var(--eo-space-4);
+		border: var(--eo-border-width-hairline) dashed var(--eo-color-line-strong);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface);
+		color: var(--eo-color-ink-2);
+		text-align: center;
+		transition:
+			border-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard),
+			background-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-file-drop__zone:hover {
+		border-color: var(--eo-color-ink-3);
+		background: var(--eo-color-page);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-file-drop__zone[data-dragging] {
+		border-color: var(--eo-color-accent);
+		background: var(--eo-color-accent-tint);
+		color: var(--eo-color-accent);
+	}
+
+	/* Disabled: a quiet zone; the rules line stays readable (it says why). */
+	:is(.eo-root, .eo-portal) .eo-file-drop[data-disabled] .eo-file-drop__zone {
+		border-color: var(--eo-color-line);
+		background: var(--eo-color-surface);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-file-drop[data-disabled] .eo-file-drop__icon {
+		opacity: 0.45;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-file-drop[data-disabled] .eo-file-drop__text {
+		color: var(--eo-color-ink-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-file-drop__icon {
+		color: var(--eo-color-ink-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-file-drop__rules {
+		flex-basis: 100%;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-file-drop__inline {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-file-drop__inline .eo-file-drop__rules {
+		flex-basis: auto;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-file-drop__errors,
+	:is(.eo-root, .eo-portal) .eo-file-drop__rows {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-file-drop__errors {
+		color: var(--eo-color-danger);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-file-drop__row {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		min-height: var(--eo-size-control-md);
+		color: var(--eo-color-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-file-drop__file-icon {
+		flex: none;
+		color: var(--eo-color-ink-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-file-drop__name {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-file-drop__size {
+		flex: none;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+		font-variant-numeric: tabular-nums;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-file-drop__progress {
+		flex: 1 1 auto;
+		min-width: calc(var(--eo-space-16) + var(--eo-space-4));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-file-drop__error {
+		flex: 1 1 auto;
+		color: var(--eo-color-danger);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-file-drop__row .eo-icon-button {
+		margin-inline-start: auto;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-file-drop--page-overlay {
+		position: relative;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-file-drop__overlay {
+		position: absolute;
+		z-index: var(--eo-z-raised);
+		inset: 0;
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: center;
+		border: var(--eo-border-width-control) dashed var(--eo-color-accent);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-accent-tint);
+		color: var(--eo-color-accent);
+		font-weight: var(--eo-font-weight-medium);
+		pointer-events: none;
+	}
+}

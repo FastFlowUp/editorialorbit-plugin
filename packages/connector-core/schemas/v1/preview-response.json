@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editorialorbit.com/schemas/connector/v1/preview-response.json",
+  "title": "Answer to PUT /connector/previews/{task_key} (connector-protocol.md §7)",
+  "type": "object",
+  "required": [ "post_id", "preview_url", "expires_at" ],
+  "properties": {
+    "post_id": { "type": "integer", "minimum": 1 },
+    "preview_url": { "type": "string" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "created": { "type": "boolean" },
+    "warnings": { "type": "array" }
+  }
+}

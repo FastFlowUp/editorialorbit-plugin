@@ -1,0 +1,143 @@
+{
+	"name": "@editorialorbit/ui",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Orbit UI: the EditorialOrbit design system and React component library (R58).",
+	"author": "Rhythm Shahriar <me@rhy.io> (https://rhy.io)",
+	"license": "GPL-3.0-or-later",
+	"type": "module",
+	"sideEffects": [
+		"**/*.css"
+	],
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./wp": {
+			"types": "./dist/wp/index.d.ts",
+			"import": "./dist/wp/index.js"
+		},
+		"./chart": {
+			"types": "./dist/views/Chart/index.d.ts",
+			"import": "./dist/views/Chart/index.js"
+		},
+		"./dnd": {
+			"types": "./dist/views/dnd/index.d.ts",
+			"import": "./dist/views/dnd/index.js"
+		},
+		"./calendar": {
+			"types": "./dist/views/Calendar/index.d.ts",
+			"import": "./dist/views/Calendar/index.js"
+		},
+		"./board": {
+			"types": "./dist/views/Board/index.d.ts",
+			"import": "./dist/views/Board/index.js"
+		},
+		"./timeline": {
+			"types": "./dist/views/Timeline/index.d.ts",
+			"import": "./dist/views/Timeline/index.js"
+		},
+		"./editor": {
+			"types": "./dist/views/EditorToolbar/index.d.ts",
+			"import": "./dist/views/EditorToolbar/index.js"
+		},
+		"./table": {
+			"types": "./dist/views/DataTable/index.d.ts",
+			"import": "./dist/views/DataTable/index.js"
+		},
+		"./date": {
+			"types": "./dist/components/DatePicker/index.d.ts",
+			"import": "./dist/components/DatePicker/index.js"
+		},
+		"./palette": {
+			"types": "./dist/components/CommandPalette/index.d.ts",
+			"import": "./dist/components/CommandPalette/index.js"
+		},
+		"./filters": {
+			"types": "./dist/components/FilterBar/index.d.ts",
+			"import": "./dist/components/FilterBar/index.js"
+		},
+		"./comments": {
+			"types": "./dist/components/CommentThread/index.d.ts",
+			"import": "./dist/components/CommentThread/index.js"
+		},
+		"./orbit-ui.css": "./dist/orbit-ui.css",
+		"./orbit-shield.css": "./dist/orbit-shield.css",
+		"./tokens.css": "./dist/tokens.css",
+		"./webpack": "./config/webpack-plugin-config.cjs",
+		"./package.json": "./package.json"
+	},
+	"engines": {
+		"node": ">=20"
+	},
+	"scripts": {
+		"tokens": "node scripts/build-tokens.mjs",
+		"tokens:check": "node scripts/build-tokens.mjs --check",
+		"illustrations": "node scripts/build-illustrations.mjs",
+		"illustrations:check": "node scripts/build-illustrations.mjs --check",
+		"build": "npm run tokens && wp-scripts build --config webpack.config.cjs && tsc -p tsconfig.build.json",
+		"dev": "npm run tokens && wp-scripts start --config webpack.config.cjs",
+		"typecheck": "tsc -p tsconfig.json --noEmit",
+		"test": "wp-scripts test-unit-js",
+		"size": "size-limit",
+		"lint:js": "wp-scripts lint-js src scripts tests config .storybook --ext .js,.jsx,.ts,.tsx,.mjs,.cjs",
+		"lint:css": "wp-scripts lint-style 'src/**/*.css'",
+		"storybook": "storybook dev -p 6006",
+		"build-storybook": "storybook build -o storybook-static",
+		"storybook:build": "npm run build-storybook",
+		"test:a11y": "playwright test -c tests/a11y/playwright.config.ts",
+		"test:visual": "playwright test -c tests/visual/playwright.config.ts",
+		"visual": "node scripts/visual-docker.mjs",
+		"visual:update": "node scripts/visual-docker.mjs --update-snapshots",
+		"check:catalogue": "node scripts/check-catalogue.mjs --strict"
+	},
+	"peerDependencies": {
+		"react": "^18.3.0",
+		"react-dom": "^18.3.0"
+	},
+	"dependencies": {
+		"@ariakit/react": "^0.4.15",
+		"@dnd-kit/core": "^6.3.1",
+		"@dnd-kit/sortable": "^10.0.0",
+		"@dnd-kit/utilities": "^3.2.2",
+		"@tanstack/react-table": "^8.21.3",
+		"@tanstack/react-virtual": "^3.14.32",
+		"d3-scale": "^4.0.3",
+		"d3-shape": "^3.2.1",
+		"lucide-react": "^0.460.0"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "^4.14.1",
+		"@changesets/cli": "^2.31.1",
+		"@fontsource/inter": "^5.3.0",
+		"@fontsource/jetbrains-mono": "^5.3.0",
+		"@playwright/test": "^1.65.2",
+		"@size-limit/file": "^11.1.0",
+		"@storybook/addon-a11y": "~8.6.19",
+		"@storybook/addon-actions": "~8.6.19",
+		"@storybook/addon-essentials": "~8.6.19",
+		"@storybook/react": "~8.6.19",
+		"@storybook/react-webpack5": "~8.6.19",
+		"@testing-library/jest-dom": "^6.9.1",
+		"@testing-library/react": "^16.0.0",
+		"@testing-library/user-event": "^14.6.14",
+		"@types/d3-scale": "^4.0.9",
+		"@types/d3-shape": "^3.2.0",
+		"@types/jest": "^29.5.0",
+		"@types/react": "^18.3.0",
+		"@types/react-dom": "^18.3.0",
+		"@wordpress/a11y": "^4.0.0",
+		"@wordpress/date": "^5.0.0",
+		"@wordpress/element": "^6.0.0",
+		"@wordpress/scripts": "^30.0.0",
+		"postcss": "^8.4.0",
+		"postcss-selector-parser": "^6.1.0",
+		"react": "^18.3.0",
+		"react-dom": "^18.3.0",
+		"size-limit": "^11.1.0",
+		"storybook": "~8.6.19",
+		"storybook-addon-pseudo-states": "^4.0.4",
+		"typescript": "^5.6.0"
+	}
+}

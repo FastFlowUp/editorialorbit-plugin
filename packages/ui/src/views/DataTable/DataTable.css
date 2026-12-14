@@ -1,0 +1,258 @@
+/*
+ * DataTable (components/data-table.md, patterns/list-page.md, mockups #ds-data-table).
+ * One raised surface, hairline rows, no zebra stripes. Values only from --eo-* tokens.
+ * Ships in orbit-ui-table.css with the lazy table chunk (R81).
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-table {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		min-width: 0;
+		color: var(--eo-color-ink);
+		font: var(--eo-text-md);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: space-between;
+		min-height: var(--eo-size-control-md);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__bulk {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		padding: var(--eo-space-1) var(--eo-space-3);
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-accent-tint);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__count {
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-medium);
+		font-variant-numeric: tabular-nums;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__columns {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+
+	/* The scroll box: tables scroll inside it, never the page (WCAG 1.4.10). */
+	:is(.eo-root, .eo-portal) .eo-table__scroll {
+		overflow-x: auto;
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table--virtual .eo-table__scroll {
+		overflow-y: auto;
+		max-height: 70vh;
+	}
+
+	/* Inside a Card with padding="none": no surface of its own. */
+	:is(.eo-root, .eo-portal) .eo-card--padding-none .eo-table__scroll {
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__table {
+		width: 100%;
+		margin: 0;
+		border: 0;
+		border-collapse: separate;
+		border-spacing: 0;
+		table-layout: auto;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__header {
+		position: sticky;
+		top: 0;
+		z-index: var(--eo-z-raised);
+		box-sizing: border-box;
+		height: var(--eo-space-10);
+		padding: 0 var(--eo-space-4);
+		border-bottom: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		background: color-mix(in srgb, var(--eo-color-page) 65%, var(--eo-color-surface));
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-label);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-semibold);
+		letter-spacing: 0.01em;
+		text-align: start;
+		white-space: nowrap;
+	}
+
+	/* Re-sorting with rows on screen: a 2px accent bar under the header. */
+	:is(.eo-root, .eo-portal) .eo-table__head[data-busy] .eo-table__header {
+		box-shadow: inset 0 calc(var(--eo-space-0-5) * -1) 0 var(--eo-color-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__sort {
+		display: inline-flex;
+		gap: var(--eo-space-1);
+		align-items: center;
+		min-height: var(--eo-size-target-min);
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__sort:hover {
+		color: var(--eo-color-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__sort-icon {
+		display: inline-flex;
+		visibility: hidden;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__sort:hover .eo-table__sort-icon,
+	:is(.eo-root, .eo-portal) .eo-table__sort-icon[data-sorted] {
+		visibility: visible;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__sort-icon[data-sorted] {
+		color: var(--eo-color-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__cell {
+		box-sizing: border-box;
+		height: var(--eo-size-row-table);
+		padding: var(--eo-space-2) var(--eo-space-4);
+		border-bottom: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		vertical-align: middle;
+		white-space: nowrap;
+	}
+
+	/* Compact density (R854): 40px rows with 4px vertical padding. */
+	:is(.eo-root, .eo-portal) .eo-table--compact .eo-table__cell {
+		height: var(--eo-size-row-table-compact);
+		padding-block: var(--eo-space-1);
+	}
+
+	/*
+	 * The first data column (usually the title) wraps, so a table fits its surface and
+	 * the last columns aren't cut off behind a scrollbar on 1280px screens (R284).
+	 */
+	:is(.eo-root, .eo-portal) .eo-table:not(.eo-table--selectable) .eo-table__cell:first-child,
+	:is(.eo-root, .eo-portal) .eo-table--selectable .eo-table__cell:nth-child(2) {
+		white-space: normal;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__row:last-child > .eo-table__cell {
+		border-bottom: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__row:not(.eo-table__row--empty, .eo-table__row--error, .eo-table__row--skeleton):hover > .eo-table__cell {
+		background: color-mix(in srgb, var(--eo-color-surface-2) 70%, var(--eo-color-surface));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__row[data-selected] > .eo-table__cell {
+		background: var(--eo-color-accent-tint);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__row--empty > .eo-table__cell,
+	:is(.eo-root, .eo-portal) .eo-table__row--error > .eo-table__cell {
+		height: auto;
+		padding: var(--eo-space-4);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__cell--end {
+		font-variant-numeric: tabular-nums;
+		text-align: end;
+	}
+
+	/* `wrap` columns (lists, sentences) wrap so the table fits instead of scrolling. */
+	:is(.eo-root, .eo-portal) .eo-table__cell--wrap,
+	:is(.eo-root, .eo-portal) .eo-table__header--wrap {
+		white-space: normal;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__cell--mono {
+		color: var(--eo-color-ink-2);
+		font-family: var(--eo-font-family-mono);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	/* The 48px checkbox column: the row-select checkbox is its own 48px target. */
+	:is(.eo-root, .eo-portal) .eo-table__cell--select {
+		box-sizing: border-box;
+		width: var(--eo-size-row-min);
+		padding: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__cell--select .eo-checkbox--row-select {
+		margin-inline-start: var(--eo-space-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__cell--select .eo-checkbox[data-disabled] {
+		opacity: 0.5;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__table[role="grid"] :is(td, th):focus-visible {
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: calc(var(--eo-focus-width) * -1);
+	}
+
+	/* Hierarchy rows: 20px indent per level and a chevron. */
+	:is(.eo-root, .eo-portal) .eo-table__tree {
+		display: inline-flex;
+		gap: var(--eo-space-1);
+		align-items: center;
+		padding-inline-start: calc(var(--eo-table-depth, 0) * var(--eo-space-5));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__expander svg {
+		transition: transform var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__expander[aria-expanded="true"] svg {
+		transform: rotate(90deg);
+	}
+
+	/* A disclosure, not a menu trigger: open isn't a selected state, so no violet tint. */
+	:is(.eo-root, .eo-portal) .eo-table__expander[aria-expanded="true"]:not(:hover) {
+		background: transparent;
+		color: var(--eo-color-ink-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__expander-space {
+		display: inline-block;
+		flex: none;
+		width: var(--eo-size-control-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-table__spacer td {
+		padding: 0;
+		border: 0;
+	}
+
+	@media (max-width: 599px) {
+		/* The first column stays in view while the table scrolls sideways. */
+		:is(.eo-root, .eo-portal) .eo-table:not(.eo-table--selectable) :is(th, td):first-child,
+		:is(.eo-root, .eo-portal) .eo-table--selectable :is(th, td):nth-child(2) {
+			position: sticky;
+			inset-inline-start: 0;
+			z-index: var(--eo-z-raised);
+			background: var(--eo-color-surface);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is(.eo-root, .eo-portal) .eo-table__expander svg {
+			transition: none;
+		}
+	}
+}

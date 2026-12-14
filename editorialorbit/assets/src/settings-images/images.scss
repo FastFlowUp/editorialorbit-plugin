@@ -1,0 +1,157 @@
+// Settings › Images (SCR-IMG-01, 02, 04, 06).
+// Tokens only; layout follows the settings page pattern.
+// Inside Orbit UI's pattern layer, so the shield keeps it. Without
+// the layer the shield's `all: revert-layer` undid the flex lists:
+// formats stacked 18px targets with no gap, failing WCAG 2.2 target
+// size (TC-IMG-001h).
+@layer eo.patterns {
+
+	.eo-img {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4, 16px);
+
+		&__card > * + * {
+			margin-block-start: var(--eo-space-3, 12px);
+		}
+
+		&__muted {
+			margin: 0;
+			color: var(--eo-color-text-muted);
+			font-size: var(--eo-font-size-sm, 13px);
+		}
+
+		&__pills,
+		&__formats,
+		&__roles-list {
+			display: flex;
+			flex-wrap: wrap;
+			gap: var(--eo-space-2, 8px) var(--eo-space-4, 16px);
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		&__formats > li {
+			min-inline-size: 7.5rem;
+		}
+
+		&__dims {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: flex-end;
+			gap: var(--eo-space-4, 16px);
+		}
+
+		&__preview {
+			display: flex;
+			flex-direction: column;
+			gap: var(--eo-space-1, 4px);
+		}
+
+		&__preview-label {
+			color: var(--eo-color-text-muted);
+			font-size: var(--eo-font-size-sm, 13px);
+		}
+
+		&__preview-frame {
+			position: relative;
+			display: block;
+			overflow: hidden;
+			inline-size: 100%;
+			max-inline-size: 22rem;
+			max-block-size: 14rem;
+			border: var(--eo-border-width-hairline) solid var(--eo-color-line);
+			border-radius: var(--eo-radius-sm, 4px);
+			background: var(--eo-color-page);
+
+			img {
+				position: absolute;
+				max-inline-size: none;
+			}
+
+			&.is-fit img {
+				position: static;
+				inline-size: 100%;
+				block-size: 100%;
+				object-fit: contain;
+			}
+
+			&.is-empty {
+				display: grid;
+				place-items: center;
+				min-block-size: 6rem;
+				padding: var(--eo-space-3, 12px);
+				border-style: dashed;
+				color: var(--eo-color-text-muted);
+				font-size: var(--eo-font-size-sm, 13px);
+				text-align: center;
+			}
+		}
+
+		&__ratio {
+			padding-block-end: var(--eo-space-2, 8px);
+			color: var(--eo-color-text-muted);
+			font-variant-numeric: tabular-nums;
+		}
+
+		&__size-name {
+			display: inline-flex;
+			align-items: center;
+			gap: var(--eo-space-2, 8px);
+		}
+
+		&__drawer {
+			display: flex;
+			flex-direction: column;
+			gap: var(--eo-space-4, 16px);
+		}
+
+		&__roles {
+			margin: 0;
+			padding: 0;
+			border: 0;
+
+			legend {
+				margin-block-end: var(--eo-space-2, 8px);
+				font-weight: 600;
+			}
+		}
+
+		&__existing-start,
+		&__progress {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: var(--eo-space-3, 12px);
+
+			p {
+				margin: 0;
+			}
+
+			> :first-child {
+				flex: 1 1 18rem;
+			}
+		}
+
+		&__stats {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+			align-items: end;
+			gap: var(--eo-space-3, 12px);
+		}
+
+		&__advanced {
+			display: flex;
+			flex-direction: column;
+			gap: var(--eo-space-3, 12px);
+		}
+
+		&__footnote {
+			margin: 0;
+			color: var(--eo-color-text-muted);
+			font-size: var(--eo-font-size-sm, 13px);
+		}
+	}
+}

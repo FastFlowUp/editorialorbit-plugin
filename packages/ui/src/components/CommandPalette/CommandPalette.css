@@ -1,0 +1,183 @@
+/*
+ * CommandPalette (components/command-palette.md, mockups #ds-command-palette): a 640px
+ * dialog 72px from the top over the scrim; 56px search row, grouped 40px options,
+ * a 44px footer of key hints. Full screen under 782px.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-command-palette__backdrop {
+		position: fixed;
+		z-index: var(--eo-z-dialog);
+		inset: 0;
+		background: color-mix(in srgb, var(--eo-color-violet-950) 16%, transparent);
+		backdrop-filter: blur(var(--eo-space-0-5)) saturate(1.1);
+		animation: eo-overlay-fade var(--eo-motion-duration-moderate) var(--eo-motion-easing-enter);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-command-palette {
+		position: fixed;
+		z-index: var(--eo-z-dialog);
+		inset-block-start: calc(var(--eo-space-16) + var(--eo-space-2));
+		inset-inline: 0;
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		width: min(var(--eo-size-layout-command), calc(100% - var(--eo-space-8)));
+		max-height: calc(100dvh - var(--eo-space-16) * 2);
+		margin-inline: auto;
+		overflow: hidden;
+		border-radius: var(--eo-radius-xl);
+		background: color-mix(in srgb, var(--eo-color-surface) 94%, transparent);
+		box-shadow: var(--eo-shadow-overlay), inset 0 0 0 1px color-mix(in srgb, var(--eo-color-surface) 60%, transparent);
+		backdrop-filter: saturate(1.6) blur(var(--eo-space-4));
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-sm);
+		animation: eo-dialog-in var(--eo-motion-duration-moderate) var(--eo-motion-easing-enter);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-command-palette:focus {
+		outline: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-command-palette__search {
+		display: flex;
+		flex: none;
+		gap: var(--eo-space-3);
+		align-items: center;
+		height: calc(var(--eo-space-12) + var(--eo-space-4));
+		padding: 0 var(--eo-space-4) 0 var(--eo-space-5);
+		border-block-end: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-command-palette__search-icon {
+		flex: none;
+		color: var(--eo-color-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-command-palette__input {
+		flex: 1 1 auto;
+		min-width: 0;
+		height: 100%;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		box-shadow: none;
+		color: var(--eo-color-ink);
+		font: inherit;
+		font-size: var(--eo-font-size-xl);
+		letter-spacing: var(--eo-font-letter-spacing-tight);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-command-palette__input::placeholder {
+		color: var(--eo-color-ink-3);
+		opacity: 1;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-command-palette__input:focus {
+		outline: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-command-palette__list {
+		flex: 1 1 auto;
+		min-height: 0;
+		padding-block-end: var(--eo-space-2);
+		overflow: auto;
+		overscroll-behavior: contain;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-command-palette__list:empty {
+		display: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-command-palette__group-label {
+		margin: 0;
+		padding: var(--eo-space-4) var(--eo-space-5) var(--eo-space-1);
+		color: var(--eo-color-ink-3);
+		font-size: var(--eo-font-size-2xs);
+		font-weight: var(--eo-font-weight-semibold);
+		letter-spacing: var(--eo-font-letter-spacing-eyebrow);
+		text-transform: uppercase;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-command-palette__option {
+		gap: var(--eo-space-3);
+		height: calc(var(--eo-size-control-lg) + var(--eo-space-1));
+		margin: 0 var(--eo-space-2);
+		padding: 0 var(--eo-space-3);
+		border-radius: var(--eo-radius-md);
+		font-size: var(--eo-font-size-md);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-command-palette__tile {
+		margin-inline-end: 0;
+	}
+
+	/* The active row: the accent tint with a violet hairline and a 3px bar at the start. */
+	:is(.eo-root, .eo-portal) .eo-command-palette__option[data-active-item] {
+		background: var(--eo-color-accent-tint);
+		box-shadow: inset 0 0 0 1px var(--eo-color-violet-100), inset var(--eo-space-0-5) 0 0 var(--eo-color-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-command-palette__status {
+		flex: none;
+		padding: 0 var(--eo-space-2);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-medium);
+		line-height: var(--eo-size-pill);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-command-palette__ref {
+		font-family: var(--eo-font-family-mono);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-command-palette__status-row {
+		padding-inline: var(--eo-space-5);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-command-palette__error {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+		justify-content: space-between;
+		padding: var(--eo-space-3) var(--eo-space-5);
+		color: var(--eo-color-ink-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-command-palette__footer {
+		display: flex;
+		flex: none;
+		gap: var(--eo-space-4);
+		align-items: center;
+		height: calc(var(--eo-space-10) + var(--eo-space-1));
+		padding: 0 var(--eo-space-5);
+		border-block-start: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		background: color-mix(in srgb, var(--eo-color-surface-2) 70%, transparent);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-command-palette__footer > span {
+		display: inline-flex;
+		gap: var(--eo-space-1);
+		align-items: center;
+	}
+
+	@media (max-width: 781px) {
+		:is(.eo-root, .eo-portal) .eo-command-palette {
+			inset: 0;
+			width: 100%;
+			max-height: none;
+			border-radius: 0;
+			background: var(--eo-color-surface);
+			backdrop-filter: none;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-command-palette__footer {
+			display: none;
+		}
+	}
+}

@@ -1,0 +1,61 @@
+// The page banner on any wp-admin page (SCR-CORE-06): outside an
+// EditorialOrbit screen it sits above WordPress's own notices, in the
+// same column as the page.
+@layer eo.patterns {
+
+	.eo-instance-banner {
+		margin: 12px 20px 4px 2px;
+
+		.eo-screen & {
+			margin: 16px 0 0;
+		}
+
+		.eo-banner__text > p {
+			margin: 0;
+		}
+
+		.eo-banner__actions {
+			align-items: center;
+			gap: var(--eo-space-2, 8px);
+		}
+	}
+
+	.eo-instance-banner__fold {
+		margin-block-start: var(--eo-space-2, 8px);
+	}
+
+	.eo-instance-dialog__addresses {
+		margin-block-end: var(--eo-space-4, 16px);
+	}
+
+	.eo-instance-dialog__loading {
+		display: grid;
+		gap: var(--eo-space-2, 8px);
+		margin-block-end: var(--eo-space-4, 16px);
+	}
+
+	.eo-instance-dialog__lead {
+		display: block;
+	}
+
+	.eo-instance-dialog__list {
+		margin: var(--eo-space-2, 8px) 0 0;
+		padding-inline-start: 1.1em;
+		list-style: disc;
+
+		li {
+			margin: 2px 0;
+		}
+	}
+
+	.eo-instance-dialog__staging {
+		margin: calc(-1 * var(--eo-space-1, 4px)) 0 var(--eo-space-1, 4px);
+		padding-inline-start: var(--eo-space-8, 32px);
+	}
+
+	.eo-instance-dialog__paused {
+		margin: var(--eo-space-4, 16px) 0 0;
+		color: var(--eo-color-ink-2, #566881);
+		font-variant-numeric: tabular-nums;
+	}
+}

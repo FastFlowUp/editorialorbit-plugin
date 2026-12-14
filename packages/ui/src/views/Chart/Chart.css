@@ -1,0 +1,351 @@
+/*
+ * Chart (components/chart.md, patterns/data-visualisation.md, tokens.md §2.5, mockups
+ * #ds-chart): series colours in fixed order, faint horizontal grid, Inter 12px tabular
+ * axis labels in ink-3, 2px lines with a 7% area, dashed comparison.
+ * Lives in the lazy chart chunk (orbit-ui-chart.css).
+ */
+@layer eo.components {
+	/* Series colours: one custom property per mark, set from the series order. */
+	:is(.eo-root, .eo-portal) .eo-chart-c-1 { --eo-chart-c: var(--eo-color-chart-series-1); }
+	:is(.eo-root, .eo-portal) .eo-chart-c-2 { --eo-chart-c: var(--eo-color-chart-series-2); }
+	:is(.eo-root, .eo-portal) .eo-chart-c-3 { --eo-chart-c: var(--eo-color-chart-series-3); }
+	:is(.eo-root, .eo-portal) .eo-chart-c-4 { --eo-chart-c: var(--eo-color-chart-series-4); }
+	:is(.eo-root, .eo-portal) .eo-chart-c-5 { --eo-chart-c: var(--eo-color-chart-series-5); }
+	:is(.eo-root, .eo-portal) .eo-chart-c-6 { --eo-chart-c: var(--eo-color-chart-series-6); }
+	:is(.eo-root, .eo-portal) .eo-chart-c-comparison { --eo-chart-c: var(--eo-color-chart-comparison); }
+	:is(.eo-root, .eo-portal) .eo-chart-c-other { --eo-chart-c: var(--eo-color-ink-3); }
+	:is(.eo-root, .eo-portal) .eo-chart-c-column { --eo-chart-c: var(--eo-color-chart-column); }
+
+	:is(.eo-root, .eo-portal) .eo-chart {
+		position: relative;
+		box-sizing: border-box;
+		min-width: 0;
+		margin: 0;
+		padding: var(--eo-space-5) var(--eo-space-6) var(--eo-space-6);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+		color: var(--eo-color-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__header {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: var(--eo-space-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__title {
+		font: var(--eo-text-lg);
+		letter-spacing: var(--eo-font-letter-spacing-tight);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__plot {
+		position: relative;
+		width: 100%;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__svg {
+		display: block;
+		overflow: visible;
+		border-radius: var(--eo-radius-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__svg:focus {
+		outline: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__svg:focus-visible {
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: var(--eo-focus-offset);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__grid {
+		stroke: var(--eo-color-chart-grid);
+		stroke-width: 1;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__baseline {
+		stroke: var(--eo-color-chart-baseline);
+		stroke-width: 1;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__axis {
+		fill: var(--eo-color-ink-3);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-xs);
+		font-variant-numeric: tabular-nums;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__line {
+		fill: none;
+		stroke: var(--eo-chart-c);
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__line--comparison {
+		stroke-width: 1.5;
+		stroke-dasharray: 4 4;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__area {
+		fill: var(--eo-chart-c);
+		fill-opacity: 0.07;
+		stroke: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__endpoint {
+		fill: var(--eo-chart-c);
+		stroke: var(--eo-color-surface);
+		stroke-width: 2;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__endpoint-label {
+		fill: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-xs);
+		font-variant-numeric: tabular-nums;
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__bar {
+		fill: var(--eo-chart-c);
+		transition: filter var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__bar-group.is-active .eo-chart__bar {
+		filter: brightness(0.82);
+	}
+
+	/* Hovering one column quiets the others, so the one being read stands out (R864). */
+	:is(.eo-root, .eo-portal) .eo-chart__svg:has(.eo-chart__bar-group.is-active) .eo-chart__bar-group:not(.is-active) .eo-chart__bar {
+		opacity: 0.45;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__crosshair {
+		stroke: var(--eo-color-ink-3);
+		stroke-width: 1;
+		stroke-dasharray: 2 2;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__marker-dot {
+		fill: var(--eo-chart-c);
+		stroke: var(--eo-color-surface);
+		stroke-width: 2;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__tooltip {
+		position: absolute;
+		z-index: var(--eo-z-tooltip);
+		box-sizing: border-box;
+		min-width: calc(var(--eo-space-16) * 2);
+		max-width: calc(var(--eo-space-16) * 4);
+		padding: var(--eo-space-2) var(--eo-space-3);
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-ink);
+		color: var(--eo-color-on-accent);
+		font-size: var(--eo-font-size-xs);
+		line-height: 1.5;
+		pointer-events: none;
+		transform: translateX(var(--eo-space-3));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__tooltip--end {
+		transform: translateX(calc(-100% - var(--eo-space-3)));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__tooltip-x {
+		margin-bottom: var(--eo-space-1);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__tooltip-row {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__tooltip-swatch {
+		flex: none;
+		inline-size: var(--eo-space-2);
+		block-size: var(--eo-space-2);
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-chart-c);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__tooltip-label {
+		flex: 1;
+		min-width: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__tooltip-value {
+		font-variant-numeric: tabular-nums;
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__tooltip-delta {
+		margin-top: var(--eo-space-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__plot--message {
+		display: grid;
+		place-items: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__message {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+		text-align: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart__message--empty {
+		position: absolute;
+		inset: 0 0 var(--eo-space-6) var(--eo-space-10);
+		display: grid;
+		place-items: center;
+	}
+
+	/* Legend. */
+	:is(.eo-root, .eo-portal) .eo-chart-legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-1) var(--eo-space-4);
+		margin: 0 0 var(--eo-space-3);
+		padding: 0;
+		list-style: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart-legend__item {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart-legend__button {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		min-height: var(--eo-size-target-min);
+		margin: 0;
+		padding: 0 var(--eo-space-1);
+		border: 0;
+		border-radius: var(--eo-radius-xs);
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart-legend__button:hover {
+		color: var(--eo-color-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart-legend__button:focus-visible {
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: var(--eo-focus-offset);
+	}
+
+	/* Off: swatch at 45%; the label stays readable (ink-3, 4.5:1) and is struck through. */
+	:is(.eo-root, .eo-portal) .eo-chart-legend__button.is-off {
+		color: var(--eo-color-ink-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart-legend__button.is-off .eo-chart-legend__swatch {
+		opacity: 0.45;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart-legend__button.is-off .eo-chart-legend__label {
+		text-decoration: line-through;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart-legend__swatch {
+		flex: none;
+		background: var(--eo-chart-c);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart-legend__swatch--line {
+		inline-size: var(--eo-space-4);
+		block-size: var(--eo-space-0-5);
+		border-radius: var(--eo-radius-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart-legend__swatch--line.eo-chart-c-comparison {
+		background: repeating-linear-gradient(to right, var(--eo-chart-c) 0 var(--eo-space-1), transparent var(--eo-space-1) var(--eo-space-2));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart-legend__swatch--square {
+		inline-size: var(--eo-space-2);
+		block-size: var(--eo-space-2);
+		border-radius: var(--eo-space-0-5);
+	}
+
+	/* Table view. */
+	:is(.eo-root, .eo-portal) .eo-chart-table {
+		max-width: 100%;
+		overflow-x: auto;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart-table__table {
+		width: 100%;
+		border-collapse: collapse;
+		font: var(--eo-text-md);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart-table__table :is(th, td) {
+		padding: var(--eo-space-2) var(--eo-space-3);
+		border-bottom: 1px solid var(--eo-color-line);
+		text-align: start;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart-table__table thead th {
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-label);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart-table__table tbody th {
+		font-weight: var(--eo-font-weight-regular);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart-table__table tfoot :is(th, td) {
+		border-bottom: 0;
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-chart-table__table .eo-chart-table__num {
+		font-variant-numeric: tabular-nums;
+		text-align: end;
+	}
+
+	/* Sparkline. */
+	:is(.eo-root, .eo-portal) .eo-sparkline {
+		display: inline-block;
+		overflow: visible;
+		vertical-align: middle;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-sparkline__line {
+		fill: none;
+		stroke: var(--eo-color-chart-series-1);
+		stroke-width: 1.5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-sparkline__dot {
+		fill: var(--eo-color-chart-series-1);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is(.eo-root, .eo-portal) .eo-chart__bar {
+			transition: none;
+		}
+	}
+}

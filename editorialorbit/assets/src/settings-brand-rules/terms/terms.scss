@@ -1,0 +1,56 @@
+// Settings › Brand rules › Words to avoid (SCR-SET-13).
+@layer eo.patterns {
+
+	:is(.eo-root, .eo-portal) {
+
+		.eo-terms {
+			display: flex;
+			flex-direction: column;
+			gap: var(--eo-space-4, 16px);
+
+			&__head,
+			&__toolbar {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: var(--eo-space-3, 12px);
+			}
+
+			&__lead {
+				max-inline-size: 60ch;
+				margin: 0;
+				color: var(--eo-color-ink-2);
+			}
+
+			&__actions,
+			&__row-actions {
+				display: flex;
+				gap: var(--eo-space-2, 8px);
+			}
+
+			&__term {
+				font-weight: 600;
+			}
+
+			&__none {
+				color: var(--eo-color-ink-3);
+			}
+
+			&__when > * + *,
+			&__form > * + *,
+			&__import > * + * {
+				margin-block-start: var(--eo-space-3, 12px);
+			}
+
+			&__preview {
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--eo-space-2, 8px) var(--eo-space-4, 16px);
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+		}
+	}
+}

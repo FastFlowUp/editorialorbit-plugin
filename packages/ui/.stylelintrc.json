@@ -1,0 +1,14 @@
+{
+	"rules": {
+		"declaration-property-value-disallowed-list": [
+			{
+				"/.*/": [ "/#[0-9a-fA-F]{3,8}\\b/", "/\\b(?!1px\\b)\\d*\\.?\\d+px\\b/" ]
+			},
+			{
+				"message": "Use a --eo-* token: hex colours and px sizes live only in the generated tokens.css (0 and 1px hairlines are allowed; EO-DS-001)."
+			}
+		],
+		"declaration-no-important": true,
+		"color-named": "never"
+	}
+}

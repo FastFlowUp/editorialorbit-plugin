@@ -1,0 +1,109 @@
+// Governance dialogs and the Write tab's "Needs" line (SCR-SET-18, SCR-WF-21).
+
+.eo-root .eo-write__lines {
+	display: grid;
+	gap: var(--eo-space-1);
+	margin: 0 0 var(--eo-space-2);
+}
+
+// A line with nothing to say renders an empty box: hide it, and the whole
+// row when every line is empty, so Write doesn't open on a blank band.
+.eo-root .eo-write__line:empty,
+.eo-root .eo-write__lines:not(:has(.eo-write__line:not(:empty))) {
+	display: none;
+}
+
+.eo-needs-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--eo-space-2);
+	margin: 0;
+	font-size: var(--eo-text-sm);
+	color: var(--eo-color-ink-2);
+
+	&__label {
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	&__item {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--eo-space-1);
+
+		&.is-present {
+			color: var(--eo-color-ink);
+		}
+	}
+}
+
+.eo-disclosure-warning {
+	display: grid;
+	gap: var(--eo-space-3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	&__item {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--eo-space-3);
+		padding-bottom: var(--eo-space-3);
+		border-bottom: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	&__text {
+		display: grid;
+		gap: var(--eo-space-1);
+	}
+
+	&__added,
+	&__hint {
+		font-size: var(--eo-text-sm);
+		color: var(--eo-color-ink-2);
+		white-space: nowrap;
+	}
+}
+
+.eo-approval-record,
+.eo-approval-export {
+	display: grid;
+	gap: var(--eo-space-4);
+
+	h3 {
+		margin: 0 0 var(--eo-space-2);
+		font-size: var(--eo-text-sm);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	ul {
+		display: grid;
+		gap: var(--eo-space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: var(--eo-text-sm);
+		color: var(--eo-color-ink-2);
+	}
+}
+
+.eo-approval-record__include {
+	display: grid;
+	gap: var(--eo-space-2);
+	margin: 0;
+	padding: 0;
+	border: 0;
+
+	legend {
+		margin-bottom: var(--eo-space-2);
+		font-weight: var(--eo-font-weight-medium);
+	}
+}
+
+.eo-approval-export__files li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--eo-space-3);
+}

@@ -1,0 +1,61 @@
+/*
+ * EditorialOrbit › Main site on a connected site. WordPress admin styles do
+ * most of the work.
+ * Author: Rhythm Shahriar · me@rhy.io · rhy.io
+ */
+.eorb-connector .eorb-connector__card {
+	max-width: 760px;
+	box-sizing: border-box;
+}
+
+.eorb-connector__intro {
+	max-width: 760px;
+}
+
+.eorb-connector__details th {
+	width: 180px;
+}
+
+.eorb-connector__failed li {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.eorb-connector__danger .eorb-connector__disconnect {
+	color: #b32d2e;
+	border-color: #b32d2e;
+}
+
+.eorb-connector__danger .eorb-connector__disconnect:hover,
+.eorb-connector__danger .eorb-connector__disconnect:focus {
+	color: #8a2424;
+	border-color: #8a2424;
+}
+
+/* SCR-HUB-08: the two main sites side by side, "Now" then "New". */
+.eorb-connector__sides {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 12px;
+	margin: 12px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.eorb-connector__side {
+	margin: 0;
+	padding: 12px 16px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #f6f7f7;
+}
+
+.eorb-connector__side h3 {
+	margin: 0 0 4px;
+}
+
+.eorb-connector__side p {
+	margin: 2px 0;
+}

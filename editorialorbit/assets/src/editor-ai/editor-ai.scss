@@ -1,0 +1,214 @@
+// The ✦ AI panel beside the draft (SCR-AI-01).
+@layer eo.patterns {
+
+	:is(.eo-root, .eo-portal) {
+
+		.eo-ai-panel {
+			display: flex;
+			flex-direction: column;
+			gap: var(--eo-space-3, 12px);
+
+			&__help,
+			&__working,
+			&__foot {
+				margin: 0;
+				color: var(--eo-color-ink-2);
+				font-size: var(--eo-font-size-sm, 13px);
+			}
+
+			&__card > * + * {
+				margin-block-start: var(--eo-space-2, 8px);
+			}
+
+			&__results {
+				display: flex;
+				flex-direction: column;
+				gap: var(--eo-space-3, 12px);
+			}
+
+			&__subhead {
+				margin: 0 0 var(--eo-space-2, 8px);
+				font-size: var(--eo-font-size-sm, 13px);
+				font-weight: 600;
+			}
+
+			&__list {
+				display: flex;
+				flex-direction: column;
+				gap: var(--eo-space-2, 8px);
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+
+			&__item {
+				padding: var(--eo-space-2, 8px) var(--eo-space-3, 12px);
+				border: 1px solid var(--eo-color-line-1);
+				border-radius: var(--eo-radius-md, 8px);
+
+				&--high {
+					border-inline-start: 3px solid var(--eo-color-warn, #b45309);
+				}
+			}
+
+			&__item-head {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: var(--eo-space-2, 8px);
+			}
+
+			&__rule {
+				font-size: var(--eo-font-size-sm, 13px);
+			}
+
+			&__text,
+			&__diff {
+				margin: var(--eo-space-1, 4px) 0;
+			}
+
+			&__diff del {
+				color: var(--eo-color-ink-3);
+			}
+
+			&__diff ins {
+				text-decoration: none;
+				background: var(--eo-color-accent-soft, rgba(91, 76, 255, 0.12));
+			}
+
+			&__count {
+				color: var(--eo-color-ink-3);
+				font-size: var(--eo-font-size-xs, 12px);
+				font-variant-numeric: tabular-nums;
+			}
+
+			&__actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--eo-space-1, 4px);
+				margin-block-start: var(--eo-space-1, 4px);
+			}
+
+			&__chips {
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--eo-space-1, 4px);
+				margin: 0;
+			}
+
+			&__ok {
+				margin: 0;
+				color: var(--eo-color-ok-ink, var(--eo-color-ink-1));
+			}
+
+			&__spend,
+			&__credits {
+				font-weight: 600;
+			}
+
+			&__ask {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: var(--eo-space-2, 8px);
+			}
+
+			&__cost {
+				color: var(--eo-color-ink-3);
+				font-size: var(--eo-font-size-xs, 12px);
+			}
+		}
+	}
+}
+
+@layer eo.patterns {
+
+	:is(.eo-root, .eo-portal) {
+
+		.eo-ai-featured {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: var(--eo-space-3, 12px);
+
+			&__help {
+				margin: 0;
+				color: var(--eo-color-ink-2);
+			}
+
+			&__grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+				gap: var(--eo-space-3, 12px);
+				align-self: stretch;
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+
+			&__thumb {
+				display: block;
+				inline-size: 100%;
+				block-size: 120px;
+				border-radius: var(--eo-radius-sm, 4px);
+				object-fit: cover;
+			}
+
+			&__title {
+				margin: var(--eo-space-2, 8px) 0 0;
+				font-weight: 600;
+			}
+
+			&__reason {
+				margin: var(--eo-space-1, 4px) 0 var(--eo-space-2, 8px);
+				color: var(--eo-color-ink-2);
+				font-size: var(--eo-font-size-sm, 13px);
+			}
+
+			&__foot {
+				margin: var(--eo-space-2, 8px) 0 0;
+				color: var(--eo-color-ink-2);
+				font-size: var(--eo-font-size-sm, 13px);
+			}
+		}
+
+		// ✦ Get AI tips (SCR-AI-04, M4-T38).
+		.eo-ai-geo {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: var(--eo-space-2, 8px);
+			margin-block: var(--eo-space-2, 8px);
+
+			> .eo-card {
+				align-self: stretch;
+			}
+
+			&__kind {
+				color: var(--eo-color-ink-3);
+				font-size: var(--eo-font-size-xs, 12px);
+				font-weight: 600;
+			}
+		}
+
+		// Suggest alt text for the selected image (M3-T27).
+		.eo-ai-alt-line {
+			display: inline-flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: var(--eo-space-2, 8px);
+
+			&__text {
+				color: var(--eo-color-ink-2);
+				font-size: var(--eo-font-size-sm, 13px);
+				overflow-wrap: anywhere;
+			}
+		}
+
+		.eo-ai-alt {
+			display: flex;
+			flex-direction: column;
+			gap: var(--eo-space-2, 8px);
+		}
+	}
+}

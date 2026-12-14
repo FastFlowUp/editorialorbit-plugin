@@ -1,0 +1,253 @@
+// Settings › Import (SCR-IMP-01, SCR-IMP-02). Layout only:
+// components style themselves (Orbit UI). Tokens only, scoped
+// under .eo-root, in Orbit UI's pattern layer.
+@layer eo.patterns {
+
+	.eo-root .eo-import {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-6);
+	}
+
+	.eo-root .eo-import__run {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+	}
+
+	.eo-root .eo-import__run-title {
+		font-weight: var(--eo-font-weight-semibold);
+		justify-content: flex-start;
+	}
+
+	.eo-root .eo-import__sub,
+	.eo-root .eo-import__intro,
+	.eo-root .eo-import__summary {
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+		margin: 0;
+	}
+
+	.eo-root .eo-import__person {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-import__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-import__titles {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		min-width: 0;
+		flex: 1 1 320px;
+	}
+
+	.eo-root .eo-import__title {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--eo-space-3);
+		margin: 0;
+		font: var(--eo-text-section-title);
+	}
+
+	.eo-root .eo-import__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-import__section {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-import__heading {
+		margin: 0;
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-import__error-count {
+		color: var(--eo-color-danger);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-import__notices,
+	.eo-root .eo-import__warnings {
+		margin: 0;
+		padding-inline-start: var(--eo-space-5);
+	}
+
+	.eo-root .eo-import__commands {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-import__label {
+		margin: var(--eo-space-2) 0 0;
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-import__code {
+		margin: 0;
+		padding: var(--eo-space-3);
+		overflow-x: auto;
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface-2);
+		font: var(--eo-text-mono);
+		white-space: pre;
+	}
+
+	// Settings › Import & export › Posts (SCR-SET-20): two cards, a filter
+	// grid that folds to one column on phones, the column picker in groups,
+	// the mapping table that scrolls sideways on small screens.
+	.eo-root .eo-import-export .eo-tabs__panel,
+	.eo-root .eo-transfer {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-6);
+	}
+
+	.eo-root .eo-transfer__card > * + * {
+		margin-block-start: var(--eo-space-4);
+	}
+
+	.eo-root .eo-transfer__intro,
+	.eo-root .eo-transfer__file,
+	.eo-root .eo-transfer__count {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-transfer__filters,
+	.eo-root .eo-transfer__options {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+		gap: var(--eo-space-4);
+		align-items: start;
+	}
+
+	.eo-root .eo-transfer__columns {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+		gap: var(--eo-space-4);
+		padding: var(--eo-space-4);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface-2);
+	}
+
+	.eo-root .eo-transfer__columns-head {
+		display: flex;
+		grid-column: 1 / -1;
+		align-items: center;
+		justify-content: space-between;
+
+		> h3 {
+			margin: 0;
+			font-size: var(--eo-text-sm);
+			font-weight: var(--eo-font-weight-semibold);
+		}
+	}
+
+	.eo-root .eo-transfer__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3);
+		align-items: center;
+		justify-content: flex-end;
+
+		> .eo-transfer__count {
+			margin-inline-end: auto;
+		}
+	}
+
+	.eo-root .eo-transfer__map-wrap {
+		overflow-x: auto;
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		border-radius: var(--eo-radius-lg);
+	}
+
+	.eo-root .eo-transfer__map {
+		width: 100%;
+		min-width: 36rem;
+		border-collapse: collapse;
+		font-size: var(--eo-text-sm);
+
+		th,
+		td {
+			padding: var(--eo-space-2) var(--eo-space-3);
+			border-block-end: var(--eo-border-width-hairline) solid var(--eo-color-line);
+			text-align: start;
+			vertical-align: middle;
+		}
+
+		thead th {
+			background: var(--eo-color-surface-2);
+			color: var(--eo-color-ink-2);
+			font-weight: var(--eo-font-weight-semibold);
+		}
+
+		tbody tr:last-child > * {
+			border-block-end: 0;
+		}
+
+		tbody th {
+			font-weight: var(--eo-font-weight-medium);
+		}
+	}
+
+	.eo-root .eo-transfer__example {
+		max-width: 16rem;
+		overflow: hidden;
+		color: var(--eo-color-ink-2);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-transfer__stats {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-transfer__issues {
+		font-size: var(--eo-text-sm);
+
+		> summary {
+			cursor: pointer;
+			font-weight: var(--eo-font-weight-medium);
+		}
+
+		> ul {
+			display: grid;
+			gap: var(--eo-space-1);
+			max-height: 18rem;
+			margin: var(--eo-space-2) 0 0;
+			padding: 0;
+			overflow-y: auto;
+			list-style: none;
+		}
+
+		li {
+			padding: var(--eo-space-1) var(--eo-space-2);
+			border-inline-start: 3px solid var(--eo-color-line);
+			color: var(--eo-color-ink-2);
+		}
+
+		li.is-error {
+			border-inline-start-color: var(--eo-color-danger);
+		}
+	}
+}

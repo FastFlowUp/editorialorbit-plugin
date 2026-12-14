@@ -1,0 +1,130 @@
+// Views menu, Save view and Manage views (SCR-PLAN-09).
+// Layout only: components style themselves (Orbit UI).
+// The menu and dialogs render in the portal, so rules match both.
+// Tokens only, inside Orbit UI's pattern layer.
+@layer eo.patterns {
+
+	.eo-root .eo-saved-views__edited {
+		margin-inline-start: var(--eo-space-1);
+		color: var(--eo-color-ink-3);
+		font-weight: 400;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-saved-views__row {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: baseline;
+		justify-content: space-between;
+		min-width: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-saved-views__name {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-saved-views__layout {
+		flex: none;
+		color: var(--eo-color-ink-3);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	// One indent for every row (R817): the views and All tasks keep a check
+	// column, so headings, notes and the plain actions start after it too.
+	:is(.eo-root, .eo-portal) .eo-saved-views {
+		// Row padding (10px) + check (icon size) + gap (10px).
+		--eo-saved-views-indent: calc(var(--eo-space-5) + var(--eo-size-icon-md));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-saved-views .eo-menu__item:not(:has(.eo-menu__check)),
+	:is(.eo-root, .eo-portal) .eo-saved-views .eo-floating-list__group-label,
+	:is(.eo-root, .eo-portal) .eo-saved-views .eo-floating-list__note {
+		padding-inline-start: var(--eo-saved-views-indent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-saved-views__loading {
+		padding:
+			var(--eo-space-1) var(--eo-space-3) var(--eo-space-1)
+			var(--eo-saved-views-indent);
+	}
+
+	// Save view / Edit view.
+	:is(.eo-root, .eo-portal) .eo-saved-view-form {
+		display: grid;
+		gap: var(--eo-space-4);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-saved-view-form__share {
+		display: grid;
+		gap: var(--eo-space-4);
+		padding-inline-start: var(--eo-space-6);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-saved-view-form__error {
+		margin: 0;
+		color: var(--eo-color-notice-warning-text);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	// Manage views.
+	:is(.eo-root, .eo-portal) .eo-manage-views__scroll {
+		overflow-x: auto;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-manage-views__table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: var(--eo-font-size-sm);
+
+		th,
+		td {
+			padding: var(--eo-space-2) var(--eo-space-3);
+			border-block-end: 1px solid var(--eo-color-line);
+			text-align: start;
+			vertical-align: middle;
+		}
+
+		thead th {
+			color: var(--eo-color-ink-3);
+			font-size: var(--eo-font-size-xs);
+			font-weight: 600;
+		}
+	}
+
+	:is(.eo-root, .eo-portal) .eo-manage-views__name {
+		font-weight: 600;
+
+		span {
+			overflow-wrap: anywhere;
+		}
+	}
+
+	:is(.eo-root, .eo-portal) .eo-manage-views__pin {
+		display: inline-flex;
+		align-items: center;
+		vertical-align: middle;
+		margin-inline-end: var(--eo-space-2);
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--eo-color-accent);
+		font-size: var(--eo-font-size-md);
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-manage-views__pin:focus-visible {
+		outline: 2px solid var(--eo-color-accent);
+		outline-offset: 2px;
+		border-radius: var(--eo-radius-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-manage-views__audience {
+		color: var(--eo-color-ink-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-manage-views__actions {
+		width: 1%;
+		text-align: end;
+	}
+}

@@ -1,0 +1,55 @@
+// More › History (SCR-WF-12; a campaign's History, SCR-PLAN-08). Imported by
+// HistoryView, so every page that shows History gets it. Tokens only, scoped
+// under .eo-root, inside Orbit UI's pattern layer.
+@layer eo.patterns {
+
+	.eo-root .eo-task-history__head .eo-task-page__section-title {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-lg);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-task-history__head {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		align-items: flex-start;
+		margin-block-end: var(--eo-space-4);
+	}
+
+	.eo-root .eo-task-history__surface {
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	// Day headings sit inside the surface, lined up with the rows.
+	.eo-root .eo-task-history__surface .eo-list-group {
+		gap: 0;
+		margin-bottom: 0;
+	}
+
+	.eo-root .eo-task-history__surface .eo-list-group__label {
+		padding: var(--eo-space-5) var(--eo-space-5) var(--eo-space-1);
+	}
+
+	.eo-root .eo-task-history__skeleton {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+		padding: var(--eo-space-4) var(--eo-space-6);
+	}
+
+	.eo-root .eo-task-history__time {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-task-history__more {
+		display: flex;
+		justify-content: center;
+		padding: var(--eo-space-4);
+	}
+}

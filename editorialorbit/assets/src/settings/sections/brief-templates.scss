@@ -1,0 +1,131 @@
+// Settings › Templates › Brief templates (SCR-BRF-03, M1-T48).
+// Layout only: components style themselves (Orbit UI). Tokens
+// only, scoped under .eo-root (and .eo-portal for the dialog),
+// inside Orbit UI's pattern layer so the shield keeps it.
+@layer eo.patterns {
+
+	.eo-root .eo-brief-templates {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-6);
+	}
+
+	.eo-root .eo-brief-templates__card > .eo-card__header {
+		flex-wrap: wrap;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-brief-templates__pad {
+		padding: 0 var(--eo-space-6) var(--eo-space-6);
+	}
+
+	.eo-root .eo-brief-templates__table-wrap,
+	:is(.eo-root, .eo-portal) .eo-brief-templates__sections-wrap {
+		overflow-x: auto;
+	}
+
+	.eo-root .eo-brief-templates__table,
+	:is(.eo-root, .eo-portal) .eo-brief-templates__sections {
+		width: 100%;
+		border-collapse: collapse;
+		font: var(--eo-text-base);
+	}
+
+	.eo-root .eo-brief-templates__table :is(th, td),
+	:is(.eo-root, .eo-portal) .eo-brief-templates__sections :is(th, td) {
+		padding: var(--eo-space-3) var(--eo-space-4);
+		border-top: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-regular);
+		text-align: start;
+		vertical-align: middle;
+	}
+
+	.eo-root .eo-brief-templates__table :is(th, td):first-child {
+		padding-inline-start: var(--eo-space-6);
+	}
+
+	.eo-root .eo-brief-templates__table :is(th, td):last-child {
+		padding-inline-end: var(--eo-space-6);
+	}
+
+	.eo-root .eo-brief-templates__table thead th,
+	:is(.eo-root, .eo-portal) .eo-brief-templates__sections thead th {
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-brief-templates__name,
+	:is(.eo-root, .eo-portal) .eo-brief-templates__name {
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-brief-templates__muted,
+	:is(.eo-root, .eo-portal) .eo-brief-templates__help {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-brief-templates__actions,
+	:is(.eo-root, .eo-portal) .eo-brief-templates__order {
+		white-space: nowrap;
+		text-align: end;
+	}
+
+	.eo-root .eo-brief-templates__row-actions {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-brief-templates__form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-5);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-brief-templates__types {
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-brief-templates__legend {
+		margin-block-end: var(--eo-space-1);
+		font: var(--eo-text-sm);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-brief-templates__type-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2) var(--eo-space-5);
+		margin-block-start: var(--eo-space-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-brief-templates__error {
+		margin: var(--eo-space-1) 0 0;
+		color: var(--eo-color-danger);
+		font: var(--eo-text-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-brief-templates__sections tr[data-hidden] .eo-brief-templates__name {
+		color: var(--eo-color-ink-2);
+		font-weight: var(--eo-font-weight-regular);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-brief-templates__custom {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		margin-block-end: var(--eo-space-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-brief-templates__order {
+		display: table-cell;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-brief-templates__sections td {
+		inline-size: 1%;
+	}
+}

@@ -1,0 +1,17 @@
+{
+	"name": "editorialorbit-plugin",
+	"private": true,
+	"description": "Source of the EditorialOrbit WordPress plugin. Build: npm ci && npm run build.",
+	"license": "GPL-3.0-or-later",
+	"workspaces": [
+		"packages/ui",
+		"editorialorbit"
+	],
+	"engines": {
+		"node": ">=26",
+		"npm": ">=11"
+	},
+	"scripts": {
+		"build": "npm run build -w @editorialorbit/ui && npm run build -w editorialorbit"
+	}
+}

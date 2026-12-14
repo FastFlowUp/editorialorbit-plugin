@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editorialorbit.com/schemas/connector/v1/pair-complete.json",
+  "title": "POST {api}/editorialorbit/v1/connector/v1/pair/complete body, signed with the site's new key (connector-protocol.md §3)",
+  "type": "object",
+  "required": [ "nonce", "hub_url", "hub_api", "hub_pk", "hub_name", "site_uuid", "acts_as", "connector_version", "connector_core_version", "plugin", "protocol" ],
+  "properties": {
+    "nonce": { "type": "string", "pattern": "^[A-Za-z0-9_-]{16,64}$" },
+    "hub_url": { "type": "string", "format": "uri", "maxLength": 2048 },
+    "hub_api": { "type": "string", "format": "uri", "maxLength": 2048 },
+    "hub_pk": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$" },
+    "hub_name": { "type": "string", "maxLength": 200 },
+    "hub_icon_url": { "type": [ "string", "null" ], "maxLength": 2048 },
+    "site_uuid": { "type": "string", "pattern": "^[0-9a-f-]{36}$" },
+    "acts_as": {
+      "type": "object",
+      "required": [ "id", "name" ],
+      "properties": {
+        "id": { "type": "integer", "minimum": 1 },
+        "name": { "type": "string", "maxLength": 250 }
+      }
+    },
+    "connector_version": { "type": "string", "maxLength": 20 },
+    "connector_core_version": { "type": "string", "maxLength": 20 },
+    "plugin": { "enum": [ "editorialorbit-connector", "editorialorbit-pro" ] },
+    "seo_plugin": { "enum": [ "yoast", "rank_math", null ] },
+    "locale": { "type": "string", "maxLength": 20 },
+    "protocol": { "type": "integer", "minimum": 1 }
+  }
+}

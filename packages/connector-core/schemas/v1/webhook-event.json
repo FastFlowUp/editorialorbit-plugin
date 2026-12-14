@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editorialorbit.com/schemas/connector/v1/webhook-event.json",
+  "title": "Webhook envelope: POST {api}/editorialorbit/v1/connector/v1/webhooks and each item of GET /connector/events (connector-protocol.md §8)",
+  "type": "object",
+  "required": [ "event_id", "event", "occurred_at", "hub_url", "site_uuid", "protocol", "data" ],
+  "properties": {
+    "event_id": { "type": "string", "pattern": "^[0-9a-f-]{36}$" },
+    "event": { "enum": [ "post.updated", "post.unpublished", "post.trashed", "post.deleted", "post.published", "structure.changed", "health.changed" ] },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "hub_url": { "type": "string" },
+    "site_uuid": { "type": "string" },
+    "protocol": { "type": "integer" },
+    "data": { "type": "object" }
+  }
+}

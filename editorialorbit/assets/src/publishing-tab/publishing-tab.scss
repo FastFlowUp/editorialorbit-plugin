@@ -1,0 +1,170 @@
+// Connected-site cards under "Where to publish" (SCR-WF-10, M2-T39).
+// They reuse the free plugin's .eo-publish-card layout; this adds the
+// thumbnail, notes and the Add a site row. Tokens only, scoped under
+// .eo-root, in the pattern layer.
+@layer eo.patterns {
+
+	.eo-root img.eo-publish-card__icon {
+		object-fit: cover;
+		padding: 0;
+	}
+
+	.eo-root .eo-site-card__env {
+		margin-inline-start: var(--eo-space-2);
+		vertical-align: middle;
+	}
+
+	.eo-root .eo-site-card__thumb {
+		flex: none;
+		width: 64px;
+		height: 40px;
+		border-radius: var(--eo-radius-sm);
+		object-fit: cover;
+		box-shadow: inset 0 0 0 var(--eo-border-width-hairline) var(--eo-color-line);
+	}
+
+	.eo-root .eo-site-card__needs {
+		color: var(--eo-color-notice-warning-text);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	// "10:00 am in Lumen Europe’s time (CET)" under the date (R980).
+	.eo-root .eo-site-card__zone {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	.eo-root .eo-site-card__note {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2) var(--eo-space-3);
+		align-items: center;
+		justify-content: space-between;
+		padding: var(--eo-space-2) var(--eo-space-3);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-site-card__note[data-tone="warning"] {
+		background: var(--eo-color-notice-warning-bg);
+		color: var(--eo-color-notice-warning-text);
+	}
+
+	.eo-root .eo-site-card__note[data-tone="error"] {
+		background: var(--eo-color-notice-error-bg);
+		color: var(--eo-color-notice-error-text);
+	}
+
+	.eo-root .eo-site-card__note-actions {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-1);
+	}
+
+	.eo-root .eo-site-cards__add {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+	}
+
+	// Feed cards (M4-T33): the icon square says "F" on the accent tint.
+	.eo-root .eo-feed-card__icon {
+		background: var(--eo-color-accent-tint);
+		color: var(--eo-color-accent-pressed);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-add-sites {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-add-sites__row {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: flex-start;
+		justify-content: space-between;
+	}
+
+	.eo-root .eo-add-sites__manage {
+		margin: var(--eo-space-3) 0 0;
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-options {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-options__section {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-options__field {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+	}
+
+	.eo-root .eo-options__field-head {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: baseline;
+		justify-content: space-between;
+	}
+
+	.eo-root .eo-options__label {
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-options__follows,
+	.eo-root .eo-options__hint {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-regular);
+	}
+
+	.eo-root .eo-options__hint {
+		margin: 0;
+	}
+
+	.eo-root .eo-options__value {
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-options__error {
+		color: var(--eo-color-notice-error-text);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-options__image {
+		width: 128px;
+		height: 80px;
+		border-radius: var(--eo-radius-sm);
+		object-fit: cover;
+	}
+
+	.eo-root .eo-options__footer {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		width: 100%;
+	}
+
+	.eo-root .eo-options__spacer {
+		flex: 1 1 auto;
+	}
+}

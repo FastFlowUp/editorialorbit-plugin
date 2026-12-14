@@ -1,0 +1,44 @@
+// CampaignTag: a campaign as a soft pill tinted with its own colour (R862).
+// Tokens only, inside Orbit UI's pattern layer.
+@layer eo.patterns {
+
+	:is(.eo-root, .eo-portal) .eo-campaign-tag {
+		--c: var(--eo-campaign-tag, var(--eo-color-ink-3));
+
+		display: inline-flex;
+		gap: calc(var(--eo-space-1) + 2px);
+		align-items: center;
+		min-width: 0;
+		max-width: 100%;
+		box-sizing: border-box;
+		height: 22px;
+		padding: 0 var(--eo-space-2) 0 calc(var(--eo-space-1) + 3px);
+		border-radius: var(--eo-radius-pill);
+		background: color-mix(in srgb, var(--c) 10%, var(--eo-color-surface));
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 18%, transparent);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-medium);
+		line-height: 1;
+		vertical-align: middle;
+		white-space: nowrap;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-campaign-tag--sm {
+		height: 20px;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-campaign-tag__dot {
+		flex: none;
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--c);
+		box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 22%, transparent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-campaign-tag__name {
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editorialorbit.com/schemas/connector/v1/health.json",
+  "title": "Answer to a signed GET /connector/health (connector-protocol.md §5, EO-HUB-005)",
+  "type": "object",
+  "required": [ "paired", "wp_version", "php_version", "connector_core_version", "protocol", "plugin", "permalink_structure", "seo_plugin", "acf", "languages", "locale", "timezone", "reachable", "workflows_on", "time", "home_url", "outdated" ],
+  "properties": {
+    "paired": { "const": true },
+    "wp_version": { "type": "string" },
+    "php_version": { "type": "string" },
+    "connector_core_version": { "type": "string" },
+    "plugin_version": { "type": "string" },
+    "protocol": {
+      "type": "object",
+      "required": [ "min", "max" ],
+      "properties": {
+        "min": { "type": "integer" },
+        "max": { "type": "integer" }
+      }
+    },
+    "plugin": { "enum": [ "editorialorbit-connector", "editorialorbit-pro" ] },
+    "permalink_structure": { "type": "string" },
+    "seo_plugin": { "enum": [ "yoast", "rank_math", null ] },
+    "acf": { "type": "boolean" },
+    "languages": { "type": "array", "items": { "type": "string" } },
+    "locale": { "type": "string" },
+    "timezone": { "type": "string" },
+    "reachable": { "const": true },
+    "workflows_on": { "type": "boolean" },
+    "time": { "type": "string", "format": "date-time" },
+    "home_url": { "type": "string" },
+    "site_uuid": { "type": "string" },
+    "outdated": { "type": "boolean" },
+    "min_connector_core": { "type": [ "string", "null" ] },
+    "environment": { "enum": [ "production", "staging", "development", "local" ] },
+    "install_id": { "type": "string" },
+    "safe_mode": { "type": "boolean" },
+    "features": { "type": "array", "items": { "type": "string" } }
+  }
+}

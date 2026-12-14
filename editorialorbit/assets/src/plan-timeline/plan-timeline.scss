@@ -1,0 +1,17 @@
+// Plan › Timeline (SCR-PLAN-04): the screen's own bits around Orbit UI's
+// Timeline (the "500 tasks" note). Tokens only, inside Orbit UI's pattern
+// layer.
+@layer eo.patterns {
+
+	.eo-root .eo-plan-timeline {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-plan-timeline__note {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+}

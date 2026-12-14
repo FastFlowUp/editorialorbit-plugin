@@ -1,0 +1,373 @@
+// Settings screen layout (patterns/settings-page.md,
+// page-layout.md, SCR-SET-01, SCR-SET-04). Layout only:
+// components style themselves (Orbit UI). Tokens only,
+// scoped under .eo-root (and .eo-portal for dialog content),
+// inside Orbit UI's pattern layer so the shield keeps it.
+@layer eo.patterns {
+
+	// Shell: side navigation beside the body.
+	.eo-root .eo-settings {
+		display: flex;
+		align-items: stretch;
+		min-height: calc(100vh - var(--wp-admin--admin-bar--height, 32px));
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+	}
+
+	// The navigation sits on the canvas and stays in view (R275).
+	.eo-root .eo-settings__nav {
+		position: sticky;
+		top: calc(var(--wp-admin--admin-bar--height, 32px) + var(--eo-space-4));
+		flex: none;
+		align-self: flex-start;
+	}
+
+	// Two panes (R864): on wide screens the section list is its own quiet panel.
+	@media (min-width: 961px) {
+
+		.eo-root .eo-settings__nav {
+			margin-block-start: var(--eo-space-6);
+			padding: var(--eo-space-2);
+			border-radius: var(--eo-radius-lg);
+			background: rgba(255, 255, 255, 0.7);
+			box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.06);
+		}
+	}
+
+	.eo-root .eo-settings__body {
+		flex: 1 1 auto;
+		min-width: 0;
+		max-width: calc(var(--eo-size-layout-settings-body-max) + var(--eo-space-16));
+		background: var(--eo-color-page);
+	}
+
+	.eo-root .eo-settings__page {
+		gap: var(--eo-space-6);
+	}
+
+	// A connected site's General (R946): one quiet line above the two cards.
+	.eo-root .eo-settings__connected-note {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-settings__loading {
+		padding: var(--eo-space-6);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	// Sticky save bar at the bottom of the body.
+	.eo-root .eo-settings__save-bar {
+		display: flex;
+		position: sticky;
+		bottom: 0;
+		z-index: var(--eo-z-sticky);
+		flex-wrap: wrap;
+		gap: var(--eo-space-3) var(--eo-space-4);
+		align-items: center;
+		justify-content: space-between;
+		box-sizing: border-box;
+		margin-block-end: var(--eo-space-4);
+		padding: var(--eo-space-3) var(--eo-space-3) var(--eo-space-3) var(--eo-space-5);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-floating);
+	}
+
+	.eo-root .eo-settings__save-note {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-settings__save-actions {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		margin-inline-start: auto;
+	}
+
+	// Modules (SCR-SET-04).
+	.eo-root .eo-modules,
+	.eo-root .eo-general {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-6);
+	}
+
+	// The divided rows start right under the header's rule.
+	.eo-root .eo-modules__group {
+		gap: 0;
+	}
+
+	.eo-root .eo-modules__group > .eo-card__header {
+		padding-bottom: var(--eo-space-5);
+		border-bottom: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	.eo-root .eo-modules__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	// Each module leads with its pastel tile (common/module-tiles.js, R869).
+	.eo-root .eo-modules__row {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		gap: var(--eo-space-3) var(--eo-space-3);
+		align-items: start;
+		margin: 0;
+		padding: var(--eo-space-4) var(--eo-space-6);
+		border-top: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	.eo-root .eo-modules__row:first-child {
+		border-top: 0;
+	}
+
+	.eo-root .eo-modules__tile {
+		margin-block-start: 2px;
+	}
+
+	.eo-root .eo-modules__toggle {
+		width: 100%;
+		min-width: 0;
+	}
+
+	.eo-root .eo-modules__name {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	.eo-root .eo-modules__state {
+		min-width: var(--eo-space-10);
+		color: var(--eo-color-ink);
+		font: var(--eo-text-md);
+	}
+
+	.eo-root .eo-modules__state--locked {
+		max-width: 12rem;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-modules__warning {
+		grid-column: 2 / -1;
+	}
+
+	.eo-root .eo-modules__footnote {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-modules-confirm__text {
+		margin: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-modules-confirm__list {
+		margin: var(--eo-space-2) 0 var(--eo-space-3);
+		padding-inline-start: var(--eo-space-5);
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	// General (SCR-SET-01).
+	.eo-root .eo-general__lead {
+		margin: 0 0 var(--eo-space-3);
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-md);
+	}
+
+	// Related posts and Updated date (M9-T06): the Show checkboxes side by side.
+	.eo-root .eo-general__checks {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2) var(--eo-space-5);
+	}
+
+	.eo-root .eo-general__events {
+		width: 100%;
+		border-collapse: collapse;
+		font: var(--eo-text-base);
+	}
+
+	.eo-root .eo-general__events th,
+	.eo-root .eo-general__events td {
+		padding: var(--eo-space-3) var(--eo-space-4);
+		border-bottom: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-regular);
+		text-align: start;
+	}
+
+	.eo-root .eo-general__events thead th {
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-general__events :is(th, td):not(:first-child) {
+		width: 1%;
+		white-space: nowrap;
+		text-align: start;
+	}
+
+	.eo-root .eo-general__events .eo-toggle {
+		display: inline-flex;
+	}
+
+	.eo-root .eo-general__alerts {
+		margin-top: var(--eo-space-6);
+	}
+
+	.eo-root .eo-general__subhead {
+		margin: 0 0 var(--eo-space-1);
+		color: var(--eo-color-ink);
+		font: var(--eo-text-base);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-general__alert-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-general__alert-list li {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+		justify-content: space-between;
+		margin: 0;
+		padding: var(--eo-space-2) var(--eo-space-4);
+		border-bottom: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		color: var(--eo-color-ink);
+		font: var(--eo-text-base);
+	}
+
+	.eo-root .eo-general__params {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-general__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-general__params-add {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	.eo-root .eo-general__field-error {
+		margin: 0;
+		color: var(--eo-color-danger-hover);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-general__warning {
+		margin-bottom: var(--eo-space-4);
+	}
+
+	// Starting list of instances (EO-CORE-020).
+	.eo-root .eo-general__instances {
+		display: grid;
+		gap: var(--eo-space-2);
+		justify-items: start;
+	}
+
+	.eo-root .eo-general__instance {
+		display: grid;
+		grid-template-columns: minmax(120px, 1fr) minmax(180px, 1.4fr) 150px auto;
+		gap: var(--eo-space-2);
+		align-items: center;
+		width: 100%;
+		max-width: 680px;
+	}
+
+	// Under 1280px the side navigation is a select above the body (R307).
+	@media (max-width: 1279px) {
+
+		.eo-root .eo-settings {
+			flex-direction: column;
+		}
+
+		// The section select lines up with the page's own padding below it.
+		.eo-root .eo-settings__nav {
+			position: static;
+			align-self: stretch;
+			width: auto;
+			padding: var(--eo-space-2) var(--eo-space-8) 0;
+		}
+	}
+
+	@media (max-width: 599px) {
+
+		.eo-root .eo-settings__nav {
+			padding-inline: var(--eo-space-4);
+		}
+
+		// The save bar keeps a gap from the screen edges.
+		.eo-root .eo-settings__save-bar {
+			margin-inline: var(--eo-space-1);
+			padding: var(--eo-space-2) var(--eo-space-2) var(--eo-space-2) var(--eo-space-4);
+		}
+
+		.eo-root .eo-settings__save-note {
+			flex: 1 1 0;
+			font-size: var(--eo-font-size-sm);
+		}
+
+		.eo-root .eo-modules__row {
+			padding: var(--eo-space-4);
+		}
+
+		.eo-root .eo-general__events :is(th, td) {
+			padding: var(--eo-space-2);
+		}
+
+		.eo-root .eo-general__events :is(th, td):not(:first-child) {
+			width: auto;
+		}
+
+		.eo-root .eo-general__events thead {
+			display: none;
+		}
+
+		.eo-root .eo-general__events tr {
+			display: flex;
+			flex-wrap: wrap;
+			gap: var(--eo-space-1) var(--eo-space-4);
+			padding: var(--eo-space-3) 0;
+			border-bottom: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		}
+
+		.eo-root .eo-general__events tr > :is(th, td) {
+			padding: 0;
+			border-bottom: 0;
+		}
+
+		.eo-root .eo-general__events tr > th {
+			flex-basis: 100%;
+		}
+
+		.eo-root .eo-general__alert-list li {
+			padding-inline: 0;
+		}
+	}
+}

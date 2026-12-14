@@ -1,0 +1,41 @@
+{
+	"type": "doc",
+	"content": [
+		{
+			"type": "pullquote",
+			"content": [
+				{
+					"type": "pullquoteText",
+					"content": [
+						{
+							"type": "text",
+							"text": "Simple pricing is "
+						},
+						{
+							"type": "text",
+							"text": "kind",
+							"marks": [
+								{
+									"type": "italic"
+								}
+							]
+						},
+						{
+							"type": "text",
+							"text": " pricing."
+						}
+					]
+				},
+				{
+					"type": "pullquoteCitation",
+					"content": [
+						{
+							"type": "text",
+							"text": "Maya Chen, Lumen"
+						}
+					]
+				}
+			]
+		}
+	]
+}

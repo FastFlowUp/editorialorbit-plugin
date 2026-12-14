@@ -1,0 +1,50 @@
+{
+	"type": "doc",
+	"content": [
+		{
+			"type": "heading",
+			"attrs": {
+				"level": 2
+			},
+			"content": [
+				{
+					"type": "text",
+					"text": "A level two heading"
+				}
+			]
+		},
+		{
+			"type": "heading",
+			"attrs": {
+				"level": 3
+			},
+			"content": [
+				{
+					"type": "text",
+					"text": "Level "
+				},
+				{
+					"type": "text",
+					"text": "three",
+					"marks": [
+						{
+							"type": "italic"
+						}
+					]
+				}
+			]
+		},
+		{
+			"type": "heading",
+			"attrs": {
+				"level": 1
+			},
+			"content": [
+				{
+					"type": "text",
+					"text": "Level one"
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,17 @@
+Subject: [TSK-1842] Daniel Okafor mentioned you on Introducing Lumen 3.0: faster dashb…
+
+Lumen Media
+
+[TSK-1842]
+Daniel Okafor mentioned you on Introducing Lumen 3.0: faster dashboards
+
+> Can we lead with the 40% speed-up? It's the headline.
+> Happy to help rewrite the intro.
+
+Reply: https://lumen.test/wp-admin/admin.php?page=eorb-task&id=1842
+
+—
+You get this email because of your notification choices on Lumen Media.
+Email preferences: https://lumen.test/wp-admin/profile.php#eo-notifications
+Unsubscribe from these emails: https://lumen.test/wp-admin/admin-post.php?action=eorb_unsubscribe&u=7&e=mentioned&t=TOKEN
+Sent by Lumen Media with EditorialOrbit for WordPress

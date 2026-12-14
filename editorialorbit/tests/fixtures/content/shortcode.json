@@ -1,0 +1,30 @@
+{
+	"type": "doc",
+	"content": [
+		{
+			"type": "shortcode",
+			"attrs": {
+				"text": "[contact-form id=\"12\" title=\"Talk to us\"]"
+			}
+		},
+		{
+			"type": "paragraph",
+			"content": [
+				{
+					"type": "text",
+					"text": "Call us on "
+				},
+				{
+					"type": "shortcodeInline",
+					"attrs": {
+						"text": "[phone]"
+					}
+				},
+				{
+					"type": "text",
+					"text": " today."
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,109 @@
+/*
+ * Radio (components/radio.md, mockups #ds-radio): 18px circle, 1.5px
+ * --eo-color-line-strong outline; checked = a 5px accent ring.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-radio-group {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-radio-group--inline {
+		flex-flow: row wrap;
+		gap: var(--eo-space-2) var(--eo-space-5);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-radio {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: flex-start;
+		box-sizing: border-box;
+		min-height: var(--eo-size-target-min);
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		line-height: var(--eo-font-line-height-normal);
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-radio__control {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: var(--eo-size-target-min);
+		height: var(--eo-size-target-min);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-radio__input {
+		box-sizing: border-box;
+		width: var(--eo-size-icon-lg);
+		height: var(--eo-size-icon-lg);
+		margin: 0;
+		padding: 0;
+		border: var(--eo-border-width-control) solid var(--eo-color-line-strong);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-surface);
+		box-shadow: none;
+		cursor: inherit;
+		appearance: none;
+		transition: border var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-radio:not([data-disabled]):hover .eo-radio__input {
+		border-color: var(--eo-color-ink-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-radio-group[aria-invalid="true"] .eo-radio__input {
+		border-color: var(--eo-color-danger-hover);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-radio__input:checked,
+	:is(.eo-root, .eo-portal) .eo-radio:not([data-disabled]):hover .eo-radio__input:checked {
+		border: calc(var(--eo-space-1) + 1px) solid var(--eo-color-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-radio__text {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-0-5);
+		padding-block-start: var(--eo-space-0-5);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-radio__description {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-radio[data-disabled] {
+		cursor: not-allowed;
+	}
+
+	/* The description stays readable: it gives the reason. */
+	:is(.eo-root, .eo-portal) .eo-radio[data-disabled] :is(.eo-radio__control, .eo-radio__label) {
+		opacity: 0.5;
+	}
+
+	/* Option cards */
+	:is(.eo-root, .eo-portal) .eo-radio--card {
+		padding: var(--eo-space-4);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line-control);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-radio--card:not([data-disabled]):hover {
+		background: var(--eo-color-surface-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-radio--card[data-checked],
+	:is(.eo-root, .eo-portal) .eo-radio--card[data-checked]:hover {
+		border-color: var(--eo-color-accent);
+		background: var(--eo-color-accent-tint);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-radio--card .eo-radio__label {
+		font-weight: var(--eo-font-weight-medium);
+	}
+}

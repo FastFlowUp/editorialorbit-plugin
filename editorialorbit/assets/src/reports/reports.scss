@@ -1,0 +1,301 @@
+// Reports (SCR-ANA-01…13): layout only; Orbit UI draws the cards,
+// KPI strip, charts and tables (data-visualisation pattern).
+// Tokens only, scoped under .eo-root, in the pattern layer.
+@layer eo.patterns {
+
+	.eo-root .eo-reports,
+	.eo-root .eo-reports__body,
+	.eo-root .eo-reports__tab {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-5);
+	}
+
+	// The same top edge as Plan and Home (R855).
+	.eo-root .eo-reports {
+		padding-block-start: var(--eo-space-6);
+	}
+
+	.eo-root .eo-reports__range {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3);
+		align-items: center;
+	}
+
+	.eo-root .eo-reports__dates {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		color: var(--eo-color-ink-3);
+	}
+
+	.eo-root .eo-reports__date {
+		min-height: 32px;
+		padding: 0 var(--eo-space-2);
+		border: 0;
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface);
+		box-shadow: inset 0 0 0 var(--eo-border-width-hairline) var(--eo-color-line-input);
+		color: var(--eo-color-ink);
+		font: var(--eo-text-sm);
+		font-variant-numeric: tabular-nums;
+	}
+
+	// The KPI strip holds separate raised tiles (R864): the card itself is
+	// only the frame, so raised never nests in raised.
+	.eo-root .eo-reports__kpis.eo-card {
+		gap: var(--eo-space-4);
+		overflow: visible;
+		background: none;
+		box-shadow: none;
+	}
+
+	.eo-root .eo-reports__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+		gap: var(--eo-space-5);
+	}
+
+	.eo-root .eo-reports__card--wide {
+		grid-column: 1 / -1;
+	}
+
+	.eo-root .eo-reports__cards {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+		gap: var(--eo-space-5);
+		align-items: start;
+	}
+
+	.eo-root .eo-reports__goal {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-reports__actions {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: flex-end;
+	}
+
+	.eo-root .eo-reports__post,
+	.eo-root .eo-reports__post-cell {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-1) var(--eo-space-2);
+		align-items: center;
+		min-width: 0;
+	}
+
+	.eo-root .eo-reports__post-cell {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.eo-root .eo-reports__post-title {
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-medium);
+		text-decoration: none;
+	}
+
+	.eo-root .eo-reports__post-title:hover,
+	.eo-root .eo-reports__post-title:focus-visible {
+		color: var(--eo-color-accent);
+		text-decoration: underline;
+	}
+
+	.eo-root .eo-reports__ref {
+		color: var(--eo-color-ink-3);
+		font: var(--eo-text-mono);
+	}
+
+	.eo-root .eo-reports__num {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: flex-end;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.eo-root .eo-reports__change {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--eo-space-0-5, 2px);
+		font: var(--eo-text-sm);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-reports__change-arrow {
+		flex: none;
+	}
+
+	.eo-root .eo-reports__before-now {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--eo-space-1, 4px);
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-reports__before-now-arrow {
+		flex: none;
+		color: var(--eo-color-ink-3);
+	}
+
+	.eo-root .eo-reports__before-now-arrow:dir(rtl) {
+		transform: scaleX(-1);
+	}
+
+	.eo-root .eo-reports__change--up {
+		color: var(--eo-color-chart-up, var(--eo-color-notice-success-icon));
+	}
+
+	.eo-root .eo-reports__change--down {
+		color: var(--eo-color-chart-down);
+	}
+
+	.eo-root .eo-reports__change--new,
+	.eo-root .eo-reports__change--flat,
+	.eo-root .eo-reports__muted {
+		color: var(--eo-color-ink-3);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-reports__query {
+		display: block;
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-reports__note {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-reports__link {
+		color: var(--eo-color-accent);
+		font: var(--eo-text-sm);
+		font-weight: var(--eo-font-weight-medium);
+		text-decoration: none;
+	}
+
+	.eo-root .eo-reports__link:hover,
+	.eo-root .eo-reports__link:focus-visible {
+		text-decoration: underline;
+	}
+
+	.eo-root .eo-reports__losing {
+		display: inline-block;
+		margin-block-start: var(--eo-space-3);
+	}
+
+	.eo-root .eo-reports__pager {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+		justify-content: flex-end;
+		margin-block-start: var(--eo-space-3);
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-reports__facts,
+	.eo-root .eo-reports__legend-values {
+		display: grid;
+		gap: var(--eo-space-3);
+		margin: 0;
+	}
+
+	.eo-root .eo-reports__legend-values {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		margin-block-start: var(--eo-space-3);
+	}
+
+	.eo-root .eo-reports__facts > div,
+	.eo-root .eo-reports__legend-values > div {
+		display: flex;
+		gap: var(--eo-space-3);
+		justify-content: space-between;
+		padding-block-end: var(--eo-space-2);
+		border-block-end: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	.eo-root .eo-reports__facts dt,
+	.eo-root .eo-reports__legend-values dt {
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-reports__facts dd,
+	.eo-root .eo-reports__legend-values dd {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-semibold);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.eo-root .eo-reports__post-head {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3);
+		align-items: baseline;
+	}
+
+	.eo-root .eo-reports__post-heading {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font: var(--eo-text-section-title);
+	}
+
+	.eo-root .eo-reports__columns {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+		gap: var(--eo-space-2);
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.eo-root .eo-reports__columns legend {
+		margin-block-end: var(--eo-space-2);
+		color: var(--eo-color-ink);
+		font: var(--eo-text-label);
+	}
+
+	.eo-root .eo-reports__loading {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-5);
+	}
+
+	.eo-root .eo-reports__skeleton-strip {
+		height: 112px;
+		border-radius: var(--eo-radius-lg);
+	}
+
+	.eo-root .eo-reports__skeleton-chart {
+		height: 320px;
+		border-radius: var(--eo-radius-lg);
+	}
+}
+
+@layer eo.patterns {
+
+	.eo-root .eo-reports__chart {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		min-width: 0;
+	}
+
+	.eo-root .eo-reports__chart-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: flex-end;
+	}
+}

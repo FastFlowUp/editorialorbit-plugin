@@ -1,0 +1,21 @@
+{
+  "accountSummaries": [
+    {
+      "name": "accountSummaries/1001",
+      "account": "accounts/1001",
+      "displayName": "Lumen",
+      "propertySummaries": [
+        { "property": "properties/123", "displayName": "Lumen – Web", "propertyType": "PROPERTY_TYPE_ORDINARY" },
+        { "property": "properties/124", "displayName": "Lumen – Docs", "propertyType": "PROPERTY_TYPE_ORDINARY" }
+      ]
+    },
+    {
+      "name": "accountSummaries/1002",
+      "account": "accounts/1002",
+      "displayName": "Lumen EMEA",
+      "propertySummaries": [
+        { "property": "properties/125", "displayName": "Lumen EMEA – Web", "propertyType": "PROPERTY_TYPE_ORDINARY" }
+      ]
+    }
+  ]
+}

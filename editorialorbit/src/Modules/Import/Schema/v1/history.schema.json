@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editorialorbit.com/schemas/import/v1/history.schema.json",
+  "title": "History",
+  "description": "Past step events and other activity (history.json, R8, EO-IMP-009). Every record has source_id (unique per entity type) and optional source_updated_at; dates are ISO 8601 UTC (importer-bundle.md §1).",
+  "type": "object",
+  "required": [
+    "schema",
+    "records"
+  ],
+  "properties": {
+    "schema": {
+      "const": "https://editorialorbit.com/schemas/import/v1/history.schema.json"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "required": [
+        "source_id",
+        "task_source_id",
+        "action",
+        "occurred_at"
+      ],
+      "properties": {
+        "task_source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 191
+        },
+        "action": {
+          "type": "string",
+          "pattern": "^[a-z_]+\\.[a-z_]+$"
+        },
+        "actor_user_source_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 191
+        },
+        "actor_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "step_source_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 191
+        },
+        "to_step_source_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 191
+        },
+        "comment": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "before": {},
+        "after": {},
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 191
+        },
+        "source_updated_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

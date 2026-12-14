@@ -1,0 +1,83 @@
+// Settings › Analytics connection (SCR-SET-07). Layout only; tokens only.
+@layer eo.patterns {
+
+	.eo-root .eo-analytics-settings,
+	.eo-root .eo-analytics-settings__fields {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-analytics-settings__row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3);
+		align-items: center;
+	}
+
+	.eo-root .eo-analytics-settings__inline {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-analytics-settings__help {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-analytics-settings__facts {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+		gap: var(--eo-space-3);
+		margin: var(--eo-space-4) 0 0;
+	}
+
+	.eo-root .eo-analytics-settings__facts dt {
+		color: var(--eo-color-ink-3);
+		font: var(--eo-text-label);
+	}
+
+	.eo-root .eo-analytics-settings__facts dd {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-analytics-settings__log {
+		width: 100%;
+		border-collapse: collapse;
+		font: var(--eo-text-sm);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.eo-root .eo-analytics-settings__log caption {
+		margin-block-end: var(--eo-space-2);
+		color: var(--eo-color-ink);
+		font: var(--eo-text-label);
+		text-align: start;
+	}
+
+	.eo-root .eo-analytics-settings__log th,
+	.eo-root .eo-analytics-settings__log td {
+		padding: var(--eo-space-2);
+		border-block-end: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		text-align: start;
+	}
+
+	.eo-root .eo-analytics-settings__log th {
+		color: var(--eo-color-ink-3);
+		font-weight: var(--eo-font-weight-medium);
+	}
+}
+
+@layer eo.patterns {
+
+	.eo-root .eo-analytics-settings__goal {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: var(--eo-space-4);
+		align-items: end;
+	}
+}

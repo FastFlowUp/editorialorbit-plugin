@@ -1,0 +1,321 @@
+// Settings › Steps (SCR-SET-02, M1-T40). Layout only: components
+// style themselves (Orbit UI). Tokens only, scoped under .eo-root
+// (and .eo-portal for the edit dialog), inside Orbit UI's pattern
+// layer so the shield keeps it.
+@layer eo.patterns {
+
+	.eo-root .eo-steps {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-6);
+	}
+
+	.eo-root .eo-steps__card > .eo-card__header {
+		flex-wrap: wrap;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-steps__pad {
+		padding: 0 var(--eo-space-6) var(--eo-space-6);
+	}
+
+	.eo-root .eo-steps__filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3) var(--eo-space-5);
+		align-items: center;
+		padding: 0 var(--eo-space-6);
+	}
+
+	// Sets of steps: a flush table inside the card.
+	.eo-root .eo-steps__table-wrap {
+		container: eo-steps / inline-size;
+		overflow-x: auto;
+	}
+
+	.eo-root .eo-steps__table {
+		width: 100%;
+		border-collapse: collapse;
+		font: var(--eo-text-base);
+	}
+
+	.eo-root .eo-steps__table :is(th, td) {
+		padding: var(--eo-space-3) var(--eo-space-4);
+		border-top: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-regular);
+		text-align: start;
+		vertical-align: middle;
+	}
+
+	.eo-root .eo-steps__table :is(th, td):first-child {
+		padding-inline-start: var(--eo-space-6);
+	}
+
+	.eo-root .eo-steps__table :is(th, td):last-child {
+		padding-inline-end: var(--eo-space-6);
+	}
+
+	.eo-root .eo-steps__table thead th {
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+		font-weight: var(--eo-font-weight-medium);
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-steps__name-cell {
+		width: 100%;
+		min-width: 14rem;
+	}
+
+	.eo-root .eo-steps__name {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root :is(.eo-steps__chain, .eo-steps__who) {
+		display: block;
+		margin-top: var(--eo-space-1);
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	// Round 6 (R876): the chain as small tinted step pills joined by a
+	// rail; work steps sky, approval steps lilac. The text chain stays
+	// for screen readers.
+	.eo-root .eo-steps__flow {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2) var(--eo-space-5);
+		align-items: center;
+		margin-top: var(--eo-space-2);
+		// A pill that wraps to a new line leaves its rail outside: clip it.
+		overflow: hidden;
+	}
+
+	.eo-root .eo-steps__flow-step {
+		--eo-flow-bg: var(--eo-color-tint-sky);
+		--eo-flow-ink: var(--eo-color-tint-sky-ink);
+		position: relative;
+		display: inline-flex;
+		gap: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		align-items: center;
+		min-height: var(--eo-size-pill);
+		padding: 0 var(--eo-space-2) 0 calc(var(--eo-space-1) + var(--eo-space-0-5));
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-flow-bg);
+		color: var(--eo-flow-ink);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-medium);
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-steps__flow-step[data-kind="approval"] {
+		--eo-flow-bg: var(--eo-color-tint-lilac);
+		--eo-flow-ink: var(--eo-color-tint-lilac-ink);
+	}
+
+	.eo-root .eo-steps__flow-step::before {
+		inline-size: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		block-size: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		border-radius: var(--eo-radius-pill);
+		background: currentcolor;
+		content: "";
+	}
+
+	// The rail to the next step.
+	.eo-root .eo-steps__flow-step + .eo-steps__flow-step::after {
+		position: absolute;
+		inset-inline-end: calc(100% + var(--eo-space-1));
+		inline-size: calc(var(--eo-space-5) - var(--eo-space-2));
+		block-size: var(--eo-space-0-5);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-line-control);
+		content: "";
+	}
+
+	.eo-root .eo-steps__table td {
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-steps__num {
+		font-variant-numeric: tabular-nums;
+	}
+
+	.eo-root .eo-steps__actions {
+		text-align: end;
+	}
+
+	.eo-root .eo-steps__actions > * + * {
+		margin-inline-start: var(--eo-space-2);
+	}
+
+	// Rows of settings inside a card or fold.
+	.eo-root .eo-steps__rows {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.eo-root .eo-steps__select {
+		min-width: min(15rem, 100%);
+	}
+
+	.eo-root .eo-steps__checks {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-steps__muted {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	// A narrow card (small screens, or WordPress's menu and the settings
+	// navigation beside it): each set becomes a stacked block instead of a
+	// table that scrolls sideways (R295).
+	@container eo-steps (max-width: 40rem) {
+
+		.eo-root .eo-steps__table thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+
+		.eo-root .eo-steps__table tr {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			gap: var(--eo-space-1) var(--eo-space-3);
+			padding: var(--eo-space-4) var(--eo-space-4);
+			border-top: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		}
+
+		.eo-root .eo-steps__table tbody :is(th, td) {
+			padding: 0;
+			border: 0;
+			white-space: normal;
+		}
+
+		.eo-root .eo-steps__table tbody :is(th, td):first-child {
+			grid-column: 1 / -1;
+			padding: 0;
+		}
+
+		.eo-root .eo-steps__table tbody td[data-label]::before {
+			content: attr(data-label) ": ";
+			color: var(--eo-color-ink-2);
+			font: var(--eo-text-sm);
+		}
+
+		.eo-root .eo-steps__table tbody td[data-label] {
+			grid-column: 1 / -1;
+			font: var(--eo-text-sm);
+		}
+
+		.eo-root .eo-steps__table tbody :is(th, td):last-child {
+			padding: 0;
+		}
+
+		.eo-root .eo-steps__name-cell {
+			min-width: 0;
+		}
+	}
+
+	@media (max-width: 782px) {
+
+		.eo-root .eo-steps__select {
+			min-width: 0;
+			width: 100%;
+		}
+	}
+}
+
+// The edit dialog renders in the portal.
+@layer eo.patterns {
+
+	:is(.eo-root, .eo-portal) .eo-steps-edit {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-5);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-edit__heading {
+		margin: 0 0 var(--eo-space-3);
+		color: var(--eo-color-ink);
+		font: var(--eo-text-md);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-edit__list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-edit__step {
+		display: grid;
+		grid-template-columns: var(--eo-space-6) minmax(0, 1fr);
+		gap: var(--eo-space-3);
+		align-items: start;
+		margin: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-edit__number {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--eo-space-6);
+		height: var(--eo-space-6);
+		border-radius: var(--eo-radius-full);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-edit__step-body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		min-width: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-edit__step-name {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	:is(.eo-root, .eo-portal) :is(.eo-steps-edit__who, .eo-steps-edit__note) {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-edit__people {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-edit__chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+}

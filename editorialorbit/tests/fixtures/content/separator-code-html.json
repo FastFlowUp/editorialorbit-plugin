@@ -1,0 +1,35 @@
+{
+	"type": "doc",
+	"content": [
+		{
+			"type": "paragraph",
+			"content": [
+				{
+					"type": "text",
+					"text": "Before"
+				}
+			]
+		},
+		{
+			"type": "horizontalRule"
+		},
+		{
+			"type": "codeBlock",
+			"attrs": {
+				"language": "php"
+			},
+			"content": [
+				{
+					"type": "text",
+					"text": "<?php\necho 'a & b';"
+				}
+			]
+		},
+		{
+			"type": "htmlBlock",
+			"attrs": {
+				"html": "<div class=\"custom\">Raw <b>HTML</b></div>"
+			}
+		}
+	]
+}

@@ -1,0 +1,136 @@
+// Settings › Sites & feeds › Feeds (SCR-HUB-01, SCR-HUB-06,
+// SCR-HUB-07; M4-T31).
+// Layout only; components style themselves (Orbit UI). Tokens only, scoped
+// under .eo-root, in the pattern layer.
+@layer eo.patterns {
+
+	.eo-root .eo-feeds__feed,
+	.eo-root .eo-feeds__source {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		align-items: flex-start;
+	}
+
+	.eo-root .eo-feeds__name {
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-feeds__path,
+	.eo-root .eo-feeds__count,
+	.eo-root .eo-feed-form__note,
+	.eo-root .eo-feed-preview__meta,
+	.eo-root .eo-feed-preview__intro {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-feeds__path {
+		font-family: var(--eo-font-family-mono);
+	}
+
+	.eo-root .eo-feeds__chips {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-1);
+	}
+
+	.eo-root .eo-feed-form,
+	.eo-root .eo-feed-preview {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+		max-width: calc(var(--eo-space-16) * 13);
+	}
+
+	.eo-root .eo-feed-form .eo-card > * + *,
+	.eo-root .eo-feed-form .eo-fold__content > * + * {
+		margin-block-start: var(--eo-space-4);
+	}
+
+	.eo-root .eo-feed-form__header,
+	.eo-root .eo-feed-form__key,
+	.eo-root .eo-feed-form__save {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2) var(--eo-space-3);
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.eo-root .eo-feed-form__save {
+		justify-content: flex-end;
+	}
+
+	.eo-root .eo-feed-form__note {
+		margin-inline-end: auto;
+	}
+
+	.eo-root .eo-feed-form__source {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-feed-form__rule {
+		display: grid;
+		gap: var(--eo-space-3);
+		padding: var(--eo-space-3) var(--eo-space-4);
+		border-inline-start: var(--eo-border-width-focus) solid var(--eo-color-line);
+	}
+
+	.eo-root .eo-feed-form__error {
+		margin: 0;
+		color: var(--eo-color-notice-error-text);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-feed-form__links p {
+		margin: 0 0 var(--eo-space-2);
+	}
+
+	.eo-root .eo-feed-preview__intro {
+		margin: 0 0 var(--eo-space-3);
+	}
+
+	.eo-root .eo-feed-preview__list {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-feed-preview__list > li + li {
+		border-block-start: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	.eo-root .eo-feed-preview__item {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+		padding-block: var(--eo-space-3);
+	}
+
+	.eo-root .eo-feed-preview__thumb {
+		flex: none;
+		width: 64px;
+		height: 64px;
+		border-radius: var(--eo-radius-sm);
+		object-fit: cover;
+		background: var(--eo-color-surface-2);
+	}
+
+	.eo-root .eo-feed-preview__text {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		min-width: 0;
+	}
+
+	.eo-root .eo-feed-preview__title {
+		font-weight: var(--eo-font-weight-semibold);
+		text-decoration: none;
+	}
+}

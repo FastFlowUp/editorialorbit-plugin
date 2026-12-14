@@ -1,0 +1,12 @@
+# PHPStan for editorialorbit/connector-core. Level 8, no baseline.
+includes:
+  - vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+  level: 8
+  phpVersion: 80100
+  paths:
+    - src
+    - tests/mocks/master
+  bootstrapFiles:
+    - tests/php/phpstan-bootstrap.php

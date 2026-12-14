@@ -1,0 +1,508 @@
+// Bell drawer (SCR-CORE-02, mockups.html#SCR-CORE-02) and the admin bar bell
+// (SCR-CORE-04 "Bell"). Drawer layout only: Orbit UI components style
+// themselves. Tokens only, inside Orbit UI's pattern layer so the shield
+// keeps it; the bell lives in #wpadminbar, outside our roots, so its rules
+// are unlayered and scoped to the bell node.
+
+// The bell (R881): a 20px outline bell in the bar's own ink inside a 28px
+// rounded chip, with the unread count as a small violet pill on its corner.
+// The pill is cut out of the bell by a 2px ring in the bar's colour. On the
+// default dark bars the pill is a brighter violet (#7C4DFF: white text 4.8:1,
+// 3.3:1 against #1d2327); on the light EditorialOrbit bar it is the accent
+// (#6D3FD6: 6.3:1). Hover and open tint the chip; keyboard focus rings it.
+$eo-bell-bars: (
+	"fresh": #1d2327,
+	"modern": #1e1e1e,
+	"light": #e5e5e5,
+	"blue": #52accc,
+	"coffee": #59524c,
+	"ectoplasm": #523f6d,
+	"midnight": #363b3f,
+	"ocean": #738e96,
+	"sunrise": #cf4944,
+	"editorialorbit": #fff,
+);
+
+#wpadminbar #wp-admin-bar-eo-notifications {
+	--eo-bell-bar: #1d2327;
+	--eo-bell-pill: #7c4dff;
+	--eo-bell-ink: #f0f0f1;
+	--eo-bell-hover: rgba(255, 255, 255, 0.12);
+	--eo-bell-hover-ink: #fff;
+	--eo-bell-ring: #9b7bf2;
+}
+
+@each $scheme, $bar in $eo-bell-bars {
+
+	body.admin-color-#{$scheme} #wpadminbar #wp-admin-bar-eo-notifications {
+		--eo-bell-bar: #{$bar};
+	}
+}
+
+body.admin-color-light #wpadminbar #wp-admin-bar-eo-notifications {
+	--eo-bell-ink: #333;
+	--eo-bell-hover: rgba(0, 0, 0, 0.07);
+	--eo-bell-hover-ink: #1d2327;
+	--eo-bell-ring: #6d3fd6;
+}
+
+body.admin-color-editorialorbit #wpadminbar #wp-admin-bar-eo-notifications {
+	--eo-bell-pill: #6d3fd6;
+	--eo-bell-ink: #334155;
+	--eo-bell-hover: #f3effd;
+	--eo-bell-hover-ink: #6d3fd6;
+	--eo-bell-ring: #6d3fd6;
+}
+
+#wpadminbar #wp-admin-bar-eo-notifications > .ab-item,
+#wpadminbar:not(.mobile) .ab-top-menu > li#wp-admin-bar-eo-notifications:hover > .ab-item,
+#wpadminbar:not(.mobile) .ab-top-menu > li#wp-admin-bar-eo-notifications > .ab-item:focus {
+	position: relative;
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	height: 32px;
+	padding: 0 var(--eo-bell-pad-end, 6px) 0 6px;
+	background: transparent;
+	color: var(--eo-bell-ink);
+	outline: none;
+	box-shadow: none;
+}
+
+#wpadminbar #wp-admin-bar-eo-notifications .eo-bell {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 28px;
+	height: 28px;
+	border-radius: 8px;
+	color: var(--eo-bell-ink);
+	transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+#wpadminbar #wp-admin-bar-eo-notifications .eo-bell__svg {
+	display: block;
+	width: 20px;
+	height: 20px;
+}
+
+#wpadminbar #wp-admin-bar-eo-notifications > .ab-item:hover .eo-bell,
+#wpadminbar #wp-admin-bar-eo-notifications.eo-is-open > .ab-item .eo-bell {
+	background: var(--eo-bell-hover);
+	color: var(--eo-bell-hover-ink);
+}
+
+// Single focus treatment: a 2px ring on the chip, keyboard only.
+#wpadminbar #wp-admin-bar-eo-notifications > .ab-item:focus-visible .eo-bell {
+	background: var(--eo-bell-hover);
+	box-shadow: 0 0 0 2px var(--eo-bell-ring);
+	color: var(--eo-bell-hover-ink);
+}
+
+#wpadminbar #wp-admin-bar-eo-notifications .eo-notifications-count {
+	position: absolute;
+	top: 1px;
+	left: 23px;
+	box-sizing: border-box;
+	min-width: 17px;
+	height: 17px;
+	padding: 0 5px;
+	border-radius: 9px;
+	background: var(--eo-bell-pill);
+	box-shadow: 0 0 0 2px var(--eo-bell-bar);
+	color: #fff;
+	font-family: inherit;
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 17px;
+	text-align: center;
+	pointer-events: none;
+}
+
+// Room for the pill so it never touches the next item.
+#wpadminbar #wp-admin-bar-eo-notifications.eo-has-unread {
+	--eo-bell-pad-end: 18px;
+	--eo-bell-width: 60px;
+	--eo-bell-pad-mobile: 8px;
+}
+
+// The mount node holds no visible content (the drawer renders into the portal).
+#wpadminbar #eo-notifications-drawer {
+	display: none;
+}
+
+// Small screens: WordPress hides most admin bar items under 783px; the bell
+// stays (SCR-CORE-04: always shown) in a 46px bar with a 52px tap target.
+@media screen and (max-width: 782px) {
+
+	#wpadminbar #wp-toolbar > ul > li#wp-admin-bar-eo-notifications {
+		display: block;
+	}
+
+	#wpadminbar li#wp-admin-bar-eo-notifications > .ab-item,
+	#wpadminbar .ab-top-menu > li#wp-admin-bar-eo-notifications > .ab-item:focus {
+		justify-content: center;
+		width: var(--eo-bell-width, 52px);
+		height: 46px;
+		padding: 0 var(--eo-bell-pad-mobile, 0) 0 0;
+	}
+
+	#wpadminbar #wp-admin-bar-eo-notifications .eo-bell {
+		width: 40px;
+		height: 40px;
+		border-radius: 10px;
+	}
+
+	#wpadminbar #wp-admin-bar-eo-notifications .eo-bell__svg {
+		width: 26px;
+		height: 26px;
+	}
+
+	#wpadminbar #wp-admin-bar-eo-notifications .eo-notifications-count {
+		top: 4px;
+		left: 30px;
+		min-width: 19px;
+		height: 19px;
+		border-radius: 10px;
+		font-size: 12px;
+		line-height: 19px;
+	}
+}
+
+// wp-components' unlayered `[role="region"] { position: relative }`
+// (Dashboard, editor screens) beats Orbit UI's layered toast region and
+// pushes toasts below the page. Until the shield reverts it, keep the
+// region fixed here.
+.eo-portal .eo-toast-region[role="region"] {
+	position: fixed;
+}
+
+@layer eo.patterns {
+
+	// Toolbar: Unread | All on the left, Mark all as read on the right.
+	.eo-portal .eo-notif-toolbar {
+		display: grid;
+		flex: 1 1 auto;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: var(--eo-space-3);
+		align-items: center;
+		min-width: 0;
+	}
+
+	// Round 6 (R875): Unread · Mentions · All as a white segmented track.
+	.eo-portal .eo-notif-toolbar .eo-tabs__list {
+		gap: var(--eo-space-0-5);
+		width: fit-content;
+		margin: 0;
+		padding: var(--eo-space-0-5);
+		border-block-end: 0;
+		border-radius: calc(var(--eo-radius-sm) + var(--eo-space-0-5));
+		background: var(--eo-color-surface-2);
+	}
+
+	.eo-portal .eo-notif-toolbar .eo-tabs__tab {
+		min-height: calc(var(--eo-size-control-sm) - var(--eo-space-1));
+		margin: 0;
+		padding: 0 var(--eo-space-3);
+		border: 0;
+		border-radius: var(--eo-radius-sm);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-portal .eo-notif-toolbar .eo-tabs__tab:hover {
+		color: var(--eo-color-ink);
+	}
+
+	.eo-portal .eo-notif-toolbar .eo-tabs__tab[aria-selected="true"] {
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-segment);
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-portal .eo-notif-toolbar .eo-tabs__tab:focus-visible {
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: 0;
+	}
+
+	.eo-portal .eo-notif-toolbar .eo-tabs__tab:focus-visible .eo-tabs__label {
+		outline: none;
+	}
+
+	// "3 new" beside the title.
+	.eo-portal .eo-notif-count {
+		padding: 0 var(--eo-space-2);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-accent);
+		color: var(--eo-color-on-accent);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-semibold);
+		font-variant-numeric: tabular-nums;
+		line-height: var(--eo-size-pill);
+	}
+
+	// Round 7 (R883): an inbox. Rows run edge to edge with hairlines between
+	// them, grouped under Today, Yesterday and Earlier.
+	.eo-portal .eo-notif-drawer .eo-drawer__body {
+		padding: 0 0 var(--eo-space-4);
+	}
+
+	.eo-portal .eo-notif-group {
+		gap: 0;
+		margin: 0;
+	}
+
+	// Small uppercase day labels that stay in view while their rows scroll.
+	.eo-portal .eo-notif-group .eo-list-group__label {
+		position: sticky;
+		z-index: calc(var(--eo-z-raised) + 1);
+		top: 0;
+		margin: 0;
+		padding: var(--eo-space-4) var(--eo-space-5) var(--eo-space-2);
+		border-block-end: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		background: color-mix(in srgb, var(--eo-color-surface) 94%, transparent);
+		backdrop-filter: blur(var(--eo-space-1));
+		color: var(--eo-color-ink-3);
+		font-size: var(--eo-font-size-2xs);
+		font-weight: var(--eo-font-weight-semibold);
+		letter-spacing: var(--eo-font-letter-spacing-eyebrow);
+		text-transform: uppercase;
+	}
+
+	.eo-portal .eo-notif.eo-list__item {
+		position: relative;
+		flex-wrap: nowrap;
+		gap: var(--eo-space-3);
+		align-items: flex-start;
+		min-height: 0;
+		margin: 0;
+		padding: calc(var(--eo-space-3) + var(--eo-space-0-5)) var(--eo-space-5) calc(var(--eo-space-3) + var(--eo-space-0-5)) var(--eo-space-2);
+		border-block-end: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		border-radius: 0;
+		background: var(--eo-color-surface);
+		transition: background-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	// Unread: a subtle violet wash, the dot and the sentence in full ink.
+	.eo-portal .eo-notif--unread.eo-list__item {
+		background: color-mix(in srgb, var(--eo-color-accent-tint) 70%, var(--eo-color-surface));
+	}
+
+	.eo-portal .eo-notif.eo-list__item--linked:hover {
+		background: var(--eo-color-surface-2);
+	}
+
+	.eo-portal .eo-notif--unread.eo-list__item--linked:hover {
+		background: var(--eo-color-accent-tint);
+	}
+
+	.eo-portal .eo-notif .eo-list__link::after {
+		border-radius: 0;
+	}
+
+	.eo-portal .eo-notif .eo-list__leading {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		padding: 0;
+	}
+
+	.eo-portal .eo-notif__dot {
+		display: inline-block;
+		flex: none;
+		width: var(--eo-space-2);
+		height: var(--eo-space-2);
+		border-radius: 50%;
+		background: transparent;
+	}
+
+	.eo-portal .eo-notif__dot--on {
+		background: var(--eo-color-accent);
+		box-shadow: 0 0 0 calc(var(--eo-space-0-5) + 1px) color-mix(in srgb, var(--eo-color-accent) 18%, transparent);
+	}
+
+	// System events: the event's pastel tile; it only must not shrink.
+	.eo-portal .eo-notif__system,
+	.eo-portal .eo-notif__person {
+		flex: none;
+	}
+
+	// People's events: the avatar with the event's tile as a small badge.
+	.eo-portal .eo-notif__person {
+		position: relative;
+		display: inline-flex;
+	}
+
+	.eo-portal .eo-notif__badge {
+		position: absolute;
+		inset-block-end: calc((var(--eo-space-1) + var(--eo-space-0-5)) * -1);
+		inset-inline-end: calc((var(--eo-space-1) + var(--eo-space-0-5)) * -1);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		width: calc(var(--eo-space-4) + var(--eo-space-0-5));
+		height: calc(var(--eo-space-4) + var(--eo-space-0-5));
+		border-radius: 50%;
+		background: var(--eo-notif-badge, var(--eo-tint-lilac));
+		box-shadow: 0 0 0 var(--eo-space-0-5) var(--eo-color-surface);
+		color: var(--eo-notif-badge-ink, var(--eo-tint-lilac-ink));
+	}
+
+	.eo-portal .eo-notif--unread .eo-notif__badge {
+		box-shadow: 0 0 0 var(--eo-space-0-5) color-mix(in srgb, var(--eo-color-accent-tint) 70%, var(--eo-color-surface));
+	}
+
+	@each $tint in (sky, mint, lilac, pink, peach, yellow, lime, teal) {
+
+		.eo-portal .eo-notif__badge--#{$tint} {
+			--eo-notif-badge: var(--eo-tint-#{$tint});
+			--eo-notif-badge-ink: var(--eo-tint-#{$tint}-ink);
+		}
+	}
+
+	.eo-portal .eo-notif .eo-list__main {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-0-5);
+		min-width: 0;
+	}
+
+	// Line 1: bold actor and the sentence, up to three lines.
+	.eo-portal .eo-notif .eo-list__title {
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-regular);
+		line-height: var(--eo-font-line-height-snug);
+		text-overflow: clip;
+		white-space: normal;
+	}
+
+	.eo-portal .eo-notif--unread .eo-list__title {
+		color: var(--eo-color-ink);
+	}
+
+	.eo-portal .eo-notif__actor {
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	// Lines 2 and 3: the task as a link-styled line, then time and campaign.
+	.eo-portal .eo-notif .eo-list__secondary {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		overflow: visible;
+		color: var(--eo-color-ink-3);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-portal .eo-notif__task {
+		overflow: hidden;
+		color: var(--eo-color-accent);
+		font-weight: var(--eo-font-weight-medium);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.eo-portal .eo-notif.eo-list__item--linked:hover .eo-notif__task {
+		text-decoration: underline;
+		text-underline-offset: var(--eo-space-0-5);
+	}
+
+	.eo-portal .eo-notif__meta {
+		display: flex;
+		gap: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		align-items: center;
+		min-width: 0;
+		color: var(--eo-color-ink-3);
+		font-size: var(--eo-font-size-xs);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.eo-portal .eo-notif__meta .eo-campaign-tag {
+		position: relative;
+		z-index: var(--eo-z-raised);
+		min-width: 0;
+	}
+
+	// The inline action (Approve, Open task) under the meta, above the row link.
+	.eo-portal .eo-notif__actions {
+		position: relative;
+		z-index: var(--eo-z-raised);
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		margin-top: var(--eo-space-1);
+	}
+
+	// Quick actions: a small floating toolbar on hover or keyboard focus.
+	.eo-portal .eo-notif .eo-list__actions {
+		position: absolute;
+		top: var(--eo-space-3);
+		inset-inline-end: var(--eo-space-3);
+		gap: var(--eo-space-0-5);
+		padding: var(--eo-space-0-5);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-floating);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	.eo-portal .eo-notif:hover .eo-list__actions,
+	.eo-portal .eo-notif:focus-within .eo-list__actions {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	// Touch screens have no hover: opening a row marks it read.
+	@media (hover: none) {
+
+		.eo-portal .eo-notif .eo-list__actions {
+			display: none;
+		}
+	}
+
+	// Single focus treatment: one inset ring on the row.
+	.eo-portal .eo-notif .eo-list__link:focus-visible::after {
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: calc(var(--eo-focus-width) * -1);
+	}
+
+	// The empty state: the "all caught up" drawing, centred in the body.
+	.eo-portal .eo-notif-empty {
+		padding: var(--eo-space-12) var(--eo-space-6);
+	}
+
+	.eo-portal .eo-notif-more {
+		display: flex;
+		justify-content: center;
+		padding-block: var(--eo-space-2);
+	}
+
+	.eo-portal .eo-notif-settings {
+		color: var(--eo-color-accent);
+		font: var(--eo-text-sm);
+		font-weight: var(--eo-font-weight-medium);
+		text-decoration: none;
+	}
+
+	.eo-portal .eo-notif-settings:hover {
+		text-decoration: underline;
+	}
+
+	// The footer link sits on the left, like a settings shortcut.
+	.eo-portal .eo-notif-drawer .eo-drawer__footer {
+		justify-content: flex-start;
+		min-height: calc(var(--eo-space-12) + var(--eo-space-1));
+	}
+}

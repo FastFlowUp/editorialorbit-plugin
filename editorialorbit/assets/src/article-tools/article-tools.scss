@@ -1,0 +1,35 @@
+/* Block editor: Related posts and Meaningful update (M9-T06). */
+.eorb-article-tools__help {
+	margin: 0 0 12px;
+	color: #50575e;
+}
+
+.eorb-article-tools__picks {
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+
+	li {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		padding: 6px 0;
+		border-bottom: 1px solid #f0f0f1;
+	}
+}
+
+.eorb-article-tools__title {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.eorb-article-tools__actions {
+	display: inline-flex;
+	flex: 0 0 auto;
+}
+
+.eorb-article-tools__meaningful {
+	width: 100%;
+}

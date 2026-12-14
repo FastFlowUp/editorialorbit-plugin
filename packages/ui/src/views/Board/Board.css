@@ -1,0 +1,364 @@
+/*
+ * Board (components/board.md, mockups #ds-board, SCR-PLAN-02): columns as trays on
+ * --eo-color-surface-2, white raised cards, a 2px accent drop line, collapsed columns
+ * as 48px strips. The board scrolls sideways inside its own region. Values only from
+ * --eo-* tokens. Ships in orbit-ui-board.css with the lazy board chunk.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-board {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+		min-width: 0;
+		color: var(--eo-color-ink);
+		font: var(--eo-text-md);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board__scroll {
+		display: flex;
+		gap: var(--eo-space-4);
+		align-items: flex-start;
+		min-width: 0;
+		overflow-x: auto;
+		padding: var(--eo-space-1);
+		margin: calc(var(--eo-space-1) * -1);
+	}
+
+	/* 4 · tray */
+	:is(.eo-root, .eo-portal) .eo-board-column {
+		display: flex;
+		flex: 0 0 calc(var(--eo-space-16) * 4 + var(--eo-space-6));
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		box-sizing: border-box;
+		min-width: calc(var(--eo-space-16) * 4 + var(--eo-space-6));
+		padding: var(--eo-space-2) var(--eo-space-2) var(--eo-space-3);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface-2);
+		box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.03);
+		transition:
+			background-color var(--eo-motion-duration-base) var(--eo-motion-easing-standard),
+			box-shadow var(--eo-motion-duration-base) var(--eo-motion-easing-standard);
+	}
+
+	/*
+	 * Toned (R862): the tray takes a whisper of its status colour and a hairline of it,
+	 * so a column reads as its status from across the room. Text stays ink on white cards.
+	 */
+	:is(.eo-root, .eo-portal) .eo-board-column--toned {
+		background:
+			linear-gradient(
+				180deg,
+				color-mix(in srgb, var(--eo-board-accent) 9%, var(--eo-color-surface)) 0,
+				color-mix(in srgb, var(--eo-board-accent) 5%, var(--eo-color-surface-2)) calc(var(--eo-space-16) * 2),
+				color-mix(in srgb, var(--eo-board-accent) 3%, var(--eo-color-surface-2)) 100%
+			);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eo-board-accent) 12%, transparent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board-column--target,
+	:is(.eo-root, .eo-portal) .eo-board-column--toned.eo-board-column--target {
+		background: var(--eo-color-accent-tint);
+		box-shadow:
+			inset 0 0 0 1px var(--eo-color-violet-200),
+			0 0 0 var(--eo-space-1) var(--eo-color-focus-halo);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board-column--refusing {
+		cursor: not-allowed;
+	}
+
+	/* 1 · header: status pill + count */
+	:is(.eo-root, .eo-portal) .eo-board-column__header {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: space-between;
+		min-height: var(--eo-size-control-sm);
+		padding: var(--eo-space-0-5) 0 var(--eo-space-1) var(--eo-space-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board-column__heading {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		margin: 0;
+		font: var(--eo-text-md);
+	}
+
+	/* The count: a small white pill beside the status (R862). */
+	:is(.eo-root, .eo-portal) .eo-board-column__count {
+		display: inline-grid;
+		place-items: center;
+		box-sizing: border-box;
+		min-width: calc(var(--eo-space-5) + var(--eo-space-0-5));
+		height: calc(var(--eo-space-5) + var(--eo-space-0-5));
+		padding: 0 calc(var(--eo-space-1) + var(--eo-space-0-5));
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-track);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-semibold);
+		font-variant-numeric: tabular-nums;
+		line-height: 1;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board-column__hint {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board-column__list {
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--eo-space-2) + var(--eo-space-0-5));
+		min-height: var(--eo-size-target-min);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board-column__empty {
+		margin: 0;
+		color: var(--eo-color-ink-3);
+		font: var(--eo-text-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board-column__footer {
+		display: flex;
+	}
+
+	/* Collapsed: a 48px strip with the name and count. */
+	:is(.eo-root, .eo-portal) .eo-board-column--collapsed {
+		flex: 0 0 var(--eo-space-12);
+		min-width: var(--eo-space-12);
+		padding: var(--eo-space-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board-column--collapsed .eo-board-column__heading {
+		display: block;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board-column__strip {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		align-items: center;
+		box-sizing: border-box;
+		width: 100%;
+		min-height: calc(var(--eo-space-16) * 3);
+		margin: 0;
+		padding: var(--eo-space-2) 0;
+		border: 0;
+		border-radius: var(--eo-radius-sm);
+		background: none;
+		color: var(--eo-color-ink);
+		font: inherit;
+	}
+
+	:is(.eo-root, .eo-portal) button.eo-board-column__strip {
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) button.eo-board-column__strip:hover {
+		background: var(--eo-color-line);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board-column__strip-title {
+		font-weight: var(--eo-font-weight-medium);
+		writing-mode: vertical-rl;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board__item {
+		position: relative;
+		display: flex;
+		min-width: 0;
+	}
+
+	/* 2 · card */
+	:is(.eo-root, .eo-portal) .eo-board__card {
+		flex: 1 1 auto;
+		box-sizing: border-box;
+		min-width: 0;
+		padding: var(--eo-space-4);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+		color: var(--eo-color-ink);
+		cursor: pointer;
+		transition:
+			box-shadow var(--eo-motion-duration-base) var(--eo-motion-easing-standard),
+			transform var(--eo-motion-duration-base) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board__card:active:not(.eo-board__card--lifted) {
+		transform: scale(var(--eo-motion-scale-press));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board__card--draggable {
+		cursor: grab;
+		touch-action: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board__card:hover {
+		box-shadow: var(--eo-shadow-raised-hover);
+		transform: translateY(calc(var(--eo-motion-distance-lift) * -1));
+	}
+
+	/* Picked up: lifted, tilted a hair and faintly violet-edged, like a card in the hand. */
+	:is(.eo-root, .eo-portal) .eo-board__card--lifted {
+		box-shadow: var(--eo-shadow-drag);
+		transform: translateY(calc(var(--eo-motion-distance-lift) * -2)) rotate(1.5deg);
+		cursor: grabbing;
+	}
+
+	/* Where the card came from: a soft violet slot. */
+	:is(.eo-root, .eo-portal) .eo-board__item--source .eo-board__card {
+		outline: var(--eo-border-width-control) dashed var(--eo-color-violet-300);
+		outline-offset: calc(var(--eo-border-width-control) * -1);
+		background: color-mix(in srgb, var(--eo-color-accent-tint) 70%, transparent);
+		box-shadow: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board__item--source .eo-board__card > * {
+		opacity: 0.35;
+	}
+
+	/* Picked up with the keyboard: a dashed accent outline until it drops. */
+	:is(.eo-root, .eo-portal) .eo-board__item--held .eo-board__card {
+		outline: var(--eo-border-width-control) dashed var(--eo-color-accent);
+		outline-offset: var(--eo-border-width-control);
+	}
+
+	/* 3 · drop indicator */
+	:is(.eo-root, .eo-portal) .eo-board__indicator {
+		height: var(--eo-border-width-focus);
+		box-shadow: 0 0 0 calc(var(--eo-space-1) - 1px) var(--eo-color-focus-halo);
+		margin-block: calc(var(--eo-space-1) * -1);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-accent);
+	}
+
+	/* ⋯ "Move to…" in the card's top end corner, on hover and focus. */
+	/* Quick actions: the ⋯ fades in as a small white chip on hover and focus. */
+	:is(.eo-root, .eo-portal) .eo-board__card-move {
+		position: absolute;
+		inset-block-start: var(--eo-space-2);
+		inset-inline-end: var(--eo-space-2);
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-track);
+		opacity: 0;
+		transform: translateY(calc(var(--eo-space-0-5) * -1));
+		transition:
+			opacity var(--eo-motion-duration-fast) var(--eo-motion-easing-standard),
+			transform var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board__item:hover .eo-board__card-move,
+	:is(.eo-root, .eo-portal) .eo-board__item:focus-within .eo-board__card-move,
+	:is(.eo-root, .eo-portal) .eo-board__card-move[aria-expanded="true"] {
+		opacity: 1;
+		transform: none;
+	}
+
+	/* BoardCard */
+	:is(.eo-root, .eo-portal) .eo-board-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		min-width: 0;
+		font: var(--eo-text-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board-card__top,
+	:is(.eo-root, .eo-portal) .eo-board-card__foot {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: space-between;
+		color: var(--eo-color-ink-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board-card__top {
+		padding-inline-end: var(--eo-space-6);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board-card__campaign,
+	:is(.eo-root, .eo-portal) .eo-board-card__hint {
+		display: inline-flex;
+		gap: var(--eo-space-1);
+		align-items: center;
+		min-width: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board-card__square {
+		flex: none;
+		width: var(--eo-space-2);
+		height: var(--eo-space-2);
+		border-radius: var(--eo-space-0-5);
+		background: var(--eo-board-campaign, var(--eo-color-ink-3));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board-card__ref {
+		font: var(--eo-text-mono);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board-card__title-row {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: baseline;
+		min-width: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board-card__title {
+		display: -webkit-box;
+		overflow: hidden;
+		overflow-wrap: break-word;
+		color: var(--eo-color-ink);
+		font: var(--eo-text-md);
+		font-weight: var(--eo-font-weight-medium);
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board-card--compact .eo-board-card__title {
+		-webkit-line-clamp: 2;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board-card__due {
+		display: inline-flex;
+		gap: var(--eo-space-1);
+		align-items: center;
+		color: var(--eo-color-ink-2);
+		font-variant-numeric: tabular-nums;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-board-card__due--overdue {
+		color: var(--eo-color-flag-overdue-text);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is(.eo-root, .eo-portal) .eo-board__card {
+			transition: none;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-board__card:hover,
+		:is(.eo-root, .eo-portal) .eo-board__card:active:not(.eo-board__card--lifted) {
+			transform: none;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-board__card--lifted {
+			transform: none;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-board-column,
+		:is(.eo-root, .eo-portal) .eo-board__card-move {
+			transition: none;
+		}
+	}
+}

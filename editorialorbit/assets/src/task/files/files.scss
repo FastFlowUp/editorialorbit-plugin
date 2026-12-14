@@ -1,0 +1,78 @@
+// The Files panel (SCR-WF-02). Layout only: components style themselves
+// (Orbit UI). Tokens only, scoped under .eo-root, in the pattern layer.
+@layer eo.patterns {
+
+	.eo-root .eo-task-files {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-task-files__intro,
+	.eo-root .eo-task-files__empty {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-task-files__skeleton {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+		padding-block: var(--eo-space-2);
+	}
+
+	.eo-root .eo-task-files__thumb {
+		display: block;
+		width: 40px;
+		height: 40px;
+		border-radius: var(--eo-radius-md);
+		box-shadow: 0 0 0 1px var(--eo-color-line);
+		object-fit: cover;
+		background: var(--eo-color-surface-2);
+	}
+
+	.eo-root .eo-task-files__tag {
+		position: relative;
+		display: inline-grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+	}
+
+	.eo-root .eo-task-files__tag .eo-icon-tile {
+		width: 40px;
+		height: 40px;
+		border-radius: var(--eo-radius-md);
+	}
+
+	// The extension as a tiny white label on the tile's corner.
+	.eo-root .eo-task-files__ext {
+		position: absolute;
+		inset-block-end: calc(var(--eo-space-1) * -1);
+		inset-inline-end: calc(var(--eo-space-1) * -1);
+		padding: 0 var(--eo-space-1);
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-track);
+		color: var(--eo-color-ink-2);
+		font-size: 9px;
+		font-weight: var(--eo-font-weight-bold);
+		letter-spacing: 0.04em;
+		line-height: 14px;
+	}
+
+	.eo-root .eo-task-files__name {
+		color: inherit;
+		text-decoration: none;
+		overflow-wrap: anywhere;
+	}
+
+	.eo-root .eo-task-files__name:hover {
+		text-decoration: underline;
+	}
+
+	.eo-root .eo-task-files__library {
+		align-self: flex-start;
+	}
+}

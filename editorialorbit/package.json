@@ -1,0 +1,35 @@
+{
+  "name": "editorialorbit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EditorialOrbit: admin screens and the EditorialOrbit editor.",
+  "author": "Rhythm Shahriar <me@rhy.io> (https://rhy.io)",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "start": "wp-scripts start --webpack-src-dir=assets/src",
+    "build": "wp-scripts build --webpack-src-dir=assets/src",
+    "lint:js": "wp-scripts lint-js assets/src",
+    "lint:css": "wp-scripts lint-style 'assets/src/**/*.scss'",
+    "format": "wp-scripts format assets/src",
+    "test:js": "wp-scripts test-unit-js --passWithNoTests",
+    "make-pot": "cd .. && wp-env run cli --env-cwd=wp-content/plugins/editorialorbit php -d memory_limit=1G /usr/local/bin/wp i18n make-pot . languages/editorialorbit.pot --domain=editorialorbit '--exclude=assets/src,tests,vendor-prefixed,node_modules,vendor,build/editor-vendor.js,build/*.worker.*.js'",
+    "plugin-zip": "wp-scripts plugin-zip"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^30.0.0",
+    "buffer": "6.0.3",
+    "events": "3.3.0"
+  },
+  "dependencies": {
+    "@editorialorbit/ui": "*",
+    "@tiptap/core": "^2.10.0",
+    "@tiptap/extension-image": "^2.10.0",
+    "@tiptap/extension-link": "^2.10.0",
+    "@tiptap/extension-table": "^2.10.0",
+    "@tiptap/pm": "^2.10.0",
+    "@tiptap/react": "^2.10.0",
+    "@tiptap/starter-kit": "^2.10.0",
+    "pdfjs-dist": "^4.6.0",
+    "yoastseo": "3.7.0"
+  }
+}

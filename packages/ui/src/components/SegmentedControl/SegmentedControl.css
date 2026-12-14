@@ -1,0 +1,77 @@
+/*
+ * SegmentedControl (components/segmented-control.md, tokens.md §6, mockups
+ * #ds-segmented-control): --eo-color-surface-2 track, radius 9, 3px padding;
+ * the selected segment is white with --eo-shadow-segment.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-segmented-control {
+		display: inline-flex;
+		gap: var(--eo-space-0-5);
+		align-items: center;
+		box-sizing: border-box;
+		padding: calc(var(--eo-space-0-5) + 1px);
+		border-radius: calc(var(--eo-radius-sm) + 1px);
+		background: var(--eo-color-surface-2);
+		vertical-align: middle;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-segmented-control__segment {
+		display: inline-flex;
+		gap: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		min-width: var(--eo-size-target-min);
+		height: calc(var(--eo-size-control-md) - var(--eo-space-1) - var(--eo-space-0-5));
+		margin: 0;
+		padding: 0 var(--eo-space-3);
+		border: 0;
+		border-radius: calc(var(--eo-radius-xs) + 1px);
+		background: transparent;
+		box-shadow: none;
+		color: var(--eo-color-ink-2);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-medium);
+		line-height: 1;
+		white-space: nowrap;
+		cursor: pointer;
+		transition:
+			background-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard),
+			color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-segmented-control--icon .eo-segmented-control__segment {
+		padding: 0 var(--eo-space-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-segmented-control__segment:not(:disabled):hover {
+		color: var(--eo-color-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-segmented-control__segment[aria-checked="true"] {
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-segment);
+		color: var(--eo-color-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-segmented-control__icon {
+		flex: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-segmented-control--sm .eo-segmented-control__segment {
+		height: var(--eo-size-target-min);
+		padding: 0 var(--eo-space-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-segmented-control:not([aria-disabled="true"]) .eo-segmented-control__segment:disabled,
+	:is(.eo-root, .eo-portal) .eo-segmented-control[aria-disabled="true"] {
+		opacity: 0.45;
+		cursor: not-allowed;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-segmented-control[aria-disabled="true"] .eo-segmented-control__segment {
+		cursor: not-allowed;
+	}
+}

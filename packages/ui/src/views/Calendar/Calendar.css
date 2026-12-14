@@ -1,0 +1,551 @@
+/*
+ * Calendar (components/calendar.md, mockups #ds-calendar, SCR-PLAN-01): a raised grid of
+ * white days on 1px hairline gaps, weekday eyebrows, today in an accent circle, chips
+ * with a status dot. Under 600px the agenda list replaces the grid. Values only from
+ * --eo-* tokens. Ships in orbit-ui-calendar.css with the lazy calendar chunk.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-calendar {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+		min-width: 0;
+		color: var(--eo-color-ink);
+		font: var(--eo-text-md);
+	}
+
+	/* Toolbar: Today ‹ › November 2026 … the screen's controls. */
+	:is(.eo-root, .eo-portal) .eo-calendar__toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3);
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__nav,
+	:is(.eo-root, .eo-portal) .eo-calendar__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__title {
+		margin: 0;
+		margin-inline-start: var(--eo-space-2);
+		color: var(--eo-color-ink);
+		font: var(--eo-text-section-title);
+	}
+
+	/* The chevrons point the way time runs, so they mirror in RTL. */
+	:is(.eo-root, .eo-portal) [dir="rtl"] .eo-calendar__step svg {
+		transform: scaleX(-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__body {
+		display: flex;
+		gap: var(--eo-space-4);
+		align-items: flex-start;
+		min-width: 0;
+	}
+
+	/* The grid scrolls inside its own box, never the page (EO-DS-003, WCAG 1.4.10). */
+	:is(.eo-root, .eo-portal) .eo-calendar__scroll {
+		flex: 1 1 auto;
+		min-width: 0;
+		overflow-x: auto;
+		padding: var(--eo-space-1);
+		margin: calc(var(--eo-space-1) * -1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__grid {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-border-width-hairline);
+		min-width: calc(var(--eo-space-16) * 11);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-line);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__row {
+		display: grid;
+		grid-template-columns: repeat(7, minmax(0, 1fr));
+		gap: var(--eo-border-width-hairline);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__weekday {
+		padding: calc(var(--eo-space-2) + var(--eo-space-0-5)) var(--eo-space-3);
+		background: color-mix(in srgb, var(--eo-color-page) 65%, var(--eo-color-surface));
+		font-weight: var(--eo-font-weight-semibold);
+		color: var(--eo-color-ink-3);
+		font: var(--eo-text-eyebrow);
+		letter-spacing: var(--eo-font-letter-spacing-eyebrow);
+		text-transform: uppercase;
+	}
+
+	/* Rounded outer corners without clipping the focus ring. */
+	:is(.eo-root, .eo-portal) .eo-calendar__head .eo-calendar__weekday:first-child {
+		border-start-start-radius: var(--eo-radius-lg);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__head .eo-calendar__weekday:last-child {
+		border-start-end-radius: var(--eo-radius-lg);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__row:last-child .eo-calendar__cell:first-child {
+		border-end-start-radius: var(--eo-radius-lg);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__row:last-child .eo-calendar__cell:last-child {
+		border-end-end-radius: var(--eo-radius-lg);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__cell {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		box-sizing: border-box;
+		min-width: 0;
+		min-height: calc(var(--eo-space-16) * 2);
+		padding: calc(var(--eo-space-2) + var(--eo-space-0-5));
+		background: var(--eo-color-surface);
+	}
+
+	/*
+	 * Week (EO-PLAN-002): an hour gutter, then 7 days. Each day spans the "All day" row
+	 * and one row per hour; subgrid lines the rows up across the days.
+	 */
+	:is(.eo-root, .eo-portal) .eo-calendar--week .eo-calendar__row {
+		grid-template-columns: calc(var(--eo-space-16) + var(--eo-space-5)) repeat(7, minmax(0, 1fr));
+		grid-template-rows: auto repeat(var(--eo-calendar-hours, 10), minmax(var(--eo-space-10), auto));
+		row-gap: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar--week .eo-calendar__head {
+		grid-template-rows: auto;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar--week .eo-calendar__cell,
+	:is(.eo-root, .eo-portal) .eo-calendar__gutter {
+		display: grid;
+		grid-row: 1 / -1;
+		grid-template-rows: subgrid;
+		gap: 0;
+		padding: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__gutter {
+		background: var(--eo-color-surface);
+		color: var(--eo-color-ink-3);
+		font: var(--eo-text-sm);
+		font-variant-numeric: tabular-nums;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__row:last-child .eo-calendar__gutter {
+		border-end-start-radius: var(--eo-radius-md);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__gutter-allday,
+	:is(.eo-root, .eo-portal) .eo-calendar__hour {
+		padding: var(--eo-space-2);
+		text-align: end;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__hour {
+		white-space: nowrap;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__gutter-allday {
+		align-self: start;
+		padding-block-start: calc(var(--eo-space-4) + var(--eo-space-0-5));
+		font: var(--eo-text-eyebrow);
+		letter-spacing: var(--eo-font-letter-spacing-eyebrow);
+		text-transform: uppercase;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__allday,
+	:is(.eo-root, .eo-portal) .eo-calendar__slot {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		min-width: 0;
+		padding: var(--eo-space-1) calc(var(--eo-space-1) + var(--eo-space-0-5));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__allday {
+		padding-block: calc(var(--eo-space-2) + var(--eo-space-0-5));
+	}
+
+	/* Hour lines across the gutter and the days. */
+	:is(.eo-root, .eo-portal) .eo-calendar__slot,
+	:is(.eo-root, .eo-portal) .eo-calendar__hour {
+		border-block-start: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	/* Weekends sit back a step: a soft page-tone wash (round 6). */
+	:is(.eo-root, .eo-portal) .eo-calendar__cell--weekend {
+		background: color-mix(in srgb, var(--eo-color-surface-2) 80%, var(--eo-color-surface));
+	}
+
+	/* Days of the next and last month: greyer still, so the month reads as one block. */
+	:is(.eo-root, .eo-portal) .eo-calendar__cell--outside {
+		background:
+			repeating-linear-gradient(-45deg, transparent 0 calc(var(--eo-space-2) - 1px), color-mix(in srgb, var(--eo-color-line) 55%, transparent) calc(var(--eo-space-2) - 1px) var(--eo-space-2)),
+			var(--eo-color-surface-2);
+	}
+
+	/* A month day under the pointer warms up a touch, so "+" has a place. */
+	:is(.eo-root, .eo-portal) .eo-calendar:not(.eo-calendar--week) .eo-calendar__cell:not(.eo-calendar__cell--today, .eo-calendar__cell--target, .eo-calendar__cell--disabled):hover {
+		background: color-mix(in srgb, var(--eo-color-accent-tint) 55%, var(--eo-color-surface));
+	}
+
+	/*
+	 * A day's list of chips is a size container (R295; not the day itself, whose subgrid
+	 * layout containment would break). In a narrow day (the week beside the "No date"
+	 * tray, a small screen) chips give their padding to the title, and may restack their
+	 * parts (Plan's PlanChip).
+	 */
+	:is(.eo-root, .eo-portal) .eo-calendar__cell .eo-calendar__chips {
+		container: eo-calendar-day / inline-size;
+	}
+
+	@container eo-calendar-day (max-width: 9rem) {
+
+		:is(.eo-root, .eo-portal) .eo-calendar__chip {
+			padding-inline: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		}
+
+		:is(.eo-root, .eo-portal) .eo-calendar-chip {
+			gap: var(--eo-space-1);
+		}
+
+		:is(.eo-root, .eo-portal) .eo-calendar__chip .eo-calendar-chip--campaign {
+			margin-inline-start: calc((var(--eo-space-1) + var(--eo-space-0-5)) * -1);
+			padding-inline-start: var(--eo-space-1);
+		}
+
+		:is(.eo-root, .eo-portal) .eo-calendar-chip__title {
+			overflow-wrap: anywhere;
+		}
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__cell:focus-visible,
+	:is(.eo-root, .eo-portal) .eo-calendar__cell:focus-within {
+		z-index: var(--eo-z-raised);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__cell--target {
+		background: var(--eo-color-accent-tint);
+		box-shadow: inset 0 0 0 var(--eo-border-width-control) var(--eo-color-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__cell--disabled {
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__cell-head {
+		display: flex;
+		gap: var(--eo-space-1);
+		align-items: center;
+		justify-content: space-between;
+		min-height: var(--eo-size-target-min);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__day {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: var(--eo-size-target-min);
+		height: var(--eo-size-target-min);
+		border-radius: var(--eo-radius-pill);
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-medium);
+		font-variant-numeric: tabular-nums;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__cell--outside .eo-calendar__day,
+	:is(.eo-root, .eo-portal) .eo-calendar__cell--disabled .eo-calendar__day {
+		color: var(--eo-color-ink-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__cell--today .eo-calendar__day {
+		background: var(--eo-color-accent);
+		box-shadow: var(--eo-shadow-primary);
+		color: var(--eo-color-on-accent);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	/* Today's column carries a faint violet wash, so "now" is found at a glance (R862). */
+	:is(.eo-root, .eo-portal) .eo-calendar__cell--today {
+		background: linear-gradient(180deg, var(--eo-color-accent-tint), color-mix(in srgb, var(--eo-color-accent-tint) 35%, var(--eo-color-surface)));
+	}
+
+	/* "+" appears on hover and on focus anywhere in the day. */
+	:is(.eo-root, .eo-portal) .eo-calendar__add {
+		opacity: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__cell:hover .eo-calendar__add,
+	:is(.eo-root, .eo-portal) .eo-calendar__cell:focus-within .eo-calendar__add {
+		opacity: 1;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__chips,
+	:is(.eo-root, .eo-portal) .eo-calendar__more-list,
+	:is(.eo-root, .eo-portal) .eo-calendar__tray-list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		min-width: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__chip-row {
+		position: relative;
+		display: flex;
+		gap: var(--eo-space-0-5);
+		align-items: flex-start;
+		min-width: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__chip {
+		display: block;
+		flex: 1 1 auto;
+		box-sizing: border-box;
+		min-width: 0;
+		min-height: var(--eo-size-target-min);
+		padding: var(--eo-space-1) var(--eo-space-2);
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+		color: var(--eo-color-ink);
+		text-decoration: none;
+		cursor: pointer;
+		transition:
+			box-shadow var(--eo-motion-duration-fast) var(--eo-motion-easing-standard),
+			transform var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__chip:hover {
+		box-shadow: var(--eo-shadow-raised-hover);
+		transform: translateY(calc(var(--eo-space-0-5) * -0.5));
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is(.eo-root, .eo-portal) .eo-calendar__chip {
+			transition: none;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-calendar__chip:hover {
+			transform: none;
+		}
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__chip--draggable {
+		cursor: grab;
+		touch-action: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__chip:hover {
+		box-shadow: 0 0 0 var(--eo-border-width-hairline) var(--eo-color-line-input), var(--eo-shadow-raised);
+		color: var(--eo-color-ink);
+	}
+
+	/* Pointer drag: the copy under the pointer lifts; the chip left behind is dashed. */
+	:is(.eo-root, .eo-portal) .eo-calendar__chip--lifted {
+		box-shadow: var(--eo-shadow-drag);
+		transform: translateY(calc(var(--eo-motion-distance-lift) * -1));
+		cursor: grabbing;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__chip-row--source .eo-calendar__chip {
+		outline: var(--eo-border-width-hairline) dashed var(--eo-color-line-strong);
+		outline-offset: calc(var(--eo-border-width-hairline) * -1);
+		box-shadow: none;
+		opacity: 0.6;
+	}
+
+	/* Picked up with the keyboard: a dashed accent outline until it drops. */
+	:is(.eo-root, .eo-portal) .eo-calendar__chip-row--held .eo-calendar__chip {
+		outline: var(--eo-border-width-control) dashed var(--eo-color-accent);
+		outline-offset: var(--eo-border-width-control);
+	}
+
+	/* ⋯ "Move to…" over the chip's end, on hover and focus, like "+". */
+	:is(.eo-root, .eo-portal) .eo-calendar__chip-move {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-end: 0;
+		background: var(--eo-color-surface);
+		opacity: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__chip-row:hover .eo-calendar__chip-move,
+	:is(.eo-root, .eo-portal) .eo-calendar__chip-row:focus-within .eo-calendar__chip-move,
+	:is(.eo-root, .eo-portal) .eo-calendar__chip-move[aria-expanded="true"] {
+		opacity: 1;
+	}
+
+	/* "+N more" as a soft violet pill (round 6). */
+	:is(.eo-root, .eo-portal) .eo-calendar__more {
+		align-self: flex-start;
+		min-height: var(--eo-size-target-min);
+		margin: var(--eo-space-0-5) 0 0;
+		padding: 0 var(--eo-space-2);
+		border: 0;
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-accent-tint);
+		box-shadow: inset 0 0 0 var(--eo-border-width-hairline) var(--eo-color-violet-200);
+		color: var(--eo-color-accent);
+		font: var(--eo-text-sm);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-semibold);
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__more:hover {
+		background: var(--eo-color-violet-100);
+		color: var(--eo-color-accent);
+	}
+
+	/* "No date" tray: a column background, a drop source and target. */
+	/*
+	 * The "No date" tray: one quiet column of one-line rows (R284). It stays in view
+	 * beside the grid and scrolls inside itself, so a long list never stretches the page.
+	 */
+	:is(.eo-root, .eo-portal) .eo-calendar__tray {
+		display: flex;
+		position: sticky;
+		top: calc(var(--wp-admin--admin-bar--height, var(--eo-space-0)) + var(--eo-space-4));
+		flex: 0 0 calc(var(--eo-space-16) * 3 + var(--eo-space-6));
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		box-sizing: border-box;
+		min-height: calc(var(--eo-space-16) * 2);
+		max-height: calc(100vh - var(--wp-admin--admin-bar--height, var(--eo-space-0)) - var(--eo-space-8));
+		padding: var(--eo-space-3) var(--eo-space-2) var(--eo-space-2);
+		border-radius: var(--eo-radius-tray);
+		background: var(--eo-color-surface-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__tray .eo-calendar__tray-list {
+		gap: var(--eo-space-0-5);
+		overflow-y: auto;
+		margin-inline: calc(var(--eo-space-1) * -1);
+		padding: var(--eo-space-0-5) var(--eo-space-1);
+		overscroll-behavior: contain;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__tray .eo-calendar__chip {
+		background: transparent;
+		box-shadow: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__tray .eo-calendar__chip:hover {
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__tray .eo-calendar-chip__title {
+		-webkit-line-clamp: 1;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__tray-count {
+		margin-inline-start: var(--eo-space-2);
+		color: var(--eo-color-ink-3);
+		font-weight: var(--eo-font-weight-regular);
+		font-variant-numeric: tabular-nums;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__tray--target {
+		background: var(--eo-color-accent-tint);
+		box-shadow: inset 0 0 0 var(--eo-border-width-control) var(--eo-color-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__tray-title {
+		margin: 0;
+		padding-inline: var(--eo-space-2);
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-label);
+	}
+
+	/* Agenda: the List grouped by day. */
+	:is(.eo-root, .eo-portal) .eo-calendar__agenda {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar__agenda-open {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-align: start;
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar--agenda .eo-calendar__body {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	/* On a phone the dated tasks come first; the "No date" tray follows them (R295). */
+	:is(.eo-root, .eo-portal) .eo-calendar--agenda .eo-calendar__tray {
+		position: static;
+		flex-basis: auto;
+		order: 1;
+	}
+
+	/* CalendarChip: dot, title (3 lines), flag; campaign colour as the chip's start edge (R856). */
+	:is(.eo-root, .eo-portal) .eo-calendar-chip {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: flex-start;
+		min-width: 0;
+		font: var(--eo-text-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar-chip--campaign {
+		margin-block: calc(var(--eo-space-1) * -1);
+		margin-inline-start: calc(var(--eo-space-2) * -1);
+		padding-block: var(--eo-space-1);
+		padding-inline-start: calc(var(--eo-space-2) - var(--eo-space-0-5));
+		border-inline-start: calc(var(--eo-space-0-5) + 1px) solid var(--eo-calendar-campaign);
+		border-start-start-radius: var(--eo-radius-xs);
+		border-end-start-radius: var(--eo-radius-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar-chip__dot {
+		flex: none;
+		margin-top: var(--eo-space-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar-chip__title {
+		display: -webkit-box;
+		flex: 1 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		overflow-wrap: break-word;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar-chip__flag {
+		display: inline-flex;
+		flex: none;
+		margin-block-start: calc(var(--eo-space-0-5) + 1px);
+		color: var(--eo-calendar-flag);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-calendar-chip--dot {
+		align-items: center;
+	}
+}

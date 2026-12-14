@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editorialorbit.com/schemas/connector/v1/structure.json",
+  "title": "Answer to a signed GET /connector/structure (EO-HUB-005). Only the parts asked for with include[] are present.",
+  "type": "object",
+  "required": [ "page" ],
+  "properties": {
+    "page": { "type": "integer", "minimum": 1 },
+    "per_page": { "type": "integer" },
+    "total_pages": { "type": "object" },
+    "post_types": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [ "name", "label", "supports", "taxonomies" ],
+        "properties": {
+          "name": { "type": "string" },
+          "label": { "type": "string" },
+          "supports": { "type": "array", "items": { "type": "string" } },
+          "taxonomies": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "categories": { "type": "array", "items": { "$ref": "#/$defs/term" } },
+    "tags": { "type": "array", "items": { "$ref": "#/$defs/term" } },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [ "id", "name" ],
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "email": { "type": "string" }
+        }
+      }
+    },
+    "canonicals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [ "post_id", "remote_id", "url" ],
+        "properties": {
+          "post_id": { "type": "integer" },
+          "remote_id": { "type": [ "string", "null" ] },
+          "url": { "type": "string" },
+          "modified_at": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "term": {
+      "type": "object",
+      "required": [ "id", "name", "slug", "parent" ],
+      "properties": {
+        "id": { "type": "integer" },
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "parent": { "type": "integer" }
+      }
+    }
+  }
+}

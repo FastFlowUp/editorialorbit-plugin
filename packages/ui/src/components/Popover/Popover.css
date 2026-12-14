@@ -1,0 +1,108 @@
+/*
+ * Popover (components/popover.md, mockups #ds-popover): floating level, radius 14,
+ * `--eo-shadow-floating`, no border, `--eo-z-popover`.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-popover {
+		z-index: var(--eo-z-popover);
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		width: calc(var(--eo-space-16) * 5);
+		max-width: calc(100vw - var(--eo-space-8));
+		max-height: var(--popover-available-height, none);
+		overflow: auto;
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-floating);
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-md);
+		line-height: var(--eo-font-line-height-normal);
+		transition: opacity var(--eo-motion-duration-fast) var(--eo-motion-easing-exit);
+		animation: eo-popover-in var(--eo-motion-duration-base) var(--eo-motion-easing-enter);
+	}
+
+	/* Travels 4px and fades in; fades out. Reduced motion: in place (motion.md §3.3). */
+	:is(.eo-root, .eo-portal) .eo-popover[data-leave] {
+		opacity: 0;
+	}
+
+	@keyframes eo-popover-in {
+		from {
+			opacity: 0;
+			transform: translateY(var(--eo-motion-distance-popover));
+		}
+	}
+
+	:is(.eo-root, .eo-portal) .eo-popover:focus {
+		outline: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-popover--sm {
+		width: calc(var(--eo-space-16) * 4 + var(--eo-space-6));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-popover--lg {
+		width: var(--eo-size-layout-rail);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-popover__header {
+		display: flex;
+		flex: none;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: space-between;
+		box-sizing: border-box;
+		height: var(--eo-space-12);
+		padding: 0 var(--eo-space-2) 0 var(--eo-space-4);
+		border-block-end: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-popover__title {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-semibold);
+		line-height: var(--eo-font-line-height-snug);
+		text-transform: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-popover__title:focus {
+		outline: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-popover__close {
+		color: var(--eo-color-ink-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-popover__body {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		padding: var(--eo-space-4);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-popover__footer {
+		display: flex;
+		flex: none;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: space-between;
+		box-sizing: border-box;
+		min-height: calc(var(--eo-space-12) + var(--eo-space-1));
+		margin: var(--eo-space-1) calc(var(--eo-space-4) * -1) calc(var(--eo-space-4) * -1);
+		padding: 0 var(--eo-space-4);
+		border-block-start: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-popover__footer > :only-child {
+		margin-inline-start: auto;
+	}
+
+	/* Peek: a read-only hover card. */
+	:is(.eo-root, .eo-portal) .eo-popover--peek .eo-popover__body {
+		gap: var(--eo-space-2);
+	}
+}

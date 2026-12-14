@@ -1,0 +1,54 @@
+/*
+ * Base type, colour and focus for our roots (tokens.md §3, §9; README §8).
+ */
+@layer eo.base {
+	.eo-root,
+	.eo-portal {
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-regular);
+		line-height: var(--eo-font-line-height-normal);
+		font-feature-settings: var(--eo-font-feature-inter);
+		font-variant-numeric: var(--eo-font-feature-numeric);
+		color: var(--eo-color-ink);
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizelegibility;
+	}
+
+	.eo-root :focus-visible,
+	.eo-portal :focus-visible {
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: var(--eo-focus-offset);
+	}
+
+	/*
+	 * Headings and regions that take focus from code (tabindex="-1": a drawer title,
+	 * a new section) get no ring; the ring is for things people can operate (R273).
+	 */
+	.eo-root [tabindex="-1"]:not(a, button, input, select, textarea, [role]):focus-visible,
+	.eo-portal [tabindex="-1"]:not(a, button, input, select, textarea, [role]):focus-visible {
+		outline: none;
+	}
+
+	.eo-root a,
+	.eo-portal a {
+		color: var(--eo-color-accent);
+	}
+
+	.eo-root a:hover,
+	.eo-portal a:hover {
+		color: var(--eo-color-accent-hover);
+	}
+
+	.eo-root :is(code, kbd, samp),
+	.eo-portal :is(code, kbd, samp) {
+		font-family: var(--eo-font-family-mono);
+	}
+
+	/* The overlay root holds only positioned overlays; it takes no space. */
+	.eo-portal {
+		position: relative;
+		z-index: var(--eo-z-drawer);
+	}
+}

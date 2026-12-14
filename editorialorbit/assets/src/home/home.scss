@@ -1,0 +1,444 @@
+// Home layout (SCR-CORE-05, mockups.html#SCR-CORE-05). Layout only:
+// components style themselves (Orbit UI). Tokens only, scoped under
+// .eo-root, inside Orbit UI's pattern layer so the shield keeps it.
+@layer eo.patterns {
+
+	.eo-root .eo-home {
+		box-sizing: border-box;
+		max-width: 1280px;
+		padding: var(--eo-space-6) 0 var(--eo-space-12);
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+	}
+
+	// Greeting: the date, "Good morning, Name", then the lead line, on one left
+	// edge (R857).
+	.eo-root .eo-home__greeting {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		margin: 0 0 var(--eo-space-2);
+	}
+
+	// The date as an uppercase, tracked eyebrow over the greeting (R869).
+	.eo-root .eo-home__date {
+		margin: 0 0 var(--eo-space-1);
+		color: var(--eo-color-accent);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-semibold);
+		line-height: var(--eo-font-line-height-normal);
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.eo-root .eo-home__title {
+		margin: 0;
+		padding: 0;
+		color: var(--eo-color-ink);
+		font-size: calc(var(--eo-font-size-2xl) + var(--eo-space-1));
+		font-weight: var(--eo-font-weight-bold);
+		line-height: var(--eo-font-line-height-heading);
+		letter-spacing: var(--eo-font-letter-spacing-display);
+		text-wrap: balance;
+	}
+
+	.eo-root .eo-home__lead {
+		min-height: 1.5em;
+		margin: 0 0 var(--eo-space-8);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-base);
+	}
+
+	// Today at a glance (R869): KPI tiles between the greeting and the blocks.
+	.eo-root .eo-home__pulse {
+		margin-block: calc(var(--eo-space-2) * -1) var(--eo-space-8);
+	}
+
+	// Main column and the 320px right column.
+	.eo-root .eo-home__columns {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 320px;
+		gap: var(--eo-space-8);
+		align-items: start;
+	}
+
+	.eo-root .eo-home__main {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-8);
+		min-width: 0;
+	}
+
+	// Block heading row: h2, count, then the Show dropdown on the right.
+	.eo-root .eo-home__block-head {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+		justify-content: space-between;
+		min-height: 28px;
+		margin: 0 0 var(--eo-space-3);
+	}
+
+	.eo-root .eo-home__block-title {
+		margin: 0;
+		padding: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-lg);
+		font-weight: var(--eo-font-weight-semibold);
+		line-height: var(--eo-font-line-height-snug);
+	}
+
+	// The count as a small violet pill after the heading (R864).
+	.eo-root .eo-home__block-count {
+		display: inline-grid;
+		place-items: center;
+		min-width: 22px;
+		height: 22px;
+		margin-inline-start: var(--eo-space-1);
+		padding: 0 7px;
+		box-sizing: border-box;
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-accent-tint);
+		box-shadow: inset 0 0 0 1px var(--eo-color-violet-200);
+		color: var(--eo-color-accent);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-semibold);
+		vertical-align: 2px;
+	}
+
+	// One raised surface holding the groups (the List inside is flush).
+	.eo-root .eo-home__surface {
+		overflow: hidden;
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	.eo-root .eo-home__surface--message {
+		padding: var(--eo-space-6) var(--eo-space-5);
+	}
+
+	.eo-root .eo-home__group-head {
+		display: flex;
+		align-items: center;
+		height: 40px;
+		margin: 0;
+		padding: 0 var(--eo-space-5);
+		border-bottom: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-medium);
+		line-height: 1;
+	}
+
+	.eo-root .eo-home__group-count {
+		font-variant-numeric: tabular-nums;
+		white-space: pre;
+	}
+
+	.eo-root .eo-home__group:not(:last-child) .eo-list__item:last-child {
+		border-bottom: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	// Rows: title + flag, campaign · hint, status column, due column.
+	.eo-root .eo-home__row .eo-list__trailing {
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-home__status {
+		display: inline-flex;
+		justify-content: flex-start;
+		width: 136px;
+	}
+
+	// Due as a chip (round 6): calendar icon and date; red with "!" when overdue.
+	// An empty chip keeps the column so rows line up.
+	.eo-root .eo-home__due {
+		display: inline-flex;
+		gap: calc(var(--eo-space-1) + 1px);
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		min-width: 84px;
+		height: 26px;
+		padding: 0 var(--eo-space-2);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-medium);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-home__due--none {
+		background: none;
+	}
+
+	.eo-root .eo-home__due-icon {
+		flex: none;
+		color: var(--eo-color-ink-3);
+	}
+
+	.eo-root .eo-home__due--over {
+		background: color-mix(in srgb, var(--eo-color-flag-overdue-border) 30%, var(--eo-color-surface));
+		box-shadow: inset 0 0 0 1px var(--eo-color-flag-overdue-border);
+		color: var(--eo-color-flag-overdue-text);
+	}
+
+	.eo-root .eo-home__bang {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 14px;
+		height: 14px;
+		border-radius: 50%;
+		background: var(--eo-color-flag-overdue-text);
+		color: var(--eo-color-surface);
+		font-size: 10px;
+		font-weight: var(--eo-font-weight-bold);
+		line-height: 1;
+	}
+
+	// Campaign · person · when: wraps to a second line
+	// rather than cutting words off.
+	.eo-root .eo-home__secondary {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-1) var(--eo-space-2);
+		margin-top: 2px;
+		align-items: center;
+		min-width: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-home__campaign {
+		max-width: 260px;
+	}
+
+	.eo-root .eo-home__hint {
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	// Approval rows: Preview link, Ask for changes, Approve.
+	.eo-root .eo-home__approval .eo-list__actions {
+		display: flex;
+		position: relative;
+		z-index: 1;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	// Approval rows (round 6): the sender's avatar, title, campaign tag and
+	// who/when, the due chip, then Preview, Ask for changes and Approve in one
+	// right-aligned group.
+	.eo-root .eo-home__approval {
+		transition:
+			background var(--eo-motion-duration-fast)
+			var(--eo-motion-easing-standard);
+	}
+
+	.eo-root .eo-home__approval:hover {
+		background: color-mix(in srgb, var(--eo-color-accent-tint) 55%, var(--eo-color-surface));
+	}
+
+	.eo-root .eo-home__approval .eo-list__title {
+		font-weight: var(--eo-font-weight-semibold);
+		letter-spacing: -0.006em;
+	}
+
+	.eo-root .eo-home__approval .eo-list__trailing {
+		margin-inline-start: auto;
+	}
+
+	.eo-root .eo-home__approval.is-open {
+		border-bottom: 0;
+		background: var(--eo-color-accent-tint);
+	}
+
+	// Preview reads like the tertiary buttons beside it: violet stays for the one
+	// action that moves the task on (R857).
+	.eo-root .eo-home__preview {
+		margin-inline-end: var(--eo-space-1);
+		padding: var(--eo-space-1) var(--eo-space-2);
+		border-radius: var(--eo-radius-sm);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-medium);
+		text-decoration: underline;
+		text-decoration-color: transparent;
+		text-underline-offset: 3px;
+		transition: color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	.eo-root .eo-home__preview:hover {
+		color: var(--eo-color-ink);
+		text-decoration-color: currentcolor;
+	}
+
+	.eo-root .eo-home__approve {
+		color: var(--eo-color-notice-success-text);
+
+		.eo-button__icon {
+			color: var(--eo-color-notice-success-text);
+		}
+	}
+
+	.eo-root .eo-home__ask-row {
+		margin: 0;
+		padding: var(--eo-space-1) var(--eo-space-5) var(--eo-space-5);
+		border-bottom: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		background: var(--eo-color-accent-tint);
+		list-style: none;
+	}
+
+	.eo-root .eo-home__ask-row:last-child {
+		border-bottom: 0;
+	}
+
+	.eo-root .eo-home__ask-actions {
+		display: flex;
+		gap: var(--eo-space-2);
+		justify-content: flex-end;
+		margin-top: var(--eo-space-3);
+	}
+
+	// Recently viewed.
+	// Rows without rules (round 6): a tile, two lines and the time, with a soft
+	// rounded hover wash.
+	.eo-root .eo-home__recent-list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-0-5);
+		margin: 0 calc(var(--eo-space-2) * -1);
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-home__recent-item {
+		display: flex;
+		position: relative;
+		gap: var(--eo-space-3);
+		align-items: center;
+		min-height: 52px;
+		margin: 0;
+		padding: var(--eo-space-1) var(--eo-space-2);
+		border-radius: var(--eo-radius-md);
+		font-size: var(--eo-font-size-sm);
+		transition: background var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	.eo-root .eo-home__recent-item:hover,
+	.eo-root .eo-home__recent-item:focus-within {
+		background: color-mix(in srgb, var(--eo-color-accent-tint) 60%, var(--eo-color-surface));
+	}
+
+	.eo-root .eo-home__recent-type {
+		display: inline-flex;
+		align-items: center;
+		height: 16px;
+		margin-inline-start: var(--eo-space-2);
+		padding: 0 var(--eo-space-1);
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-2);
+		font-size: 11px;
+		font-weight: var(--eo-font-weight-medium);
+		vertical-align: 1px;
+	}
+
+	// The kind of thing as a pastel tile (R869); it styles itself.
+	.eo-root .eo-home__recent-icon {
+		flex: none;
+	}
+
+	// A setup step's tile before its words (R869).
+	.eo-root .eo-home__setup-label {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	.eo-root .eo-home__recent-text {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	.eo-root .eo-home__recent-link {
+		overflow: hidden;
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-medium);
+		text-decoration: none;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-home__recent-link::after {
+		position: absolute;
+		inset: 0;
+		content: "";
+	}
+
+	.eo-root .eo-home__recent-link:hover {
+		color: var(--eo-color-accent);
+	}
+
+	.eo-root .eo-home__recent-kind,
+	.eo-root .eo-home__recent-time {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	.eo-root .eo-home__recent-time {
+		flex: none;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.eo-root .eo-home__recent-empty {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	@media (max-width: 1099px) {
+
+		.eo-root .eo-home__columns {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (max-width: 782px) {
+
+		.eo-root .eo-home {
+			padding: var(--eo-space-5) var(--eo-space-3) var(--eo-space-8) 0;
+		}
+
+		.eo-root .eo-home__lead {
+			padding-inline-start: 0;
+		}
+
+		.eo-root .eo-home__status {
+			width: auto;
+		}
+
+		.eo-root .eo-home__row .eo-list__trailing {
+			justify-content: space-between;
+			width: 100%;
+		}
+
+		.eo-root .eo-home__due {
+			min-width: 0;
+		}
+
+		.eo-root .eo-home__approval .eo-list__actions {
+			flex-wrap: wrap;
+			width: 100%;
+		}
+	}
+}

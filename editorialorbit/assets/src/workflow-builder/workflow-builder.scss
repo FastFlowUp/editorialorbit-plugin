@@ -1,0 +1,692 @@
+// The vertical steps builder (SCR-WF-01, M1-T41). Layout only: components style
+// themselves (Orbit UI). Tokens only, scoped under .eo-root, inside Orbit UI's
+// pattern layer so the shield keeps it.
+@layer eo.patterns {
+
+	.eo-root .eo-wfb {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-5);
+	}
+
+	// Header: breadcrumb, name with its state, one primary.
+	.eo-root .eo-wfb__head {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-wfb__title-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3);
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.eo-root .eo-wfb__title {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2) var(--eo-space-3);
+		align-items: center;
+		min-width: 0;
+	}
+
+	.eo-root .eo-wfb__heading {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font: var(--eo-text-xl);
+		font-weight: var(--eo-font-weight-semibold);
+		overflow-wrap: anywhere;
+	}
+
+	.eo-root .eo-wfb__actions {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	.eo-root .eo-wfb__meta,
+	.eo-root .eo-wfb__muted {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	// Steps beside the settings card on wide screens, stacked below.
+	.eo-root .eo-wfb__layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--eo-space-5);
+		align-items: start;
+	}
+
+	@media (min-width: 1200px) {
+
+		.eo-root .eo-wfb__layout {
+			grid-template-columns: minmax(0, 1fr) 17rem;
+		}
+
+		.eo-root .eo-wfb__side {
+			position: sticky;
+			top: calc(var(--wp-admin--admin-bar--height, 32px) + var(--eo-space-4));
+		}
+	}
+
+	.eo-root .eo-wfb__list {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-wfb__item {
+		position: relative;
+	}
+
+	// A step card.
+	// Raised, edged by its shadow; the border only shows a state
+	// (editing, invalid).
+	// Round 6 (R876): 14px corners and a thin tint along the top edge,
+	// sky for work steps and lilac for approval steps.
+	.eo-root .eo-wfb__step {
+		--eo-wfb-kind: var(--eo-color-tint-sky-ink);
+		border: var(--eo-border-width-hairline) solid transparent;
+		border-radius: var(--eo-radius-lg);
+		background:
+			linear-gradient(180deg, color-mix(in srgb, var(--eo-wfb-kind) 5%, transparent), transparent 72px),
+			var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+		transition: box-shadow var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	.eo-root .eo-wfb__step[data-kind="approval"] {
+		--eo-wfb-kind: var(--eo-color-tint-lilac-ink);
+	}
+
+	.eo-root .eo-wfb__step:not([data-editing], [data-dragging]):hover {
+		box-shadow: var(--eo-shadow-raised-hover);
+	}
+
+	.eo-root .eo-wfb__step[data-editing] {
+		border-color: var(--eo-color-accent);
+	}
+
+	.eo-root .eo-wfb__step[data-invalid] {
+		border-color: var(--eo-color-danger);
+	}
+
+	.eo-root .eo-wfb__step[data-dragging] {
+		position: relative;
+		z-index: 2;
+		border-color: var(--eo-color-accent);
+		box-shadow: var(--eo-shadow-drag);
+	}
+
+	.eo-root .eo-wfb__step-head {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		padding: var(--eo-space-4) var(--eo-space-4) var(--eo-space-3) var(--eo-space-2);
+	}
+
+	.eo-root .eo-wfb__grip {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 28px;
+		height: 32px;
+		padding: 0;
+		border: 0;
+		border-radius: var(--eo-radius-sm);
+		background: transparent;
+		color: var(--eo-color-ink-3);
+		cursor: grab;
+		touch-action: none;
+	}
+
+	.eo-root .eo-wfb__grip:hover {
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink);
+	}
+
+	.eo-root .eo-wfb__grip:focus-visible {
+		outline: var(--eo-border-width-focus) solid var(--eo-color-focus);
+		outline-offset: 1px;
+	}
+
+	// The step's tinted tile with its number on the corner.
+	.eo-root .eo-wfb__number {
+		position: relative;
+		display: inline-flex;
+		flex: none;
+		width: 32px;
+		height: 32px;
+	}
+
+	.eo-root .eo-wfb__number-badge {
+		position: absolute;
+		inset-block-start: -6px;
+		inset-inline-end: -6px;
+		display: inline-grid;
+		place-items: center;
+		min-width: 16px;
+		height: 16px;
+		padding: 0 3px;
+		box-sizing: border-box;
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-track);
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-2xs);
+		font-weight: var(--eo-font-weight-semibold);
+		font-variant-numeric: tabular-nums;
+		line-height: 1;
+	}
+
+	.eo-root .eo-wfb__step-title {
+		min-width: 0;
+		margin: 0;
+		font: inherit;
+	}
+
+	.eo-root .eo-wfb__name {
+		padding: var(--eo-space-1);
+		border: 0;
+		border-radius: var(--eo-radius-sm);
+		background: transparent;
+		color: var(--eo-color-ink);
+		font: var(--eo-text-lg);
+		font-weight: var(--eo-font-weight-semibold);
+		letter-spacing: var(--eo-font-letter-spacing-tight);
+		text-align: start;
+		overflow-wrap: anywhere;
+		cursor: pointer;
+	}
+
+	.eo-root .eo-wfb__name:hover {
+		color: var(--eo-color-accent);
+	}
+
+	.eo-root .eo-wfb__name:focus-visible {
+		outline: var(--eo-border-width-focus) solid var(--eo-color-focus);
+		outline-offset: 1px;
+	}
+
+	.eo-root .eo-wfb__spacer {
+		flex: 1;
+	}
+
+	.eo-root .eo-wfb__step-body {
+		padding: 0 var(--eo-space-5) var(--eo-space-5) calc(var(--eo-space-2) + 28px + var(--eo-space-2) + 32px + var(--eo-space-3));
+	}
+
+	.eo-root .eo-wfb__description {
+		margin: 0 0 var(--eo-space-3);
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	// Summary: Who · Due · Who approves, then Needed · What they can do.
+	.eo-root .eo-wfb__summary {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+		gap: var(--eo-space-3) var(--eo-space-5);
+		margin: 0;
+	}
+
+	.eo-root .eo-wfb__summary dt {
+		margin-bottom: var(--eo-space-1);
+		color: var(--eo-color-ink-3);
+		font: var(--eo-text-eyebrow);
+		letter-spacing: var(--eo-font-letter-spacing-eyebrow);
+		text-transform: uppercase;
+	}
+
+	.eo-root .eo-wfb__summary dd {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font: var(--eo-text-md);
+	}
+
+	.eo-root .eo-wfb__summary-wide {
+		grid-column: span 2;
+	}
+
+	.eo-root .eo-wfb__people {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-wfb__people li {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	.eo-root .eo-wfb__initials {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 20px;
+		height: 20px;
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-avatar-violet-bg);
+		color: var(--eo-color-avatar-violet-text);
+		font-size: var(--eo-font-size-2xs);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-wfb__initials[data-kind="team"] {
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-avatar-mint-bg);
+		color: var(--eo-color-avatar-mint-text);
+	}
+
+	.eo-root .eo-wfb__initials:is([data-kind="author"], [data-kind="role"]) {
+		background: var(--eo-color-avatar-slate-bg);
+		color: var(--eo-color-avatar-slate-text);
+	}
+
+	.eo-root .eo-wfb__note {
+		display: block;
+		margin-top: var(--eo-space-1);
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-wfb__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-1);
+	}
+
+	// The step's form.
+	.eo-root .eo-wfb__form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+		padding-top: var(--eo-space-3);
+		border-top: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	.eo-root .eo-wfb__form-row {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+		gap: var(--eo-space-4);
+		align-items: start;
+	}
+
+	.eo-root .eo-wfb__who {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-wfb__chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-1);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-wfb__who-pick {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	.eo-root .eo-wfb__who-input {
+		flex: 1 1 14rem;
+		min-width: 0;
+	}
+
+	.eo-root .eo-wfb__checks {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+		gap: var(--eo-space-2) var(--eo-space-4);
+	}
+
+	.eo-root .eo-wfb__toggles {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-wfb__form-foot {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	// The (+) between two cards, on a 2px rail from one tile to the next.
+	.eo-root .eo-wfb__connector {
+		display: flex;
+		align-items: center;
+		height: var(--eo-space-10);
+		padding-inline-start: calc(var(--eo-space-2) + 28px + var(--eo-space-2) + 16px - 14px);
+	}
+
+	.eo-root .eo-wfb__connector::before {
+		position: absolute;
+		inset-block: auto;
+		inset-inline-start: calc(var(--eo-space-2) + 28px + var(--eo-space-2) + 15px);
+		width: 2px;
+		height: var(--eo-space-10);
+		border-radius: var(--eo-radius-pill);
+		background: linear-gradient(var(--eo-color-violet-200), var(--eo-color-line-control));
+		content: "";
+	}
+
+	.eo-root .eo-wfb__connector .eo-wfb__connector-button {
+		position: relative;
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-surface);
+		box-shadow: 0 0 0 1px var(--eo-color-violet-200), var(--eo-shadow-control);
+		color: var(--eo-color-accent);
+	}
+
+	.eo-root .eo-wfb__connector .eo-wfb__connector-button:hover {
+		background: var(--eo-color-accent-tint);
+	}
+
+	.eo-root .eo-wfb__add {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3);
+		align-items: center;
+		margin-top: var(--eo-space-4);
+	}
+
+	// Settings card.
+	.eo-root .eo-wfb__side-block {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		padding-top: var(--eo-space-4);
+		border-top: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	.eo-root .eo-wfb__side-block--first {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.eo-root .eo-wfb__side-block ~ .eo-wfb__side-block {
+		margin-top: var(--eo-space-4);
+	}
+
+	.eo-root .eo-wfb__side-block p {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-wfb__side-label {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	@media (max-width: 600px) {
+
+		.eo-root .eo-wfb__step-body {
+			padding-inline: var(--eo-space-4);
+		}
+
+		.eo-root .eo-wfb__summary-wide {
+			grid-column: auto;
+		}
+
+		.eo-root .eo-wfb__actions {
+			width: 100%;
+			justify-content: flex-end;
+		}
+	}
+}
+
+// Settings card › Checklist (EO-WF-015, M1-T45).
+@layer eo.patterns {
+
+	.eo-root .eo-wfb__rules {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-wfb__rule {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		padding: var(--eo-space-3);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		border-radius: var(--eo-radius-md);
+	}
+
+	.eo-root .eo-wfb__rule-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-wfb__rule-name {
+		font: var(--eo-text-sm);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-wfb__rule-fields {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-wfb__rule-fields > * {
+		flex: 1 1 8rem;
+		min-width: 0;
+	}
+
+	.eo-root .eo-wfb__rule-problem {
+		margin: 0;
+		color: var(--eo-color-notice-error-text);
+		font: var(--eo-text-sm);
+	}
+
+	// Several reviewers on an approval step (SCR-WF-20, M1-T115).
+	.eo-root .eo-wfb__reviewers {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		align-items: flex-start;
+	}
+
+	.eo-root .eo-wfb__reviewer-list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		align-self: stretch;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-wfb__reviewer {
+		display: grid;
+		grid-template-columns: minmax(7rem, 12rem) minmax(0, 1fr) auto auto;
+		gap: var(--eo-space-2);
+		align-items: center;
+		padding: var(--eo-space-2) var(--eo-space-3);
+		border-radius: var(--eo-radius-tray);
+		background: var(--eo-color-surface-2);
+	}
+
+	.eo-root .eo-wfb__reviewer-who {
+		min-width: 0;
+	}
+
+	.eo-root .eo-wfb__who-must {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		align-items: flex-start;
+	}
+
+	.eo-root .eo-wfb__cap {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-wfb__error {
+		margin: 0;
+		color: var(--eo-color-notice-error-text);
+		font: var(--eo-text-sm);
+	}
+}
+
+// "Only when…" rules on steps and reviewer rows, and the task preview
+// (SCR-WF-20, M1-T117).
+@layer eo.patterns {
+
+	.eo-root .eo-wfb__reviewer-rule {
+		grid-column: 1 / -1;
+	}
+
+	.eo-root .eo-wfb__only-when {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+	}
+
+	.eo-root .eo-wfb__rule-text {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-wfb__rule-warning {
+		margin: 0;
+		color: var(--eo-color-notice-warning-text);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-wfb__whole-step {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+	}
+
+	.eo-root .eo-wfb__rule-problems {
+		margin: 0;
+		padding-inline-start: var(--eo-space-4);
+	}
+
+	.eo-root .eo-wfb__preview {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		max-width: 28rem;
+	}
+
+	.eo-root .eo-wfb__preview-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		padding: var(--eo-space-3);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface-2);
+	}
+
+	.eo-root .eo-wfb__preview-head {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		margin: 0;
+		font: var(--eo-text-sm);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-wfb__preview-rows {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-wfb__preview-rows li {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: space-between;
+		font: var(--eo-text-sm);
+	}
+}
+
+// The rule dialog renders in the portal root (.eo-root.eo-portal).
+@layer eo.patterns {
+
+	.eo-root .eo-wfb-rule__body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-wfb-rule__match {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	.eo-root .eo-wfb-rule__list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-wfb-rule__fields {
+		display: grid;
+		grid-template-columns:
+			minmax(8rem, 1.2fr) minmax(6rem, 0.8fr)
+			minmax(8rem, 1.4fr) auto;
+		gap: var(--eo-space-2);
+		align-items: start;
+	}
+
+	.eo-root .eo-wfb-rule__note {
+		margin: 0;
+		padding: var(--eo-space-2) var(--eo-space-3);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	@media (max-width: 600px) {
+
+		.eo-root .eo-wfb-rule__fields {
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
+	}
+}

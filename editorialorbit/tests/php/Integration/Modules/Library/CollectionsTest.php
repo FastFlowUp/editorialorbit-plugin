@@ -1,0 +1,127 @@
+<?php
+/**
+ * Collections and the zip download (EO-LIB-004).
+ *
+ * @package EditorialOrbit\Tests
+ */
+
+declare(strict_types=1);
+
+namespace EditorialOrbit\Tests\Integration\Modules\Library;
+
+use EditorialOrbit\Core\Exports\ExportService;
+use EditorialOrbit\Modules\Library\Collections\CollectionService;
+use ZipArchive;
+
+/**
+ * `/collections` routes.
+ */
+final class CollectionsTest extends LibraryTestCase {
+
+	/**
+	 * Name is required.
+	 *
+	 * @covers TC-LIB-004b
+	 */
+	public function test_name_is_required(): void {
+		$this->sign_in( 'editor' );
+		$response = $this->call( 'POST', '/collections', array( 'description' => 'x' ) );
+
+		$this->assertSame( 400, $response->get_status() );
+		$this->assertSame( 'rest_missing_callback_param', $response->as_error()->get_error_code() );
+	}
+
+	/**
+	 * One asset in two collections keeps its folder; order and removal persist; deleting keeps files.
+	 *
+	 * @covers TC-LIB-004
+	 * @covers TC-LIB-004c
+	 * @covers TC-LIB-004d
+	 * @covers TC-LIB-004f
+	 */
+	public function test_membership_order_and_delete(): void {
+		$this->sign_in( 'editor' );
+		$brand = $this->folders()->create( 'Brand' );
+		$a     = $this->attachment( 'a.png' );
+		$b     = $this->attachment( 'b.png' );
+		$c     = $this->attachment( 'c.png' );
+		$this->folders()->move( array( $a ), $brand['id'] );
+
+		$first = $this->call(
+			'POST',
+			'/collections',
+			array(
+				'name'        => 'Lumen 3.0 launch kit',
+				'description' => 'Everything for the launch',
+			)
+		);
+		$this->assertSame( 201, $first->get_status() );
+		$first_id  = (int) $first->get_data()['id'];
+		$second_id = (int) $this->call( 'POST', '/collections', array( 'name' => 'Partner kit' ) )->get_data()['id'];
+
+		$this->call( 'PUT', "/collections/$first_id/items", array( 'items' => array( $a, $b, $c ) ) );
+		$this->call( 'PUT', "/collections/$second_id/items", array( 'items' => array( $a ) ) );
+		$this->assertSame( $brand['id'], $this->folders()->folder_of( $a ), 'Folders are untouched.' );
+
+		$reordered = $this->call( 'PUT', "/collections/$first_id/items", array( 'items' => array( $c, $a ) ) )->get_data();
+		$this->assertSame( array( $c, $a ), wp_list_pluck( $reordered['items'], 'attachment_id' ) );
+		$this->assertSame( 2, $reordered['count'] );
+		$this->assertNotNull( get_post( $b ), 'Removing from a collection keeps the file.' );
+
+		$list = $this->call( 'GET', '/collections' )->get_data();
+		$this->assertCount( 2, $list );
+
+		$this->assertSame( array( 'deleted' => true ), $this->call( 'DELETE', "/collections/$first_id" )->get_data() );
+		$this->assertNotNull( get_post( $a ) );
+		$this->assertSame( 404, $this->call( 'GET', "/collections/$first_id" )->get_status() );
+	}
+
+	/**
+	 * Authors read but can't change.
+	 *
+	 * @covers TC-LIB-004g
+	 */
+	public function test_author_reads_only(): void {
+		$this->sign_in( 'editor' );
+		$id = (int) $this->call( 'POST', '/collections', array( 'name' => 'Kit' ) )->get_data()['id'];
+
+		$this->sign_in( 'author' );
+		$this->assertSame( 200, $this->call( 'GET', '/collections' )->get_status() );
+		$this->assertSame( 403, $this->call( 'POST', '/collections', array( 'name' => 'X' ) )->get_status() );
+		$this->assertSame( 403, $this->call( 'PATCH', "/collections/$id", array( 'name' => 'X' ) )->get_status() );
+		$this->assertSame( 403, $this->call( 'DELETE', "/collections/$id" )->get_status() );
+		$this->assertSame( 403, $this->call( 'PUT', "/collections/$id/items", array( 'items' => array() ) )->get_status() );
+	}
+
+	/**
+	 * The zip holds every original.
+	 *
+	 * @covers TC-LIB-004e
+	 */
+	public function test_zip_download(): void {
+		$user  = $this->sign_in( 'editor' );
+		$files = array( $this->upload(), $this->upload() );
+		$id    = (int) $this->call( 'POST', '/collections', array( 'name' => 'Zip me' ) )->get_data()['id'];
+		$this->call( 'PUT', "/collections/$id/items", array( 'items' => $files ) );
+
+		$response = $this->call( 'POST', "/collections/$id/download" );
+		$this->assertSame( 202, $response->get_status() );
+		$export_id = (int) $response->get_data()['export_id'];
+
+		$this->get( CollectionService::class )->run_zip(
+			array(
+				'export_id'     => $export_id,
+				'collection_id' => $id,
+			)
+		);
+
+		$exports = $this->get( ExportService::class );
+		$export  = $exports->find( $export_id );
+		$this->assertSame( 'done', $export['status'] );
+		$this->assertTrue( $exports->can_access( $user, $export ) );
+		$zip = new ZipArchive();
+		$this->assertTrue( $zip->open( (string) $exports->path( (string) $export['file_path'] ) ) );
+		$this->assertSame( 2, $zip->numFiles ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- ZipArchive property.
+		$zip->close();
+	}
+}

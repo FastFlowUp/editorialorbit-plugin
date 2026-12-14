@@ -1,0 +1,75 @@
+// The EditorialOrbit sidebar in the block editor (M1-T49, M1-T35).
+// The brief's own styles come from task/brief/brief.scss;
+// this only fits it and the Steps panel to the narrow sidebar.
+@layer eo.patterns {
+
+	.eo-root.eo-editor-sidebar .eo-brief {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		padding: 0;
+	}
+
+	.eo-root.eo-editor-sidebar .eo-editor-sidebar__workflow,
+	.eo-root.eo-editor-sidebar .eo-editor-sidebar__prepublish {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root.eo-editor-sidebar .eo-editor-sidebar__muted,
+	.eo-root.eo-editor-sidebar .eo-editor-sidebar__gate,
+	.eo-root.eo-editor-sidebar .eo-editor-sidebar__progress,
+	.eo-root.eo-editor-sidebar .eo-editor-sidebar__links {
+		margin: 0;
+	}
+
+	.eo-root.eo-editor-sidebar .eo-editor-sidebar__muted {
+		color: var(--eo-color-ink-3);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root.eo-editor-sidebar .eo-editor-sidebar__progress {
+		display: flex;
+		justify-content: space-between;
+		gap: var(--eo-space-2);
+		font-size: var(--eo-font-size-sm);
+		color: var(--eo-color-ink-3);
+	}
+
+	.eo-root.eo-editor-sidebar .eo-editor-sidebar__workflow-name {
+		font-weight: 600;
+		color: var(--eo-color-ink);
+	}
+
+	.eo-root.eo-editor-sidebar .eo-editor-sidebar__gate {
+		font-weight: 600;
+	}
+
+	.eo-root.eo-editor-sidebar .eo-editor-sidebar__links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--eo-space-3);
+	}
+}
+
+// The locked Publish/Schedule button (publishGuard.js):
+// core's own button, so outside the Orbit UI layers.
+.editor-header [data-eo-publish-locked],
+.edit-post-header [data-eo-publish-locked] {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+// The AI panel's title: Lucide Sparkles before the word,
+// never a text symbol (R960).
+.eo-editor-sidebar__ai-title {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+
+	svg {
+		flex: none;
+	}
+}

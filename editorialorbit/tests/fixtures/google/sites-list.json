@@ -1,0 +1,7 @@
+{
+  "siteEntry": [
+    { "siteUrl": "sc-domain:lumen.example", "permissionLevel": "siteOwner" },
+    { "siteUrl": "https://lumen.example/", "permissionLevel": "siteFullUser" },
+    { "siteUrl": "https://old.lumen.example/", "permissionLevel": "siteUnverifiedUser" }
+  ]
+}

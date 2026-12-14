@@ -1,0 +1,52 @@
+/*
+ * Kbd and Shortcut (components/kbd.md, mockups #ds-kbd): Inter key caps with a hairline
+ * and a 1px lift (R797); `subtle` is flat for menus, `onDark` sits in tooltips and the toast.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-kbd {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		min-width: var(--eo-space-5);
+		height: var(--eo-space-5);
+		padding: 0 var(--eo-space-1);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line-control);
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-surface);
+		box-shadow: 0 1px 0 var(--eo-color-line-control);
+		color: var(--eo-color-ink-2);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-2xs);
+		font-weight: var(--eo-font-weight-medium);
+		letter-spacing: 0;
+		line-height: 1;
+		white-space: nowrap;
+		vertical-align: middle;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-kbd--subtle {
+		min-width: calc(var(--eo-space-4) + var(--eo-space-0-5));
+		height: calc(var(--eo-space-4) + var(--eo-space-0-5));
+		border-color: var(--eo-color-line);
+		border-radius: var(--eo-space-1);
+		background: var(--eo-color-page);
+		box-shadow: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-kbd--onDark {
+		border-color: transparent;
+		box-shadow: none;
+		background: color-mix(in srgb, var(--eo-color-on-accent) 12%, transparent);
+		color: var(--eo-color-on-accent);
+	}
+
+	/* A combination: the outer <kbd> only lays the caps out. */
+	:is(.eo-root, .eo-portal) .eo-shortcut {
+		display: inline-flex;
+		gap: var(--eo-space-1);
+		align-items: center;
+		font-size: inherit;
+		vertical-align: middle;
+	}
+}

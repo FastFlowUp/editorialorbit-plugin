@@ -1,0 +1,177 @@
+/*
+ * EmptyState and Illustration (components/empty-state.md, patterns/empty-states.md,
+ * illustrations.md §3, mockups #ds-empty-state). Values only from --eo-* tokens.
+ */
+@layer eo.components {
+	/*
+	 * Inline: a soft inset block (surface-2, no outline: R282), sentence left, button
+	 * right; wraps under 600px.
+	 */
+	:is(.eo-root, .eo-portal) .eo-empty-state {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3) var(--eo-space-4);
+		align-items: center;
+		justify-content: space-between;
+		box-sizing: border-box;
+		padding: var(--eo-space-5) var(--eo-space-6);
+		border: 0;
+		border-radius: var(--eo-radius-tray);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-base);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-empty-state__text {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		min-width: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-empty-state__title {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font: var(--eo-text-section-title);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-empty-state__message {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-base);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-empty-state__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3);
+		align-items: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-empty-state__docs {
+		color: var(--eo-color-accent);
+		font: var(--eo-text-md);
+	}
+
+	/* Page, illustrated and filtered: centred on the canvas, no panel. */
+	:is(.eo-root, .eo-portal) :is(.eo-empty-state--page, .eo-empty-state--illustrated) {
+		flex-direction: column;
+		flex-wrap: nowrap;
+		gap: var(--eo-space-4);
+		justify-content: center;
+		border: 0;
+		background: transparent;
+		text-align: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-empty-state--page {
+		position: relative;
+		isolation: isolate;
+		padding: var(--eo-space-12) var(--eo-space-6);
+	}
+
+	/*
+	 * Whole-page empty states (R861): the drawing floats on a soft violet light with a
+	 * gentle lift, so an empty page feels considered rather than blank.
+	 */
+	:is(.eo-root, .eo-portal) :is(.eo-empty-state--page, .eo-empty-state--illustrated)::before {
+		position: absolute;
+		z-index: -1;
+		inset-block-start: 0;
+		inset-inline: 0;
+		height: calc(var(--eo-space-16) * 4);
+		background:
+			radial-gradient(closest-side, var(--eo-color-glow), transparent),
+			radial-gradient(40% 60% at 65% 40%, var(--eo-color-glow-soft), transparent);
+		content: "";
+		pointer-events: none;
+	}
+
+	:is(.eo-root, .eo-portal) :is(.eo-empty-state--page, .eo-empty-state--illustrated) .eo-illo {
+		filter: var(--eo-shadow-illustration);
+	}
+
+	:is(.eo-root, .eo-portal) :is(.eo-empty-state--page, .eo-empty-state--illustrated) .eo-empty-state__title {
+		font: var(--eo-text-xl);
+		letter-spacing: var(--eo-font-letter-spacing-tight);
+	}
+
+	:is(.eo-root, .eo-portal) :is(.eo-empty-state--page, .eo-empty-state--illustrated) .eo-empty-state__message {
+		max-width: 52ch;
+		text-wrap: pretty;
+	}
+
+	:is(.eo-root, .eo-portal) :is(.eo-empty-state--page, .eo-empty-state--illustrated) .eo-empty-state__text {
+		flex: none;
+		align-items: center;
+	}
+
+	:is(.eo-root, .eo-portal) :is(.eo-empty-state--page, .eo-empty-state--illustrated) .eo-empty-state__actions {
+		flex-direction: column;
+	}
+
+	/* Nothing to do: one plain line, no box. */
+	:is(.eo-root, .eo-portal) .eo-empty-state--done {
+		padding: var(--eo-space-3) 0;
+		border: 0;
+		background: transparent;
+	}
+
+	/* Illustrations: the drawing's own palette on tokens (illustrations.md §3). */
+	:is(.eo-root, .eo-portal) .eo-illo {
+		display: block;
+		flex: none;
+		width: auto;
+		height: calc(var(--eo-space-16) * 2 - var(--eo-space-2));
+		color: var(--eo-color-illustration-line);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-illo--sm {
+		height: calc(var(--eo-space-16) + var(--eo-space-2));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-illo .t {
+		fill: var(--eo-color-illustration-tint);
+		stroke: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-illo .p {
+		fill: var(--eo-color-illustration-paper);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-illo .m {
+		stroke: var(--eo-color-illustration-muted);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-illo .d {
+		stroke: var(--eo-color-illustration-muted);
+		stroke-dasharray: 2 4;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-illo .f {
+		fill: currentcolor;
+		stroke: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-illo .mf {
+		fill: var(--eo-color-illustration-muted);
+		stroke: none;
+	}
+
+	@media (max-width: 599px) {
+		:is(.eo-root, .eo-portal) .eo-illo {
+			height: calc(var(--eo-space-16) + var(--eo-space-2));
+		}
+
+		:is(.eo-root, .eo-portal) :is(.eo-empty-state--page, .eo-empty-state--illustrated)::before {
+			height: calc(var(--eo-space-16) * 3);
+		}
+
+		:is(.eo-root, .eo-portal) .eo-empty-state--page .eo-empty-state__actions,
+		:is(.eo-root, .eo-portal) .eo-empty-state--page .eo-empty-state__actions > .eo-button {
+			align-self: stretch;
+			width: 100%;
+		}
+	}
+}

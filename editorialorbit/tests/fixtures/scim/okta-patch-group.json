@@ -1,0 +1,7 @@
+{
+  "schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
+  "Operations": [
+    { "op": "add", "path": "members", "value": [{ "value": "{daniel}", "display": "daniel@lumen.com" }] },
+    { "op": "remove", "path": "members[value eq \"{maya}\"]" }
+  ]
+}

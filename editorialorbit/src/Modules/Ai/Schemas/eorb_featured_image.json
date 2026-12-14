@@ -1,0 +1,20 @@
+{
+	"type": "object",
+	"additionalProperties": false,
+	"required": [ "suggestions" ],
+	"properties": {
+		"suggestions": {
+			"type": "array",
+			"maxItems": 6,
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": [ "attachment_id", "reason" ],
+				"properties": {
+					"attachment_id": { "type": "integer" },
+					"reason": { "type": "string", "maxLength": 200 }
+				}
+			}
+		}
+	}
+}

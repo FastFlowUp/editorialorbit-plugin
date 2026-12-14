@@ -1,0 +1,87 @@
+/*
+ * Breadcrumb (components/breadcrumb.md, mockups #ds-breadcrumb): one quiet 13px line
+ * above the page title; "/" separators that mirror in RTL.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-breadcrumb__list {
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: center;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		overflow: hidden;
+		list-style: none;
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-sm);
+		line-height: var(--eo-font-line-height-normal);
+		white-space: nowrap;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-breadcrumb__item {
+		display: inline-flex;
+		align-items: center;
+		min-width: 0;
+		margin: 0;
+	}
+
+	:is(.eo-root, .eo-portal) :is(.eo-breadcrumb__link, .eo-breadcrumb__text, .eo-breadcrumb__current) {
+		display: inline-flex;
+		gap: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		align-items: center;
+		border-radius: var(--eo-radius-xs);
+		color: var(--eo-color-ink-2);
+		text-decoration: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-breadcrumb__link:hover {
+		color: var(--eo-color-accent);
+		text-decoration: underline;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-breadcrumb__current {
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	:is(.eo-root, .eo-portal) :is(.eo-breadcrumb__link, .eo-breadcrumb__text, .eo-breadcrumb__current, .eo-breadcrumb__more):focus-visible {
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: var(--eo-focus-offset);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-breadcrumb__separator {
+		margin: 0 var(--eo-space-2);
+		color: var(--eo-color-ink-3);
+	}
+
+	:is(.eo-root, .eo-portal) [dir="rtl"] .eo-breadcrumb__separator {
+		display: inline-block;
+		transform: scaleX(-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-breadcrumb__dot {
+		flex: none;
+		inline-size: var(--eo-space-2);
+		block-size: var(--eo-space-2);
+		border-radius: var(--eo-radius-pill);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-breadcrumb__more {
+		min-width: var(--eo-size-target-min);
+		min-height: var(--eo-size-target-min);
+		margin: 0;
+		padding: 0 var(--eo-space-1);
+		border: 0;
+		border-radius: var(--eo-radius-xs);
+		background: transparent;
+		color: var(--eo-color-ink-2);
+		font: inherit;
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-breadcrumb__more:hover,
+	:is(.eo-root, .eo-portal) .eo-breadcrumb__more[aria-expanded="true"] {
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink);
+	}
+}

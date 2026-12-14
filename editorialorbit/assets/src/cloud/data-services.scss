@@ -1,0 +1,38 @@
+/**
+ * Reports and Backups cards on Settings › EditorialOrbit Cloud
+ * (SCR-CLD-06, M8-T20, M8-T21).
+ */
+// Layout only, in Orbit UI's pattern layer like cloud.scss.
+@layer eo.patterns {
+
+	.eo-root .eo-cloud__lead {
+		margin: 0;
+		color: var(--eo-color-ink-2, #566881);
+		line-height: 1.55;
+	}
+
+	.eo-root .eo-cloud__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2, 8px);
+	}
+
+	.eo-root .eo-cloud__table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: var(--eo-font-size-sm, 13px);
+	}
+
+	.eo-root .eo-cloud__table th,
+	.eo-root .eo-cloud__table td {
+		padding: var(--eo-space-2, 8px) var(--eo-space-3, 12px) var(--eo-space-2, 8px) 0;
+		border-bottom: 1px solid var(--eo-color-line, #e5e7eb);
+		text-align: left;
+		vertical-align: middle;
+	}
+
+	.eo-root .eo-cloud__table th {
+		color: var(--eo-color-ink-2, #566881);
+		font-weight: 600;
+	}
+}

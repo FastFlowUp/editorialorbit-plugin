@@ -1,0 +1,36 @@
+// Alt text with AI in wp-admin (SCR-AI-02).
+@layer eo.patterns {
+
+	:is(.eo-root, .eo-portal) {
+
+		.eo-alt-review {
+			display: flex;
+			flex-direction: column;
+			gap: var(--eo-space-4, 16px);
+			max-inline-size: 1100px;
+			padding-block: var(--eo-space-4, 16px);
+
+			&__thumb {
+				display: block;
+				border-radius: var(--eo-radius-sm, 4px);
+				object-fit: cover;
+			}
+
+			&__none,
+			&__failed {
+				color: var(--eo-color-ink-3);
+			}
+
+			&__actions {
+				display: flex;
+				gap: var(--eo-space-1, 4px);
+			}
+		}
+	}
+}
+
+.eo-ai-alt-status {
+	margin-inline-start: 6px;
+	color: #50575e;
+	font-size: 12px;
+}

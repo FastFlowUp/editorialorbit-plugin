@@ -1,0 +1,12 @@
+{
+  "schemas": ["urn:ietf:params:scim:schemas:core:2.0:User"],
+  "userName": "newhire@lumen.com",
+  "name": { "givenName": "New", "familyName": "Hire" },
+  "emails": [{ "primary": true, "value": "newhire@lumen.com", "type": "work" }],
+  "displayName": "New Hire",
+  "locale": "en-US",
+  "externalId": "00u1abcdNEWHIRE",
+  "groups": [],
+  "password": null,
+  "active": true
+}

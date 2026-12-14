@@ -1,0 +1,74 @@
+// Ruled numbered cells (R869, after the owner's product family): a list of
+// options as a grid ruled by hairlines, each cell with its pastel IconTile at
+// the top left and its number (01, 02 …) at the top right. Used by the setup
+// wizard's Features step and Settings › Modules. Tokens only, inside Orbit
+// UI's layers so the shield keeps them.
+@layer eo.patterns {
+
+	// The hairlines are the grid's gaps showing the line colour beneath.
+	.eo-root .eo-ruled-cells {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1px;
+		margin: 0;
+		padding: 0;
+		overflow: hidden;
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-line);
+		box-shadow: 0 0 0 1px var(--eo-color-line);
+		list-style: none;
+	}
+
+	.eo-root .eo-ruled-cell {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		min-width: 0;
+		margin: 0;
+		padding: var(--eo-space-5);
+		background: var(--eo-color-surface);
+		transition: background-color var(--eo-motion-duration-fast);
+
+		&:hover {
+			background: var(--eo-color-page);
+		}
+	}
+
+	// An odd last cell spans both columns, so the grid never shows a hole.
+	.eo-root .eo-ruled-cell:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+
+	.eo-root .eo-ruled-cell__top {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+	}
+
+	.eo-root .eo-ruled-cell__index {
+		color: var(--eo-color-ink-3);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-medium);
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0.04em;
+		line-height: 1;
+	}
+
+	@media (max-width: 781px) {
+
+		.eo-root .eo-ruled-cells {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.eo-root .eo-ruled-cell {
+			padding: var(--eo-space-4);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+
+		.eo-root .eo-ruled-cell {
+			transition: none;
+		}
+	}
+}

@@ -1,0 +1,211 @@
+// Publish tab (SCR-WF-10, task-page.md §8): "Where to publish" and one
+// card per site. Layout only; components style themselves (Orbit UI).
+// Tokens only, scoped under .eo-root, in the pattern layer.
+@layer eo.patterns {
+
+	.eo-root .eo-publish-tab {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-publish-tab__head {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-1) var(--eo-space-2);
+		align-items: baseline;
+	}
+
+	.eo-root .eo-publish-tab__title {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-publish-tab__intro {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-publish-tab__cards,
+	.eo-root .eo-publish-tab__feeds {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-publish-tab__empty {
+		padding: var(--eo-space-12) var(--eo-space-6);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	.eo-root .eo-publish-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-publish-card__head {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+	}
+
+	.eo-root .eo-publish-card__icon {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: var(--eo-space-8);
+		height: var(--eo-space-8);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-accent-tint);
+		color: var(--eo-color-accent-pressed);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-publish-card__name {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	.eo-root .eo-publish-card__title {
+		overflow: hidden;
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-semibold);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-publish-card__sub,
+	.eo-root .eo-publish-card__when,
+	.eo-root .eo-publish-card__label,
+	.eo-root .eo-publish-card__hint {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-publish-card__hint {
+		margin: 0;
+	}
+
+	// Meaningful update (EO-CORE-024, M9-T06).
+	.eo-root .eo-publish-card__meaningful {
+		display: grid;
+		gap: var(--eo-space-1);
+		padding-top: var(--eo-space-3);
+		border-top: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	.eo-root .eo-publish-card__meaningful-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--eo-space-2);
+	}
+
+	// "Scheduled · after approval": amber outline on white (R44).
+	.eo-root .eo-status-pill.eo-publish-card__pill--after-approval {
+		background: var(--eo-color-surface);
+		box-shadow: inset 0 0 0 var(--eo-border-width-hairline) var(--eo-color-notice-warning-border);
+		color: var(--eo-color-flag-at-risk-text);
+
+		.eo-status-pill__dot {
+			background: var(--eo-color-notice-warning-icon);
+		}
+	}
+
+	.eo-root .eo-publish-card__line {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.eo-root .eo-publish-card__where {
+		display: flex;
+		flex: 1 1 16rem;
+		flex-direction: column;
+		gap: var(--eo-space-0-5);
+		min-width: 0;
+	}
+
+	.eo-root .eo-publish-card__url {
+		overflow: hidden;
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-mono);
+		font-size: var(--eo-font-size-xs);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-publish-card__actions {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-1);
+	}
+
+	.eo-root .eo-publish-card__footer {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3);
+		align-items: center;
+	}
+
+	.eo-root .eo-publish-card__footer:empty {
+		display: none;
+	}
+
+	.eo-root .eo-publish-card__time {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	// Analytics summary (M4-T08): the post's last 28 days on two rows of three
+	// stats; the link sits at the end of the heading row.
+	.eo-root .eo-publish-tab__analytics {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		margin-block-start: var(--eo-space-2);
+	}
+
+	.eo-root .eo-publish-tab__analytics-link {
+		margin-inline-start: auto;
+		color: var(--eo-color-accent);
+		font: var(--eo-text-sm);
+		font-weight: var(--eo-font-weight-medium);
+		text-decoration: none;
+	}
+
+	.eo-root .eo-publish-tab__analytics-link:hover,
+	.eo-root .eo-publish-tab__analytics-link:focus-visible {
+		text-decoration: underline;
+	}
+
+	.eo-root .eo-publish-tab__analytics-card {
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	.eo-root .eo-publish-tab__analytics-card .eo-stat-group + .eo-stat-group {
+		border-block-start: 1px solid var(--eo-color-line);
+	}
+
+	.eo-root .eo-publish-tab__analytics-note {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+}

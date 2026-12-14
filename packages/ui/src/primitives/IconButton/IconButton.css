@@ -1,0 +1,89 @@
+/*
+ * IconButton (components/icon-button.md, mockups #ds-icon-button).
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-icon-button {
+		position: relative;
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		width: var(--eo-space-8);
+		height: var(--eo-space-8);
+		margin: 0;
+		padding: 0;
+		border: var(--eo-border-width-hairline) solid transparent;
+		border-radius: var(--eo-radius-sm);
+		background: transparent;
+		color: var(--eo-color-ink-2);
+		cursor: pointer;
+		transition:
+			background-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard),
+			color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-icon-button--bordered {
+		width: var(--eo-size-control-md);
+		height: var(--eo-size-control-md);
+		border-color: var(--eo-color-line-control);
+		background: var(--eo-color-surface);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-icon-button--sm {
+		width: var(--eo-size-control-sm);
+		height: var(--eo-size-control-sm);
+		border-radius: var(--eo-radius-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-icon-button--danger {
+		color: var(--eo-color-danger-hover);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-icon-button:not([aria-disabled="true"]):hover {
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-icon-button--danger:not([aria-disabled="true"]):hover {
+		color: var(--eo-color-danger-hover);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-icon-button:not([aria-disabled="true"]):active {
+		background: var(--eo-color-surface-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-icon-button:is([aria-pressed="true"], [aria-expanded="true"]) {
+		background: var(--eo-color-accent-tint);
+		color: var(--eo-color-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-icon-button[aria-disabled="true"]:not([aria-busy="true"]) {
+		opacity: 0.45;
+		cursor: not-allowed;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-icon-button[aria-busy="true"] {
+		cursor: progress;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-icon-button__badge {
+		position: absolute;
+		inset-block-start: calc(var(--eo-space-0-5) * -1);
+		inset-inline-end: calc(var(--eo-space-0-5) * -1);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		min-width: var(--eo-size-icon-md);
+		height: var(--eo-size-icon-md);
+		padding: 0 var(--eo-space-1);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-bubble);
+		box-shadow: var(--eo-shadow-ring-white);
+		color: var(--eo-color-on-accent);
+		font-size: var(--eo-font-size-2xs);
+		font-weight: var(--eo-font-weight-semibold);
+		line-height: 1;
+	}
+}

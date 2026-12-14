@@ -1,0 +1,32 @@
+{
+	"preset": "@wordpress/jest-preset-default",
+	"rootDir": ".",
+	"roots": [
+		"<rootDir>/src",
+		"<rootDir>/tests"
+	],
+	"moduleNameMapper": {
+		"\\.(scss|css)$": "<rootDir>/tests/style-mock.cjs",
+		"^@editorialorbit/ui$": "<rootDir>/src/index.ts",
+		"^@editorialorbit/ui/wp$": "<rootDir>/src/wp/index.ts",
+		"^@editorialorbit/ui/table$": "<rootDir>/src/views/DataTable/index.ts",
+		"^@editorialorbit/ui/date$": "<rootDir>/src/components/DatePicker/index.ts",
+		"^@editorialorbit/ui/palette$": "<rootDir>/src/components/CommandPalette/index.ts",
+		"^@editorialorbit/ui/filters$": "<rootDir>/src/components/FilterBar/index.ts",
+		"^@editorialorbit/ui/comments$": "<rootDir>/src/components/CommentThread/index.ts",
+		"^@editorialorbit/ui/chart$": "<rootDir>/src/views/Chart/index.ts",
+		"^@editorialorbit/ui/dnd$": "<rootDir>/src/views/dnd/index.ts",
+		"^@editorialorbit/ui/calendar$": "<rootDir>/src/views/Calendar/index.ts",
+		"^@editorialorbit/ui/board$": "<rootDir>/src/views/Board/index.ts",
+		"^@editorialorbit/ui/timeline$": "<rootDir>/src/views/Timeline/index.ts",
+		"^@editorialorbit/ui/editor$": "<rootDir>/src/views/EditorToolbar/index.ts",
+		"^(d3-[a-z-]+|internmap)$": "<rootDir>/../../node_modules/$1/dist/$1.js"
+	},
+	"testPathIgnorePatterns": [
+		"/node_modules/",
+		"<rootDir>/tests/fixtures/"
+	],
+	"setupFilesAfterEnv": [
+		"<rootDir>/tests/setup.ts"
+	]
+}

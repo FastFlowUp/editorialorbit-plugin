@@ -1,0 +1,40 @@
+{
+    "description": "Pairing codes (connector-protocol.md §3): base64url(JSON) \".\" base64url(Ed25519 signature of the first part). `valid.code` must parse to `valid.payload`; each refused code must give `expect`.",
+    "valid": {
+        "code": "eyJ2IjoxLCJtYXN0ZXJfaWQiOiI2ZjFjMGI1Mi03ZDBlLTRhOGUtOWIxYS0wMDAwMDAwMDAwYWEiLCJtYXN0ZXJfdXJsIjoiaHR0cHM6Ly9sdW1lbi50ZXN0IiwibWFzdGVyX25hbWUiOiJMdW1lbiIsImFwaSI6Imh0dHBzOi8vbHVtZW4udGVzdC93cC1qc29uLyIsIm5vbmNlIjoiY0dGcGNtbHVaeTF1YjI1alpTMHdNUSIsImV4cCI6MTc4MDAwMDYwMCwibWFzdGVyX3BrIjoiN19hYjBZcXhtMUFGbzBDSC04dFlzcmpWSW8wRTJkeHg0U1NOMV9qenJlMCJ9.BH68f5wl_6DHIk-bcIOKYjvUlRZuAOJTSKwIhZBWjgMc9NTzU4LEumN0dtlEh81hIRu_h7SRO_zMh2QxeengBg",
+        "payload": {
+            "v": 1,
+            "master_id": "6f1c0b52-7d0e-4a8e-9b1a-0000000000aa",
+            "master_url": "https://lumen.test",
+            "master_name": "Lumen",
+            "api": "https://lumen.test/wp-json/",
+            "nonce": "cGFpcmluZy1ub25jZS0wMQ",
+            "exp": 1780000600,
+            "master_pk": "7_ab0Yqxm1AFo0CH-8tYsrjVIo0E2dxx4SSN1_jzre0"
+        },
+        "now": 1780000000
+    },
+    "refused": [
+        {
+            "name": "master_url changed, old signature kept",
+            "code": "eyJ2IjoxLCJtYXN0ZXJfaWQiOiI2ZjFjMGI1Mi03ZDBlLTRhOGUtOWIxYS0wMDAwMDAwMDAwYWEiLCJtYXN0ZXJfdXJsIjoiaHR0cHM6Ly9ldmlsLnRlc3QiLCJtYXN0ZXJfbmFtZSI6Ikx1bWVuIiwiYXBpIjoiaHR0cHM6Ly9sdW1lbi50ZXN0L3dwLWpzb24vIiwibm9uY2UiOiJjR0ZwY21sdVp5MXViMjVqWlMwd01RIiwiZXhwIjoxNzgwMDAwNjAwLCJtYXN0ZXJfcGsiOiI3X2FiMFlxeG0xQUZvMENILTh0WXNyalZJbzBFMmR4eDRTU04xX2p6cmUwIn0.BH68f5wl_6DHIk-bcIOKYjvUlRZuAOJTSKwIhZBWjgMc9NTzU4LEumN0dtlEh81hIRu_h7SRO_zMh2QxeengBg",
+            "expect": "invalid"
+        },
+        {
+            "name": "version 2",
+            "code": "eyJ2IjoyLCJtYXN0ZXJfaWQiOiI2ZjFjMGI1Mi03ZDBlLTRhOGUtOWIxYS0wMDAwMDAwMDAwYWEiLCJtYXN0ZXJfdXJsIjoiaHR0cHM6Ly9sdW1lbi50ZXN0IiwibWFzdGVyX25hbWUiOiJMdW1lbiIsImFwaSI6Imh0dHBzOi8vbHVtZW4udGVzdC93cC1qc29uLyIsIm5vbmNlIjoiY0dGcGNtbHVaeTF1YjI1alpTMHdNUSIsImV4cCI6MTc4MDAwMDYwMCwibWFzdGVyX3BrIjoiN19hYjBZcXhtMUFGbzBDSC04dFlzcmpWSW8wRTJkeHg0U1NOMV9qenJlMCJ9.xnNwqx3UopNI73EAJGNTaaR6s3PG4tluKl7gZFuPlHs9nmrsIT8EOePox-_Y874RVUPSu0xeGa-qY-3JS4bMDA",
+            "expect": "version"
+        },
+        {
+            "name": "not a code",
+            "code": "hello.world",
+            "expect": "invalid"
+        },
+        {
+            "name": "expired",
+            "code": "eyJ2IjoxLCJtYXN0ZXJfaWQiOiI2ZjFjMGI1Mi03ZDBlLTRhOGUtOWIxYS0wMDAwMDAwMDAwYWEiLCJtYXN0ZXJfdXJsIjoiaHR0cHM6Ly9sdW1lbi50ZXN0IiwibWFzdGVyX25hbWUiOiJMdW1lbiIsImFwaSI6Imh0dHBzOi8vbHVtZW4udGVzdC93cC1qc29uLyIsIm5vbmNlIjoiY0dGcGNtbHVaeTF1YjI1alpTMHdNUSIsImV4cCI6MTc4MDAwMDYwMCwibWFzdGVyX3BrIjoiN19hYjBZcXhtMUFGbzBDSC04dFlzcmpWSW8wRTJkeHg0U1NOMV9qenJlMCJ9.BH68f5wl_6DHIk-bcIOKYjvUlRZuAOJTSKwIhZBWjgMc9NTzU4LEumN0dtlEh81hIRu_h7SRO_zMh2QxeengBg",
+            "now": 1780000600,
+            "expect": "expired"
+        }
+    ]
+}

@@ -1,0 +1,134 @@
+/*
+ * Checkbox (components/checkbox.md, mockups #ds-checkbox): 18px box, radius 5,
+ * 1.5px --eo-color-line-strong outline; checked = accent fill with a white tick.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-checkbox {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: flex-start;
+		box-sizing: border-box;
+		min-height: var(--eo-size-target-min);
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		line-height: var(--eo-font-line-height-normal);
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-checkbox__control {
+		position: relative;
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: var(--eo-size-target-min);
+		height: var(--eo-size-target-min);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-checkbox__input {
+		box-sizing: border-box;
+		width: var(--eo-size-icon-lg);
+		height: var(--eo-size-icon-lg);
+		margin: 0;
+		padding: 0;
+		border: var(--eo-border-width-control) solid var(--eo-color-line-strong);
+		border-radius: calc(var(--eo-radius-xs) - 1px);
+		background: var(--eo-color-surface);
+		box-shadow: none;
+		cursor: inherit;
+		appearance: none;
+		transition:
+			background-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard),
+			border-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-checkbox:not([data-disabled]):hover .eo-checkbox__input {
+		border-color: var(--eo-color-ink-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-checkbox__input:is(:checked, [aria-checked="mixed"]),
+	:is(.eo-root, .eo-portal) .eo-checkbox:not([data-disabled]):hover .eo-checkbox__input:is(:checked, [aria-checked="mixed"]) {
+		border-color: var(--eo-color-accent);
+		background: var(--eo-color-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-checkbox__input[aria-invalid="true"] {
+		border-color: var(--eo-color-danger-hover);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-checkbox__mark {
+		position: absolute;
+		inset: 0;
+		margin: auto;
+		color: var(--eo-color-on-accent);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-checkbox__input:checked ~ .eo-checkbox__mark--checked,
+	:is(.eo-root, .eo-portal) .eo-checkbox__input[aria-checked="mixed"] ~ .eo-checkbox__mark--mixed {
+		opacity: 1;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-checkbox__input[aria-checked="mixed"] ~ .eo-checkbox__mark--checked {
+		opacity: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-checkbox__text {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-0-5);
+		padding-block-start: var(--eo-space-0-5);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-checkbox__description {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-checkbox[data-disabled] {
+		cursor: not-allowed;
+	}
+
+	/* The description stays readable: it names the reason ("Required by Steps"). */
+	:is(.eo-root, .eo-portal) .eo-checkbox[data-disabled] :is(.eo-checkbox__control, .eo-checkbox__label) {
+		opacity: 0.5;
+	}
+
+	/* Row selection: no visible label, a 48px cell. */
+	:is(.eo-root, .eo-portal) .eo-checkbox--row-select {
+		align-items: center;
+		justify-content: center;
+		width: var(--eo-size-row-min);
+		height: var(--eo-size-row-min);
+	}
+
+	/* Bordered option card. */
+	:is(.eo-root, .eo-portal) .eo-checkbox--card {
+		padding: var(--eo-space-4);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line-control);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-checkbox--card:not([data-disabled]):hover {
+		background: var(--eo-color-surface-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-checkbox--card:is([data-checked], [data-mixed]) {
+		border-color: var(--eo-color-accent);
+		background: var(--eo-color-accent-tint);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-checkbox--card .eo-checkbox__label {
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-checkbox-group {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+}

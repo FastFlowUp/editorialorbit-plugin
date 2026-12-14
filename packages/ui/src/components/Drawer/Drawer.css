@@ -1,0 +1,222 @@
+/*
+ * Drawer (components/drawer.md, mockups #ds-drawer): a side sheet attached to the inline
+ * end of the viewport, flush and square (R882): full height under the wp-admin bar
+ * (`--wp-admin--admin-bar--height`, 0 outside wp-admin), a 1px hairline and a soft shadow on
+ * its open side only. Under 782px it is full screen.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) :is(.eo-drawer, .eo-drawer-backdrop) {
+		/* The admin bar stays visible and crisp above the scrim and the sheet. */
+		--eo-drawer-top: var(--wp-admin--admin-bar--height, 0);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-drawer-backdrop {
+		position: fixed;
+		z-index: var(--eo-z-drawer);
+		inset: 0;
+		/* Ariakit pins the backdrop to the viewport inline; the clip keeps the bar clear. */
+		clip-path: inset(var(--eo-drawer-top) 0 0 0);
+		background: color-mix(in srgb, var(--eo-color-violet-950) 14%, transparent);
+		backdrop-filter: blur(var(--eo-space-0-5)) saturate(1.1);
+		transition: opacity var(--eo-motion-duration-moderate) var(--eo-motion-easing-exit);
+		animation: eo-drawer-fade var(--eo-motion-duration-slow) var(--eo-motion-easing-enter);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-drawer {
+		position: fixed;
+		z-index: var(--eo-z-drawer);
+		/* -1 casts the shadow towards the inline start (left in LTR). */
+		--eo-drawer-edge: -1;
+
+		inset-block: var(--eo-drawer-top) 0;
+		inset-inline-end: 0;
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		width: min(var(--eo-size-layout-drawer), 100%);
+		border-inline-start: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		border-radius: 0;
+		background: var(--eo-color-surface);
+		box-shadow:
+			calc(var(--eo-space-1) * var(--eo-drawer-edge)) 0 var(--eo-space-3) calc(var(--eo-space-1) * -1) color-mix(in srgb, var(--eo-color-ink) 6%, transparent),
+			calc(var(--eo-space-6) * var(--eo-drawer-edge)) 0 var(--eo-space-12) calc(var(--eo-space-6) * -1) color-mix(in srgb, var(--eo-color-ink) 16%, transparent);
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+		transition: transform var(--eo-motion-duration-moderate) var(--eo-motion-easing-exit);
+		animation: eo-drawer-in var(--eo-motion-duration-slow) var(--eo-motion-easing-enter);
+	}
+
+	/* Slides in with a keyframe and out with a transition that Ariakit waits for; from
+	   the left in RTL. Reduced motion makes both durations 0 (motion.md §3.1). */
+	:is(.eo-root, .eo-portal) .eo-drawer[dir="rtl"] {
+		--eo-drawer-edge: 1;
+
+		animation-name: eo-drawer-in-rtl;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-drawer[data-leave] {
+		transform: translateX(100%);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-drawer[dir="rtl"][data-leave] {
+		transform: translateX(-100%);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-drawer-backdrop[data-leave] {
+		opacity: 0;
+	}
+
+	@keyframes eo-drawer-in {
+		from {
+			transform: translateX(100%);
+		}
+	}
+
+	@keyframes eo-drawer-fade {
+		from {
+			opacity: 0;
+		}
+	}
+
+	@keyframes eo-drawer-in-rtl {
+		from {
+			transform: translateX(-100%);
+		}
+	}
+
+	:is(.eo-root, .eo-portal) .eo-drawer:focus {
+		outline: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-drawer--sm {
+		width: min(var(--eo-size-layout-notifications), 100%);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-drawer--lg {
+		width: min(var(--eo-size-layout-drawer-wide), 100%);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-drawer__header {
+		display: flex;
+		flex: none;
+		gap: var(--eo-space-2);
+		align-items: center;
+		box-sizing: border-box;
+		height: var(--eo-space-16);
+		padding: 0 var(--eo-space-4) 0 var(--eo-space-6);
+		border-block-end: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		background: linear-gradient(180deg, var(--eo-color-accent-tint), var(--eo-color-surface));
+	}
+
+	/* Round 6: a count pill beside the title ("3 new"), outside the heading. */
+	:is(.eo-root, .eo-portal) .eo-drawer__header:has(.eo-drawer__title-meta) .eo-drawer__title {
+		flex: 0 1 auto;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-drawer__title-meta {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		margin-inline-end: auto;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-drawer__title {
+		flex: 1 1 auto;
+		min-width: 0;
+		margin: 0;
+		overflow: hidden;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-xl);
+		font-weight: var(--eo-font-weight-semibold);
+		letter-spacing: var(--eo-font-letter-spacing-tight);
+		line-height: var(--eo-font-line-height-snug);
+		text-overflow: ellipsis;
+		text-transform: none;
+		white-space: nowrap;
+	}
+
+	/* The title takes focus from code when the drawer opens: no ring, it isn't a control (R273). */
+	:is(.eo-root, .eo-portal) .eo-drawer__title:focus {
+		outline: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-drawer__back {
+		margin-inline-start: calc(var(--eo-space-2) * -1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-drawer[dir="rtl"] .eo-drawer__back svg {
+		transform: scaleX(-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-drawer__discard {
+		flex: none;
+		padding: var(--eo-space-4) var(--eo-space-6) 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-drawer__toolbar {
+		display: flex;
+		flex: none;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: space-between;
+		padding: var(--eo-space-4) var(--eo-space-6) var(--eo-space-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-drawer__body {
+		flex: 1 1 auto;
+		min-height: 0;
+		padding: calc(var(--eo-space-6) + var(--eo-space-1)) var(--eo-space-8);
+		overflow-y: auto;
+		font-size: var(--eo-font-size-md);
+		line-height: var(--eo-font-line-height-normal);
+		overscroll-behavior: contain;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-drawer__body > .eo-banner:first-child {
+		margin-block-end: var(--eo-space-4);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-drawer__footer {
+		display: flex;
+		flex: none;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: flex-end;
+		box-sizing: border-box;
+		min-height: var(--eo-space-16);
+		padding: var(--eo-space-3) var(--eo-space-6);
+		border-block-start: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		background: color-mix(in srgb, var(--eo-color-surface-2) 60%, var(--eo-color-surface));
+	}
+
+	/* Non-modal (Filters): no scrim, the page stays usable; same flush edge. */
+
+	/* Under 782px the drawer is full screen with a back arrow (wp-admin's breakpoint). */
+	:is(.eo-root, .eo-portal) .eo-drawer--mobile {
+		--eo-drawer-top: 0;
+
+		width: 100%;
+		border-inline-start: 0;
+	}
+
+	@media (max-width: 781px) {
+		:is(.eo-root, .eo-portal) :is(.eo-drawer, .eo-drawer--sm, .eo-drawer--lg) {
+			--eo-drawer-top: 0;
+
+			width: 100%;
+			border-inline-start: 0;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-drawer-backdrop {
+			--eo-drawer-top: 0;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-drawer__header {
+			padding-inline-start: var(--eo-space-4);
+		}
+
+		:is(.eo-root, .eo-portal) .eo-drawer__body {
+			padding: var(--eo-space-6) var(--eo-space-4);
+		}
+	}
+}

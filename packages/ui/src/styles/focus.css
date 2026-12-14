@@ -1,0 +1,87 @@
+/*
+ * One focus treatment for every Orbit UI control (R795, tokens.md §9, principles §2).
+ *
+ * A control with an edge (field, secondary or tertiary button, icon button, checkbox,
+ * radio, segment, select) shows focus as ONE shape: its border turns accent and
+ * shadow.focus adds 1px more violet and a 3px soft halo. No outline, no offset, no gap,
+ * so a field never shows a violet border plus a second violet rectangle around it.
+ * A filled control (primary or danger button, a switch track, a checked box) can't turn
+ * its edge violet, so shadow.focus-filled hugs it with a lighter violet ring (3:1 on the
+ * page) and the same halo. Anything else (links, rows, cells, tabs' labels) keeps the 2px
+ * accent outline from base.css, which never sits next to a border of its own.
+ *
+ * These rules live in eo.patterns so they sit above each component's own box-shadow
+ * (shadow.control, shadow.primary) without !important.
+ */
+@layer eo.patterns {
+	/* Fields: always on focus (typing needs it even after a click). */
+	:is(.eo-root, .eo-portal) .eo-input:not([data-disabled]):has(.eo-input__field:focus),
+	:is(.eo-root, .eo-portal) .eo-textarea:focus,
+	:is(.eo-root, .eo-portal) .eo-combobox:has(.eo-combobox__input:focus),
+	:is(.eo-root, .eo-portal) .eo-page-header__title-input:focus {
+		border-color: var(--eo-color-focus);
+		outline: none;
+		box-shadow: var(--eo-shadow-focus);
+	}
+
+	/* Controls with an edge: on keyboard focus. */
+	:is(.eo-root, .eo-portal) :is(
+		.eo-button--secondary,
+		.eo-button--tertiary,
+		.eo-button--danger-secondary,
+		.eo-icon-button,
+		.eo-select,
+		.eo-date-picker,
+		.eo-sidenav__select,
+		.eo-page-header__title-button,
+		.eo-segmented-control__segment
+	):focus-visible,
+	:is(.eo-root, .eo-portal) .eo-select[data-focus-visible] {
+		border-color: var(--eo-color-focus);
+		outline: none;
+		box-shadow: var(--eo-shadow-focus);
+	}
+
+	:is(.eo-root, .eo-portal) :is(.eo-checkbox__input, .eo-radio__input):focus-visible {
+		border-color: var(--eo-color-focus);
+		outline: none;
+		box-shadow: 0 0 0 var(--eo-space-1) var(--eo-color-focus-halo);
+	}
+
+	/* Filled controls: a lighter ring flush with the fill. */
+	:is(.eo-root, .eo-portal) :is(.eo-button--primary, .eo-button--danger, .eo-toggle__track, .eo-timeline__bar):focus-visible,
+	:is(.eo-root, .eo-portal) .eo-checkbox__input:is(:checked, [aria-checked="mixed"]):focus-visible {
+		outline: none;
+		box-shadow: var(--eo-shadow-focus-filled);
+	}
+
+	/*
+	 * Raised surfaces that open something (calendar chip, board card, linked card): the
+	 * violet edge sits where the 5% ring was, with the halo; no gap.
+	 */
+	:is(.eo-root, .eo-portal) :is(.eo-calendar__chip, .eo-board__card):focus-visible,
+	:is(.eo-root, .eo-portal) .eo-card--interactive:has(.eo-card__link:focus-visible) {
+		outline: none;
+		box-shadow:
+			0 0 0 var(--eo-border-width-focus) var(--eo-color-focus),
+			0 0 0 calc(var(--eo-space-1) + 1px) var(--eo-color-focus-halo);
+	}
+
+	/*
+	 * On the dark toast the edge shape is inverted: Dismiss turns its border white with
+	 * 1px more white (a violet edge is too faint on the toast colour, toast.md "Focus").
+	 */
+	:is(.eo-root, .eo-portal) .eo-toast .eo-icon-button:focus-visible {
+		border-color: var(--eo-color-on-accent);
+		outline: none;
+		box-shadow: 0 0 0 var(--eo-border-width-hairline) var(--eo-color-on-accent);
+	}
+
+	/* A link-style button has no box: the outline stays, close to the text. */
+	:is(.eo-root, .eo-portal) .eo-button--link:focus-visible {
+		border-radius: var(--eo-radius-xs);
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: var(--eo-space-0-5);
+		box-shadow: none;
+	}
+}

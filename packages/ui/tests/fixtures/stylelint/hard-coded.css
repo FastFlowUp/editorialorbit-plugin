@@ -1,0 +1,6 @@
+@layer eo.components {
+	.eo-root .eo-fixture {
+		color: #6D3FD6;
+		padding: 12px;
+	}
+}

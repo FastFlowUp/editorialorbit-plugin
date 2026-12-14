@@ -1,0 +1,133 @@
+/*
+ * EditorToolbar (components/editor-toolbar.md, mockups #ds-editor-toolbar, SCR-WF-05):
+ * a 48px white bar with a bottom hairline, 34px buttons with radius 8 in groups divided
+ * by 1px lines, the mode menu and the save state at the end; the selection toolbar
+ * floats with radius 14 and a soft shadow and rises 4px over 180ms. Values only from
+ * --eo-* tokens. Ships in orbit-ui-editor.css with the lazy editor chunk.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-editor-toolbar {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		box-sizing: border-box;
+		min-width: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-md);
+	}
+
+	/* Top: sticky under the task header, never wraps (overflow goes into ⋯). */
+	:is(.eo-root, .eo-portal) .eo-editor-toolbar--top {
+		position: sticky;
+		inset-block-start: var(--eo-editor-toolbar-top, var(--eo-space-0));
+		z-index: var(--eo-z-sticky);
+		flex-wrap: nowrap;
+		min-height: var(--eo-space-12);
+		padding: 0 var(--eo-space-3);
+		overflow: hidden;
+		border-block-end: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		background: var(--eo-color-surface);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-editor-toolbar--compact {
+		gap: var(--eo-space-1);
+		padding: var(--eo-space-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-editor-toolbar__group,
+	:is(.eo-root, .eo-portal) .eo-editor-toolbar__fixed,
+	:is(.eo-root, .eo-portal) .eo-editor-toolbar__end {
+		display: flex;
+		flex: none;
+		gap: var(--eo-space-0-5);
+		align-items: center;
+	}
+
+	/* 2 Groups: a 1px line between neighbours. */
+	:is(.eo-root, .eo-portal) .eo-editor-toolbar--top .eo-editor-toolbar__group + .eo-editor-toolbar__group,
+	:is(.eo-root, .eo-portal) .eo-editor-toolbar--top .eo-editor-toolbar__fixed + .eo-editor-toolbar__group,
+	:is(.eo-root, .eo-portal) .eo-editor-toolbar--compact .eo-editor-toolbar__group + .eo-editor-toolbar__group {
+		padding-inline-start: var(--eo-space-2);
+		border-inline-start: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	/* 4 and 5: the mode menu and the save state at the end. */
+	:is(.eo-root, .eo-portal) .eo-editor-toolbar__end {
+		gap: var(--eo-space-3);
+		margin-inline-start: auto;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-editor-toolbar--top .eo-editor-toolbar__button.eo-icon-button {
+		width: calc(var(--eo-space-8) + var(--eo-space-0-5));
+		height: calc(var(--eo-space-8) + var(--eo-space-0-5));
+		border-radius: var(--eo-radius-sm);
+	}
+
+	/* The block type reads as a toolbar control, not a form field (R276). */
+	:is(.eo-root, .eo-portal) .eo-editor-toolbar--top .eo-editor-toolbar__block.eo-select--ghost {
+		padding-inline: var(--eo-space-2);
+		border-radius: var(--eo-radius-sm);
+		color: var(--eo-color-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-editor-toolbar__mode {
+		color: var(--eo-color-ink-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-editor-toolbar__save {
+		display: inline-flex;
+		gap: var(--eo-space-1);
+		align-items: center;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+		white-space: nowrap;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-editor-toolbar__save-dot {
+		width: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		height: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-status-published-dot);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-editor-toolbar__save--error {
+		color: var(--eo-color-danger-hover);
+	}
+
+	/* Selection: white, radius 14, no border, text buttons; rises 4px over 180ms. */
+	:is(.eo-root, .eo-portal) .eo-editor-toolbar--selection {
+		position: fixed;
+		z-index: var(--eo-z-popover);
+		gap: var(--eo-space-1);
+		padding: var(--eo-space-1);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-floating);
+		opacity: 0;
+		transform: translateY(var(--eo-motion-distance-popover));
+		transition:
+			opacity var(--eo-motion-duration-base) var(--eo-motion-easing-enter),
+			transform var(--eo-motion-duration-base) var(--eo-motion-easing-enter);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-editor-toolbar--selection.eo-editor-toolbar--shown {
+		opacity: 1;
+		transform: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-editor-toolbar--selection .eo-editor-toolbar__group {
+		gap: var(--eo-space-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-editor-toolbar__button.eo-button[aria-pressed="true"] {
+		background: var(--eo-color-accent-tint);
+		color: var(--eo-color-accent);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is(.eo-root, .eo-portal) .eo-editor-toolbar--selection {
+			transform: none;
+			transition: none;
+		}
+	}
+}

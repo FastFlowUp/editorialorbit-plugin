@@ -1,0 +1,85 @@
+/*
+ * Skeleton (components/skeleton.md, motion.md §6, mockups #ds-skeleton): grey shapes
+ * with one soft highlight band sweeping across every shape of the page over 1.6s
+ * (fixed background, so shapes share the sweep). Static under reduced motion.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-skeleton {
+		display: block;
+		box-sizing: border-box;
+		inline-size: 100%;
+		block-size: var(--eo-space-3);
+		border-radius: var(--eo-radius-xs);
+		background-color: var(--eo-color-skeleton);
+		background-image: linear-gradient(90deg, var(--eo-color-skeleton) 0, var(--eo-color-skeleton-highlight) 50%, var(--eo-color-skeleton) 100%);
+		background-repeat: no-repeat;
+		background-attachment: fixed;
+		background-size: 50vw 100%;
+		animation: eo-skeleton-shimmer var(--eo-motion-duration-shimmer) linear infinite;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-skeleton--circle {
+		flex: none;
+		inline-size: var(--eo-size-avatar-sm);
+		block-size: var(--eo-size-avatar-sm);
+		border-radius: var(--eo-radius-pill);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-skeleton--block {
+		block-size: calc(var(--eo-space-16) + var(--eo-space-2));
+		border-radius: var(--eo-radius-md);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-skeleton--pill {
+		flex: none;
+		inline-size: calc(var(--eo-space-12) + var(--eo-space-3));
+		block-size: var(--eo-size-pill);
+		border-radius: var(--eo-radius-pill);
+	}
+
+	/*
+	 * Lines sit 8px apart. With a label the lines are in an aria-hidden wrapper next to the
+	 * hidden status text, so the wrapper stacks them too (they touched before, R818).
+	 */
+	:is(.eo-root, .eo-portal) .eo-skeleton-text,
+	:is(.eo-root, .eo-portal) .eo-skeleton-text > [aria-hidden="true"] {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-skeleton-rows__row {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+		box-sizing: border-box;
+		padding: 0 var(--eo-space-4);
+		border-bottom: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-skeleton-rows__row:last-child {
+		border-bottom: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-skeleton-rows__title {
+		flex: 1;
+		min-width: 0;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is(.eo-root, .eo-portal) .eo-skeleton {
+			background-image: none;
+			animation: none;
+		}
+	}
+
+	@keyframes eo-skeleton-shimmer {
+		from {
+			background-position: -50vw 0;
+		}
+
+		to {
+			background-position: 100vw 0;
+		}
+	}
+}

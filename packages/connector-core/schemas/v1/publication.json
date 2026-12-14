@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editorialorbit.com/schemas/connector/v1/publication.json",
+  "title": "Publication payload: PUT /connector/publications/{remote_id} and PUT /connector/previews/{task_key} (connector-protocol.md §6). Unknown fields are ignored (additive changes keep protocol 1).",
+  "type": "object",
+  "required": [ "post_type", "title", "content_html", "status", "content_hash" ],
+  "properties": {
+    "remote_id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,100}$" },
+    "master_task_id": { "type": [ "string", "integer", "null" ] },
+    "target_id": { "type": [ "string", "integer", "null" ] },
+    "post_type": { "type": "string", "pattern": "^[a-z0-9_-]{1,20}$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "slug": { "type": [ "string", "null" ], "maxLength": 200 },
+    "content_html": { "type": "string", "maxLength": 5000000 },
+    "excerpt": { "type": [ "string", "null" ], "maxLength": 10000 },
+    "author": {
+      "type": [ "object", "null" ],
+      "properties": {
+        "remote_user_id": { "type": [ "integer", "null" ], "minimum": 0 }
+      }
+    },
+    "terms": {
+      "type": [ "object", "null" ],
+      "additionalProperties": {
+        "type": "array",
+        "maxItems": 200,
+        "items": { "type": [ "integer", "string" ] }
+      }
+    },
+    "featured_image": {
+      "anyOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/image" }
+      ]
+    },
+    "media_mode": { "enum": [ "sideload", "link" ] },
+    "content_sources": {
+      "type": [ "array", "null" ],
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": [ "url", "sources" ],
+        "properties": {
+          "url": { "type": "string", "maxLength": 2048 },
+          "sources": { "$ref": "#/$defs/sources" }
+        }
+      }
+    },
+    "seo": {
+      "type": [ "object", "null" ],
+      "properties": {
+        "title": { "type": [ "string", "null" ], "maxLength": 1000 },
+        "description": { "type": [ "string", "null" ], "maxLength": 2000 },
+        "focus_keyword": { "type": [ "string", "null" ], "maxLength": 200 },
+        "canonical": { "type": [ "string", "null" ], "maxLength": 2048 },
+        "noindex": { "type": [ "boolean", "null" ] },
+        "og": {
+          "type": [ "object", "null" ],
+          "properties": {
+            "title": { "type": [ "string", "null" ], "maxLength": 1000 },
+            "description": { "type": [ "string", "null" ], "maxLength": 2000 },
+            "image": { "type": [ "string", "null" ], "maxLength": 2048 },
+            "image_width": { "type": [ "integer", "null" ], "minimum": 0 },
+            "image_height": { "type": [ "integer", "null" ], "minimum": 0 },
+            "image_alt": { "type": [ "string", "null" ], "maxLength": 1000 },
+            "image_sha256": { "type": [ "string", "null" ], "pattern": "^[0-9a-f]{64}$" }
+          }
+        }
+      }
+    },
+    "fields": {
+      "type": [ "object", "null" ],
+      "properties": {
+        "acf": { "type": [ "object", "null" ] },
+        "meta": { "type": [ "object", "null" ] }
+      }
+    },
+    "status": { "enum": [ "publish", "future", "draft", "pending", "private" ] },
+    "schedule": { "type": [ "string", "null" ], "format": "date-time" },
+    "approval": {
+      "type": [ "object", "null" ],
+      "properties": {
+        "approved_by": { "type": "string", "maxLength": 250 },
+        "approved_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "content_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  },
+  "$defs": {
+    "image": {
+      "type": "object",
+      "required": [ "url" ],
+      "properties": {
+        "mode": { "enum": [ "sideload", "link" ] },
+        "master_attachment_id": { "type": [ "integer", "null" ] },
+        "url": { "type": "string", "format": "uri", "maxLength": 2048 },
+        "sha256": { "type": [ "string", "null" ], "pattern": "^[0-9a-f]{64}$" },
+        "mime": { "type": [ "string", "null" ], "maxLength": 100 },
+        "width": { "type": [ "integer", "null" ], "minimum": 0 },
+        "height": { "type": [ "integer", "null" ], "minimum": 0 },
+        "alt": { "type": [ "string", "null" ], "maxLength": 1000 },
+        "caption": { "type": [ "string", "null" ], "maxLength": 2000 },
+        "filename": { "type": [ "string", "null" ], "maxLength": 200 },
+        "overridden": { "type": [ "boolean", "null" ] },
+        "sources": { "$ref": "#/$defs/sources" }
+      }
+    },
+    "sources": {
+      "type": [ "array", "null" ],
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [ "mime", "url" ],
+        "properties": {
+          "mime": { "type": "string", "maxLength": 100 },
+          "url": { "type": "string", "format": "uri", "maxLength": 2048 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+	"type": "doc",
+	"content": [
+		{
+			"type": "gallery",
+			"attrs": {
+				"images": [
+					{
+						"id": 11,
+						"src": "https://example.com/wp-content/uploads/a-1024x683.jpg",
+						"alt": "Harbour at dawn",
+						"caption": "The harbour"
+					},
+					{
+						"id": 12,
+						"src": "https://example.com/wp-content/uploads/b.jpg",
+						"alt": ""
+					}
+				],
+				"columns": 2,
+				"linkTo": "none",
+				"caption": "Our trip"
+			}
+		}
+	]
+}

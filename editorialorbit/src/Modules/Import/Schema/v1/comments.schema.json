@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editorialorbit.com/schemas/import/v1/comments.schema.json",
+  "title": "Comments",
+  "description": "Editorial comments on tasks, flattened to one reply level (comments.json). Every record has source_id (unique per entity type) and optional source_updated_at; dates are ISO 8601 UTC (importer-bundle.md §1).",
+  "type": "object",
+  "required": [
+    "schema",
+    "records"
+  ],
+  "properties": {
+    "schema": {
+      "const": "https://editorialorbit.com/schemas/import/v1/comments.schema.json"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "required": [
+        "source_id",
+        "task_source_id",
+        "body_html",
+        "created_at"
+      ],
+      "properties": {
+        "task_source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 191
+        },
+        "parent_source_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 191
+        },
+        "author_user_source_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 191
+        },
+        "author_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "body_html": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "mentions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 191
+          }
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 191
+        },
+        "source_updated_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

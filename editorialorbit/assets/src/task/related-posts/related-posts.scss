@@ -1,0 +1,89 @@
+// Details › Related posts (EO-CORE-023, M9-T06).
+@layer eo.patterns {
+
+	.eo-root .eo-related-posts__help {
+		margin: 0 0 var(--eo-space-3);
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-related-posts__picks {
+		display: grid;
+		gap: var(--eo-space-1);
+		margin: 0 0 var(--eo-space-3);
+		padding: 0;
+		list-style: none;
+		counter-reset: eo-related;
+	}
+
+	.eo-root .eo-related-posts__pick {
+		display: flex;
+		align-items: center;
+		gap: var(--eo-space-2);
+		min-height: 40px;
+		padding: var(--eo-space-1) var(--eo-space-2) var(--eo-space-1) var(--eo-space-3);
+		border: 1px solid var(--eo-color-line);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface);
+		counter-increment: eo-related;
+	}
+
+	.eo-root .eo-related-posts__pick::before {
+		content: counter(eo-related);
+		min-width: 1.25em;
+		color: var(--eo-color-ink-3);
+		font: var(--eo-text-sm);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.eo-root .eo-related-posts__title {
+		flex: 1 1 auto;
+		min-width: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-medium);
+		overflow-wrap: anywhere;
+	}
+
+	.eo-root .eo-related-posts__actions {
+		display: inline-flex;
+		flex: 0 0 auto;
+		gap: 2px;
+	}
+
+	.eo-root .eo-related-posts__auto {
+		margin-top: var(--eo-space-4);
+	}
+
+	// An eyebrow over the automatic list (R869 "uppercase tracked eyebrows").
+	.eo-root .eo-related-posts__subhead {
+		margin: 0 0 var(--eo-space-2);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-semibold);
+		letter-spacing: var(--eo-font-letter-spacing-eyebrow);
+		text-transform: uppercase;
+	}
+
+	// The automatic posts as quiet rows: the same height as the picks, on
+	// the soft surface instead of a frame, since they can't be moved.
+	.eo-root .eo-related-posts__auto ul {
+		display: grid;
+		gap: var(--eo-space-1);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-related-posts__auto li {
+		display: flex;
+		align-items: center;
+		min-height: 40px;
+		padding: var(--eo-space-1) var(--eo-space-3);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		overflow-wrap: anywhere;
+	}
+}

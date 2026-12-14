@@ -1,0 +1,75 @@
+// The campaign breadcrumb as a picker on the task page header
+// (SCR-WF-05, EO-PLAN-033).
+// Looks like the breadcrumb link it replaces, with a small chevron.
+// Tokens only, scoped under .eo-root.
+@layer eo.patterns {
+
+	// Round 6 (R871): a campaign tag tinted with the campaign's colour, like the
+	// CampaignTag on board cards and list rows; without a campaign, a dashed pill.
+	.eo-root .eo-task-campaign__trigger {
+		--eo-campaign-tag: var(--eo-color-ink-3);
+		display: inline-flex;
+		gap: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		align-items: center;
+		min-width: 0;
+		min-height: calc(var(--eo-size-target-min) + var(--eo-space-0-5));
+		margin: 0;
+		padding: 0 var(--eo-space-2) 0 calc(var(--eo-space-2) + var(--eo-space-0-5));
+		border: 0;
+		border-radius: var(--eo-radius-pill);
+		background: color-mix(in srgb, var(--eo-campaign-tag) 10%, var(--eo-color-surface));
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eo-campaign-tag) 22%, transparent);
+		color: var(--eo-color-ink-2);
+		font: inherit;
+		font-weight: var(--eo-font-weight-medium);
+		cursor: pointer;
+		transition: box-shadow var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	.eo-root .eo-task-campaign__trigger:not([style]) {
+		background: transparent;
+		box-shadow: inset 0 0 0 1px var(--eo-color-line-control);
+	}
+
+	.eo-root .eo-task-campaign__trigger:hover {
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eo-campaign-tag) 45%, transparent);
+	}
+
+	.eo-root .eo-task-campaign__name {
+		overflow: hidden;
+		max-width: 32ch;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-task-campaign__trigger:hover .eo-task-campaign__name {
+		color: var(--eo-color-ink);
+	}
+
+	.eo-root .eo-task-campaign__trigger:focus-visible {
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: var(--eo-focus-offset);
+	}
+
+	.eo-root .eo-task-campaign__trigger:disabled {
+		cursor: progress;
+		opacity: 0.6;
+	}
+
+	.eo-root .eo-task-campaign__dot {
+		flex: none;
+		inline-size: var(--eo-space-2);
+		block-size: var(--eo-space-2);
+		border-radius: var(--eo-radius-pill);
+	}
+}
+
+// The popover portals out of .eo-root.
+@layer eo.patterns {
+
+	.eo-portal .eo-task-campaign__error {
+		margin: 0;
+		color: var(--eo-color-danger);
+		font-size: var(--eo-font-size-sm);
+	}
+}

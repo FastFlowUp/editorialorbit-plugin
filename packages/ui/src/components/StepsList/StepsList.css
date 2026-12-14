@@ -1,0 +1,255 @@
+/*
+ * StepsList (components/steps-list.md, mockups #ds-steps-list). Values only from --eo-* tokens.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-steps-list {
+		margin: 0;
+		padding: 0;
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-sm);
+		list-style: none;
+	}
+
+	/*
+	 * Round 6 (R870): each step is a 28px tinted tile on a soft rail. Done is mint with a
+	 * check, the current step is the violet accent with a halo, sent back is pink; the rail
+	 * between two done steps turns mint so progress reads down the list.
+	 */
+	:is(.eo-root, .eo-portal) .eo-steps-list__step {
+		--eo-steps-marker: var(--eo-size-avatar-md);
+		position: relative;
+		display: grid;
+		grid-template-columns: var(--eo-steps-marker) minmax(0, 1fr);
+		column-gap: var(--eo-space-3);
+		padding-block-end: var(--eo-space-5);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__step:last-child {
+		padding-block-end: 0;
+	}
+
+	/* The connector: a 2px rail from one tile to the next. */
+	:is(.eo-root, .eo-portal) .eo-steps-list__step:not(:last-child)::before {
+		content: "";
+		position: absolute;
+		inset-block: calc(var(--eo-steps-marker) + var(--eo-space-1)) var(--eo-space-1);
+		inset-inline-start: calc(var(--eo-steps-marker) / 2 - 1px);
+		width: var(--eo-space-0-5);
+		border-radius: 1px;
+		background: var(--eo-color-line);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__step[data-state="done"]:not(:last-child)::before {
+		background: color-mix(in srgb, var(--eo-color-tint-mint-ink) 45%, transparent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__step[data-state="current"]:not(:last-child)::before {
+		background: linear-gradient(var(--eo-color-violet-300), var(--eo-color-line));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__marker {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		width: var(--eo-steps-marker);
+		height: var(--eo-steps-marker);
+		border: 0;
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-surface-2);
+		box-shadow: inset 0 0 0 1px var(--eo-color-line-control);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-semibold);
+		font-feature-settings: var(--eo-font-feature-numeric);
+		line-height: 1;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__step[data-state="done"] .eo-steps-list__marker {
+		background: var(--eo-color-tint-mint);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eo-color-tint-mint-ink) 18%, transparent);
+		color: var(--eo-color-tint-mint-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__step[data-state="current"] .eo-steps-list__marker {
+		background: linear-gradient(160deg, var(--eo-color-violet-500), var(--eo-color-accent));
+		box-shadow: 0 0 0 var(--eo-space-1) var(--eo-color-accent-tint-strong), var(--eo-shadow-primary-glow);
+		color: var(--eo-color-on-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__step[data-state="sent-back"] .eo-steps-list__marker {
+		background: var(--eo-color-tint-pink);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eo-color-tint-pink-ink) 22%, transparent);
+		color: var(--eo-color-tint-pink-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__step[data-state="skipped"] .eo-steps-list__marker {
+		background: var(--eo-color-surface);
+		box-shadow: none;
+		outline: var(--eo-border-width-control) dashed var(--eo-color-line-input);
+		outline-offset: calc(var(--eo-border-width-control) * -1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__step[data-state="not-needed"] .eo-steps-list__marker {
+		background: var(--eo-color-surface-2);
+		box-shadow: inset 0 0 0 1px var(--eo-color-line);
+		color: var(--eo-color-ink-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__body {
+		min-width: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__header {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		box-sizing: border-box;
+		width: 100%;
+		min-height: var(--eo-steps-marker, var(--eo-size-avatar-sm));
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: var(--eo-radius-xs);
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		text-align: start;
+	}
+
+	:is(.eo-root, .eo-portal) button.eo-steps-list__header {
+		cursor: pointer;
+		transition: background-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__step:not([data-open]) button.eo-steps-list__header:hover {
+		background: var(--eo-color-surface-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__title {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		min-height: var(--eo-steps-marker, var(--eo-size-avatar-sm));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__name {
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__step:is([data-state="done"], [data-state="upcoming"], [data-state="not-needed"]) .eo-steps-list__name {
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__step[data-state="not-needed"] .eo-steps-list__name {
+		color: var(--eo-color-ink-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__tag {
+		margin-inline-start: auto;
+		padding: 0 var(--eo-space-2);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-medium);
+		line-height: var(--eo-size-pill);
+		white-space: nowrap;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__step[data-state="sent-back"] .eo-steps-list__tag {
+		background: var(--eo-color-status-needs-changes-bg);
+		color: var(--eo-color-status-needs-changes-text);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-1) var(--eo-space-2);
+		align-items: center;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__meta:empty {
+		display: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__assignee {
+		display: inline-flex;
+		gap: var(--eo-space-1);
+		align-items: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__date {
+		margin-inline-start: auto;
+		font-feature-settings: var(--eo-font-feature-numeric);
+	}
+
+	/* The expanded step's box: requirements and actions. */
+	:is(.eo-root, .eo-portal) .eo-steps-list__detail {
+		margin-block-start: var(--eo-space-3);
+		padding: var(--eo-space-4);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface-2);
+	}
+
+	/* The current step's box: a lifted white card with a violet wash at the top. */
+	:is(.eo-root, .eo-portal) .eo-steps-list__step[data-state="current"] .eo-steps-list__detail {
+		background: linear-gradient(180deg, var(--eo-color-accent-tint), var(--eo-color-surface) 70%);
+		box-shadow: inset 0 0 0 1px var(--eo-color-violet-100), 0 var(--eo-space-2) var(--eo-space-4) calc(var(--eo-space-3) * -1) color-mix(in srgb, var(--eo-color-accent) 35%, transparent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__detail[hidden] {
+		display: none;
+	}
+
+	/* Template: numbers and names only. */
+	:is(.eo-root, .eo-portal) .eo-steps-list--template .eo-steps-list__step {
+		padding-block-end: var(--eo-space-3);
+	}
+
+	/* Compact: one line per step. */
+	:is(.eo-root, .eo-portal) .eo-steps-list--compact .eo-steps-list__step {
+		padding-block-end: var(--eo-space-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list--compact .eo-steps-list__header {
+		flex-direction: row;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list--compact .eo-steps-list__name {
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list--compact .eo-steps-list__meta {
+		flex-wrap: nowrap;
+		margin-inline-start: auto;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__skeleton {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+		min-height: var(--eo-size-control-lg);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-steps-list__empty {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is(.eo-root, .eo-portal) button.eo-steps-list__header {
+			transition: none;
+		}
+	}
+}

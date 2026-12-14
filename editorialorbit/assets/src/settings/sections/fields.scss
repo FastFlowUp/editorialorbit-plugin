@@ -1,0 +1,103 @@
+// Settings › Fields & labels (SCR-SET-03, EO-SET-006). Layout
+// only, tokens only, in Orbit UI's pattern layer like settings.scss.
+@layer eo.patterns {
+
+	.eo-root .eo-fields {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-fields__toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3) var(--eo-space-4);
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.eo-root .eo-fields__name {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-1) var(--eo-space-2);
+		align-items: center;
+	}
+
+	.eo-root .eo-fields__name-link {
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-fields__secondary {
+		flex-basis: 100%;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-fields__muted {
+		color: var(--eo-color-ink-2);
+	}
+
+	.eo-root .eo-fields__actions {
+		display: inline-flex;
+		gap: var(--eo-space-3);
+		white-space: nowrap;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-fields__sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		border: 0;
+		white-space: nowrap;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-fields__form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-fields__choices,
+	:is(.eo-root, .eo-portal) .eo-fields__flags {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-fields__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-fields__choices-add,
+	:is(.eo-root, .eo-portal) .eo-fields__mapping {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2) var(--eo-space-3);
+		align-items: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-fields__note {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-fields__rest-note {
+		margin-top: var(--eo-space-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-fields__field-error {
+		margin: 0;
+		color: var(--eo-color-danger-hover);
+		font: var(--eo-text-sm);
+	}
+}

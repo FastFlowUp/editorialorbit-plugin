@@ -1,0 +1,131 @@
+/*
+ * Input (components/input.md, mockups #ds-input). The box is the wrapper, so the
+ * adornments sit inside the border; the focus ring follows the field.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-input {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		box-sizing: border-box;
+		min-width: calc(var(--eo-space-16) * 2 + var(--eo-space-3));
+		height: var(--eo-size-control-md);
+		padding: 0 var(--eo-space-3);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line-field);
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-control);
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		vertical-align: middle;
+		transition:
+			border-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard),
+			box-shadow var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-input--width-wide {
+		min-width: calc(var(--eo-space-16) * 4 + var(--eo-space-12) - var(--eo-space-1));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-input--width-full {
+		display: flex;
+		width: 100%;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-input--sm {
+		gap: var(--eo-space-1);
+		height: var(--eo-size-control-sm);
+		padding: 0 var(--eo-space-2);
+		border-radius: var(--eo-radius-xs);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-input:has(.eo-input__action) {
+		padding-inline-end: var(--eo-space-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-input__field {
+		flex: 1 1 auto;
+		box-sizing: border-box;
+		width: 100%;
+		min-width: 0;
+		height: 100%;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		box-shadow: none;
+		color: inherit;
+		font: inherit;
+		appearance: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-input__field::placeholder {
+		color: var(--eo-color-ink-3);
+		opacity: 1;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-input__field::-webkit-search-cancel-button {
+		appearance: none;
+	}
+
+	/* The ring is drawn on the box, around the adornments. */
+	:is(.eo-root, .eo-portal) .eo-input__field:focus-visible {
+		outline: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-input:not([data-disabled]):hover {
+		border-color: var(--eo-color-line-field-hover);
+	}
+
+
+	:is(.eo-root, .eo-portal) .eo-input[data-invalid] {
+		border-color: var(--eo-color-danger-hover);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-input[data-disabled] {
+		border-color: var(--eo-color-line);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-2);
+		cursor: not-allowed;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-input[data-disabled] .eo-input__field {
+		cursor: not-allowed;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-input--readonly {
+		border-color: var(--eo-color-line);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-input--mono .eo-input__field {
+		font-family: var(--eo-font-family-mono);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-input--number .eo-input__field {
+		font-variant-numeric: tabular-nums;
+		text-align: end;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-input__glyph,
+	:is(.eo-root, .eo-portal) .eo-input__adornment {
+		flex: none;
+		color: var(--eo-color-ink-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-input__adornment {
+		font-size: var(--eo-font-size-sm);
+		white-space: nowrap;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-input__spinner {
+		color: var(--eo-color-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-input__action {
+		flex: none;
+	}
+}

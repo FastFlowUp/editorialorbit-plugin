@@ -1,0 +1,177 @@
+/**
+ * Profile sections: Two-step verification and Ways to sign in (SCR-AUTH-05).
+ */
+@layer eo.patterns {
+
+	.eo-root.eo-profile-sign-in {
+		max-width: 760px;
+		margin: 24px 0 8px;
+	}
+
+	.eo-root .eo-profile-sign-in__cards {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4, 16px);
+	}
+
+	.eo-root .eo-profile-sign-in__two-step,
+	.eo-root .eo-profile-sign-in__methods,
+	.eo-root .eo-profile-sign-in__off {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3, 12px);
+		align-items: flex-start;
+	}
+
+	.eo-root .eo-profile-sign-in__two-step > *,
+	.eo-root .eo-profile-sign-in__methods > * {
+		align-self: stretch;
+	}
+
+	.eo-root .eo-profile-sign-in__lead,
+	.eo-root .eo-profile-sign-in__note {
+		margin: 0;
+		color: var(--eo-color-ink-2, #566881);
+		font-size: 13px;
+		line-height: 20px;
+	}
+
+	.eo-root .eo-profile-sign-in__status,
+	.eo-root .eo-profile-sign-in__linked {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	// ---- set-up dialog
+	.eo-root .eo-two-step-setup__stepper {
+		margin-bottom: var(--eo-space-4, 16px);
+	}
+
+	.eo-root .eo-two-step-setup__scan {
+		display: grid;
+		grid-template-columns: 176px 1fr;
+		gap: var(--eo-space-4, 16px);
+		align-items: start;
+	}
+
+	.eo-root .eo-two-step-setup__qr {
+		width: 176px;
+		height: 176px;
+		border-radius: 12px;
+		box-shadow: inset 0 0 0 1px var(--eo-color-line, #e5e7eb);
+		overflow: hidden;
+
+		svg {
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	.eo-root .eo-two-step-setup__key p {
+		margin: 0;
+	}
+
+	.eo-root .eo-two-step-setup__lead,
+	.eo-root .eo-two-step-setup__hint {
+		color: var(--eo-color-ink-2, #566881);
+		font-size: 13px;
+		line-height: 20px;
+	}
+
+	.eo-root .eo-two-step-setup__account {
+		margin-top: 8px !important;
+		color: var(--eo-color-ink, #0f172a);
+		font-weight: 500;
+		overflow-wrap: anywhere;
+	}
+
+	.eo-root .eo-two-step-setup__hint {
+		margin-top: 12px !important;
+	}
+
+	.eo-root .eo-two-step-setup__key-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 8px;
+	}
+
+	.eo-root .eo-two-step-setup__key-value {
+		font-family: var(--eo-font-family-mono, "JetBrains Mono", ui-monospace, monospace);
+		font-size: 13px;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+		word-spacing: 0.2em;
+	}
+
+	.eo-root .eo-two-step-setup__code {
+		grid-column: 1 / -1;
+	}
+
+	.eo-root .eo-two-step-setup__password,
+	.eo-root .eo-two-step-setup__codes {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3, 12px);
+		align-items: flex-start;
+	}
+
+	.eo-root .eo-two-step-setup__codes > * {
+		align-self: stretch;
+	}
+
+	// ---- backup codes
+	.eo-root .eo-backup-codes {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3, 12px);
+	}
+
+	.eo-root .eo-backup-codes__lead {
+		margin: 0;
+		color: var(--eo-color-ink-2, #566881);
+		font-size: 13px;
+		line-height: 20px;
+	}
+
+	.eo-root .eo-backup-codes__grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 8px 16px;
+		margin: 0;
+		padding: 16px;
+		border-radius: 10px;
+		background: var(--eo-color-level-canvas, #f9fafb);
+		box-shadow: inset 0 0 0 1px var(--eo-color-line, #e5e7eb);
+		list-style: none;
+
+		li {
+			margin: 0;
+		}
+
+		code {
+			padding: 0;
+			background: none;
+			font-family: var(--eo-font-family-mono, "JetBrains Mono", ui-monospace, monospace);
+			font-size: 14px;
+			font-weight: 500;
+			letter-spacing: 0.04em;
+		}
+	}
+
+	.eo-root .eo-backup-codes__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	@media (max-width: 600px) {
+
+		.eo-root .eo-two-step-setup__scan {
+			grid-template-columns: 1fr;
+			justify-items: center;
+		}
+	}
+}

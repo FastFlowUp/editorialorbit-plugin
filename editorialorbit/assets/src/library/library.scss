@@ -1,0 +1,289 @@
+// Library (SCR-LIB-01 tabs, SCR-LIB-02, SCR-LIB-04, SCR-LIB-05).
+// Tokens only; layout follows the list page pattern.
+@layer eo.patterns {
+
+	:is(.eo-root, .eo-portal) {
+
+		.eo-library {
+			display: flex;
+			flex-direction: column;
+			gap: var(--eo-space-4, 16px);
+			padding-block-start: var(--eo-space-6, 24px);
+
+			.eo-tabs__panel {
+				padding-block-start: var(--eo-space-5, 20px);
+			}
+
+			&__muted {
+				color: var(--eo-color-ink-2);
+				font-size: var(--eo-font-size-sm, 13px);
+			}
+
+			&__bar {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: var(--eo-space-3, 12px);
+				margin-block-end: var(--eo-space-4, 16px);
+			}
+
+			&__filters,
+			&__toolbar,
+			&__export,
+			&__pager {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: var(--eo-space-2, 8px) var(--eo-space-3, 12px);
+			}
+
+			&__export-error {
+				color: var(--eo-color-danger);
+				font-size: var(--eo-font-size-sm, 13px);
+			}
+
+			&__pager {
+				justify-content: flex-end;
+				margin-block-start: var(--eo-space-4, 16px);
+				font-variant-numeric: tabular-nums;
+			}
+
+			&__name-cell,
+			&__detail-title {
+				display: flex;
+				flex-direction: column;
+				gap: 2px;
+				min-inline-size: 0;
+			}
+
+			&__file-cell {
+				display: flex;
+				align-items: center;
+				gap: var(--eo-space-2, 8px);
+				min-inline-size: 0;
+			}
+
+			&__file-thumb,
+			&__dup-thumb {
+				display: inline-flex;
+				flex: none;
+				align-items: center;
+				justify-content: center;
+				overflow: hidden;
+				border: 1px solid var(--eo-color-line);
+				border-radius: var(--eo-radius-sm, 4px);
+				background: var(--eo-color-page);
+				color: var(--eo-color-ink-2);
+
+				img {
+					inline-size: 100%;
+					block-size: 100%;
+					object-fit: cover;
+				}
+			}
+
+			&__file-thumb {
+				inline-size: 32px;
+				block-size: 32px;
+			}
+
+			&__file-name,
+			&__dup-file {
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
+			// Collection detail.
+			&__back {
+				align-self: flex-start;
+			}
+
+			&__detail {
+				display: flex;
+				flex-direction: column;
+				gap: var(--eo-space-4, 16px);
+			}
+
+			&__detail-head {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: flex-start;
+				justify-content: space-between;
+				gap: var(--eo-space-3, 12px);
+
+				h2 {
+					margin: 0;
+					font-size: var(--eo-font-size-lg, 18px);
+					font-weight: var(--eo-font-weight-semibold, 600);
+				}
+			}
+
+			&__description {
+				margin: var(--eo-space-1, 4px) 0 0;
+				color: var(--eo-color-ink-2);
+			}
+
+			&__hint {
+				margin: 0;
+			}
+
+			&__grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+				gap: var(--eo-space-4, 16px);
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+
+			&__tile {
+				display: flex;
+				flex-direction: column;
+				overflow: hidden;
+				border: 1px solid var(--eo-color-line);
+				border-radius: var(--eo-radius-md, 8px);
+				background: var(--eo-color-surface);
+				box-shadow: var(--eo-shadow-1);
+
+				&.is-moving {
+					position: relative;
+					z-index: 1;
+					box-shadow: var(--eo-shadow-drag);
+				}
+			}
+
+			&__tile-thumb {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				aspect-ratio: 4 / 3;
+				background: var(--eo-color-page);
+				color: var(--eo-color-ink-2);
+
+				img {
+					inline-size: 100%;
+					block-size: 100%;
+					object-fit: cover;
+				}
+			}
+
+			&__tile-foot {
+				display: flex;
+				align-items: center;
+				gap: var(--eo-space-1, 4px);
+				padding: var(--eo-space-1, 4px) var(--eo-space-2, 8px);
+				border-block-start: 1px solid var(--eo-color-line);
+			}
+
+			&__tile-title {
+				flex: 1;
+				overflow: hidden;
+				font-size: var(--eo-font-size-sm, 13px);
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
+			&__handle {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				inline-size: 24px;
+				block-size: 24px;
+				padding: 0;
+				border: 0;
+				border-radius: var(--eo-radius-sm, 4px);
+				background: transparent;
+				color: var(--eo-color-ink-2);
+				cursor: grab;
+				touch-action: none;
+
+				&:hover {
+					background: var(--eo-color-page);
+					color: var(--eo-color-ink);
+				}
+
+				&:focus-visible {
+					outline: var(--eo-focus-width, 2px) solid var(--eo-color-focus);
+					outline-offset: var(--eo-focus-offset, 2px);
+				}
+			}
+
+			// Duplicates.
+			&__hashing {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: var(--eo-space-2, 8px) var(--eo-space-3, 12px);
+				margin-block-end: var(--eo-space-4, 16px);
+				font-variant-numeric: tabular-nums;
+			}
+
+			&__hash-bar {
+				inline-size: min(100%, 12.5rem);
+			}
+
+			&__groups {
+				display: flex;
+				flex-direction: column;
+				gap: var(--eo-space-4, 16px);
+
+				> p {
+					margin: 0;
+				}
+			}
+
+			&__group-set {
+				display: flex;
+				flex-direction: column;
+				gap: var(--eo-space-3, 12px);
+				min-inline-size: 0;
+				margin: 0;
+				padding: 0;
+				border: 0;
+			}
+
+			&__group-title {
+				padding: 0;
+				font-size: var(--eo-font-size-md, 15px);
+				font-weight: var(--eo-font-weight-semibold, 600);
+			}
+
+			&__dup {
+				display: flex;
+				align-items: center;
+				gap: var(--eo-space-3, 12px);
+				min-inline-size: 0;
+			}
+
+			&__dup-thumb {
+				inline-size: 48px;
+				block-size: 48px;
+			}
+
+			&__group-foot {
+				display: flex;
+				justify-content: flex-end;
+			}
+
+			// Pickers and forms.
+			&__form {
+				display: flex;
+				flex-direction: column;
+				gap: var(--eo-space-4, 16px);
+			}
+
+			&__picker {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+				gap: var(--eo-space-2, 8px);
+				max-block-size: 22rem;
+				margin: 0;
+				padding: 0;
+				overflow: auto;
+				list-style: none;
+			}
+		}
+	}
+}

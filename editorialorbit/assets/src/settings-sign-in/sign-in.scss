@@ -1,0 +1,226 @@
+/**
+ * Settings › Sign-in (SCR-AUTH-07): method rows, the lockout rows and
+ * Locked right now.
+ */
+// Layout only, in Orbit UI's pattern layer like settings.scss.
+@layer eo.patterns {
+
+	.eo-root .eo-sign-in {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4, 16px);
+	}
+
+	.eo-root .eo-sign-in__lead {
+		margin: 0 0 var(--eo-space-3, 12px);
+		color: var(--eo-color-ink-2, #566881);
+		font-size: 13px;
+		line-height: 20px;
+	}
+
+	.eo-root .eo-sign-in__methods {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-sign-in__method {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--eo-space-4, 16px);
+		margin: 0;
+		padding: var(--eo-space-3, 12px) 0;
+		border-top: 1px solid var(--eo-color-line, #e5e7eb);
+
+		&:first-child {
+			border-top: 0;
+		}
+
+		> .eo-toggle {
+			flex: 1 1 auto;
+		}
+	}
+
+	.eo-root .eo-sign-in__method-text {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+	}
+
+	.eo-root .eo-sign-in__method-name {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--eo-color-ink, #0f172a);
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 20px;
+	}
+
+	.eo-root .eo-sign-in__method-line,
+	.eo-root .eo-sign-in__method-helper {
+		display: block;
+		color: var(--eo-color-ink-2, #566881);
+		font-size: 13px;
+		line-height: 20px;
+	}
+
+	.eo-root .eo-sign-in__method-helper {
+		color: var(--eo-color-ink-3, #5f6e85);
+		font-style: italic;
+	}
+
+	.eo-root .eo-sign-in__method-status {
+		flex: 0 0 auto;
+		color: var(--eo-color-ink-3, #5f6e85);
+		font-size: 13px;
+		line-height: 20px;
+		text-align: end;
+	}
+
+	.eo-root .eo-sign-in__rows {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.eo-root .eo-sign-in__locks {
+		margin-top: var(--eo-space-5, 20px);
+	}
+
+	.eo-root .eo-sign-in__locks-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		margin-bottom: var(--eo-space-2, 8px);
+	}
+
+	.eo-root .eo-sign-in__subhead {
+		margin: 0;
+		color: var(--eo-color-ink, #0f172a);
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 20px;
+	}
+
+	.eo-root .eo-sign-in__count {
+		color: var(--eo-color-ink-2, #566881);
+		font-size: 13px;
+	}
+
+	.eo-root .eo-sign-in__lock {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.eo-root .eo-sign-in__lock-label {
+		color: var(--eo-color-ink, #0f172a);
+		font-weight: 500;
+	}
+
+	.eo-root .eo-sign-in__lock-scope {
+		color: var(--eo-color-ink-2, #566881);
+		font-size: 12px;
+		line-height: 18px;
+	}
+
+	.eo-root .eo-sign-in__facts {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3, 12px);
+		margin: 0;
+
+		dt {
+			color: var(--eo-color-ink, #0f172a);
+			font-size: 13px;
+			font-weight: 500;
+			line-height: 20px;
+		}
+
+		dd {
+			margin: 2px 0 0;
+			color: var(--eo-color-ink-2, #566881);
+			font-size: 13px;
+			line-height: 20px;
+		}
+	}
+
+	@media (max-width: 600px) {
+
+		.eo-root .eo-sign-in__method--tier {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 4px;
+		}
+
+		.eo-root .eo-sign-in__method-status {
+			text-align: start;
+		}
+	}
+}
+
+// M5 (R500): provider set-up, roles, the copy row.
+@layer eo.patterns {
+
+	.eo-root .eo-sign-in__method > .eo-button {
+		flex: 0 0 auto;
+	}
+
+	.eo-root .eo-sign-in__steps {
+		margin: 0 0 var(--eo-space-3, 12px);
+		padding-inline-start: 20px;
+		color: var(--eo-color-ink-2, #566881);
+		font-size: 13px;
+		line-height: 20px;
+
+		li + li {
+			margin-top: 4px;
+		}
+	}
+
+	.eo-root .eo-sign-in__copy-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--eo-space-2, 8px);
+		min-width: 0;
+	}
+
+	.eo-root .eo-sign-in__mono {
+		padding: 6px 10px;
+		border-radius: 8px;
+		background: var(--eo-color-level-canvas, #f9fafb);
+		box-shadow: inset 0 0 0 1px var(--eo-color-line, #e5e7eb);
+		color: var(--eo-color-ink, #0f172a);
+		font-family: var(--eo-font-family-mono, "JetBrains Mono", ui-monospace, monospace);
+		font-size: 12px;
+		line-height: 18px;
+		overflow-wrap: anywhere;
+	}
+
+	.eo-root .eo-sign-in__stack {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2, 8px);
+		min-width: 0;
+	}
+
+	.eo-root .eo-sign-in__tenant {
+		margin-top: var(--eo-space-2, 8px);
+	}
+
+	.eo-root .eo-sign-in__check {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--eo-space-3, 12px);
+		margin: var(--eo-space-4, 16px) 0 var(--eo-space-3, 12px);
+	}
+
+	.eo-root .eo-sign-in__roles {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+		gap: var(--eo-space-2, 8px) var(--eo-space-4, 16px);
+	}
+}

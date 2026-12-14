@@ -1,0 +1,35 @@
+// The EditorialOrbit dashboard widget (SCR-ANA-02). Layout only; tokens only.
+@layer eo.patterns {
+
+	.eo-root .eo-dashboard-widget {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-dashboard-widget__top {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		margin: 0;
+		padding-inline-start: var(--eo-space-5);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-dashboard-widget__top li {
+		display: flex;
+		gap: var(--eo-space-2);
+		justify-content: space-between;
+	}
+
+	.eo-root .eo-dashboard-widget__top span {
+		color: var(--eo-color-ink-3);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.eo-root .eo-dashboard-widget__stale {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+}

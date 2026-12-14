@@ -1,0 +1,248 @@
+{
+	"description": "Cloud signing-key rotation (R643): key ids, an answer signed by the next key, the site move proof, and the rules for which key the Worker signs with (answers) and how the plugin moves its pins (pins). Both the Worker (vitest) and the plugin (PHPUnit) run this file.",
+	"keys": {
+		"k1": {
+			"seed_hex": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+			"public_key": "vHy8tWNjdfodgkNNRmck2SN39TuYBpXdSdJtDOEiBaU",
+			"key_id": "730a5edc28c2f8da"
+		},
+		"k2": {
+			"seed_hex": "a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+			"public_key": "Zej5sLxurhJBafBXb5c2LSlajPX3cLReFDV85kfTPuw",
+			"key_id": "c7b9b30e8b344118"
+		},
+		"k3": {
+			"seed_hex": "a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3",
+			"public_key": "rPErSswcZgqDJq7TQDnvtyil5JZIgkD1CpMqt6ulF1E",
+			"key_id": "1a6637539bfe7d38"
+		}
+	},
+	"response": {
+		"signer": "k2",
+		"status": 200,
+		"path": "/v1/site",
+		"request_nonce": "cmVxdWVzdC1ub25jZS0wMDAx",
+		"timestamp": 1796558400,
+		"nonce": "cmVzcG9uc2Utbm9uY2UtMDE",
+		"body": "{\"ok\":true,\"cloud_keys\":null}",
+		"headers": {
+			"X-EO-Protocol": "1",
+			"X-EO-Key-Id": "c7b9b30e8b344118",
+			"X-EO-Timestamp": "1796558400",
+			"X-EO-Nonce": "cmVzcG9uc2Utbm9uY2UtMDE",
+			"X-EO-Content-SHA256": "84e7ea9fa30c4bf792f8798029654908e35fb00ca59c5ad278c6a18198c2eecb",
+			"X-EO-Signature": "Mgt8DZXLUA2pGAgu1-5ADzmpCLkt3IyjUI42Ul7ztxRx4MBwWo_VltwGOcAGPTUXxK4oy5wiOx_J9BsFVIwIAQ"
+		}
+	},
+	"move": {
+		"signer": "k1",
+		"site_uuid": "6f1c2a9e-4b7d-4c3a-9e2f-1a2b3c4d5e6f",
+		"new_key": "k2",
+		"message": "EO1MOVE\n6f1c2a9e-4b7d-4c3a-9e2f-1a2b3c4d5e6f\nc7b9b30e8b344118",
+		"signature": "rLkf9uXT7uU_1ooiWP0YMe54ZlqM7byfyzZLXxBUZyqBAQNbxZwXeZO2ZhvBQ7G_PCX22elOe4BEgqgwB9YTDg"
+	},
+	"answers": [
+		{
+			"name": "publish: next is never used to sign",
+			"ring": {
+				"current": "k1",
+				"next": "k2",
+				"previous": null
+			},
+			"requested": [
+				"k2"
+			],
+			"signs_with": "k1"
+		},
+		{
+			"name": "publish: the pinned current key signs",
+			"ring": {
+				"current": "k1",
+				"next": "k2",
+				"previous": null
+			},
+			"requested": [
+				"k1"
+			],
+			"signs_with": "k1"
+		},
+		{
+			"name": "switch: a site still pinning the old key gets the old key",
+			"ring": {
+				"current": "k2",
+				"next": null,
+				"previous": "k1"
+			},
+			"requested": [
+				"k1"
+			],
+			"signs_with": "k1"
+		},
+		{
+			"name": "switch: a site pinning the new key gets the new key",
+			"ring": {
+				"current": "k2",
+				"next": null,
+				"previous": "k1"
+			},
+			"requested": [
+				"k2"
+			],
+			"signs_with": "k2"
+		},
+		{
+			"name": "switch: first held key in the list wins",
+			"ring": {
+				"current": "k2",
+				"next": null,
+				"previous": "k1"
+			},
+			"requested": [
+				"k3",
+				"k1"
+			],
+			"signs_with": "k1"
+		},
+		{
+			"name": "no header: current",
+			"ring": {
+				"current": "k2",
+				"next": null,
+				"previous": "k1"
+			},
+			"requested": [],
+			"signs_with": "k2"
+		},
+		{
+			"name": "retired: an unknown key gets current",
+			"ring": {
+				"current": "k2",
+				"next": null,
+				"previous": null
+			},
+			"requested": [
+				"k1"
+			],
+			"signs_with": "k2"
+		}
+	],
+	"pins": [
+		{
+			"name": "publish: pin the next key",
+			"before": {
+				"primary": "k1",
+				"next": null
+			},
+			"answer_key": "k1",
+			"cloud_keys": {
+				"current": {
+					"key_id": "730a5edc28c2f8da",
+					"public_key": "vHy8tWNjdfodgkNNRmck2SN39TuYBpXdSdJtDOEiBaU"
+				},
+				"next": {
+					"key_id": "c7b9b30e8b344118",
+					"public_key": "Zej5sLxurhJBafBXb5c2LSlajPX3cLReFDV85kfTPuw"
+				}
+			},
+			"accepted": true,
+			"after": {
+				"primary": "k1",
+				"next": "k2"
+			}
+		},
+		{
+			"name": "switch: the next key signs and becomes primary",
+			"before": {
+				"primary": "k1",
+				"next": "k2"
+			},
+			"answer_key": "k2",
+			"cloud_keys": {
+				"current": {
+					"key_id": "c7b9b30e8b344118",
+					"public_key": "Zej5sLxurhJBafBXb5c2LSlajPX3cLReFDV85kfTPuw"
+				},
+				"next": null
+			},
+			"accepted": true,
+			"after": {
+				"primary": "k2",
+				"next": null
+			}
+		},
+		{
+			"name": "switch learnt late: the old key (previous) names the new current",
+			"before": {
+				"primary": "k1",
+				"next": null
+			},
+			"answer_key": "k1",
+			"cloud_keys": {
+				"current": {
+					"key_id": "c7b9b30e8b344118",
+					"public_key": "Zej5sLxurhJBafBXb5c2LSlajPX3cLReFDV85kfTPuw"
+				},
+				"next": null
+			},
+			"accepted": true,
+			"after": {
+				"primary": "k2",
+				"next": null
+			}
+		},
+		{
+			"name": "unpinned signer: refused, pins unchanged",
+			"before": {
+				"primary": "k1",
+				"next": null
+			},
+			"answer_key": "k3",
+			"cloud_keys": {
+				"current": {
+					"key_id": "1a6637539bfe7d38",
+					"public_key": "rPErSswcZgqDJq7TQDnvtyil5JZIgkD1CpMqt6ulF1E"
+				},
+				"next": null
+			},
+			"accepted": false,
+			"after": {
+				"primary": "k1",
+				"next": null
+			}
+		},
+		{
+			"name": "a key id that is not its key: ignored",
+			"before": {
+				"primary": "k1",
+				"next": null
+			},
+			"answer_key": "k1",
+			"cloud_keys": {
+				"current": {
+					"key_id": "1a6637539bfe7d38",
+					"public_key": "Zej5sLxurhJBafBXb5c2LSlajPX3cLReFDV85kfTPuw"
+				},
+				"next": null
+			},
+			"accepted": true,
+			"after": {
+				"primary": "k1",
+				"next": null
+			}
+		},
+		{
+			"name": "no cloud_keys: unchanged",
+			"before": {
+				"primary": "k1",
+				"next": "k2"
+			},
+			"answer_key": "k1",
+			"cloud_keys": null,
+			"accepted": true,
+			"after": {
+				"primary": "k1",
+				"next": "k2"
+			}
+		}
+	]
+}

@@ -1,0 +1,762 @@
+// The EditorialOrbit editor canvas (SCR-WF-05 "Canvas": the editor measure,
+// 17px / editor line height). Tokens only, scoped under .eo-root, inside Orbit
+// UI's pattern layer so the shield keeps it. The toolbars style themselves.
+@layer eo.patterns {
+
+	.eo-root .eo-editor {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+	}
+
+	// A quiet floating toolbar (R866): a frosted bar inset in the sheet, not a
+	// ruled strip across it. It sticks under the admin bar while you write.
+	.eo-root .eo-editor__toolbar {
+		position: sticky;
+		top: calc(var(--wp-admin--admin-bar--height, 32px) + var(--eo-space-2));
+		z-index: var(--eo-z-sticky);
+		margin: var(--eo-space-3) var(--eo-space-3) 0;
+		border-radius: var(--eo-radius-md);
+		background: rgba(255, 255, 255, 0.86);
+		box-shadow:
+			0 0 0 1px rgba(15, 23, 42, 0.07),
+			0 1px 2px rgba(15, 23, 42, 0.04),
+			0 8px 20px -12px rgba(15, 23, 42, 0.16);
+		backdrop-filter: saturate(1.4) blur(10px);
+	}
+
+	.eo-root .eo-editor__canvas {
+		position: relative;
+		padding: var(--eo-space-16) var(--eo-space-8) calc(var(--eo-space-16) * 2);
+	}
+
+	@media (max-width: 781px) {
+
+		.eo-root .eo-editor__canvas {
+			padding: var(--eo-space-8) var(--eo-space-4) var(--eo-space-16);
+		}
+
+		.eo-root .eo-editor .eo-editor__canvas[data-empty]::before {
+			inset-inline: var(--eo-space-4);
+		}
+	}
+
+	// Placeholder while the doc is empty (SCR-WF-05 Empty).
+	.eo-root .eo-editor__canvas[data-empty]::before {
+		position: absolute;
+		inset-inline: var(--eo-space-8);
+		max-width: var(--eo-size-layout-editor-measure);
+		margin-inline: auto;
+		color: var(--eo-color-ink-3);
+		font: var(--eo-text-editor);
+		content: attr(data-placeholder);
+		pointer-events: none;
+	}
+
+	.eo-root .eo-editor__prose {
+		max-width: var(--eo-size-layout-editor-measure);
+		min-height: 320px;
+		margin-inline: auto;
+		color: var(--eo-color-ink);
+		font: var(--eo-text-editor);
+		overflow-wrap: break-word;
+		outline: none;
+		caret-color: var(--eo-color-accent);
+	}
+
+	// Block spacing: margins on the following block only (zero-specificity resets
+	// first, so the sibling rule wins; headings add their own space above).
+	.eo-root .eo-editor__prose :where(p, ul, ol, blockquote, pre, figure, table, hr) {
+		margin: 0;
+	}
+
+	.eo-root .eo-editor__prose > * + * {
+		margin-block-start: var(--eo-space-5);
+	}
+
+	.eo-root .eo-editor__prose h1,
+	.eo-root .eo-editor__prose h2 {
+		margin: var(--eo-space-12) 0 var(--eo-space-3);
+		font: var(--eo-text-editor-h2);
+		font-weight: var(--eo-font-weight-bold);
+		letter-spacing: -0.022em;
+	}
+
+	.eo-root .eo-editor__prose h3,
+	.eo-root .eo-editor__prose h4,
+	.eo-root .eo-editor__prose h5,
+	.eo-root .eo-editor__prose h6 {
+		margin: var(--eo-space-8) 0 var(--eo-space-2);
+		font: var(--eo-text-editor-h3);
+		letter-spacing: var(--eo-font-letter-spacing-tight);
+	}
+
+	.eo-root .eo-editor__prose h4,
+	.eo-root .eo-editor__prose h5,
+	.eo-root .eo-editor__prose h6 {
+		font-size: var(--eo-font-size-editor);
+	}
+
+	.eo-root .eo-editor__prose ul,
+	.eo-root .eo-editor__prose ol {
+		padding-inline-start: var(--eo-space-6);
+	}
+
+	.eo-root .eo-editor__prose > :first-child {
+		margin-block-start: 0;
+	}
+
+	.eo-root .eo-editor__prose li + li,
+	.eo-root .eo-editor__prose li > * + * {
+		margin-block-start: var(--eo-space-2);
+	}
+
+	// Pull quotes read as editorial: a violet rule and a larger, lighter voice.
+	.eo-root .eo-editor__prose blockquote {
+		padding: var(--eo-space-1) 0 var(--eo-space-1) var(--eo-space-5);
+		border-inline-start: 3px solid var(--eo-color-violet-300);
+		color: var(--eo-color-ink);
+		font-size: calc(var(--eo-font-size-editor) + 2px);
+		line-height: var(--eo-font-line-height-body);
+	}
+
+	.eo-root .eo-editor__prose a {
+		color: var(--eo-color-accent);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.eo-root .eo-editor__prose code {
+		padding: 0 var(--eo-space-1);
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-surface-2);
+		font-family: var(--eo-font-family-mono);
+		font-size: 0.9em;
+	}
+
+	.eo-root .eo-editor__prose pre {
+		padding: var(--eo-space-4);
+		overflow-x: auto;
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface-2);
+		font-family: var(--eo-font-family-mono);
+		font-size: var(--eo-font-size-md);
+		line-height: var(--eo-font-line-height-normal);
+		white-space: pre;
+	}
+
+	.eo-root .eo-editor__prose pre code {
+		padding: 0;
+		background: none;
+		font-size: inherit;
+	}
+
+	.eo-root .eo-editor__prose hr {
+		height: 0;
+		border: 0;
+		border-block-start: var(--eo-border-width-hairline) solid var(--eo-color-line-strong);
+	}
+
+	.eo-root .eo-editor__prose img {
+		display: block;
+		max-width: 100%;
+		height: auto;
+		border-radius: var(--eo-radius-md);
+	}
+
+	// Expired Library rights (EO-LIB-010): red outline and a text badge.
+	.eo-root .eo-editor__prose img.is-expired {
+		outline: var(--eo-border-width-focus) solid var(--eo-color-danger);
+		outline-offset: 2px;
+	}
+
+	.eo-root .eo-editor__expired {
+		display: inline-block;
+		margin-block-end: var(--eo-space-1);
+		padding: 0 var(--eo-space-2);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-notice-error-bg);
+		color: var(--eo-color-notice-error-text);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-semibold);
+		line-height: var(--eo-font-line-height-normal);
+		user-select: none;
+	}
+
+	.eo-root .eo-editor__prose table {
+		width: 100%;
+		border-collapse: collapse;
+		table-layout: fixed;
+		font-size: var(--eo-font-size-md);
+		line-height: var(--eo-font-line-height-normal);
+	}
+
+	.eo-root .eo-editor__prose th,
+	.eo-root .eo-editor__prose td {
+		position: relative;
+		padding: var(--eo-space-2) var(--eo-space-3);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line-strong);
+		vertical-align: top;
+		text-align: start;
+	}
+
+	.eo-root .eo-editor__prose th {
+		background: var(--eo-color-surface-2);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-editor__prose .selectedCell::after {
+		position: absolute;
+		inset: 0;
+		background: var(--eo-color-accent-tint);
+		content: "";
+		pointer-events: none;
+	}
+
+	.eo-root .eo-editor__embed,
+	.eo-root .eo-editor__html {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		margin-inline: 0;
+		padding: var(--eo-space-4);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface-2);
+		font-size: var(--eo-font-size-md);
+		line-height: var(--eo-font-line-height-normal);
+	}
+
+	.eo-root .eo-editor__embed-provider,
+	.eo-root .eo-editor__html-label {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-semibold);
+		letter-spacing: var(--eo-font-letter-spacing-eyebrow);
+		text-transform: uppercase;
+	}
+
+	.eo-root .eo-editor__embed-url {
+		overflow: hidden;
+		color: var(--eo-color-ink);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-editor__html pre {
+		max-height: 160px;
+		margin: 0;
+		padding: 0;
+		overflow: auto;
+		background: none;
+	}
+
+	// The selected atom node (image, embed, HTML, separator).
+	.eo-root .eo-editor__prose .ProseMirror-selectednode {
+		outline: var(--eo-focus-width) solid var(--eo-color-focus);
+		outline-offset: 2px;
+	}
+
+	.eo-root .eo-editor__prose .ProseMirror-gapcursor {
+		position: relative;
+		display: none;
+	}
+
+	.eo-root .eo-editor__prose.ProseMirror-focused .ProseMirror-gapcursor {
+		display: block;
+	}
+
+	.eo-root .eo-editor__prose .ProseMirror-gapcursor::after {
+		position: absolute;
+		top: -2px;
+		display: block;
+		width: 20px;
+		border-block-start: 1px solid var(--eo-color-ink);
+		content: "";
+	}
+
+	// Suggested edits (EO-WF-026): insertions green and underlined, deletions
+	// red and struck through, as in the version diff (SCR-WF-06); the one
+	// picked in the panel is ringed.
+	.eo-root .eo-editor__insertion {
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-notice-success-bg);
+		color: var(--eo-color-notice-success-text);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+	}
+
+	.eo-root .eo-editor__deletion {
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-notice-error-bg);
+		color: var(--eo-color-notice-error-text);
+		text-decoration: line-through;
+	}
+
+	.eo-root .eo-editor__suggestion--active {
+		box-shadow: 0 0 0 var(--eo-border-width-focus) var(--eo-color-focus);
+	}
+
+	// ProseMirror needs these to keep whitespace and selection right.
+	.eo-root .eo-editor__prose.ProseMirror {
+		white-space: pre-wrap;
+		word-wrap: break-word;
+		font-variant-ligatures: none;
+	}
+
+	.eo-root .eo-editor__prose .ProseMirror-hideselection *::selection {
+		background: transparent;
+	}
+
+	@media (max-width: 781px) {
+
+		.eo-root .eo-editor__canvas {
+			padding: var(--eo-space-6) var(--eo-space-4) var(--eo-space-12);
+		}
+
+		.eo-root .eo-editor__canvas[data-empty]::before {
+			inset-inline: var(--eo-space-4);
+		}
+
+		.eo-root .eo-editor__toolbar {
+			top: var(--wp-admin--admin-bar--height, 46px);
+		}
+	}
+
+	// Shortcodes, galleries, videos and other blocks (M9-T02, EO-WF-047/048):
+	// quiet cards on the paper that say what they are and where they come from.
+	.eo-root .eo-editor__prose .eo-el {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		padding: var(--eo-space-3) var(--eo-space-4);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		font-family: inherit;
+		font-size: var(--eo-font-size-md);
+		line-height: var(--eo-font-line-height-normal);
+		cursor: default;
+		user-select: none;
+	}
+
+	.eo-root .eo-editor__prose .eo-el:hover {
+		border-color: var(--eo-color-violet-200);
+	}
+
+	// Selected: one violet edge, no second ring.
+	.eo-root .eo-editor__prose .eo-el.is-selected {
+		border-color: var(--eo-color-violet-500);
+	}
+
+	.eo-root .eo-editor__prose .eo-el__head {
+		display: flex;
+		align-items: center;
+		gap: var(--eo-space-3);
+		min-width: 0;
+	}
+
+	// The tile itself is Orbit UI's IconTile (classes set in elements.js).
+	.eo-root .eo-editor__prose .eo-el__icon {
+		flex: none;
+	}
+
+	.eo-root .eo-editor__prose .eo-el__text {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	.eo-root .eo-editor__prose .eo-el__title {
+		overflow: hidden;
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-semibold);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-editor__prose .eo-el__meta {
+		overflow: hidden;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-editor__prose .eo-el__edit {
+		flex: none;
+		min-height: 32px;
+		padding: 0 var(--eo-space-3);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line-strong);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface);
+		color: var(--eo-color-ink);
+		font: inherit;
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-semibold);
+		cursor: pointer;
+	}
+
+	.eo-root .eo-editor__prose .eo-el__edit:hover {
+		background: var(--eo-color-surface-2);
+	}
+
+	.eo-root .eo-editor__prose .eo-el__edit:focus-visible {
+		outline: var(--eo-focus-width) solid var(--eo-color-focus);
+		outline-offset: 2px;
+	}
+
+	.eo-root .eo-editor__prose .eo-el__detail {
+		display: block;
+		margin: 0;
+		padding: var(--eo-space-2) var(--eo-space-3);
+		overflow: hidden;
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-editor__prose code.eo-el__detail {
+		font-family: var(--eo-font-family-mono);
+	}
+
+	.eo-root .eo-editor__prose .eo-el__thumbs {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-editor__prose .eo-el__thumb,
+	.eo-root .eo-editor__prose .eo-el__more {
+		width: 100%;
+		aspect-ratio: 1;
+		border-radius: var(--eo-radius-sm);
+		object-fit: cover;
+	}
+
+	.eo-root .eo-editor__prose .eo-el__more {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-2);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-editor__prose .eo-el__poster {
+		max-height: 200px;
+		border-radius: var(--eo-radius-md);
+		object-fit: cover;
+	}
+
+	// A shortcode inside text: a chip on the line.
+	.eo-root .eo-editor__prose .eo-chip {
+		display: inline-flex;
+		align-items: baseline;
+		gap: var(--eo-space-1);
+		max-width: 100%;
+		margin: 0 1px;
+		padding: 0 var(--eo-space-2);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-violet-200);
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-violet-50);
+		color: var(--eo-color-violet-800);
+		font-family: var(--eo-font-family-mono);
+		font-size: 0.85em;
+		line-height: 1.6;
+		vertical-align: baseline;
+		cursor: pointer;
+	}
+
+	.eo-root .eo-editor__prose .eo-chip.is-selected {
+		outline: var(--eo-focus-width) solid var(--eo-color-focus);
+		outline-offset: 1px;
+	}
+
+	.eo-root .eo-editor__prose .eo-chip__tag {
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-editor__prose .eo-chip__attrs {
+		overflow: hidden;
+		color: var(--eo-color-ink-2);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	// The pull quote: large text between two violet rules, the citation under it.
+	.eo-root .eo-editor__prose .eo-pullquote {
+		padding: var(--eo-space-6) var(--eo-space-4);
+		border-block: 3px solid var(--eo-color-violet-300);
+		text-align: center;
+	}
+
+	.eo-root .eo-editor__prose .eo-pullquote blockquote {
+		padding: 0;
+		border: 0;
+	}
+
+	.eo-root .eo-editor__prose .eo-pullquote__text {
+		color: var(--eo-color-ink);
+		font-size: calc(var(--eo-font-size-editor) + 8px);
+		font-weight: var(--eo-font-weight-semibold);
+		line-height: 1.4;
+	}
+
+	.eo-root .eo-editor__prose .eo-pullquote__cite {
+		display: block;
+		margin-block-start: var(--eo-space-3);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-md);
+		font-style: normal;
+	}
+
+	.eo-root .eo-editor__prose .eo-pullquote__text:has(> br.ProseMirror-trailingBreak:only-child)::before,
+	.eo-root .eo-editor__prose .eo-pullquote__cite:has(> br.ProseMirror-trailingBreak:only-child)::before {
+		color: var(--eo-color-ink-3);
+		content: attr(data-placeholder);
+		pointer-events: none;
+	}
+
+	// The element dialogs (lazy chunk).
+	.eo-root .eo-insert__list {
+		max-height: 360px;
+		margin-block-start: var(--eo-space-3);
+		overflow-y: auto;
+	}
+
+	.eo-root .eo-insert__group + .eo-insert__group {
+		margin-block-start: var(--eo-space-3);
+	}
+
+	.eo-root .eo-insert__group-label {
+		padding: var(--eo-space-1) var(--eo-space-3);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-semibold);
+		letter-spacing: var(--eo-font-letter-spacing-eyebrow);
+		text-transform: uppercase;
+	}
+
+	// Tile, name, then the hint at the end (R869 tiles, like the search
+	// palette's rows, R875).
+	.eo-root .eo-insert__option {
+		display: flex;
+		align-items: center;
+		gap: var(--eo-space-3);
+		min-height: 48px;
+		padding: var(--eo-space-2) var(--eo-space-3);
+		border-radius: var(--eo-radius-md);
+		cursor: pointer;
+	}
+
+	.eo-root .eo-insert__option[aria-selected="true"] {
+		background: var(--eo-color-accent-tint);
+		box-shadow: inset 3px 0 0 var(--eo-color-accent);
+	}
+
+	[dir="rtl"] .eo-root .eo-insert__option[aria-selected="true"],
+	.eo-root[dir="rtl"] .eo-insert__option[aria-selected="true"] {
+		box-shadow: inset -3px 0 0 var(--eo-color-accent);
+	}
+
+	.eo-root .eo-insert__label {
+		flex: 1 1 auto;
+		min-width: 0;
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-insert__meta {
+		flex: 0 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-insert__meta--code {
+		font-family: var(--eo-font-family-mono);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	// Narrow screens: the hint goes, the name keeps the row.
+	@media (max-width: 781px) {
+
+		.eo-root .eo-insert__meta {
+			display: none;
+		}
+	}
+
+	.eo-root .eo-insert__note,
+	.eo-root .eo-preview__hint,
+	.eo-root .eo-element-dialog__note,
+	.eo-root .eo-sc-form__empty {
+		margin: var(--eo-space-2) 0 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	// The dialog body already spaces its children (a 16px flex gap); a
+	// margin on top of it doubled the space between sections.
+	.eo-root .eo-element-dialog .eo-dialog__body > .eo-element-dialog__note {
+		margin: 0;
+	}
+
+	.eo-root .eo-sc-form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-sc-form__attrs,
+	.eo-root .eo-element-dialog__attrs {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.eo-root .eo-sc-form__attrs legend,
+	.eo-root .eo-element-dialog__attrs legend {
+		margin-block-end: var(--eo-space-2);
+		padding: 0;
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-sc-form__row {
+		display: grid;
+		grid-template-columns: minmax(96px, 160px) 1fr auto;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	// "Add attribute" starts under the names, not in the middle.
+	.eo-root .eo-sc-form__add {
+		align-self: flex-start;
+	}
+
+	.eo-root .eo-sc-form__code {
+		display: block;
+		padding: var(--eo-space-2) var(--eo-space-3);
+		overflow-wrap: anywhere;
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-surface-2);
+		font-family: var(--eo-font-family-mono);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-preview {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		padding-block-start: var(--eo-space-4);
+		border-block-start: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	.eo-root .eo-preview__bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.eo-root .eo-preview__label {
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-preview__frame {
+		width: 100%;
+		height: 320px;
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface);
+	}
+
+	.eo-root .eo-preview__error {
+		margin: 0;
+		color: var(--eo-color-notice-error-text);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-gallery-edit {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		max-height: 320px;
+		margin: 0;
+		padding: 0;
+		overflow-y: auto;
+		list-style: none;
+	}
+
+	// Each image a soft row: thumbnail, its two fields, then move and remove.
+	.eo-root .eo-gallery-edit__image {
+		display: grid;
+		grid-template-columns: 56px 1fr auto;
+		gap: var(--eo-space-3);
+		align-items: center;
+		padding: var(--eo-space-2);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface-2);
+	}
+
+	.eo-root .eo-gallery-edit__add {
+		align-self: flex-start;
+	}
+
+	.eo-root .eo-gallery-edit__thumb {
+		width: 56px;
+		height: 56px;
+		border-radius: var(--eo-radius-sm);
+		object-fit: cover;
+	}
+
+	.eo-root .eo-gallery-edit__fields {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+	}
+
+	.eo-root .eo-gallery-edit__actions {
+		display: flex;
+		gap: var(--eo-space-1);
+	}
+
+	.eo-root .eo-element-dialog__grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--eo-space-3);
+	}
+
+	@media (max-width: 781px) {
+
+		.eo-root .eo-element-dialog__grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.eo-root .eo-element-dialog__toggles {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		margin-block-start: var(--eo-space-4);
+	}
+
+	.eo-root .eo-element-dialog__video {
+		width: 100%;
+		max-height: 240px;
+		margin-block-end: var(--eo-space-3);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-ink);
+	}
+}

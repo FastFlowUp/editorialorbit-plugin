@@ -1,0 +1,247 @@
+// Instances in the account menu (SCR-CORE-08). Unlayered on purpose:
+// wp-admin's admin bar rules are unlayered ID selectors (#wpadminbar *),
+// so these match their weight. The menu keeps the admin bar's own dark
+// dropdown; the dialogs render in Orbit UI's portal root.
+
+// Colours follow the admin bar's own text colour (dark by default, light
+// with the EditorialOrbit colour scheme), at full strength for contrast.
+$eo-instances-line: rgba(128, 128, 128, 0.25);
+
+#wpadminbar #wp-admin-bar-eorb-instances {
+	box-sizing: border-box;
+	min-width: 320px;
+	max-width: 400px;
+	margin: 0;
+	padding: 6px 0;
+	border-top: 1px solid $eo-instances-line;
+
+	> li {
+		margin: 0;
+	}
+
+	.ab-item {
+		box-sizing: border-box;
+		display: flex;
+		gap: 8px;
+		align-items: center;
+		height: auto;
+		min-height: 28px;
+		padding: 0 12px;
+		line-height: 28px;
+	}
+
+	.ab-empty-item {
+		cursor: default;
+	}
+}
+
+// Group heading ("Instances") and section headings.
+#wpadminbar #wp-admin-bar-eorb-instances .eo-instances__heading .ab-item {
+	min-height: 22px;
+	padding-top: 6px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 16px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+#wpadminbar
+#wp-admin-bar-eorb-instances
+.eo-instances__heading--group
+.ab-item {
+	padding-top: 2px;
+	font-size: 12px;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+#wpadminbar #wp-admin-bar-eorb-instances .eo-instances__name {
+	overflow: hidden;
+	flex: 1 1 auto;
+	min-width: 0;
+	color: inherit;
+	font-weight: 500;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+#wpadminbar #wp-admin-bar-eorb-instances .eo-instances__host {
+	overflow: hidden;
+	flex: 0 1 auto;
+	max-width: 150px;
+	font-family: var(--eo-font-family-mono, ui-monospace, monospace);
+	font-size: 11px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+// Environment pill: text, never colour only.
+#wpadminbar #wp-admin-bar-eorb-instances .eo-instances__pill {
+	flex: none;
+	box-sizing: border-box;
+	padding: 0 7px;
+	border: 1px solid rgba(128, 128, 128, 0.6);
+	border-radius: 999px;
+	color: inherit;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 18px;
+}
+
+#wpadminbar #wp-admin-bar-eorb-instances .eo-instances__pill--staging {
+	border-color: #dba617;
+	box-shadow: inset 0 0 0 1px #dba617;
+}
+
+#wpadminbar #wp-admin-bar-eorb-instances .eo-instances__pill--development {
+	border-color: #4f94d4;
+	box-shadow: inset 0 0 0 1px #4f94d4;
+}
+
+#wpadminbar #wp-admin-bar-eorb-instances .eo-instances__pill--local {
+	border-style: dashed;
+}
+
+// This site: checked, not a link.
+#wpadminbar #wp-admin-bar-eorb-instances .eo-instances__row--current .ab-item {
+	font-weight: 600;
+}
+
+#wpadminbar #wp-admin-bar-eorb-instances .eo-instances__check {
+	position: relative;
+	flex: none;
+	width: 14px;
+	height: 14px;
+
+	&::before {
+		content: "";
+		position: absolute;
+		top: 2px;
+		left: 4px;
+		width: 4px;
+		height: 8px;
+		border: solid currentcolor;
+		border-width: 0 2px 2px 0;
+		transform: rotate(45deg);
+	}
+}
+
+#wpadminbar #wp-admin-bar-eorb-instances .eo-instances__row--network .ab-item,
+#wpadminbar #wp-admin-bar-eorb-instances .eo-instances__row--saved .ab-item,
+#wpadminbar #wp-admin-bar-eorb-instances .eo-instances__row--starting .ab-item,
+#wpadminbar #wp-admin-bar-eorb-instances .eo-instances__more .ab-item {
+	padding-left: 34px;
+}
+
+#wpadminbar #wp-admin-bar-eorb-instances .eo-instances__help .ab-item {
+	font-size: 12px;
+	line-height: 18px;
+	white-space: normal;
+}
+
+// "+ Add an instance…" and "Edit list…" side by side.
+#wpadminbar #wp-admin-bar-eorb-instances .eo-instances__action {
+	display: inline-block;
+	margin-top: 4px;
+}
+
+#wpadminbar #wp-admin-bar-eorb-instances .eo-instances__action .ab-item {
+	display: inline-flex;
+	gap: 4px;
+	font-size: 12px;
+	font-weight: 500;
+}
+
+#wpadminbar #wp-admin-bar-eorb-instances .eo-instances__action .ab-item:hover,
+#wpadminbar #wp-admin-bar-eorb-instances .eo-instances__action .ab-item:focus {
+	text-decoration: underline;
+}
+
+#wpadminbar #wp-admin-bar-eorb-instances .eo-instances__plus {
+	font-weight: 600;
+}
+
+// Log out sits below the group.
+#wpadminbar #wp-admin-bar-eorb-account-end {
+	padding: 6px 0;
+	border-top: 1px solid $eo-instances-line;
+}
+
+// The dialogs (Orbit UI portal).
+@layer eo.patterns {
+
+	.eo-instances-dialog__fields {
+		display: grid;
+		gap: var(--eo-space-4, 16px);
+	}
+
+	.eo-instances-edit {
+		display: grid;
+		gap: var(--eo-space-1, 4px);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-instances-edit__row {
+		display: grid;
+		grid-template-columns: 16px minmax(0, 1fr) minmax(0, 150px) auto auto;
+		gap: var(--eo-space-2, 8px);
+		align-items: center;
+		min-height: 40px;
+		padding: var(--eo-space-1, 4px) var(--eo-space-2, 8px);
+		border: 1px solid var(--eo-color-line, #e3e5e9);
+		border-radius: var(--eo-radius-md, 8px);
+		background: var(--eo-color-surface, #fff);
+	}
+
+	.eo-instances-edit__row--starting {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 150px) auto auto;
+		background: var(--eo-color-surface-2, #f7f7f8);
+	}
+
+	.eo-instances-edit__row--dragging {
+		opacity: 0.5;
+	}
+
+	.eo-instances-edit__grip {
+		color: var(--eo-color-ink-3, #6b7280);
+		font-size: 12px;
+		letter-spacing: -2px;
+		cursor: grab;
+		user-select: none;
+	}
+
+	.eo-instances-edit__name {
+		overflow: hidden;
+		font-weight: 500;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.eo-instances-edit__host {
+		overflow: hidden;
+		color: var(--eo-color-ink-3, #6b7280);
+		font-size: var(--eo-font-size-sm, 12px);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.eo-instances-edit__note {
+		color: var(--eo-color-ink-3, #6b7280);
+		font-size: var(--eo-font-size-sm, 12px);
+		white-space: nowrap;
+	}
+
+	.eo-instances-edit__buttons {
+		display: inline-flex;
+		gap: 2px;
+	}
+
+	.eo-instances-edit__empty {
+		padding: var(--eo-space-4, 16px);
+		color: var(--eo-color-ink-3, #6b7280);
+		text-align: center;
+	}
+}

@@ -1,0 +1,20 @@
+Subject: Your sign-in link for Lumen Media
+
+Lumen Media
+
+Sign in to Lumen Media
+
+Use this button to sign in as maya@lumen.test. No password needed.
+
+Sign in to Lumen Media: https://lumen.test/wp-login.php?action=eorb_link&eorb_key=abc&u=7
+
+The link works once and stops working at 14:18.
+
+Asked from Chrome on macOS.
+
+Didn't ask for this?
+Ignore this email. Nobody can sign in without the link, and it stops working on its own.
+
+—
+You get this email because someone asked for a sign-in link for this address on Lumen Media.
+Sent by Lumen Media with EditorialOrbit for WordPress

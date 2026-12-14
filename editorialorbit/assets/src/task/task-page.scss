@@ -1,0 +1,494 @@
+// Task page layout (task-page.md, SCR-WF-05, SCR-WF-02). Layout only:
+// components style themselves (Orbit UI). Tokens only, scoped under
+// .eo-root, inside Orbit UI's pattern layer so the shield keeps it.
+@layer eo.patterns {
+
+	.eo-root .eo-task-page {
+		box-sizing: border-box;
+		padding: var(--eo-space-6) var(--eo-space-8) var(--eo-space-12) 0;
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+	}
+
+	// Header note while Scheduled: "Publishes … · Change" (ux-guidelines
+	// §5.1). Here, not in publish-tab.scss: the Publish tab is a lazy chunk.
+	.eo-root .eo-task-page__publishes {
+		display: inline-flex;
+		gap: var(--eo-space-1);
+		align-items: center;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-task-page__meta {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	.eo-root .eo-task-page__waiting {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-md);
+	}
+
+	// Content and the right panel side by side; the panel sticks under
+	// the admin bar.
+	.eo-root .eo-task-page__body {
+		--eo-side-panel-top: var(--wp-admin--admin-bar--height, 32px);
+		display: flex;
+		gap: var(--eo-space-6);
+		align-items: flex-start;
+		margin-block-start: var(--eo-space-6);
+	}
+
+	.eo-root .eo-task-page__main {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	// ---- Round 6 header (R871) -------------------------------------------------
+	// A soft violet wash behind the header, the title a size up, the status,
+	// due date, reference and people as one strip of chips, and the secondary
+	// actions quiet so the one primary action leads.
+	.eo-root .eo-task-page__header {
+		position: relative;
+		margin-block-end: var(--eo-space-2);
+	}
+
+	.eo-root .eo-task-page__header .eo-page-header__title {
+		font-size: calc(var(--eo-font-size-2xl) + var(--eo-space-0-5));
+		line-height: var(--eo-font-line-height-tight);
+	}
+
+	.eo-root .eo-task-page__header .eo-page-header__breadcrumb {
+		margin-block-end: var(--eo-space-3);
+	}
+
+	// The title has the whole width; under it, the chips on the left and the
+	// actions on the right, on one line.
+	.eo-root .eo-task-page__header .eo-page-header__row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: var(--eo-space-4) var(--eo-space-6);
+		align-items: center;
+	}
+
+	.eo-root .eo-task-page__header .eo-page-header__heading {
+		display: contents;
+	}
+
+	.eo-root .eo-task-page__header .eo-page-header__row > .eo-page-header__heading > .eo-page-header__title {
+		grid-column: 1 / -1;
+		max-width: 40ch;
+	}
+
+	.eo-root .eo-task-page__header .eo-page-header__meta {
+		grid-column: 1;
+		min-width: 0;
+	}
+
+	.eo-root .eo-task-page__header .eo-page-header__row > .eo-page-header__actions {
+		grid-column: 2;
+		gap: var(--eo-space-1);
+		align-items: center;
+		padding-block-start: 0;
+	}
+
+	@media (max-width: 781px) {
+
+		.eo-root .eo-task-page__header .eo-page-header__row {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.eo-root .eo-task-page__header .eo-page-header__row > .eo-page-header__actions {
+			grid-column: 1;
+			flex-wrap: wrap;
+		}
+	}
+
+	// Without the picker (people who can't edit), the breadcrumb link as a tag.
+	.eo-root .eo-task-page__header .eo-breadcrumb__link {
+		min-height: calc(var(--eo-size-target-min) + var(--eo-space-0-5));
+		padding: 0 var(--eo-space-3) 0 calc(var(--eo-space-2) + var(--eo-space-0-5));
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-surface);
+		box-shadow: inset 0 0 0 1px var(--eo-color-line-control);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-task-page__due {
+		display: inline-flex;
+		gap: var(--eo-space-1);
+		align-items: center;
+		min-height: var(--eo-size-pill);
+		padding: 0 var(--eo-space-2);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-surface);
+		box-shadow: inset 0 0 0 1px var(--eo-color-line-control);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-medium);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-task-page__due--over {
+		background: var(--eo-color-tint-pink);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eo-color-tint-pink-ink) 20%, transparent);
+		color: var(--eo-color-tint-pink-ink);
+	}
+
+	// The people sit at the end of the strip, after a hairline.
+	.eo-root .eo-task-page__people {
+		margin-inline-start: var(--eo-space-1);
+		padding-inline-start: var(--eo-space-3);
+		border-inline-start: 1px solid var(--eo-color-line);
+	}
+
+	// Follow, Preview and More: quiet text buttons, a soft pill on hover.
+	.eo-root .eo-task-page__header .eo-task-page__quiet {
+		background: transparent;
+		box-shadow: none;
+		color: var(--eo-color-ink-2);
+	}
+
+	.eo-root .eo-task-page__header .eo-task-page__quiet:hover,
+	.eo-root .eo-task-page__header .eo-task-page__quiet[aria-expanded="true"] {
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink);
+	}
+
+	.eo-root .eo-task-page__header .eo-task-page__follow[aria-pressed="true"] {
+		background: var(--eo-color-accent-tint);
+		color: var(--eo-color-accent);
+	}
+
+
+	.eo-root .eo-task-page__header .eo-page-header__actions > .eo-button--secondary,
+	.eo-root .eo-task-page__header .eo-page-header__actions > .eo-button--primary {
+		margin-inline-start: var(--eo-space-1);
+	}
+
+	// ---- Round 6 right panel (R872) --------------------------------------------
+	// No outer surface: the panel tabs are a white track, and what's under them
+	// is a stack of separate raised cards.
+	.eo-root .eo-task-page__rail.eo-side-panel--docked:not(.eo-side-panel--collapsed) {
+		border-inline-start: 0;
+		background: transparent;
+	}
+
+	.eo-root .eo-task-page__rail.eo-side-panel--docked.eo-side-panel--collapsed {
+		border-inline-start: 0;
+		border-radius: var(--eo-radius-lg);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	.eo-root .eo-task-page__rail .eo-side-panel__head {
+		align-items: center;
+		padding: var(--eo-space-1);
+		border-block-end: 0;
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-track);
+	}
+
+	.eo-root .eo-task-page__rail .eo-side-panel__head .eo-tabs__list {
+		gap: var(--eo-space-0-5);
+	}
+
+	.eo-root .eo-task-page__rail .eo-side-panel__head .eo-tabs__tab {
+		flex: 1 1 0;
+		justify-content: center;
+		min-height: var(--eo-size-control-sm);
+		margin: 0;
+		padding: 0 var(--eo-space-3);
+		border: 0;
+		border-radius: var(--eo-radius-sm);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-task-page__rail .eo-side-panel__head .eo-tabs__tab:hover {
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink);
+	}
+
+	.eo-root .eo-task-page__rail .eo-side-panel__head .eo-tabs__tab[aria-selected="true"] {
+		background: var(--eo-color-accent-tint);
+		box-shadow: inset 0 0 0 1px var(--eo-color-violet-200);
+		color: var(--eo-color-accent);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-task-page__rail .eo-side-panel__head .eo-tabs__tab:focus-visible {
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: 0;
+	}
+
+	.eo-root .eo-task-page__rail .eo-side-panel__head .eo-tabs__tab:focus-visible .eo-tabs__label {
+		outline: none;
+	}
+
+	.eo-root .eo-task-page__rail .eo-side-panel__head .eo-side-panel__toggle {
+		margin-block-end: 0;
+	}
+
+	// Room for the cards' shadows inside the panel's own scroll.
+	.eo-root .eo-task-page__rail.eo-side-panel--docked .eo-side-panel__body {
+		padding: var(--eo-space-4) var(--eo-space-1) var(--eo-space-6);
+	}
+
+	// One card: white, raised, 14px corners.
+	.eo-root .eo-task-card,
+	.eo-root .eo-task-page__rail .eo-task-files,
+	.eo-root .eo-task-page__rail .eo-comment-thread--feed {
+		box-sizing: border-box;
+		padding: var(--eo-space-5);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	.eo-root .eo-task-card__title {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		margin: 0 0 var(--eo-space-3);
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	// The tab list already leaves 32px under it.
+	.eo-root .eo-task-page__panel {
+		padding-block-start: 0;
+	}
+
+	// Slots for the parts later tasks fill: one raised surface each.
+	.eo-root .eo-task-page__panel .eo-task-page__slot,
+	.eo-root .eo-task-page__more-view .eo-task-page__slot {
+		padding: var(--eo-space-12) var(--eo-space-6);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	.eo-root .eo-task-page__section-title {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-lg);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-task-page__skeleton-head {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		margin-block-end: var(--eo-space-6);
+	}
+
+	// Loading: the tabs and writing sheet on the left, the side panel
+	// on the right.
+	.eo-root .eo-task-page__skeleton-main,
+	.eo-root .eo-task-page__skeleton-rail {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-5);
+	}
+
+	.eo-root .eo-task-page__skeleton-rail {
+		box-sizing: border-box;
+		flex: 0 0 calc(var(--eo-space-16) * 5 + var(--eo-space-10));
+		padding: var(--eo-space-6);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	// Steps panel (SCR-WF-02): the steps card, any notices, the Details card.
+	.eo-root .eo-task-steps {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-task-steps__card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-5);
+	}
+
+	.eo-root .eo-task-steps__count {
+		margin-inline-start: auto;
+		padding: 0 var(--eo-space-2);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-accent-tint);
+		color: var(--eo-color-accent-hover);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-semibold);
+		line-height: var(--eo-size-pill);
+		white-space: nowrap;
+	}
+
+	// The progress bar: 6px, violet to the step done, mint when finished.
+	.eo-root .eo-task-steps__progress .eo-progress {
+		height: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-surface-2);
+	}
+
+	.eo-root .eo-task-steps__progress .eo-progress__fill {
+		border-radius: var(--eo-radius-pill);
+		background: linear-gradient(90deg, var(--eo-color-violet-400), var(--eo-color-accent));
+	}
+
+	.eo-root .eo-task-steps__progress .eo-progress--complete .eo-progress__fill {
+		background: linear-gradient(90deg, var(--eo-color-tint-mint-ink), var(--eo-color-status-published-dot));
+	}
+
+	.eo-root .eo-task-steps__details .eo-dl {
+		--eo-dl-term: calc(var(--eo-space-16) + var(--eo-space-6));
+		margin: 0;
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-task-steps__details .eo-dl .eo-dl__row {
+		grid-template-columns: var(--eo-dl-term) minmax(0, 1fr);
+		min-height: var(--eo-size-control-lg);
+	}
+
+	.eo-root .eo-task-steps__details .eo-dl :is(.eo-dl__term, .eo-dl__value) {
+		margin: 0;
+	}
+
+	.eo-root .eo-task-steps__person {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+
+	// The set's name and "Step 1 of 2", a thin bar under them, then Change steps.
+	.eo-root .eo-task-steps__progress {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+
+	.eo-root .eo-task-steps__workflow {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-task-steps__workflow-name {
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	// Change steps (SCR-WF-16) sits under the set's name, not centred.
+	// The tertiary button's padding hangs outside, so its words line up
+	// with the set's name.
+	.eo-root .eo-task-steps__change {
+		align-self: flex-start;
+		margin-inline-start: calc((var(--eo-space-2) + var(--eo-space-0-5)) * -1);
+	}
+
+	.eo-root .eo-task-steps__progress > .eo-progress {
+		order: 1;
+	}
+
+	.eo-root .eo-task-steps__progress > .eo-task-steps__change {
+		order: 2;
+		margin-block: calc(var(--eo-space-1) * -1);
+	}
+
+	.eo-root .eo-task-steps__detail {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-task-steps__hint,
+	.eo-root .eo-task-steps__empty {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+	}
+
+	.eo-root .eo-task-steps__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+	}
+
+	// What the current step still needs (EO-WF-020), linked to Details.
+	.eo-root .eo-task-steps__needed {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+	}
+
+	.eo-root .eo-task-steps__todo {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+	}
+
+	.eo-root .eo-task-steps__needed-list {
+		margin: 0;
+		padding-inline-start: var(--eo-space-5);
+		list-style: disc;
+	}
+
+	// Following closes the Details card, after a hairline.
+	.eo-root .eo-task-steps__followers {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		margin-block-start: var(--eo-space-4);
+		padding-block-start: var(--eo-space-4);
+		border-block-start: 1px solid var(--eo-color-line);
+	}
+
+	.eo-root .eo-task-steps__label {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	// Under 782px the panel is one button that opens a full-screen sheet;
+	// the page body stacks and keeps 16px padding (page-layout.md).
+	@media (max-width: 781px) {
+
+		.eo-root .eo-task-page {
+			padding: var(--eo-space-4) var(--eo-space-4) var(--eo-space-12) 0;
+		}
+
+		.eo-root .eo-task-page__body {
+			flex-direction: column-reverse;
+			gap: var(--eo-space-4);
+		}
+
+		.eo-root .eo-task-page__rail {
+			width: 100%;
+		}
+
+		.eo-root .eo-task-page__skeleton-rail {
+			flex-basis: auto;
+			width: 100%;
+		}
+
+		// Stacked, the work tabs take the full width rather than their content's
+		// (the Write tab's toolbar would push the page sideways).
+		.eo-root .eo-task-page__main {
+			align-self: stretch;
+		}
+	}
+}

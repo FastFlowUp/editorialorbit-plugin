@@ -1,0 +1,130 @@
+/*
+ * Avatar and AvatarGroup (components/avatar.md, mockups #ds-avatar): a soft initials
+ * circle, tinted per person (tokens color.avatar.*), overlapping in a group.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-avatar {
+		position: relative;
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		width: var(--eo-size-avatar-sm);
+		height: var(--eo-size-avatar-sm);
+		overflow: hidden;
+		border-radius: var(--eo-radius-pill);
+		background:
+			linear-gradient(
+				180deg,
+				color-mix(in srgb, var(--eo-avatar-bg, var(--eo-color-surface-2)) 45%, var(--eo-color-surface)),
+				var(--eo-avatar-bg, var(--eo-color-surface-2))
+			);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eo-avatar-text, var(--eo-color-ink-2)) 16%, transparent);
+		color: var(--eo-avatar-text, var(--eo-color-ink-2));
+		font-size: calc(var(--eo-font-size-2xs) - 1px);
+		font-weight: var(--eo-font-weight-semibold);
+		line-height: 1;
+		letter-spacing: 0.02em;
+		white-space: nowrap;
+		vertical-align: middle;
+		user-select: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-avatar--xs {
+		width: var(--eo-size-avatar-xs);
+		height: var(--eo-size-avatar-xs);
+		font-size: calc(var(--eo-font-size-2xs) - 1px);
+		letter-spacing: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-avatar--md {
+		width: var(--eo-size-avatar-md);
+		height: var(--eo-size-avatar-md);
+		font-size: var(--eo-font-size-2xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-avatar--lg {
+		width: var(--eo-size-avatar-lg);
+		height: var(--eo-size-avatar-lg);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-avatar--blue {
+		--eo-avatar-bg: var(--eo-color-avatar-blue-bg);
+		--eo-avatar-text: var(--eo-color-avatar-blue-text);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-avatar--violet {
+		--eo-avatar-bg: var(--eo-color-avatar-violet-bg);
+		--eo-avatar-text: var(--eo-color-avatar-violet-text);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-avatar--mint {
+		--eo-avatar-bg: var(--eo-color-avatar-mint-bg);
+		--eo-avatar-text: var(--eo-color-avatar-mint-text);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-avatar--amber {
+		--eo-avatar-bg: var(--eo-color-avatar-amber-bg);
+		--eo-avatar-text: var(--eo-color-avatar-amber-text);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-avatar--rose {
+		--eo-avatar-bg: var(--eo-color-avatar-rose-bg);
+		--eo-avatar-text: var(--eo-color-avatar-rose-text);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-avatar--sky {
+		--eo-avatar-bg: var(--eo-color-avatar-sky-bg);
+		--eo-avatar-text: var(--eo-color-avatar-sky-text);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-avatar--orange {
+		--eo-avatar-bg: var(--eo-color-avatar-orange-bg);
+		--eo-avatar-text: var(--eo-color-avatar-orange-text);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-avatar--slate {
+		--eo-avatar-bg: var(--eo-color-avatar-slate-bg);
+		--eo-avatar-text: var(--eo-color-avatar-slate-text);
+	}
+
+	/* Unassigned: a dashed ring, no initials. */
+	:is(.eo-root, .eo-portal) .eo-avatar--empty {
+		border: var(--eo-border-width-hairline) dashed var(--eo-color-line-strong);
+		background: transparent;
+		box-shadow: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-avatar__photo {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-avatar-group {
+		display: inline-flex;
+		align-items: center;
+		vertical-align: middle;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-avatar-group > .eo-avatar {
+		box-shadow:
+			var(--eo-shadow-ring-white),
+			inset 0 0 0 1px color-mix(in srgb, var(--eo-avatar-text, var(--eo-color-ink-2)) 16%, transparent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-avatar-group > .eo-avatar + .eo-avatar {
+		margin-inline-start: calc(var(--eo-space-1) * -1.5);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-avatar--more {
+		--eo-avatar-bg: var(--eo-color-surface-2);
+		--eo-avatar-text: var(--eo-color-ink-2);
+
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0;
+	}
+}

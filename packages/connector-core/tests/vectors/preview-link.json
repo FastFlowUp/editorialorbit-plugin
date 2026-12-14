@@ -1,0 +1,12 @@
+{
+    "description": "Preview link signatures (connector-protocol.md §7): secret = HKDF-SHA256(site Ed25519 secret key, 32, info \"editorialorbit/preview/v1\"); sig = hex HMAC-SHA256(\"{post_id}.{exp}\", secret).",
+    "site_key": "site",
+    "secret_hex": "805ec2bf6ead37ad6e1a6b122afc841a8c132c1895b4a170dbea7b67ee5398bb",
+    "cases": [
+        {
+            "post_id": 42,
+            "exp": 1780003600,
+            "sig": "e0d6575896b7dc1ed6a26faefef25987eb0d1bb015fb3718b1063f818e4123af"
+        }
+    ]
+}

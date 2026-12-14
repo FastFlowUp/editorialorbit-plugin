@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "editorialorbit/related-posts",
+	"title": "Related posts",
+	"category": "widgets",
+	"description": "Links to posts like this one: your picks first, then posts that share categories and tags.",
+	"keywords": [ "related", "more", "read next" ],
+	"textdomain": "editorialorbit",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"count": { "type": "number", "default": 3 },
+		"layout": { "type": "string", "enum": [ "grid", "list" ], "default": "grid" },
+		"showImage": { "type": "boolean", "default": true },
+		"showDate": { "type": "boolean", "default": true },
+		"showExcerpt": { "type": "boolean", "default": false },
+		"heading": { "type": "string" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": { "text": true, "background": true, "link": true },
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true, "lineHeight": true }
+	},
+	"editorScript": "editorialorbit-article-blocks"
+}

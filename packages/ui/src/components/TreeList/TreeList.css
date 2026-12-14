@@ -1,0 +1,167 @@
+/*
+ * TreeList (components/tree-list.md, mockups #ds-tree-list). 20px indent per level with
+ * 1px guides. Values only from --eo-* tokens.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-tree,
+	:is(.eo-root, .eo-portal) .eo-tree__group {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree {
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-md);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__group {
+		position: relative;
+		margin-inline-start: calc(var(--eo-space-3) - 1px);
+		padding-inline-start: calc(var(--eo-space-2) + 1px);
+		border-inline-start: var(--eo-border-width-hairline) solid var(--eo-color-line-control);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__item {
+		margin: 0;
+		list-style: none;
+		outline: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__row {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		box-sizing: border-box;
+		min-height: calc(var(--eo-space-8) + var(--eo-space-1));
+		padding: var(--eo-space-1) var(--eo-space-2) var(--eo-space-1) 0;
+		border-radius: var(--eo-radius-xs);
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__row:hover {
+		background: var(--eo-color-surface-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__item:focus-visible > .eo-tree__row {
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: calc(var(--eo-focus-width) * -1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__row:is([data-selected], [data-current]) {
+		background: var(--eo-color-accent-tint);
+		color: var(--eo-color-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__row[data-current] .eo-tree__label {
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__item[aria-disabled="true"] > .eo-tree__row {
+		color: var(--eo-color-ink-3);
+		cursor: default;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__item[data-moving] > .eo-tree__row {
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-drag);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__chevron {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: var(--eo-size-target-min);
+		height: var(--eo-size-target-min);
+		border-radius: var(--eo-radius-xs);
+		color: var(--eo-color-ink-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__chevron svg {
+		transition: transform var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__item[aria-expanded="true"] > .eo-tree__row .eo-tree__chevron svg {
+		transform: rotate(90deg);
+	}
+
+	:is(.eo-root, .eo-portal) [dir="rtl"] .eo-tree__chevron svg,
+	:is(.eo-root, .eo-portal)[dir="rtl"] .eo-tree__chevron svg {
+		scale: -1 1;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__check {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		width: var(--eo-space-4);
+		height: var(--eo-space-4);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line-input);
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-surface);
+		color: var(--eo-color-on-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__row[data-selected] .eo-tree__check {
+		border-color: var(--eo-color-accent);
+		background: var(--eo-color-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__label {
+		overflow: hidden;
+		flex: 1 1 auto;
+		min-width: 0;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__link {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__count {
+		flex: none;
+		min-width: var(--eo-space-5);
+		padding: 0 var(--eo-space-1);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+		font-variant-numeric: tabular-nums;
+		text-align: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__trailing {
+		display: inline-flex;
+		flex: none;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__error {
+		padding: var(--eo-space-2) var(--eo-space-2) var(--eo-space-2) var(--eo-space-8);
+		color: var(--eo-color-danger-hover);
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__error:focus-visible {
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: calc(var(--eo-focus-width) * -1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tree__retry {
+		color: var(--eo-color-accent);
+		text-decoration: underline;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is(.eo-root, .eo-portal) .eo-tree__chevron svg {
+			transition: none;
+		}
+	}
+}

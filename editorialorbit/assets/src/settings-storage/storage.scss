@@ -1,0 +1,193 @@
+// Settings › Storage & CDN (SCR-SET-05). Tokens only;
+// rows follow the settings page pattern.
+@layer eo.patterns {
+
+	:is(.eo-root, .eo-portal) {
+
+		.eo-storage {
+			display: flex;
+			flex-direction: column;
+			gap: var(--eo-space-4, 16px);
+
+			&__card > * + *,
+			&__rows > * + * {
+				margin-block-start: var(--eo-space-4, 16px);
+			}
+
+			&__muted {
+				color: var(--eo-color-ink-2);
+				font-size: var(--eo-font-size-sm, 13px);
+			}
+
+			&__status,
+			&__actions {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: var(--eo-space-2, 8px) var(--eo-space-3, 12px);
+			}
+
+			&__actions {
+				margin-block-start: var(--eo-space-2, 8px);
+			}
+
+			&__job {
+				display: flex;
+				flex-direction: column;
+				gap: var(--eo-space-2, 8px);
+			}
+
+			&__meter {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: var(--eo-space-2, 8px) var(--eo-space-3, 12px);
+			}
+
+			&__bar {
+				inline-size: min(100%, 16.25rem);
+			}
+
+			&__meter-text {
+				font-size: var(--eo-font-size-sm, 13px);
+				font-variant-numeric: tabular-nums;
+			}
+
+			&__errors-line {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: var(--eo-space-1, 4px);
+				margin: var(--eo-space-2, 8px) 0 0;
+				color: var(--eo-color-ink-2);
+				font-size: var(--eo-font-size-sm, 13px);
+			}
+
+			&__steps {
+				display: flex;
+				flex-direction: column;
+				gap: var(--eo-space-2, 8px);
+				margin: var(--eo-space-3, 12px) 0 0;
+				padding: var(--eo-space-3, 12px);
+				border: 1px solid var(--eo-color-line);
+				border-radius: var(--eo-radius-md, 8px);
+				list-style: none;
+			}
+
+			&__step {
+				display: flex;
+				align-items: flex-start;
+				gap: var(--eo-space-2, 8px);
+			}
+
+			&__step-icon {
+				flex: none;
+				margin-block-start: 2px;
+			}
+
+			&__step--passed &__step-icon {
+				color: var(--eo-color-notice-success-icon);
+			}
+
+			&__step--failed &__step-icon {
+				color: var(--eo-color-danger);
+			}
+
+			&__step--skipped {
+				color: var(--eo-color-ink-2);
+			}
+
+			&__step-body {
+				display: flex;
+				flex-direction: column;
+				gap: 2px;
+				min-inline-size: 0;
+			}
+
+			&__step-name {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				gap: var(--eo-space-2, 8px);
+				font-weight: 500;
+			}
+
+			&__step-word {
+				color: var(--eo-color-ink-2);
+				font-size: var(--eo-font-size-sm, 13px);
+				font-weight: 400;
+			}
+
+			&__step--failed &__step-word {
+				color: var(--eo-color-danger);
+			}
+
+			&__step-hint {
+				color: var(--eo-color-ink-2);
+				font-size: var(--eo-font-size-sm, 13px);
+			}
+
+			&__code {
+				padding: 0 var(--eo-space-1, 4px);
+				border-radius: var(--eo-radius-sm, 4px);
+				background: var(--eo-color-page);
+				font-family: var(--eo-font-mono, monospace);
+				font-size: var(--eo-font-size-xs, 12px);
+			}
+
+			&__privacy {
+				margin: 0;
+				color: var(--eo-color-ink-2);
+				font-size: var(--eo-font-size-sm, 13px);
+			}
+
+			&__errors {
+				display: flex;
+				flex-direction: column;
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+
+			&__error-row {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: var(--eo-space-3, 12px);
+				padding-block: var(--eo-space-3, 12px);
+
+				& + & {
+					border-block-start: 1px solid var(--eo-color-line);
+				}
+			}
+
+			&__error-text {
+				display: flex;
+				flex-direction: column;
+				gap: 2px;
+				min-inline-size: 0;
+			}
+
+			&__error-title {
+				overflow: hidden;
+				font-weight: 500;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
+			&__error-message {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				gap: var(--eo-space-2, 8px);
+				font-size: var(--eo-font-size-sm, 13px);
+			}
+
+			&__error-meta {
+				color: var(--eo-color-ink-2);
+				font-size: var(--eo-font-size-xs, 12px);
+				font-variant-numeric: tabular-nums;
+			}
+		}
+	}
+}

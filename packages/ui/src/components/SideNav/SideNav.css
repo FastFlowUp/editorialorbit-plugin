@@ -1,0 +1,147 @@
+/*
+ * SideNav (components/side-nav.md, mockups #ds-side-nav): a 232px column with small
+ * group labels and 32px items; the current item has the accent tint.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-sidenav {
+		box-sizing: border-box;
+		width: var(--eo-size-layout-side-nav);
+		padding: var(--eo-space-8) var(--eo-space-4) var(--eo-space-8) 0;
+		background: transparent;
+		font-family: var(--eo-font-family-sans);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-sidenav__group-label {
+		margin: 0;
+		padding: var(--eo-space-6) var(--eo-space-3) var(--eo-space-2);
+		color: var(--eo-color-ink-3);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-semibold);
+		line-height: var(--eo-font-line-height-normal);
+		letter-spacing: var(--eo-font-letter-spacing-eyebrow);
+		text-transform: uppercase;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-sidenav__group:first-child .eo-sidenav__group-label {
+		padding-block-start: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-sidenav__list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-0-5);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-sidenav__entry {
+		margin: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-sidenav__item {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: space-between;
+		box-sizing: border-box;
+		height: calc(var(--eo-space-8) + var(--eo-space-0-5));
+		padding: 0 var(--eo-space-3);
+		border-radius: var(--eo-radius-sm);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-md);
+		line-height: 1;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-sidenav__item--nested {
+		padding-inline-start: calc(var(--eo-space-3) + var(--eo-space-5));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-sidenav__label {
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	/* With a tile (R869): tile, then the name taking the room; badges stay at the end. */
+	:is(.eo-root, .eo-portal) .eo-sidenav__item:has(.eo-sidenav__tile) {
+		padding-inline-start: var(--eo-space-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-sidenav__tile + .eo-sidenav__label {
+		flex: 1 1 auto;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-sidenav__item:has(.eo-sidenav__tile) + .eo-sidenav__list .eo-sidenav__item--nested {
+		padding-inline-start: calc(var(--eo-space-2) + var(--eo-size-avatar-sm) + var(--eo-space-2));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-sidenav__item:hover {
+		background: color-mix(in srgb, var(--eo-color-surface-2) 80%, transparent);
+		color: var(--eo-color-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-sidenav__item[aria-current="page"] {
+		background: var(--eo-color-accent-tint);
+		color: var(--eo-color-accent);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-sidenav__item:focus-visible {
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: calc(var(--eo-focus-width) * -1);
+	}
+
+	/* Collapsed: one labelled select above the body. */
+	:is(.eo-root, .eo-portal) .eo-sidenav--select {
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		width: 100%;
+		padding: 0 0 var(--eo-space-4);
+		border: 0;
+		background: transparent;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-sidenav__select-label {
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-sidenav__select-box {
+		position: relative;
+		display: flex;
+		align-items: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-sidenav__select {
+		box-sizing: border-box;
+		width: 100%;
+		height: var(--eo-size-control-md);
+		margin: 0;
+		padding-block: 0;
+		padding-inline: var(--eo-space-3) var(--eo-space-8);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line-field);
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-surface);
+		box-shadow: none;
+		color: var(--eo-color-ink);
+		font: inherit;
+		font-size: var(--eo-font-size-md);
+		appearance: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-sidenav__select:hover {
+		border-color: var(--eo-color-line-field-hover);
+	}
+
+
+	:is(.eo-root, .eo-portal) .eo-sidenav__chevron {
+		position: absolute;
+		inset-inline-end: var(--eo-space-3);
+		color: var(--eo-color-ink-3);
+		pointer-events: none;
+	}
+}

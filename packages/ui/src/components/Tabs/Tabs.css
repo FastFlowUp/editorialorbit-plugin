@@ -1,0 +1,134 @@
+/*
+ * Tabs (components/tabs.md, mockups #ds-tabs). Page tabs are the screen's calm
+ * sub-navigation: quiet text items with a soft pill on hover and the selected one in
+ * the accent tint, like the current menu item ("you are here", R853). Panel tabs stay
+ * text over a 1px rule with an accent underline. No counters (ux-guidelines §4.6).
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-tabs__list {
+		display: flex;
+		gap: var(--eo-space-1);
+		align-items: center;
+		margin: 0 0 var(--eo-space-6);
+		padding: var(--eo-space-0-5);
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	/*
+	 * Page tabs sit in one white track (R867): a raised pill group, like a view switcher,
+	 * so the screen's sub-navigation reads as one control. The selected pill keeps the
+	 * accent tint with a hairline of violet.
+	 */
+	:is(.eo-root, .eo-portal) .eo-tabs--page .eo-tabs__list {
+		gap: var(--eo-space-0-5);
+		width: fit-content;
+		max-width: 100%;
+		box-sizing: border-box;
+		padding: calc(var(--eo-space-0-5) + 1px);
+		border-radius: calc(var(--eo-radius-sm) + var(--eo-space-0-5) + 1px);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-track);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tabs--page .eo-tabs__tab[aria-selected="true"] {
+		box-shadow: inset 0 0 0 1px var(--eo-color-violet-200);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tabs--page .eo-tabs__label {
+		display: inline-flex;
+		gap: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		align-items: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tabs--page .eo-tabs__tab svg {
+		flex: none;
+		opacity: 0.85;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tabs--panel .eo-tabs__list {
+		gap: calc(var(--eo-space-4) + var(--eo-space-0-5));
+		align-items: flex-end;
+		margin-block-end: var(--eo-space-6);
+		padding: 0;
+		border-block-end: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tabs__tab {
+		display: inline-flex;
+		flex: none;
+		gap: var(--eo-space-2);
+		align-items: center;
+		box-sizing: border-box;
+		min-height: var(--eo-size-control-sm);
+		margin: 0;
+		padding: 0 var(--eo-space-3);
+		border: 0;
+		border-radius: var(--eo-radius-sm);
+		background: transparent;
+		box-shadow: none;
+		color: var(--eo-color-ink-2);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-medium);
+		line-height: var(--eo-font-line-height-tight);
+		text-decoration: none;
+		white-space: nowrap;
+		cursor: pointer;
+		transition:
+			color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard),
+			background-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tabs__tab:hover {
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tabs__tab[aria-selected="true"] {
+		background: var(--eo-color-accent-tint);
+		color: var(--eo-color-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tabs--panel .eo-tabs__tab {
+		min-height: var(--eo-size-target-min);
+		margin: 0 0 -1px;
+		padding: var(--eo-space-2) 0 calc(var(--eo-space-2) + var(--eo-space-0-5));
+		border-block-end: var(--eo-border-width-focus) solid transparent;
+		border-radius: 0;
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tabs--panel .eo-tabs__tab:hover {
+		background: transparent;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tabs--panel .eo-tabs__tab[aria-selected="true"] {
+		border-block-end-color: var(--eo-color-accent);
+		background: transparent;
+		color: var(--eo-color-ink);
+	}
+
+	/* Page tabs: the ring sits on the pill. Panel tabs: around the label, not the underline. */
+	:is(.eo-root, .eo-portal) .eo-tabs__tab:focus-visible {
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tabs--panel .eo-tabs__tab:focus-visible {
+		outline: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tabs--panel .eo-tabs__tab:focus-visible .eo-tabs__label {
+		border-radius: var(--eo-radius-xs);
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: var(--eo-focus-offset);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tabs__panel:focus-visible {
+		border-radius: var(--eo-radius-xs);
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: var(--eo-focus-offset);
+	}
+}

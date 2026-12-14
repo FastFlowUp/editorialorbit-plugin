@@ -1,0 +1,40 @@
+{
+	"type": "doc",
+	"content": [
+		{
+			"type": "heading",
+			"attrs": {
+				"level": 3,
+				"wpAttrs": "{\"block\":\"core/heading\",\"attrs\":{\"textAlign\":\"center\",\"level\":3,\"textColor\":\"accent\",\"style\":{\"color\":{\"background\":\"#1a4548\"}}},\"html\":\" class=\\\"wp-block-heading has-text-align-center has-accent-color has-text-color has-background\\\" id=\\\"prices\\\" style=\\\"background-color:#1a4548\\\"\"}"
+			},
+			"content": [
+				{
+					"type": "text",
+					"text": "Prices & "
+				},
+				{
+					"type": "text",
+					"text": "plans",
+					"marks": [
+						{
+							"type": "italic"
+						}
+					]
+				}
+			]
+		},
+		{
+			"type": "heading",
+			"attrs": {
+				"level": 2,
+				"wpAttrs": "{\"block\":\"core/heading\",\"attrs\":{\"className\":\"is-style-underline\"},\"html\":\" class=\\\"wp-block-heading is-style-underline\\\"\"}"
+			},
+			"content": [
+				{
+					"type": "text",
+					"text": "Underlined level two"
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,144 @@
+{
+    "description": "Instance identity (instances.md §1.1, §2, R64d): normalise() is the identity key the full plugin (InstanceIdentity) and connector-core (Identity) both compute: no scheme, lower-case host, no leading www., no default port, path kept without trailing slashes, no query or fragment. environment() turns a production type into local on a local host and staging on a known staging host; other types are kept.",
+    "cases": [
+        {
+            "a": "https://blog.lumen.com/",
+            "b": "http://www.blog.lumen.com",
+            "changed": false
+        },
+        {
+            "a": "https://Blog.Lumen.com/news/",
+            "b": "https://blog.lumen.com/news",
+            "changed": false
+        },
+        {
+            "a": "https://blog.lumen.com",
+            "b": "https://staging.blog.lumen.com",
+            "changed": true
+        },
+        {
+            "a": "https://lumen.com/blog",
+            "b": "https://lumen.com/",
+            "changed": true
+        },
+        {
+            "a": "https://lumen.com",
+            "b": "https://lumen.com:8443",
+            "changed": true
+        }
+    ],
+    "keys": [
+        {
+            "url": "HTTPS://Lumen.COM:443/",
+            "key": "lumen.com"
+        },
+        {
+            "url": "http://lumen.com:80",
+            "key": "lumen.com"
+        },
+        {
+            "url": "https://www.lumen.com/",
+            "key": "lumen.com"
+        },
+        {
+            "url": "http://WWW.lumen.com//",
+            "key": "lumen.com"
+        },
+        {
+            "url": "https://lumen.com:8443/",
+            "key": "lumen.com:8443"
+        },
+        {
+            "url": "https://lumen.com/news/",
+            "key": "lumen.com/news"
+        },
+        {
+            "url": "https://www2.lumen.com",
+            "key": "www2.lumen.com"
+        },
+        {
+            "url": "https://news.lumen.com",
+            "key": "news.lumen.com"
+        },
+        {
+            "url": "https://lumen.com/?p=1#top",
+            "key": "lumen.com"
+        },
+        {
+            "url": "https://news.www.lumen.com",
+            "key": "news.www.lumen.com"
+        }
+    ],
+    "environments": [
+        {
+            "type": "production",
+            "url": "https://lumen.com",
+            "environment": "production"
+        },
+        {
+            "type": "production",
+            "url": "https://staging.lumen.com",
+            "environment": "staging"
+        },
+        {
+            "type": "production",
+            "url": "https://eu.staging.lumen.com",
+            "environment": "staging"
+        },
+        {
+            "type": "production",
+            "url": "https://lumen.wpengine.com",
+            "environment": "staging"
+        },
+        {
+            "type": "production",
+            "url": "https://lumen.kinsta.cloud",
+            "environment": "staging"
+        },
+        {
+            "type": "production",
+            "url": "https://dev-lumen.pantheonsite.io",
+            "environment": "staging"
+        },
+        {
+            "type": "production",
+            "url": "https://live-lumen.pantheonsite.io",
+            "environment": "production"
+        },
+        {
+            "type": "production",
+            "url": "http://lumen.test",
+            "environment": "local"
+        },
+        {
+            "type": "production",
+            "url": "http://localhost:8888",
+            "environment": "local"
+        },
+        {
+            "type": "production",
+            "url": "http://127.0.0.1",
+            "environment": "local"
+        },
+        {
+            "type": "production",
+            "url": "https://lumen.ddev.site",
+            "environment": "local"
+        },
+        {
+            "type": "staging",
+            "url": "https://lumen.com",
+            "environment": "staging"
+        },
+        {
+            "type": "development",
+            "url": "https://lumen.com",
+            "environment": "development"
+        },
+        {
+            "type": "local",
+            "url": "https://staging.lumen.com",
+            "environment": "local"
+        }
+    ]
+}

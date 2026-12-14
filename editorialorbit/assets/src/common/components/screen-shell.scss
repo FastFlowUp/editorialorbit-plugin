@@ -1,0 +1,15 @@
+// A screen that ships later: header and a whole-page empty state.
+// Tokens only, scoped under .eo-root, inside Orbit UI's pattern layer.
+@layer eo.patterns {
+
+	.eo-root .eo-screen-shell {
+		max-width: 1600px;
+		margin: var(--eo-space-6) 0 var(--eo-space-8);
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+	}
+
+	.eo-root .eo-screen-shell .eo-empty-state {
+		margin-block-start: var(--eo-space-16);
+	}
+}

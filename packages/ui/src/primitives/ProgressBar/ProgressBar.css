@@ -1,0 +1,99 @@
+/*
+ * ProgressBar (components/progress-bar.md, mockups #ds-progress-bar): a 4px track
+ * (6px for `md`) with an accent fill; `split` shows done and late with a 2px gap (R283).
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-progress {
+		display: flex;
+		gap: var(--eo-space-0-5);
+		box-sizing: border-box;
+		width: 100%;
+		min-width: calc(var(--eo-space-16) + var(--eo-space-4));
+		height: var(--eo-space-1);
+		overflow: hidden;
+		border-radius: calc(var(--eo-space-1) / 2);
+		background: var(--eo-color-surface-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-progress--md {
+		height: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		border-radius: calc((var(--eo-space-1) + var(--eo-space-0-5)) / 2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-progress__fill {
+		display: block;
+		flex: none;
+		height: 100%;
+		border-radius: inherit;
+		background: var(--eo-color-accent);
+		transition: inline-size var(--eo-motion-duration-base) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-progress--split .eo-progress__fill {
+		background: var(--eo-color-status-approved-dot);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-progress--split .eo-progress__fill--late {
+		background: var(--eo-color-status-needs-changes-dot);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-progress--complete .eo-progress__fill {
+		background: var(--eo-color-notice-success-icon);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-progress--error .eo-progress__fill {
+		background: var(--eo-color-danger-hover);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-progress--paused .eo-progress__fill {
+		background: var(--eo-color-ink-3);
+	}
+
+	/* Indeterminate: a 30% bar sliding across; static under reduced motion. */
+	:is(.eo-root, .eo-portal) .eo-progress--indeterminate .eo-progress__fill {
+		inline-size: 30%;
+		animation: eo-progress-slide var(--eo-motion-duration-shimmer) var(--eo-motion-easing-standard) infinite;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-progress-field {
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		min-width: calc(var(--eo-space-16) + var(--eo-space-4));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-progress__label {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: baseline;
+		justify-content: space-between;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		line-height: var(--eo-font-line-height-snug);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-progress__value {
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is(.eo-root, .eo-portal) .eo-progress__fill {
+			transition: none;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-progress--indeterminate .eo-progress__fill {
+			animation: none;
+		}
+	}
+
+	@keyframes eo-progress-slide {
+		from {
+			transform: translateX(-100%);
+		}
+
+		to {
+			transform: translateX(340%);
+		}
+	}
+}

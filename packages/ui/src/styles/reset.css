@@ -1,0 +1,45 @@
+/*
+ * A small reset, scoped to our roots. No html, body or bare element selectors.
+ * The unlayered shield (shield.css) reverts wp-admin's element rules back to these layers.
+ */
+@layer eo.reset {
+	.eo-root,
+	.eo-portal,
+	.eo-root *,
+	.eo-portal *,
+	.eo-root *::before,
+	.eo-portal *::before,
+	.eo-root *::after,
+	.eo-portal *::after {
+		box-sizing: border-box;
+	}
+
+	.eo-root :is(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, fieldset),
+	.eo-portal :is(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, fieldset) {
+		margin: 0;
+	}
+
+	.eo-root :is(fieldset, legend),
+	.eo-portal :is(fieldset, legend) {
+		padding: 0;
+		border: 0;
+	}
+
+	.eo-root :is(button, input, select, textarea),
+	.eo-portal :is(button, input, select, textarea) {
+		font: inherit;
+		letter-spacing: inherit;
+		color: inherit;
+	}
+
+	.eo-root :is(img, svg, video, canvas),
+	.eo-portal :is(img, svg, video, canvas) {
+		max-width: 100%;
+		vertical-align: middle;
+	}
+
+	.eo-root table,
+	.eo-portal table {
+		border-collapse: collapse;
+	}
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editorialorbit.com/schemas/connector/v1/media.json",
+  "title": "POST /connector/media body: sideload one file ahead of a publication (EO-HUB-002)",
+  "type": "object",
+  "required": [ "url" ],
+  "properties": {
+    "url": { "type": "string", "format": "uri", "maxLength": 2048 },
+    "sha256": { "type": [ "string", "null" ], "pattern": "^[0-9a-f]{64}$" },
+    "filename": { "type": [ "string", "null" ], "maxLength": 200 },
+    "alt": { "type": [ "string", "null" ], "maxLength": 1000 },
+    "caption": { "type": [ "string", "null" ], "maxLength": 2000 }
+  }
+}

@@ -1,0 +1,139 @@
+// Plan › Calendar (SCR-PLAN-01): the Scheduled hint and the task chip's
+// extras (time, type icon, avatar, overdue outline) on top of Orbit UI's
+// Calendar and CalendarChip. Tokens only, inside Orbit UI's layers.
+@layer eo.patterns {
+
+	.eo-root .eo-plan-calendar {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-plan-calendar__hint {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	// Chips in the grid, the tray, "+N more" (a portal) and the drag copy.
+	:is(.eo-root, .eo-portal) .eo-plan-chip {
+		align-items: flex-start;
+		gap: var(--eo-space-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-plan-chip__body {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-plan-chip__title {
+		display: -webkit-box;
+		flex: 1 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		overflow-wrap: normal;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		line-height: 1.35;
+	}
+
+	// The "No date" tray is a list to scan: one line per task (R284).
+	:is(.eo-root, .eo-portal) .eo-calendar__tray .eo-plan-chip__title {
+		-webkit-line-clamp: 1;
+		overflow-wrap: anywhere;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-plan-chip__time {
+		color: var(--eo-color-ink-2);
+		font-variant-numeric: tabular-nums;
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-medium);
+		line-height: 1.3;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-plan-chip__type {
+		display: inline-flex;
+		flex: none;
+		margin-top: var(--eo-space-0-5);
+		color: var(--eo-color-ink-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-plan-chip__avatar {
+		flex: none;
+	}
+
+	// The campaign colour as the chip's own start edge, flush with its corners
+	// (R856), like CalendarChip: the chip's padding moves inside the colour edge.
+	:is(.eo-root, .eo-portal) .eo-plan-chip[style*="--eo-plan-chip-campaign"] {
+		margin-block: calc(var(--eo-space-1) * -1);
+		margin-inline-start: calc(var(--eo-space-2) * -1);
+		padding-block: var(--eo-space-1);
+		padding-inline-start: calc(var(--eo-space-2) - var(--eo-space-0-5));
+		margin-inline-end: calc(var(--eo-space-2) * -1);
+		padding-inline-end: var(--eo-space-2);
+		border-inline-start: calc(var(--eo-space-0-5) + 1px) solid var(--eo-plan-chip-campaign);
+		border-radius: var(--eo-radius-sm);
+		// The campaign's colour washes the chip (R862); words stay ink.
+		background: color-mix(in srgb, var(--eo-plan-chip-campaign) 7%, var(--eo-color-surface));
+	}
+
+	// A narrow day (week view beside the "No date" tray, small screens;
+	// R295): the title goes first across the whole chip, then one line with
+	// the dot, time, type and avatar (wrapping, so only parts that are there
+	// take room).
+	@container eo-calendar-day (max-width: 9rem) {
+
+		:is(.eo-root, .eo-portal) .eo-plan-chip {
+			flex-wrap: wrap;
+			gap: var(--eo-space-0-5);
+			align-items: center;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-plan-chip__body {
+			display: contents;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-plan-chip__title {
+			flex: 1 0 100%;
+			order: -1;
+			-webkit-line-clamp: 3;
+			overflow-wrap: anywhere;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-plan-chip .eo-calendar-chip__dot,
+		:is(.eo-root, .eo-portal) .eo-plan-chip__type {
+			margin-top: 0;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-plan-chip__time {
+			flex: 1 1 0;
+			min-width: 0;
+			overflow: hidden;
+			white-space: nowrap;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-plan-chip__avatar {
+			margin-inline-start: auto;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-plan-chip[style*="--eo-plan-chip-campaign"] {
+			margin-inline: calc((var(--eo-space-1) + var(--eo-space-0-5)) * -1);
+			padding-inline: var(--eo-space-1) calc(var(--eo-space-1) + var(--eo-space-0-5));
+		}
+	}
+
+	// Too narrow for the avatar as well: the chip keeps the title, dot and time.
+	@container eo-calendar-day (max-width: 5rem) {
+
+		:is(.eo-root, .eo-portal) .eo-plan-chip__avatar {
+			display: none;
+		}
+	}
+
+	// Overdue: a red outline on the chip (SCR-PLAN-01 "Task chip").
+	:is(.eo-root, .eo-portal) .eo-calendar__chip:has(.eo-plan-chip.is-overdue) {
+		box-shadow: 0 0 0 var(--eo-border-width-hairline) var(--eo-color-flag-overdue-border), var(--eo-shadow-raised);
+	}
+}

@@ -1,0 +1,442 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editorialorbit.com/schemas/import/v1/tasks.schema.json",
+  "title": "Tasks",
+  "description": "Tasks with article HTML, current workflow step, SEO and publishing destinations (tasks.json, R8, EO-IMP-010). Every record has source_id (unique per entity type) and optional source_updated_at; dates are ISO 8601 UTC (importer-bundle.md §1).",
+  "type": "object",
+  "required": [
+    "schema",
+    "records"
+  ],
+  "properties": {
+    "schema": {
+      "const": "https://editorialorbit.com/schemas/import/v1/tasks.schema.json"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "required": [
+        "source_id",
+        "title",
+        "status",
+        "created_at"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "locale": {
+          "description": "WordPress locale code (e.g. es_ES); kept on load, else the site's locale (EO-CORE-016, R54d).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 20
+        },
+        "seo": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "focus_keyword": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "canonical": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "og": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "site_url"
+            ],
+            "properties": {
+              "site_url": {
+                "type": "string",
+                "minLength": 1
+              },
+              "remote_post_id": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "permalink": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "slug": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "published",
+                  "scheduled",
+                  "draft",
+                  "unpublished",
+                  "failed"
+                ]
+              },
+              "published_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "seo": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "description": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "focus_keyword": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "canonical": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "og": {
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "post_type": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,20}$"
+        },
+        "status": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,14}$"
+        },
+        "campaign_source_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 191
+        },
+        "linked_campaign_source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 191
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "task_source_id",
+              "type"
+            ],
+            "properties": {
+              "task_source_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 191
+              },
+              "type": {
+                "enum": [
+                  "depends_on",
+                  "related"
+                ]
+              }
+            }
+          }
+        },
+        "watcher_user_source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 191
+          }
+        },
+        "assignee_user_source_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 191
+        },
+        "created_by_user_source_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 191
+        },
+        "planned_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "due_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "labels": {
+          "type": "object",
+          "description": "Label type slug → term source IDs.",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 191
+            }
+          }
+        },
+        "fields": {
+          "type": "object",
+          "description": "Field key → value.",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "array",
+              "null"
+            ]
+          }
+        },
+        "content": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "format",
+            "html"
+          ],
+          "properties": {
+            "format": {
+              "const": "html"
+            },
+            "html": {
+              "type": "string"
+            },
+            "excerpt": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "featured_asset_source_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "maxLength": 191
+            },
+            "slug": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "published_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          }
+        },
+        "run": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "workflow_source_id",
+            "current_step_source_id",
+            "completed",
+            "step_states"
+          ],
+          "properties": {
+            "workflow_source_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 191
+            },
+            "current_step_source_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "maxLength": 191
+            },
+            "completed": {
+              "type": "boolean"
+            },
+            "step_states": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "step_source_id",
+                  "status"
+                ],
+                "properties": {
+                  "step_source_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 191
+                  },
+                  "status": {
+                    "enum": [
+                      "completed",
+                      "approved",
+                      "skipped",
+                      "in_progress",
+                      "not_started"
+                    ]
+                  },
+                  "completed_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  },
+                  "completed_by_user_source_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 191
+                  },
+                  "skipped_reason": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "published_in_source": {
+          "type": "boolean"
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 191
+        },
+        "source_updated_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

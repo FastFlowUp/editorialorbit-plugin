@@ -1,0 +1,21 @@
+/*
+ * Orbit UI shield (design-system README §7, EO-DS-002). Emitted on its own as
+ * orbit-shield.css and kept UNLAYERED: unlayered rules beat every layered rule, so this
+ * one rule takes the elements wp-admin and other plugins style back to Orbit UI's layers.
+ * Specificity (1,0,1) beats forms.css `input[type="text"]` (0,1,1) and
+ * `.wp-core-ui .button` (0,2,0). Load it after core's forms and common styles.
+ * The second rule does the same for `box-sizing` only, on every element: a plugin's
+ * `* { box-sizing: content-box }` otherwise reaches our wrappers (span.eo-input, layout
+ * divs), which the first rule leaves alone (R267, TC-DS-002).
+ * Nothing else belongs in this file.
+ */
+:is(.eo-root, #eo-x) :is(button, input, select, textarea, a, h1, h2, h3, h4, p, ul, ol, li, table, th, td, label, fieldset, legend, img, svg) {
+	all: revert-layer;
+}
+
+:is(.eo-root, #eo-x),
+:is(.eo-root, #eo-x) *,
+:is(.eo-root, #eo-x) ::before,
+:is(.eo-root, #eo-x) ::after {
+	box-sizing: revert-layer;
+}

@@ -1,0 +1,127 @@
+// Image panels in attachment details (SCR-IMG-03, SCR-IMG-05). Tokens only.
+// Inside Orbit UI's pattern layer, so the shield keeps it.
+@layer eo.patterns {
+
+	.eo-img-tools {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3, 12px);
+		margin-block: var(--eo-space-3, 12px);
+
+		&__muted,
+		&__line,
+		&__error {
+			margin: 0;
+			font-size: var(--eo-font-size-sm, 13px);
+		}
+
+		&__muted {
+			color: var(--eo-color-text-muted);
+		}
+
+		&__error {
+			color: var(--eo-color-danger, #b42318);
+		}
+
+		&__frame {
+			position: relative;
+			touch-action: none;
+			cursor: crosshair;
+			user-select: none;
+
+			img {
+				display: block;
+				inline-size: 100%;
+				block-size: auto;
+			}
+		}
+
+		&__marker {
+			position: absolute;
+			inline-size: 44px;
+			block-size: 44px;
+			margin: -22px 0 0 -22px;
+			padding: 0;
+			border: 0;
+			border-radius: 50%;
+			background: transparent;
+			cursor: grab;
+
+			&::after {
+				position: absolute;
+				inset: 12px;
+				border: 2px solid #fff;
+				border-radius: 50%;
+				box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6), 0 1px 4px rgb(0 0 0 / 0.4);
+				content: "";
+			}
+
+			&:focus-visible {
+				outline: 2px solid var(--eo-color-focus, #3b5bdb);
+				outline-offset: 2px;
+			}
+		}
+
+		&__previews {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+			gap: var(--eo-space-2, 8px);
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		&__crop {
+			position: relative;
+			display: block;
+			overflow: hidden;
+			inline-size: 100%;
+			background: var(--eo-color-surface-sunken, #f3f4f6);
+
+			img {
+				position: absolute;
+				max-inline-size: none;
+			}
+		}
+
+		&__preview-name {
+			display: block;
+			margin-block-start: var(--eo-space-1, 4px);
+			color: var(--eo-color-text-muted);
+			font-size: var(--eo-font-size-xs, 12px);
+		}
+
+		&__actions {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: flex-end;
+			gap: var(--eo-space-2, 8px);
+
+			> :first-child {
+				margin-inline-end: auto;
+			}
+		}
+
+		&__stack {
+			position: relative;
+
+			img {
+				display: block;
+				inline-size: 100%;
+				block-size: auto;
+			}
+		}
+
+		&__before {
+			position: absolute;
+			inset: 0;
+			object-fit: cover;
+			block-size: 100% !important;
+		}
+
+		&__range {
+			inline-size: 100%;
+		}
+	}
+}

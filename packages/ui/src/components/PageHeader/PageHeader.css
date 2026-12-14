@@ -1,0 +1,244 @@
+/*
+ * PageHeader (components/page-header.md, mockups #ds-page-header): one h1 (text.2xl),
+ * meta beside it, actions at the right end, one sentence under it.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-page-header {
+		display: flex;
+		flex-direction: column;
+		margin: 0 0 var(--eo-space-6);
+		font-family: var(--eo-font-family-sans);
+	}
+
+	/*
+	 * Top-level pages (R861): the page's icon in a violet tile beside the title and its
+	 * sentence. The tile is the one gradient in the product: violet-500 to violet-700 with
+	 * an inner highlight, a contact shadow and a soft violet falloff.
+	 */
+	:is(.eo-root, .eo-portal) .eo-page-header--with-icon {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		grid-template-areas:
+			"icon crumb"
+			"icon row"
+			"icon desc";
+		column-gap: var(--eo-space-4);
+		align-items: start;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-page-header--with-icon > .eo-page-header__breadcrumb {
+		grid-area: crumb;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-page-header--with-icon > .eo-page-header__row {
+		grid-area: row;
+		min-height: var(--eo-size-control-lg);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-page-header--with-icon > .eo-page-header__description {
+		grid-area: desc;
+		margin-block-start: var(--eo-space-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-page-header__icon {
+		display: inline-grid;
+		grid-area: icon;
+		place-items: center;
+		width: calc(var(--eo-space-10) + var(--eo-space-1));
+		height: calc(var(--eo-space-10) + var(--eo-space-1));
+		margin-block-start: calc(var(--eo-space-0-5) * -1);
+		border-radius: var(--eo-radius-md);
+		background:
+			radial-gradient(120% 90% at 30% 0%, rgba(255, 255, 255, 0.28), transparent 60%),
+			linear-gradient(150deg, var(--eo-color-violet-500), var(--eo-color-violet-600) 55%, var(--eo-color-violet-800));
+		box-shadow: var(--eo-shadow-tile);
+		color: var(--eo-color-on-accent);
+	}
+
+	/* A tinted tile (Settings sections): the pastel and its ink instead of the violet. */
+	:is(.eo-root, .eo-portal) .eo-page-header__icon.eo-page-header__icon--tint {
+		background: var(--eo-tile-bg);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eo-tile-ink) 12%, transparent);
+		color: var(--eo-tile-ink);
+	}
+
+	@media (max-width: 599px) {
+		:is(.eo-root, .eo-portal) .eo-page-header--with-icon {
+			column-gap: var(--eo-space-3);
+		}
+
+		:is(.eo-root, .eo-portal) .eo-page-header--with-icon > .eo-page-header__description {
+			grid-column: 1 / -1;
+			margin-block-start: var(--eo-space-3);
+		}
+
+		:is(.eo-root, .eo-portal) .eo-page-header__icon {
+			width: var(--eo-space-8);
+			height: var(--eo-space-8);
+			border-radius: var(--eo-radius-sm);
+		}
+
+		:is(.eo-root, .eo-portal) .eo-page-header__icon svg {
+			width: var(--eo-size-icon-lg);
+			height: var(--eo-size-icon-lg);
+		}
+	}
+
+	:is(.eo-root, .eo-portal) .eo-page-header__breadcrumb {
+		margin-block-end: var(--eo-space-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-page-header__row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3) var(--eo-space-6);
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-page-header__heading {
+		display: flex;
+		flex-wrap: wrap;
+		gap: calc(var(--eo-space-2) + var(--eo-space-0-5));
+		align-items: center;
+		min-width: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-page-header__title {
+		margin: 0;
+		padding: 0;
+		color: var(--eo-color-ink);
+		font: var(--eo-text-2xl);
+		font-feature-settings: var(--eo-font-feature-inter), "ss02" 1;
+		letter-spacing: var(--eo-font-letter-spacing-display);
+		text-wrap: balance;
+	}
+
+	@media (max-width: 599px) {
+		:is(.eo-root, .eo-portal) .eo-page-header__title {
+			font-size: calc(var(--eo-font-size-2xl) - var(--eo-space-1) - var(--eo-space-0-5));
+		}
+	}
+
+	/*
+	 * Task page (R274): the title takes the room it needs with its status and ID on a
+	 * quiet line under it; the actions stay top right instead of dropping below.
+	 */
+	:is(.eo-root, .eo-portal) .eo-page-header--task .eo-page-header__row {
+		flex-wrap: nowrap;
+		align-items: flex-start;
+	}
+
+	/* Balanced lines would leave a gap before the actions; wrap only when the line is full. */
+	:is(.eo-root, .eo-portal) .eo-page-header--task .eo-page-header__title {
+		text-wrap: pretty;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-page-header--task .eo-page-header__heading {
+		flex: 1 1 auto;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		align-items: flex-start;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-page-header--task .eo-page-header__actions {
+		flex-wrap: nowrap;
+		padding-block-start: var(--eo-space-0-5);
+	}
+
+	@media (max-width: 781px) {
+		:is(.eo-root, .eo-portal) .eo-page-header--task .eo-page-header__row {
+			flex-wrap: wrap;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-page-header--task .eo-page-header__actions {
+			flex-wrap: wrap;
+			margin-inline-start: 0;
+		}
+	}
+
+	:is(.eo-root, .eo-portal) .eo-page-header__title-button,
+	:is(.eo-root, .eo-portal) .eo-page-header__title-input {
+		box-sizing: border-box;
+		max-width: 100%;
+		margin: 0;
+		padding: 0 var(--eo-space-1);
+		border: var(--eo-border-width-hairline) solid transparent;
+		border-radius: var(--eo-radius-xs);
+		background: transparent;
+		box-shadow: none;
+		color: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+		text-align: start;
+	}
+
+	/*
+	 * The rename button's padding hangs outside the title's edge. The pull sits on the h1, not
+	 * the button: a negative margin on the button made the shrink-to-fit h1 too narrow by that
+	 * much, so a title that fits on one line wrapped onto two (R295).
+	 */
+	:is(.eo-root, .eo-portal) .eo-page-header__title:has(> :is(.eo-page-header__title-button, .eo-page-header__title-input)) {
+		margin-inline: calc(var(--eo-space-1) * -1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-page-header__title-button {
+		cursor: text;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-page-header__title-button:hover {
+		border-color: var(--eo-color-line-field-hover);
+	}
+
+
+	:is(.eo-root, .eo-portal) .eo-page-header__title-input {
+		width: min(100%, var(--eo-size-layout-editor-measure));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-page-header__meta {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: calc(var(--eo-space-2) + var(--eo-space-0-5));
+		align-items: center;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-page-header__actions {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		margin-inline-start: auto;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-page-header__description {
+		max-width: 72ch;
+		margin: var(--eo-space-2) 0 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-base);
+		text-wrap: pretty;
+		line-height: var(--eo-font-line-height-body);
+	}
+
+	/* Sticky: under the WordPress admin bar (32px, 46px under 782px). */
+	:is(.eo-root, .eo-portal) .eo-page-header--sticky {
+		position: sticky;
+		z-index: var(--eo-z-sticky);
+		top: var(--wp-admin--admin-bar--height, 0);
+		margin-inline: calc(var(--eo-space-6) * -1);
+		padding: var(--eo-space-4) var(--eo-space-6);
+		border-block-end: var(--eo-border-width-hairline) solid transparent;
+		background: var(--eo-color-page);
+		transition: border-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-page-header--sticky[data-stuck] {
+		border-block-end-color: var(--eo-color-line);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-page-header__sentinel {
+		height: 1px;
+		margin-block-end: -1px;
+	}
+}

@@ -1,0 +1,50 @@
+/*
+ * Textarea (components/textarea.md, mockups #ds-textarea).
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-textarea {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		margin: 0;
+		padding: calc(var(--eo-space-2) + 1px) var(--eo-space-3);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line-field);
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-control);
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-md);
+		line-height: 1.5;
+		resize: none;
+		transition:
+			border-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard),
+			box-shadow var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-textarea::placeholder {
+		color: var(--eo-color-ink-3);
+		opacity: 1;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-textarea:not(:disabled):hover {
+		border-color: var(--eo-color-line-field-hover);
+	}
+
+
+	:is(.eo-root, .eo-portal) .eo-textarea[aria-invalid="true"] {
+		border-color: var(--eo-color-danger-hover);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-textarea:disabled {
+		border-color: var(--eo-color-line);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-2);
+		cursor: not-allowed;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-textarea--mono {
+		font-family: var(--eo-font-family-mono);
+		font-size: var(--eo-font-size-xs);
+	}
+}

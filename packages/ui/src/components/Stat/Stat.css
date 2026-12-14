@@ -1,0 +1,242 @@
+/*
+ * Stat, StatGroup and Delta (components/stat.md, tokens.md §6 "KPI tile", mockups
+ * #ds-stat): label, a 30px tabular value, the change chip and the comparison.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-stat {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		min-width: 0;
+		margin: 0;
+		padding: var(--eo-space-5) var(--eo-space-6);
+		background: var(--eo-color-surface);
+		transition: background-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	/* Each tile is its own raised card (R864), with a faint violet wash in its top corner. */
+	:is(.eo-root, .eo-portal) dl.eo-stat,
+	:is(.eo-root, .eo-portal) .eo-stat-group > .eo-stat {
+		border-radius: var(--eo-radius-lg);
+		background:
+			radial-gradient(140% 90% at 100% 0%, color-mix(in srgb, var(--eo-color-accent-tint) 70%, transparent), transparent 55%),
+			var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stat :is(dt, dd) {
+		margin: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stat__label {
+		overflow: hidden;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-label);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stat__value {
+		display: flex;
+		gap: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		align-items: baseline;
+		margin: var(--eo-space-3) 0 var(--eo-space-2);
+		color: var(--eo-color-ink);
+		font: var(--eo-text-stat);
+		font-feature-settings: var(--eo-font-feature-inter), "tnum" 1;
+		font-variant-numeric: tabular-nums;
+		letter-spacing: var(--eo-font-letter-spacing-stat);
+		white-space: nowrap;
+	}
+
+	/* With an icon (R869): the tile leads the label. */
+	:is(.eo-root, .eo-portal) .eo-stat--with-icon .eo-stat__label {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	/* Toned (R869): the number takes its tile's ink, so a row of KPIs reads in colour. */
+	:is(.eo-root, .eo-portal) .eo-stat--toned .eo-stat__value {
+		color: var(--eo-stat-ink, var(--eo-color-ink));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stat-group > .eo-stat--toned,
+	:is(.eo-root, .eo-portal) dl.eo-stat--toned {
+		background:
+			radial-gradient(140% 90% at 100% 0%, color-mix(in srgb, var(--eo-stat-ink) 7%, transparent), transparent 55%),
+			var(--eo-color-surface);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stat--with-icon .eo-stat__value {
+		margin-block-start: var(--eo-space-4);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stat__unit {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-medium);
+		letter-spacing: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stat__change {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		min-height: var(--eo-space-5);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stat__comparison {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stat__skeleton-value {
+		block-size: calc(var(--eo-space-6) + var(--eo-space-1));
+		margin-block: calc(var(--eo-space-1) + var(--eo-space-0-5));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stat__trend {
+		margin-top: var(--eo-space-4);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stat__spark {
+		display: block;
+		width: 100%;
+		height: var(--eo-space-6);
+		overflow: visible;
+		fill: none;
+		stroke: var(--eo-color-accent);
+		stroke-width: 1.5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	/* Linked tile: the label's link covers the tile; the tile shows hover and focus. */
+	:is(.eo-root, .eo-portal) .eo-stat__link {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stat__link::after {
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		content: "";
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stat__link:focus-visible {
+		outline: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stat__link:focus-visible::after {
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: var(--eo-focus-offset);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stat--linked {
+		transition:
+			box-shadow var(--eo-motion-duration-base) var(--eo-motion-easing-standard),
+			transform var(--eo-motion-duration-base) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stat--linked:hover {
+		box-shadow: var(--eo-shadow-raised-hover);
+		transform: translateY(calc(var(--eo-motion-distance-lift) * -0.5));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stat--linked:active {
+		background: var(--eo-color-surface-2);
+	}
+
+	/* Inline: value and label on one line, in a card header. */
+	:is(.eo-root, .eo-portal) .eo-stat.eo-stat--inline {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: baseline;
+		padding: 0;
+		background: transparent;
+		box-shadow: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stat--inline .eo-stat__value {
+		order: -1;
+		margin: 0;
+		font-size: var(--eo-font-size-xl);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-delta {
+		display: inline-flex;
+		align-items: center;
+		padding: 0 calc(var(--eo-space-1) + var(--eo-space-0-5));
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-medium);
+		font-variant-numeric: tabular-nums;
+		line-height: var(--eo-space-5);
+		white-space: nowrap;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-delta__value {
+		display: inline-flex;
+		align-items: center;
+	}
+
+	/* A Lucide arrow, never a text triangle (R960). */
+	:is(.eo-root, .eo-portal) .eo-delta__arrow {
+		flex: none;
+		margin-inline-end: var(--eo-space-0-5);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-delta--good {
+		background: var(--eo-color-notice-success-bg);
+		color: var(--eo-color-chart-up);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-delta--bad {
+		background: var(--eo-color-notice-error-bg);
+		color: var(--eo-color-chart-down);
+	}
+
+	/* The strip: tiles divided by hairlines (the gap shows the line colour). */
+	/* The group: separate tiles on the canvas, 16px apart (R864). */
+	:is(.eo-root, .eo-portal) .eo-stat-group {
+		display: grid;
+		grid-template-columns: repeat(var(--eo-stat-columns, 4), minmax(0, 1fr));
+		gap: var(--eo-space-4);
+		margin: 0;
+		padding: 0;
+	}
+
+	/* Inside the strip the focus ring sits inside the tile, so the strip can't clip it. */
+	:is(.eo-root, .eo-portal) .eo-stat-group .eo-stat__link:focus-visible::after {
+		outline-offset: calc(var(--eo-focus-offset) * -2);
+	}
+
+	@media (max-width: 959px) {
+		:is(.eo-root, .eo-portal) .eo-stat-group {
+			grid-template-columns: repeat(min(var(--eo-stat-columns, 4), 2), minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 599px) {
+		:is(.eo-root, .eo-portal) .eo-stat-group {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is(.eo-root, .eo-portal) .eo-stat {
+			transition: none;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-stat--linked:hover {
+			transform: none;
+		}
+	}
+}

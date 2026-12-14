@@ -1,0 +1,23 @@
+{
+	"type": "doc",
+	"content": [
+		{
+			"type": "embed",
+			"attrs": {
+				"url": "https://www.youtube.com/watch?v=abc&t=1",
+				"provider": "youtube",
+				"type": "video",
+				"caption": "Watch this"
+			}
+		},
+		{
+			"type": "embed",
+			"attrs": {
+				"url": "https://example.com/post",
+				"provider": null,
+				"type": null,
+				"caption": null
+			}
+		}
+	]
+}

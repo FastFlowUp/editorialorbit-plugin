@@ -1,0 +1,166 @@
+// Templates (SCR-PLAN-14, SCR-PLAN-15; M1-T110).
+// Layout only: components style themselves (Orbit UI).
+// Tokens only, scoped under .eo-root (and .eo-portal for
+// dialogs), inside Orbit UI's pattern layer so the shield
+// keeps it.
+@layer eo.patterns {
+
+	.eo-root .eo-templates-page {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-6);
+	}
+
+	// New template stays at the top right; the description wraps beside it.
+	.eo-root .eo-templates > .eo-card__header {
+		gap: var(--eo-space-6);
+	}
+
+	// The tabs sit straight on the search row, not 24px above it.
+	.eo-root .eo-templates__tabs {
+		margin-block-end: 0;
+		padding-inline: var(--eo-space-6);
+	}
+
+	.eo-root .eo-templates__toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3);
+		align-items: center;
+		padding: var(--eo-space-4) var(--eo-space-6);
+	}
+
+	.eo-root .eo-templates__pad {
+		padding: var(--eo-space-4) var(--eo-space-6) var(--eo-space-6);
+	}
+
+	.eo-root .eo-templates__table-wrap {
+		overflow-x: auto;
+	}
+
+	.eo-root .eo-templates__table {
+		width: 100%;
+		border-collapse: collapse;
+		font: var(--eo-text-base);
+	}
+
+	.eo-root .eo-templates__table :is(th, td) {
+		padding: var(--eo-space-3) var(--eo-space-4);
+		border-top: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-regular);
+		text-align: start;
+		vertical-align: middle;
+	}
+
+	.eo-root .eo-templates__table :is(th, td):first-child {
+		padding-inline-start: var(--eo-space-6);
+	}
+
+	.eo-root .eo-templates__table :is(th, td):last-child {
+		padding-inline-end: var(--eo-space-6);
+	}
+
+	.eo-root .eo-templates__table thead th {
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-templates__name {
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-templates__muted {
+		display: block;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-templates__table .eo-templates__used {
+		font-variant-numeric: tabular-nums;
+		text-align: end;
+	}
+
+	.eo-root .eo-templates__actions {
+		white-space: nowrap;
+		text-align: end;
+	}
+
+	.eo-root .eo-templates__row-actions {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-template-form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-5);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-template-form__group {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-template-form__legend {
+		margin-block-end: var(--eo-space-1);
+		font: var(--eo-text-sm);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-template-form__help {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-template-form__tasks {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-template-form__task {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 10rem auto;
+		gap: var(--eo-space-3);
+		align-items: end;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-template-form__task-remove {
+		margin-block-end: var(--eo-space-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-template-start__lists {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-5);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-template-start__form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+		padding-block-start: var(--eo-space-4);
+		border-top: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	@media (max-width: 600px) {
+
+		:is(.eo-root, .eo-portal) .eo-template-form__task {
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-template-form__task-due {
+			grid-column: 1;
+		}
+	}
+}

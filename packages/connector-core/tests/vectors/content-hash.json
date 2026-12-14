@@ -1,0 +1,32 @@
+{
+    "description": "content_hash (connector-protocol.md §6): sha256 of the payload without content_hash, object keys sorted at every depth, lists in order, JSON without escaped slashes or Unicode, no whitespace.",
+    "cases": [
+        {
+            "payload": {
+                "title": "Q4 pricing explainer",
+                "remote_id": "pt_01",
+                "post_type": "post",
+                "content_html": "<p>Tiers & “quotes”</p>",
+                "status": "publish",
+                "terms": {
+                    "post_tag": [
+                        "tiers",
+                        "pricing"
+                    ],
+                    "category": [
+                        4
+                    ]
+                },
+                "seo": {
+                    "title": "Pricing",
+                    "canonical": "https://emea.lumen.com/q4-pricing/",
+                    "description": null
+                },
+                "featured_image": null,
+                "content_hash": "ignored"
+            },
+            "canonical": "{\"content_html\":\"<p>Tiers & “quotes”</p>\",\"featured_image\":null,\"post_type\":\"post\",\"remote_id\":\"pt_01\",\"seo\":{\"canonical\":\"https://emea.lumen.com/q4-pricing/\",\"description\":null,\"title\":\"Pricing\"},\"status\":\"publish\",\"terms\":{\"category\":[4],\"post_tag\":[\"tiers\",\"pricing\"]},\"title\":\"Q4 pricing explainer\"}",
+            "sha256": "5b779dc5e5465abd50ec2b14d0937f579434fe407c2c6e9af8ffb6a1f186e091"
+        }
+    ]
+}

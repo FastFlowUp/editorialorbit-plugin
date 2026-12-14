@@ -1,0 +1,103 @@
+/*
+ * StatusPill (components/status-pill.md, tokens.md §2.2, mockups #ds-status-pill).
+ * Colours arrive as --eo-pill-* custom properties set from statusStyle()/flagStyle()
+ * (token variables) or, for custom statuses, the computed tint.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-status-pill {
+		display: inline-flex;
+		flex: none;
+		gap: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		align-items: center;
+		box-sizing: border-box;
+		height: var(--eo-size-pill);
+		margin: 0;
+		padding: 0 calc(var(--eo-space-2) + var(--eo-border-width-hairline));
+		border: 0;
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-pill-bg);
+		box-shadow: inset 0 0 0 var(--eo-border-width-hairline) var(--eo-pill-border, transparent);
+		color: var(--eo-pill-text);
+		font-family: inherit;
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-medium);
+		line-height: 1;
+		white-space: nowrap;
+		vertical-align: middle;
+		transition:
+			background-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard),
+			opacity var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-status-pill--sm {
+		gap: calc(var(--eo-space-1) + var(--eo-space-0-5) / 2);
+		height: var(--eo-space-5);
+		padding: 0 var(--eo-space-2);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-status-pill__dot {
+		flex: none;
+		width: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		height: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		box-sizing: border-box;
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-pill-dot);
+	}
+
+	/* Draft: a hollow ring (R65). */
+	:is(.eo-root, .eo-portal) .eo-status-pill__dot--ring {
+		border: calc(var(--eo-border-width-control)) solid var(--eo-pill-dot);
+		background: transparent;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-status-pill__icon {
+		flex: none;
+		color: var(--eo-pill-dot);
+	}
+
+	/* The flag's Lucide icon (R960), in the pill's text colour. */
+	:is(.eo-root, .eo-portal) .eo-status-pill__glyph {
+		flex: none;
+	}
+
+	/* Dot only: the marker with its name (calendar chips, board headers). */
+	:is(.eo-root, .eo-portal) .eo-status-pill--dot {
+		justify-content: center;
+		width: var(--eo-space-3);
+		height: var(--eo-space-3);
+		padding: 0;
+		background: transparent;
+		box-shadow: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-status-pill--interactive {
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-status-pill--interactive:hover {
+		background: color-mix(in srgb, var(--eo-pill-bg), var(--eo-color-ink) 4%);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-status-pill--interactive:active {
+		background: color-mix(in srgb, var(--eo-pill-bg), var(--eo-color-ink) 8%);
+	}
+
+	/*
+	 * A status change is saving: the new status at 60% until it lands. The tint and the
+	 * marker fade; the word keeps its 4.5:1 contrast (EO-DS-003, axe color-contrast).
+	 */
+	:is(.eo-root, .eo-portal) .eo-status-pill[aria-busy="true"] {
+		background: color-mix(in srgb, var(--eo-pill-bg) 60%, transparent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-status-pill[aria-busy="true"] :is(.eo-status-pill__dot, .eo-status-pill__icon, .eo-status-pill__glyph) {
+		opacity: 0.6;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is(.eo-root, .eo-portal) .eo-status-pill {
+			transition: none;
+		}
+	}
+}

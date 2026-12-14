@@ -1,0 +1,7 @@
+{
+  "schemas": ["urn:ietf:params:scim:schemas:core:2.0:User"],
+  "userName": "daniel@lumen.com",
+  "name": { "givenName": "Daniel", "familyName": "Okafor" },
+  "emails": [{ "primary": true, "value": "daniel@lumen.com", "type": "work" }],
+  "active": false
+}

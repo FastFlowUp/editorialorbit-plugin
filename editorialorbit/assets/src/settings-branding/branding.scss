@@ -1,0 +1,333 @@
+/**
+ * Settings › Branding (SCR-SET-08): role grids, landing order,
+ * colour fields and the login preview. Layout only, in Orbit UI's
+ * pattern layer like settings.scss.
+ */
+@layer eo.patterns {
+
+	.eo-root .eo-branding {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4, 16px);
+	}
+
+	.eo-root .eo-branding__lead {
+		margin: 0 0 var(--eo-space-3, 12px);
+		color: var(--eo-color-ink-2, #566881);
+		font-size: 13px;
+		line-height: 20px;
+	}
+
+	.eo-root .eo-branding__problem {
+		margin: var(--eo-space-1, 4px) 0 0;
+		color: var(--eo-color-error, #b23a2e);
+		font-size: 13px;
+		line-height: 20px;
+	}
+
+	.eo-root .eo-branding__card-table .eo-branding__lead,
+	.eo-root .eo-branding__card-table > .eo-branding__problem {
+		padding: 0 var(--eo-space-6, 24px);
+	}
+
+	.eo-root .eo-branding__pad {
+		padding: var(--eo-space-4, 16px) var(--eo-space-6, 24px);
+	}
+
+	.eo-root .eo-branding__empty {
+		margin: 0 0 var(--eo-space-4, 16px);
+		padding: var(--eo-space-3, 12px) var(--eo-space-4, 16px);
+		border: 1px dashed var(--eo-color-line, #e5e7eb);
+		border-radius: var(--eo-radius-md, 8px);
+		color: var(--eo-color-ink-3, #5f6e85);
+		font-size: 13px;
+		line-height: 20px;
+	}
+
+	// ---- role grids
+	.eo-root .eo-branding__grid-wrap {
+		overflow-x: auto;
+	}
+
+	.eo-root .eo-branding__grid {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 13px;
+		line-height: 20px;
+
+		th,
+		td {
+			padding: 10px var(--eo-space-4, 16px);
+			border-top: 1px solid var(--eo-color-line, #e5e7eb);
+			text-align: start;
+			vertical-align: middle;
+		}
+
+		thead th {
+			border-top: 0;
+			color: var(--eo-color-ink-3, #5f6e85);
+			font-size: 12px;
+			font-weight: 500;
+			white-space: nowrap;
+		}
+
+		tbody th {
+			color: var(--eo-color-ink, #0f172a);
+			font-weight: 500;
+		}
+
+		th:first-child {
+			padding-inline-start: var(--eo-space-6, 24px);
+		}
+
+		tbody tr:hover {
+			background: var(--eo-color-surface-2, #f8fafc);
+		}
+	}
+
+	.eo-root .eo-branding__grid-role,
+	.eo-root .eo-branding__grid-cell {
+		width: 112px;
+		text-align: center !important;
+
+		.eo-checkbox {
+			justify-content: center;
+		}
+	}
+
+	.eo-root .eo-branding__fold-body .eo-branding__grid th:first-child {
+		padding-inline-start: 0;
+	}
+
+	.eo-root .eo-branding__subhead {
+		margin: var(--eo-space-5, 20px) 0 var(--eo-space-1, 4px);
+		color: var(--eo-color-ink, #0f172a);
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 20px;
+	}
+
+	// ---- landing order
+	.eo-root .eo-branding__landing {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: eo-landing;
+	}
+
+	.eo-root .eo-branding__landing-row {
+		display: grid;
+		grid-template-columns: 160px minmax(180px, 280px) auto;
+		gap: var(--eo-space-3, 12px);
+		align-items: center;
+		margin: 0;
+		padding: var(--eo-space-2, 8px) 0;
+		border-top: 1px solid var(--eo-color-line, #e5e7eb);
+
+		&:first-child {
+			border-top: 0;
+		}
+	}
+
+	.eo-root .eo-branding__landing-role {
+		color: var(--eo-color-ink, #0f172a);
+		font-size: 14px;
+		font-weight: 500;
+
+		&::before {
+			content: counter(eo-landing) ".";
+			counter-increment: eo-landing;
+			display: inline-block;
+			min-width: 20px;
+			color: var(--eo-color-ink-3, #5f6e85);
+			font-variant-numeric: tabular-nums;
+		}
+	}
+
+	.eo-root .eo-branding__landing-move {
+		display: inline-flex;
+		gap: 2px;
+	}
+
+	// ---- images and colours
+	.eo-root .eo-branding__image-row {
+		display: flex;
+		align-items: center;
+		gap: var(--eo-space-2, 8px);
+	}
+
+	.eo-root .eo-branding__image-thumb {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 96px;
+		height: 44px;
+		padding: 4px 10px;
+		border: 1px solid var(--eo-color-line, #e5e7eb);
+		border-radius: var(--eo-radius-md, 8px);
+		background: var(--eo-color-surface-2, #f8fafc);
+
+		img {
+			max-width: 140px;
+			max-height: 34px;
+			object-fit: contain;
+		}
+	}
+
+	.eo-root .eo-branding__image-empty {
+		color: var(--eo-color-ink-3, #5f6e85);
+		font-size: 12px;
+	}
+
+	.eo-root .eo-branding__colors {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-4, 16px);
+	}
+
+	.eo-root .eo-branding__color {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1, 4px);
+	}
+
+	.eo-root .eo-branding__color-label {
+		color: var(--eo-color-ink-2, #566881);
+		font-size: 12px;
+		font-weight: 500;
+	}
+
+	.eo-root .eo-branding__color-controls {
+		display: flex;
+		align-items: center;
+		gap: var(--eo-space-2, 8px);
+
+		.eo-input {
+			width: 108px;
+			min-width: 0;
+			font-variant-numeric: tabular-nums;
+		}
+	}
+
+	.eo-root .eo-branding__contrast {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--eo-space-2, 8px);
+		margin: 0 0 var(--eo-space-2, 8px);
+		font-size: 13px;
+		line-height: 20px;
+	}
+
+	.eo-root .eo-branding__contrast-ratio {
+		color: var(--eo-color-ink-2, #566881);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.eo-root .eo-branding__checks {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2, 8px) var(--eo-space-5, 20px);
+	}
+
+	// ---- login page and its preview
+	.eo-root .eo-branding__login .eo-input {
+		max-width: 360px;
+	}
+
+	.eo-root .eo-branding__login {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 260px;
+		gap: var(--eo-space-6, 24px);
+		align-items: start;
+	}
+
+	@media (max-width: 1100px) {
+
+		.eo-root .eo-branding__login {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	.eo-root .eo-branding__preview {
+		margin: 0;
+
+		figcaption {
+			margin-top: var(--eo-space-2, 8px);
+			color: var(--eo-color-ink-3, #5f6e85);
+			font-size: 12px;
+			text-align: center;
+		}
+	}
+
+	.eo-root .eo-branding__preview-canvas {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 12px;
+		padding: 20px 16px 24px;
+		border: 1px solid var(--eo-color-line, #e5e7eb);
+		border-radius: var(--eo-radius-lg, 12px);
+		transition: background-color 120ms ease;
+	}
+
+	.eo-root .eo-branding__preview-brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		color: var(--eo-color-ink, #0f172a);
+		font-size: 12px;
+		font-weight: 600;
+
+		img.is-logo {
+			max-width: 140px;
+			max-height: 32px;
+		}
+
+		img.is-icon {
+			width: 18px;
+			height: 18px;
+			border-radius: 4px;
+		}
+	}
+
+	.eo-root .eo-branding__preview-mark {
+		width: 18px;
+		height: 18px;
+		border-radius: 50%;
+		background: var(--eo-color-accent, #6d3fd6);
+	}
+
+	.eo-root .eo-branding__preview-card {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		width: 100%;
+		padding: 16px;
+		border-radius: 10px;
+		background: #fff;
+		box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.08);
+	}
+
+	.eo-root .eo-branding__preview-title {
+		color: #0f172a;
+		font-size: 13px;
+		font-weight: 600;
+	}
+
+	.eo-root .eo-branding__preview-field {
+		height: 22px;
+		border: 1px solid #d5dae1;
+		border-radius: 6px;
+	}
+
+	.eo-root .eo-branding__preview-button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 26px;
+		border-radius: 6px;
+		font-size: 11px;
+		font-weight: 500;
+	}
+}

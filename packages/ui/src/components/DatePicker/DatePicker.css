@@ -1,0 +1,244 @@
+/*
+ * DatePicker (components/date-picker.md, mockups #ds-date-picker): an input-styled
+ * trigger; a 296px popover with the month header, a 7-column grid of 32px days in
+ * tabular Inter, time and shortcuts, and the time zone note.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-date-picker {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		box-sizing: border-box;
+		min-width: calc(var(--eo-space-16) * 2 + var(--eo-space-8));
+		height: var(--eo-size-control-md);
+		margin: 0;
+		padding: 0 var(--eo-space-3);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line-field);
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-control);
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-md);
+		font-variant-numeric: tabular-nums;
+		line-height: 1;
+		text-align: start;
+		vertical-align: middle;
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker--sm {
+		height: var(--eo-size-control-sm);
+		padding: 0 var(--eo-space-2);
+		border-radius: var(--eo-radius-xs);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker:not(:disabled):hover {
+		border-color: var(--eo-color-line-field-hover);
+	}
+
+
+	:is(.eo-root, .eo-portal) .eo-date-picker[data-invalid] {
+		border-color: var(--eo-color-danger-hover);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker:disabled {
+		border-color: var(--eo-color-line);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-2);
+		cursor: not-allowed;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__icon {
+		flex: none;
+		color: var(--eo-color-ink-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker--empty .eo-date-picker__value {
+		color: var(--eo-color-ink-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker--inline {
+		display: inline-block;
+		width: auto;
+		height: auto;
+		padding: var(--eo-space-3);
+		cursor: default;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__popover {
+		width: calc(var(--eo-size-layout-menu-min) + var(--eo-space-16) + var(--eo-space-3));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__popover--range {
+		width: auto;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__panel--range {
+		display: flex;
+		gap: var(--eo-space-4);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__presets {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-0-5);
+		min-width: calc(var(--eo-space-16) * 2);
+		margin: 0;
+		padding: 0 var(--eo-space-3) 0 0;
+		border-inline-end: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		list-style: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__preset {
+		width: 100%;
+		min-height: var(--eo-size-control-sm);
+		margin: 0;
+		padding: 0 var(--eo-space-2);
+		border: 0;
+		border-radius: var(--eo-radius-xs);
+		background: transparent;
+		color: var(--eo-color-ink);
+		font: inherit;
+		font-size: var(--eo-font-size-sm);
+		text-align: start;
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__preset:hover {
+		background: var(--eo-color-surface-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__preset[aria-pressed="true"] {
+		background: var(--eo-color-accent-tint);
+		color: var(--eo-color-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-block-end: var(--eo-space-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__month {
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__grid {
+		width: 100%;
+		border-collapse: collapse;
+		table-layout: fixed;
+		font-variant-numeric: tabular-nums;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__weekday {
+		padding: 0 0 var(--eo-space-1);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-medium);
+		text-align: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__day {
+		box-sizing: border-box;
+		width: var(--eo-space-8);
+		height: var(--eo-space-8);
+		padding: 0;
+		border-radius: var(--eo-radius-sm);
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-sm);
+		text-align: center;
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__day[data-outside] {
+		color: var(--eo-color-ink-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__day:hover {
+		background: var(--eo-color-surface-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__day[data-between] {
+		border-radius: 0;
+		background: var(--eo-color-accent-tint);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__day[aria-current="date"] {
+		box-shadow: inset 0 0 0 1px var(--eo-color-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__day[aria-selected="true"] {
+		background: var(--eo-color-accent);
+		color: var(--eo-color-on-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__day[aria-disabled="true"] {
+		color: var(--eo-color-ink-3);
+		text-decoration: line-through;
+		cursor: not-allowed;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__day:focus-visible {
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: calc(var(--eo-focus-width) * -1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__time {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		margin-block-start: var(--eo-space-3);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__time .eo-input {
+		min-width: 0;
+		width: calc(var(--eo-space-16) + var(--eo-space-8));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__error {
+		flex-basis: 100%;
+		color: var(--eo-color-danger);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__footer {
+		display: flex;
+		gap: var(--eo-space-3);
+		margin-block-start: var(--eo-space-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__link {
+		min-height: var(--eo-size-target-min);
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: var(--eo-color-accent);
+		font: inherit;
+		font-size: var(--eo-font-size-sm);
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__link:hover {
+		text-decoration: underline;
+	}
+
+	:is(.eo-root, .eo-portal) :is(.eo-date-picker__link, .eo-date-picker__preset):focus-visible {
+		border-radius: var(--eo-radius-xs);
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: var(--eo-focus-offset);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-date-picker__zone {
+		margin: var(--eo-space-2) 0 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+	}
+}

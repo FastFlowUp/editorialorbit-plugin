@@ -1,0 +1,68 @@
+// Campaign rows in the Plan List with "Show campaign hierarchy" on
+// (SCR-PLAN-03, EO-PLAN-026): bold title with a colour square and a grey task
+// count. Tokens only, inside Orbit UI's pattern layer; the table and its
+// indent are Orbit UI's.
+@layer eo.patterns {
+
+	.eo-root .eo-list-view__hierarchy {
+		margin-inline-end: auto;
+	}
+
+	.eo-root .eo-hierarchy-row {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		min-width: 0;
+	}
+
+	// The campaign's colour as a small tile with a soft halo (round 6).
+	.eo-root .eo-hierarchy-row__swatch {
+		display: inline-block;
+		flex: none;
+		width: 12px;
+		height: 12px;
+		border-radius: 4px;
+		box-shadow: 0 0 0 3px var(--eo-color-surface), 0 0 0 4px var(--eo-color-line);
+	}
+
+	.eo-root .eo-hierarchy-row .eo-hierarchy-row__title {
+		overflow: hidden;
+		font-weight: var(--eo-font-weight-semibold);
+		letter-spacing: -0.006em;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-hierarchy-row__count {
+		flex: none;
+		padding: 0 var(--eo-space-2);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-surface);
+		box-shadow: inset 0 0 0 1px var(--eo-color-line);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-semibold);
+		font-variant-numeric: tabular-nums;
+		line-height: 20px;
+	}
+
+	.eo-root .eo-hierarchy-row__ref {
+		color: var(--eo-color-ink-2);
+		font-family: var(--eo-font-family-mono);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	// "Campaign" in the Status column as a quiet pink tag with its icon (round 6).
+	.eo-root .eo-hierarchy-row__kind {
+		display: inline-flex;
+		gap: var(--eo-space-1);
+		align-items: center;
+		height: 22px;
+		padding: 0 var(--eo-space-2);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-tint-pink);
+		color: var(--eo-tint-pink-ink);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+}

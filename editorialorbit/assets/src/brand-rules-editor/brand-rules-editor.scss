@@ -1,0 +1,52 @@
+// Brand rules in the Write tab: underlines and the line above
+// the strip (EO-SET-015).
+@layer eo.patterns {
+
+	:is(.eo-root, .eo-portal) {
+
+		.eo-editor__highlight--blocked {
+			text-decoration-line: underline;
+			text-decoration-style: wavy;
+			text-decoration-color: var(--eo-color-warn, #b45309);
+			text-decoration-thickness: 1.5px;
+			text-underline-offset: 3px;
+		}
+
+		.eo-brand-line {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: var(--eo-space-2, 8px);
+			margin: 0;
+			color: var(--eo-color-ink-2);
+			font-size: var(--eo-font-size-sm, 13px);
+
+			&__mark {
+				inline-size: 14px;
+				block-size: 0;
+				border-block-end: 2px wavy var(--eo-color-warn, #b45309);
+			}
+		}
+	}
+}
+
+@layer eo.patterns {
+
+	:is(.eo-root, .eo-portal) {
+
+		.eo-brand-warning {
+			display: flex;
+			flex-direction: column;
+			gap: var(--eo-space-2, 8px);
+			margin: 0;
+			padding: 0;
+			list-style: none;
+
+			&__where {
+				display: block;
+				color: var(--eo-color-ink-2);
+				font-size: var(--eo-font-size-sm, 13px);
+			}
+		}
+	}
+}

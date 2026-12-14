@@ -1,0 +1,103 @@
+// SEO and readability checks in the SEO panel (SCR-WF-13, EO-WF-033).
+// Tokens only, under .eo-root; the glyph and the "Problem:/Improve:/Good:"
+// words carry the meaning, not colour.
+@layer eo.patterns {
+
+	.eo-root .eo-seo-checks {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		padding-bottom: var(--eo-space-4);
+		margin-bottom: var(--eo-space-4);
+		border-bottom: 1px solid var(--eo-color-line);
+	}
+
+	.eo-root .eo-seo-checks__scores {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-seo-checks__score {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-seo-checks__score-name {
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-semibold);
+		color: var(--eo-color-ink);
+	}
+
+	.eo-root .eo-seo-checks__score-none,
+	.eo-root .eo-seo-checks__empty,
+	.eo-root .eo-seo-checks__waiting,
+	.eo-root .eo-seo-checks__stale,
+	.eo-root .eo-seo-checks__summary {
+		margin: 0;
+		font-size: var(--eo-font-size-sm);
+		color: var(--eo-color-ink-2);
+	}
+
+	.eo-root .eo-seo-checks__group {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-seo-checks__group-title {
+		margin: 0;
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-semibold);
+		color: var(--eo-color-ink);
+	}
+
+	.eo-root .eo-seo-checks__list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-seo-checks__check {
+		display: grid;
+		grid-template-columns: var(--eo-space-4) 1fr auto;
+		gap: var(--eo-space-2);
+		align-items: start;
+		font-size: var(--eo-font-size-sm);
+		line-height: var(--eo-font-line-height-body);
+		color: var(--eo-color-ink);
+	}
+
+	// A Lucide icon (R960), centred on the first line of the check.
+	.eo-root .eo-seo-checks__glyph {
+		justify-self: center;
+		margin-block-start: 2px;
+	}
+
+	.eo-root .eo-seo-checks__check--problem .eo-seo-checks__glyph {
+		color: var(--eo-color-notice-error-icon);
+	}
+
+	.eo-root .eo-seo-checks__check--improve .eo-seo-checks__glyph {
+		color: var(--eo-color-notice-warning-icon);
+	}
+
+	.eo-root .eo-seo-checks__check--good .eo-seo-checks__glyph {
+		color: var(--eo-color-notice-success-icon);
+	}
+
+	.eo-root .eo-seo-checks__label {
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	// Passages a check refers to, in the draft (editor/text-tools.js highlights).
+	.eo-root .eo-editor__highlight--seo {
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-notice-warning-bg);
+		box-shadow: 0 1px 0 var(--eo-color-notice-warning-border);
+	}
+}

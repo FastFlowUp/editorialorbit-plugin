@@ -1,0 +1,231 @@
+// Settings › AI (SCR-SET-06). Tokens only;
+// rows follow the settings page pattern.
+@layer eo.patterns {
+
+	:is(.eo-root, .eo-portal) {
+
+		.eo-ai-settings {
+			display: flex;
+			flex-direction: column;
+			gap: var(--eo-space-4, 16px);
+
+			&__card > * + * {
+				margin-block-start: var(--eo-space-4, 16px);
+			}
+
+			&__test {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: var(--eo-space-2, 8px) var(--eo-space-3, 12px);
+			}
+
+			&__error {
+				color: var(--eo-color-danger-ink, var(--eo-color-ink-1));
+				font-size: var(--eo-font-size-sm, 13px);
+			}
+
+			&__privacy {
+				margin: 0;
+				color: var(--eo-color-ink-2);
+				font-size: var(--eo-font-size-sm, 13px);
+			}
+
+			&__models > * + * {
+				margin-block-start: var(--eo-space-3, 12px);
+			}
+		}
+
+		.eo-ai-usage {
+			display: flex;
+			flex-direction: column;
+			gap: var(--eo-space-3, 12px);
+			padding-block-start: var(--eo-space-3, 12px);
+			border-block-start: 1px solid var(--eo-color-line-1);
+
+			&__head {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: var(--eo-space-2, 8px) var(--eo-space-3, 12px);
+			}
+
+			&__title {
+				margin: 0;
+				margin-inline-end: auto;
+				font-size: var(--eo-font-size-md, 15px);
+				font-weight: 600;
+			}
+
+			&__empty {
+				margin: 0;
+				color: var(--eo-color-ink-2);
+			}
+
+			&__tables {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+				gap: var(--eo-space-4, 16px);
+			}
+		}
+
+		.eo-ai-voice {
+
+			&__summary p {
+				margin: 0;
+			}
+
+			&__learned {
+				margin-block-start: var(--eo-space-1, 4px);
+				color: var(--eo-color-ink-2);
+				font-size: var(--eo-font-size-sm, 13px);
+			}
+
+			&__form > * + * {
+				margin-block-start: var(--eo-space-4, 16px);
+			}
+
+			&__tones {
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--eo-space-2, 8px);
+			}
+
+			&__terms {
+				margin: 0;
+				padding: 0;
+				border: 0;
+
+				> * + * {
+					margin-block-start: var(--eo-space-2, 8px);
+				}
+			}
+
+			&__legend {
+				padding: 0;
+				font-weight: 600;
+			}
+
+			&__help {
+				margin: 0;
+				color: var(--eo-color-ink-2);
+				font-size: var(--eo-font-size-sm, 13px);
+			}
+
+			&__error {
+				margin: 0;
+				color: var(--eo-color-danger-ink, var(--eo-color-ink-1));
+				font-size: var(--eo-font-size-sm, 13px);
+			}
+
+			&__pair {
+				display: grid;
+				grid-template-columns: 1fr auto 1fr auto;
+				align-items: center;
+				gap: var(--eo-space-2, 8px);
+			}
+
+			&__arrow {
+				color: var(--eo-color-ink-3);
+			}
+
+			&__actions {
+				display: flex;
+				gap: var(--eo-space-2, 8px);
+			}
+		}
+
+		.eo-ai-learn {
+			display: flex;
+			flex-direction: column;
+			gap: var(--eo-space-3, 12px);
+
+			&__posts {
+				max-block-size: 320px;
+				margin: 0;
+				padding: 0;
+				overflow: auto;
+				list-style: none;
+
+				> li + li {
+					margin-block-start: var(--eo-space-2, 8px);
+				}
+			}
+
+			&__count {
+				margin: 0;
+				color: var(--eo-color-ink-2);
+				font-size: var(--eo-font-size-sm, 13px);
+			}
+
+			&__suggestions {
+				display: flex;
+				flex-direction: column;
+				gap: var(--eo-space-3, 12px);
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+
+			&__suggestion {
+				padding: var(--eo-space-3, 12px);
+				border: 1px solid var(--eo-color-line-1);
+				border-radius: var(--eo-radius-md, 8px);
+
+				&.is-accepted {
+					border-color: var(--eo-color-accent);
+				}
+			}
+
+			&__suggestion-head {
+				display: flex;
+				align-items: center;
+				gap: var(--eo-space-2, 8px);
+			}
+
+			&__part {
+				font-weight: 600;
+			}
+
+			&__value {
+				margin-block: var(--eo-space-2, 8px);
+				white-space: pre-line;
+			}
+
+			&__lines {
+				display: grid;
+				gap: var(--eo-space-1, 4px);
+				margin: 0;
+				padding: 0;
+				list-style: none;
+				white-space: normal;
+			}
+
+			&__line {
+				display: flex;
+				align-items: flex-start;
+				gap: var(--eo-space-2, 8px);
+
+				svg {
+					flex: none;
+					margin-block-start: 3px;
+				}
+			}
+
+			&__line--do svg {
+				color: var(--eo-color-notice-success-icon);
+			}
+
+			&__line--dont svg {
+				color: var(--eo-color-notice-error-icon);
+			}
+
+			&__pair {
+				display: inline-flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: var(--eo-space-1, 4px);
+			}
+		}
+	}
+}

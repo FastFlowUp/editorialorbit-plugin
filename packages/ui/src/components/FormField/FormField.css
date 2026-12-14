@@ -1,0 +1,188 @@
+/*
+ * FormField (components/form-field.md, mockups #ds-form-field) and the form error
+ * summary (patterns/forms-validation.md).
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-form-field {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	/*
+	 * A field has no outer margin, so a grid or flex stack of fields lines up on its own
+	 * gap. Only fields stacked in normal flow (a drawer body, a fold, a card body, a plain
+	 * form or fieldset) get 20px between them.
+	 */
+	:is(.eo-root, .eo-portal) :is(.eo-drawer__body, .eo-fold__content, .eo-card__body, form, fieldset) > .eo-form-field:not(.eo-form-field--settings-row) + .eo-form-field {
+		margin-block-start: var(--eo-space-5);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-form-field__header {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: baseline;
+		justify-content: space-between;
+		margin-block-end: var(--eo-space-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-form-field__label {
+		margin: 0;
+		padding: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-medium);
+		line-height: var(--eo-font-line-height-normal);
+	}
+
+	:is(.eo-root, .eo-portal) legend.eo-form-field__label {
+		margin-block-end: var(--eo-space-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-form-field__marker {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-regular);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-form-field__counter {
+		flex: none;
+		color: var(--eo-color-ink-3);
+		font-size: var(--eo-font-size-xs);
+		font-variant-numeric: tabular-nums;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-form-field__counter[data-level="2"] {
+		color: var(--eo-color-danger-hover);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-form-field__help {
+		margin: calc(var(--eo-space-1) + var(--eo-space-0-5)) 0 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		line-height: 1.5;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-form-field__error {
+		display: flex;
+		gap: var(--eo-space-1);
+		align-items: flex-start;
+		margin: var(--eo-space-1) 0 0;
+		color: var(--eo-color-danger-hover);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-medium);
+		line-height: 1.5;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-form-field__error-icon {
+		flex: none;
+		margin-block-start: var(--eo-space-0-5);
+	}
+
+	/* Disabled: the label and help step back with the control. */
+	:is(.eo-root, .eo-portal) .eo-form-field:has(:disabled, [aria-disabled="true"]) :is(.eo-form-field__label, .eo-form-field__help) {
+		color: var(--eo-color-ink-2);
+	}
+
+	/* inline: the control beside its label, help underneath */
+	:is(.eo-root, .eo-portal) .eo-form-field--inline {
+		flex-direction: row;
+		gap: var(--eo-space-3);
+		align-items: flex-start;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-form-field--inline .eo-form-field__header {
+		margin-block-end: 0;
+		min-height: var(--eo-size-target-min);
+		align-items: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-form-field--inline .eo-form-field__help {
+		margin-block-start: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-form-field__control {
+		display: flex;
+		flex: none;
+		align-items: center;
+		min-height: var(--eo-size-target-min);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-form-field__body {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	/*
+	 * settings-row: label and help left (288px), control right. It stacks when the row
+	 * itself is too narrow for both (R295), not at a screen width: a settings page beside
+	 * WordPress's menu and the settings navigation is narrow long before the screen is.
+	 */
+	:is(.eo-root, .eo-portal) .eo-form-field--settings-row {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2) var(--eo-space-8);
+		align-items: flex-start;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-form-field--settings-row > .eo-form-field__aside {
+		flex: 1 1 var(--eo-size-layout-filter-panel);
+		max-width: 100%;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-form-field--settings-row > .eo-form-field__main {
+		flex: 999 1 calc(var(--eo-space-16) * 4);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-form-field__aside,
+	:is(.eo-root, .eo-portal) .eo-form-field__main {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		min-width: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-form-field--settings-row .eo-form-field__header {
+		margin-block-end: 0;
+	}
+
+	/* The form error summary */
+	:is(.eo-root, .eo-portal) .eo-error-summary {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: flex-start;
+		margin-block-end: var(--eo-space-5);
+		padding: var(--eo-space-4);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-notice-error-border);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-notice-error-bg);
+		color: var(--eo-color-notice-error-text);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-error-summary__icon {
+		flex: none;
+		color: var(--eo-color-notice-error-icon);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-error-summary__title {
+		margin: 0;
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-error-summary__list {
+		margin: var(--eo-space-1) 0 0;
+		padding-inline-start: var(--eo-space-5);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-error-summary__list a {
+		color: var(--eo-color-notice-error-text);
+		font-weight: var(--eo-font-weight-medium);
+		text-decoration: underline;
+	}
+}

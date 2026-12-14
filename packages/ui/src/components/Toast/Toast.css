@@ -1,0 +1,144 @@
+/*
+ * Toast (components/toast.md, mockups #ds-toast): a light floating card, bottom centre
+ * (round 6, R874): white, raised, a pastel tile for the kind (mint success, pink error,
+ * lilac for the rest), ink text and a violet action.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-toast-region {
+		position: fixed;
+		z-index: var(--eo-z-toast);
+		inset-block-end: var(--eo-space-8);
+		inset-inline: var(--eo-space-4);
+		display: flex;
+		justify-content: center;
+		pointer-events: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toast {
+		display: inline-flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+		box-sizing: border-box;
+		max-width: var(--eo-size-layout-dialog);
+		min-height: calc(var(--eo-size-control-md) + var(--eo-space-3));
+		padding: var(--eo-space-2) var(--eo-space-3) var(--eo-space-2) var(--eo-space-2);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-overlay);
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-medium);
+		line-height: var(--eo-font-line-height-snug);
+		pointer-events: auto;
+		animation: eo-toast-in var(--eo-motion-duration-moderate) var(--eo-motion-easing-enter);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toast:focus {
+		outline: none;
+	}
+
+	/*
+	 * F6 focuses the toast itself. It is a filled surface, so it takes the filled-control
+	 * ring flush with its edge (R795) on top of its float, not an outline: wp-admin's
+	 * unlayered `a, div { outline: 0 }` wins over any layered outline on a div (R818).
+	 */
+	:is(.eo-root, .eo-portal) .eo-toast:focus-visible {
+		box-shadow: var(--eo-shadow-focus), var(--eo-shadow-overlay);
+	}
+
+	/* The kind as a 28px pastel tile, its ink as the mark. */
+	:is(.eo-root, .eo-portal) .eo-toast .eo-glyph {
+		width: var(--eo-size-avatar-md);
+		height: var(--eo-size-avatar-md);
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-tint-lilac);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eo-color-tint-lilac-ink) 14%, transparent);
+		color: var(--eo-color-tint-lilac-ink);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toast .eo-glyph--success {
+		background: var(--eo-color-tint-mint);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eo-color-tint-mint-ink) 16%, transparent);
+		color: var(--eo-color-tint-mint-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toast .eo-glyph--error {
+		background: var(--eo-color-tint-pink);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eo-color-tint-pink-ink) 16%, transparent);
+		color: var(--eo-color-tint-pink-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toast__message {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toast__action {
+		flex: none;
+		min-height: var(--eo-size-target-min);
+		margin: 0;
+		padding: 0 var(--eo-space-1);
+		border: 0;
+		border-radius: var(--eo-radius-xs);
+		background: transparent;
+		color: var(--eo-color-accent);
+		font: inherit;
+		font-weight: var(--eo-font-weight-semibold);
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toast__action:hover {
+		text-decoration: underline;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toast__action:active {
+		color: var(--eo-color-accent-pressed);
+	}
+
+	/* The action sits after a hairline, like a split button. */
+	:is(.eo-root, .eo-portal) .eo-toast__action,
+	:is(.eo-root, .eo-portal) .eo-toast__spinner {
+		margin-inline-start: var(--eo-space-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toast .eo-toast__dismiss.eo-icon-button {
+		margin-inline-end: calc(var(--eo-space-1) * -1);
+		color: var(--eo-color-ink-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toast .eo-toast__dismiss.eo-icon-button:hover {
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-toast__spinner {
+		color: var(--eo-color-accent);
+	}
+
+	@keyframes eo-toast-in {
+		from {
+			opacity: 0;
+			transform: translateY(var(--eo-motion-distance-toast));
+		}
+
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	/* Under 600px: full width minus 16px margins (toast.md "Variants and sizes"). */
+	@media (max-width: 599px) {
+		:is(.eo-root, .eo-portal) .eo-toast-region {
+			inset-block-end: var(--eo-space-4);
+			inset-inline: var(--eo-space-4);
+		}
+
+		:is(.eo-root, .eo-portal) .eo-toast {
+			width: 100%;
+			max-width: none;
+		}
+	}
+}

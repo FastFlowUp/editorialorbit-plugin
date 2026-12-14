@@ -1,0 +1,421 @@
+// Set up EditorialOrbit (SCR-CORE-01, mockups.html#SCR-CORE-01):
+// a hidden, full-width page without the admin menu. Layout only:
+// components style themselves (Orbit UI). Tokens only. This file
+// loads on the wizard screen alone, so the wp-admin rules below
+// touch nothing else.
+
+// Full width: no admin menu on this page (SCR-CORE-01 "Location").
+body.wp-admin #adminmenumain {
+	display: none;
+}
+
+body.wp-admin #wpcontent,
+body.wp-admin #wpfooter {
+	margin-left: 0;
+}
+
+// The wizard has its own bar: no Help button in the corner (R855).
+body.wp-admin #screen-meta-links {
+	display: none;
+}
+
+// Folded notices from other plugins (R280) line up
+// with the bar's mark below them.
+.eo-screen > .eo-site-notices {
+	margin: var(--eo-space-3, 12px) 0 var(--eo-space-3, 12px) var(--eo-space-1, 4px);
+}
+
+@layer eo.patterns {
+
+	.eo-root .eo-welcome {
+		box-sizing: border-box;
+		min-height: calc(100vh - 32px);
+		margin: 0 -32px 0 -32px;
+		background: var(--eo-color-page);
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+	}
+
+	// Top bar: mark, title, "Step 2 of 5", Finish later.
+	.eo-root .eo-welcome__bar {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+		padding: var(--eo-space-4) var(--eo-space-8);
+		border-bottom: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		background: var(--eo-color-surface);
+	}
+
+	.eo-root .eo-welcome__mark {
+		flex: none;
+		width: 24px;
+		height: 24px;
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-accent);
+	}
+
+	.eo-root .eo-welcome__title {
+		margin: 0;
+		font-size: var(--eo-font-size-base);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-welcome__spacer {
+		flex: 1 1 auto;
+	}
+
+	.eo-root .eo-welcome__count {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-welcome__main {
+		box-sizing: border-box;
+		max-width: 960px;
+		margin: 0 auto;
+		padding: var(--eo-space-10) var(--eo-space-6) var(--eo-space-16);
+	}
+
+	.eo-root .eo-welcome__stepper {
+		margin: 0 0 var(--eo-space-6);
+	}
+
+	.eo-root .eo-welcome__panel {
+		padding: var(--eo-space-10);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	.eo-root .eo-welcome__head {
+		margin: 0 0 var(--eo-space-6);
+	}
+
+	// The step's pastel tile above its question (R869).
+	.eo-root .eo-welcome__head-tile {
+		margin-block-end: var(--eo-space-4);
+	}
+
+	.eo-root .eo-welcome__heading {
+		margin: 0 0 var(--eo-space-2);
+		padding: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-2xl);
+		font-weight: var(--eo-font-weight-semibold);
+		line-height: var(--eo-font-line-height-heading);
+
+		&:focus {
+			outline: none;
+		}
+
+		&:focus-visible {
+			border-radius: var(--eo-radius-xs);
+			box-shadow: var(--eo-shadow-ring);
+		}
+	}
+
+	.eo-root .eo-welcome__lead {
+		max-width: 60ch;
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-md);
+		line-height: var(--eo-font-line-height-body);
+	}
+
+	.eo-root .eo-welcome__subheading {
+		margin: var(--eo-space-6) 0 var(--eo-space-3);
+		padding: 0;
+		font-size: var(--eo-font-size-base);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-welcome__note {
+		margin: var(--eo-space-5) 0 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	// Welcome checks.
+	.eo-root .eo-welcome__checks {
+		display: grid;
+		gap: var(--eo-space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-welcome__check {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+		margin: 0;
+		font-size: var(--eo-font-size-base);
+	}
+
+	.eo-root .eo-welcome__tick {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 24px;
+		height: 24px;
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-accent-tint);
+		color: var(--eo-color-accent);
+	}
+
+	// Features: two columns of switches.
+	// The modules as ruled numbered cells (common/ruled-cells.scss, R869).
+	.eo-root .eo-welcome__features {
+		margin: 0;
+	}
+
+	// "Show WordPress categories on tasks" under the modules (R954).
+	.eo-root .eo-welcome__categories {
+		margin-block-start: var(--eo-space-5);
+	}
+
+	.eo-root .eo-welcome__feature-name {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	// Statuses and roles.
+	.eo-root .eo-welcome__statuses {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-welcome__status {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		margin: 0;
+		padding: var(--eo-space-1) var(--eo-space-3);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		border-radius: var(--eo-radius-pill);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-welcome__dot {
+		width: 8px;
+		height: 8px;
+		border-radius: var(--eo-radius-pill);
+	}
+
+	.eo-root .eo-welcome__invites {
+		display: grid;
+		gap: var(--eo-space-3);
+		margin: 0 0 var(--eo-space-3);
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-welcome__invite {
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+		gap: var(--eo-space-3);
+
+		// Start, so a message under one field doesn't push the other down.
+		align-items: start;
+	}
+
+	// Centred on the 36px inputs; the first row also clears the field labels.
+	.eo-root .eo-welcome__invite-remove {
+		margin-top: 4px;
+	}
+
+	.eo-root .eo-welcome__invite:first-child .eo-welcome__invite-remove {
+		margin-top: 32px;
+	}
+
+	.eo-root .eo-welcome__roles {
+		display: grid;
+		gap: var(--eo-space-2);
+		margin: 0;
+	}
+
+	.eo-root .eo-welcome__role {
+		display: grid;
+		grid-template-columns: 220px minmax(0, 1fr);
+		gap: var(--eo-space-3);
+
+		dt {
+			font-weight: var(--eo-font-weight-medium);
+		}
+
+		dd {
+			margin: 0;
+			color: var(--eo-color-ink-2);
+		}
+	}
+
+	// Review steps: the chain, who approves, what needs approval.
+	.eo-root .eo-welcome__chain {
+		display: grid;
+		gap: var(--eo-space-2);
+		margin: 0 0 var(--eo-space-5);
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-welcome__link {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+		margin: 0;
+	}
+
+	.eo-root .eo-welcome__number {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 24px;
+		height: 24px;
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-surface-2);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-welcome__link-name,
+	.eo-root .eo-welcome__link-who {
+		margin: 0;
+	}
+
+	.eo-root .eo-welcome__link-who {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-welcome__workflow .eo-steps-edit__chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		margin: 0 0 var(--eo-space-2);
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-welcome__types {
+		display: grid;
+		gap: var(--eo-space-2);
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	// Your keys.
+	// One list with hairline dividers, not a box per row (R276).
+	.eo-root .eo-welcome__keys {
+		display: grid;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-welcome__key {
+		display: flex;
+		gap: var(--eo-space-4);
+		align-items: center;
+		justify-content: space-between;
+		margin: 0;
+		padding: var(--eo-space-4) 0;
+		border-top: var(--eo-border-width-hairline) solid var(--eo-color-line);
+
+		&:first-child {
+			border-top: 0;
+			padding-top: 0;
+		}
+	}
+
+	.eo-root .eo-welcome__key-name,
+	.eo-root .eo-welcome__key-help {
+		margin: 0;
+	}
+
+	.eo-root .eo-welcome__key-name {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-welcome__key-help {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-welcome__task {
+		max-width: 560px;
+	}
+
+	.eo-root .eo-welcome__error {
+		margin: var(--eo-space-5) 0 0;
+	}
+
+	// Back · Skip on the left, the one primary on the right.
+	.eo-root .eo-welcome__nav {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		margin: var(--eo-space-8) 0 0;
+		padding: var(--eo-space-5) 0 0;
+		border-top: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	@media (min-width: 783px) and (max-width: 960px) {
+
+		.eo-root .eo-welcome {
+			margin-inline: -24px;
+		}
+	}
+
+	@media (max-width: 782px) {
+
+		.eo-root .eo-welcome {
+			min-height: calc(100vh - 46px);
+			margin-inline: -16px;
+		}
+
+		.eo-root .eo-welcome__bar {
+			padding: var(--eo-space-3) var(--eo-space-4);
+		}
+
+		.eo-root .eo-welcome__count {
+			display: none;
+		}
+
+		.eo-root .eo-welcome__main {
+			padding: var(--eo-space-4) var(--eo-space-3) var(--eo-space-8);
+		}
+
+		.eo-root .eo-welcome__panel {
+			padding: var(--eo-space-5);
+		}
+
+		.eo-root .eo-welcome__heading {
+			font-size: var(--eo-font-size-xl);
+		}
+
+		.eo-root .eo-welcome__invite {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.eo-root .eo-welcome__role {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+		}
+
+		.eo-root .eo-welcome__key {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+}

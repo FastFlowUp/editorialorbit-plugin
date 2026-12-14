@@ -1,0 +1,51 @@
+// Settings › Brand rules › Disclosures (SCR-SET-18).
+
+.eo-disclosures {
+	display: grid;
+	gap: var(--eo-space-5);
+
+	&__head {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--eo-space-4);
+	}
+
+	&__lead {
+		margin: 0;
+		max-width: 60ch;
+		color: var(--eo-color-ink-2);
+	}
+
+	&__name {
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	&__actions {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--eo-space-1);
+	}
+
+	&__ai-fields {
+		display: grid;
+		gap: var(--eo-space-4);
+		margin-top: var(--eo-space-4);
+	}
+}
+
+.eo-disclosure-dialog {
+	display: grid;
+	gap: var(--eo-space-4);
+
+	&__when {
+		display: grid;
+		grid-template-columns: minmax(140px, 200px) 1fr;
+		gap: var(--eo-space-2);
+	}
+
+	&__error {
+		margin: 0;
+		color: var(--eo-color-danger, var(--eo-color-ink));
+	}
+}

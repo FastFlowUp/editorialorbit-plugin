@@ -1,0 +1,374 @@
+// Settings › Sites & feeds (SCR-HUB-01…05, SCR-SET-14, M2-T35, T37,
+// T42, T43, T46). Layout only; components style themselves (Orbit UI).
+// Tokens only, scoped under .eo-root, in the pattern layer.
+@layer eo.patterns {
+
+	.eo-root .eo-sites,
+	.eo-root .eo-sites__list,
+	.eo-root .eo-sites__body,
+	.eo-root .eo-problems,
+	.eo-root .eo-site-settings,
+	.eo-root .eo-sites-wizard {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-sites__count {
+		margin-inline-start: var(--eo-space-1);
+	}
+
+	.eo-root .eo-sites__block,
+	.eo-root .eo-sites__pause {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-sites__head,
+	.eo-root .eo-sites__pause-row,
+	.eo-root .eo-site-settings__head {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3);
+		align-items: flex-start;
+		justify-content: space-between;
+	}
+
+	.eo-root .eo-sites__pause-row {
+		padding: var(--eo-space-3) var(--eo-space-4);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: inset 0 0 0 var(--eo-border-width-hairline) var(--eo-color-line);
+	}
+
+	.eo-root .eo-sites__title,
+	.eo-root .eo-sites-wizard__title {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-sites-wizard__title {
+		font-size: var(--eo-font-size-lg);
+	}
+
+	.eo-root .eo-sites__intro,
+	.eo-root .eo-sites__reason,
+	.eo-root .eo-sites__url,
+	.eo-root .eo-problems__message,
+	.eo-root .eo-problems__fixed {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-sites__url {
+		overflow: hidden;
+		font-family: var(--eo-font-family-mono);
+		font-size: var(--eo-font-size-xs);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-sites__usage {
+		color: var(--eo-color-ink);
+	}
+
+	.eo-root .eo-sites__site {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+		min-width: 0;
+	}
+
+	.eo-root .eo-sites__icon {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: var(--eo-space-8);
+		height: var(--eo-space-8);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-accent-tint);
+		color: var(--eo-color-accent-pressed);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-semibold);
+		object-fit: cover;
+	}
+
+	.eo-root .eo-sites__names,
+	.eo-root .eo-sites__status {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-0-5);
+		min-width: 0;
+	}
+
+	.eo-root .eo-sites__status {
+		align-items: flex-start;
+	}
+
+	.eo-root .eo-sites__name {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-1);
+		align-items: center;
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-sites__row-actions,
+	.eo-root .eo-sites__drawer-footer,
+	.eo-root .eo-sites__destination-actions,
+	.eo-root .eo-sites-wizard__actions,
+	.eo-root .eo-site-settings__save,
+	.eo-root .eo-problems__pages {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: flex-end;
+	}
+
+	.eo-root .eo-site-settings__save .eo-sites__intro {
+		flex: 1 1 auto;
+	}
+
+	.eo-root .eo-sites__empty {
+		padding: var(--eo-space-6);
+	}
+
+	.eo-root .eo-sites__checks,
+	.eo-root .eo-pairing-code__steps,
+	.eo-root .eo-site-settings__rows {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-pairing-code__steps {
+		padding-inline-start: var(--eo-space-5);
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-sm);
+		list-style: decimal;
+	}
+
+	.eo-root .eo-sites__check {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: flex-start;
+	}
+
+	.eo-root .eo-sites__check-icon {
+		flex: none;
+		width: 18px;
+		height: 18px;
+		color: var(--eo-color-notice-success-icon);
+	}
+
+	.eo-root .eo-sites__check[data-state="warn"] .eo-sites__check-icon {
+		color: var(--eo-color-notice-warning-icon);
+	}
+
+	.eo-root .eo-sites__check[data-state="error"] .eo-sites__check-icon {
+		color: var(--eo-color-notice-error-icon);
+	}
+
+	.eo-root .eo-sites__check-title {
+		display: block;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-sites__check-text {
+		display: block;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-sites__support {
+		overflow: auto;
+		max-height: 320px;
+		margin: 0;
+		padding: var(--eo-space-3);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface-2);
+		font-family: var(--eo-font-family-mono);
+		font-size: var(--eo-font-size-xs);
+		white-space: pre-wrap;
+	}
+
+	.eo-root .eo-pairing-code {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-pairing-code__box {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		padding: var(--eo-space-3) var(--eo-space-4);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface-2);
+	}
+
+	.eo-root .eo-pairing-code__code {
+		overflow-wrap: anywhere;
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-mono);
+		font-size: var(--eo-font-size-xs);
+		user-select: all;
+	}
+
+	.eo-root .eo-pairing-code__meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	.eo-root .eo-pairing-code__expiry {
+		flex: 1 1 auto;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-pairing-code__expiry[data-expired] {
+		color: var(--eo-color-notice-error-text);
+	}
+
+	.eo-root .eo-pairing-code__links {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		margin: 0;
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-pairing-code__hint {
+		color: var(--eo-color-ink-2);
+	}
+
+	.eo-root .eo-sites-wizard__card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+		max-width: 760px;
+	}
+
+	.eo-root .eo-sites-wizard__waiting {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-site-settings__card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-site-settings__row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+		gap: var(--eo-space-2);
+		align-items: center;
+		color: var(--eo-color-ink-2);
+	}
+
+	.eo-root .eo-site-settings__row[data-broken] {
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto auto;
+	}
+
+	.eo-root .eo-site-settings__broken {
+		color: var(--eo-color-notice-warning-text);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-sites__destination {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-sites__destination-other {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		padding-top: var(--eo-space-3);
+		border-top: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	.eo-root .eo-sites__destination-heading {
+		margin: 0;
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-problems__filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3);
+		align-items: center;
+	}
+
+	.eo-root .eo-problems__problem {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: flex-start;
+	}
+
+	.eo-root .eo-problems__problem > span {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-0-5);
+	}
+
+	.eo-root .eo-problems__icon {
+		flex: none;
+		width: 16px;
+		height: 16px;
+		margin-top: var(--eo-space-0-5);
+		color: var(--eo-color-notice-error-icon);
+	}
+
+	.eo-root .eo-problems__problem[data-info] .eo-problems__icon {
+		color: var(--eo-color-notice-warning-icon);
+	}
+
+	.eo-root .eo-problems__title {
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-problems__ref {
+		font-family: var(--eo-font-family-mono);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	.eo-root .eo-problems__when {
+		display: inline-flex;
+		gap: var(--eo-space-1);
+		align-items: baseline;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-problems__count {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+	}
+}

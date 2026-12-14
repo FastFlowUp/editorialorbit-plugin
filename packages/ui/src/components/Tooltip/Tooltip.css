@@ -1,0 +1,46 @@
+/*
+ * Tooltip (components/tooltip.md, mockups #ds-tooltip): ink bubble, white text,
+ * radius xs, max width 280px, 6px arrow, above every other overlay (--eo-z-tooltip).
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-tooltip {
+		z-index: var(--eo-z-tooltip);
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		box-sizing: border-box;
+		max-width: calc(var(--eo-space-16) * 4 + var(--eo-space-6));
+		padding: calc(var(--eo-space-1) + var(--eo-space-0-5)) var(--eo-space-2);
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-ink);
+		color: var(--eo-color-on-accent);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-medium);
+		line-height: 1.4;
+		overflow-wrap: break-word;
+		opacity: 0;
+		transition: opacity var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tooltip[data-enter] {
+		opacity: 1;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tooltip__text {
+		min-width: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tooltip__shortcut {
+		flex: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-tooltip__arrow {
+		color: var(--eo-color-ink);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is(.eo-root, .eo-portal) .eo-tooltip {
+			transition: none;
+		}
+	}
+}

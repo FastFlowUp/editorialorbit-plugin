@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "editorialorbit/updated-date",
+	"title": "Updated date",
+	"category": "theme",
+	"description": "Shows “Updated” and the date of the last meaningful update, when it is later than the publish date.",
+	"keywords": [ "modified", "last updated", "date" ],
+	"textdomain": "editorialorbit",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"format": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"color": { "text": true, "background": true, "link": false },
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true, "lineHeight": true }
+	},
+	"editorScript": "editorialorbit-article-blocks"
+}

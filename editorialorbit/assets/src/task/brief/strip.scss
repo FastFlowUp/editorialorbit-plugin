@@ -1,0 +1,19 @@
+// The brief's state on the Write strip's Brief button
+// (EO-BRF-001 AC2, EO-BRF-007 AC2).
+@layer eo.patterns {
+
+	.eo-root .eo-brief-dot {
+		display: inline-block;
+		inline-size: 6px;
+		block-size: 6px;
+		margin-inline-start: var(--eo-space-1);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-ink-3);
+		vertical-align: middle;
+	}
+
+	.eo-root .eo-brief-dot[data-state="updated"] {
+		background: var(--eo-color-accent);
+		box-shadow: 0 0 0 2px var(--eo-color-accent-tint);
+	}
+}

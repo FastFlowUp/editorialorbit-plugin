@@ -1,0 +1,9 @@
+/*
+ * Storybook canvas only (not part of orbit-ui.css): no page margin, so screenshots
+ * start at the story.
+ */
+body.sb-show-main.sb-main-padded,
+body.sb-show-main {
+	margin: 0;
+	padding: 0;
+}

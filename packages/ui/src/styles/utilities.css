@@ -1,0 +1,44 @@
+/*
+ * Utilities (the text.* utilities are generated into tokens.css).
+ */
+@layer eo.utilities {
+	.eo-root .eo-visually-hidden,
+	.eo-portal .eo-visually-hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	/*
+	 * A Lucide icon beside words (a link's arrow, an external-link mark): sits on the
+	 * text's centre line, never a text symbol (R960).
+	 */
+	.eo-root .eo-icon-inline,
+	.eo-portal .eo-icon-inline {
+		display: inline-block;
+		flex: none;
+		margin-inline-start: var(--eo-space-1);
+		vertical-align: -0.15em;
+	}
+
+	/* A Lucide arrow between two fields or values ("Instead of → Write"). */
+	.eo-root .eo-icon-sep,
+	.eo-portal .eo-icon-sep {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		color: var(--eo-color-ink-3);
+	}
+
+	/* Arrows point the reading way. */
+	:is(.eo-root, .eo-portal) :is(.eo-icon-inline, .eo-icon-sep svg).lucide-arrow-right:dir(rtl) {
+		transform: scaleX(-1);
+	}
+}

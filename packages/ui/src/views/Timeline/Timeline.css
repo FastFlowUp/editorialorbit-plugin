@@ -1,0 +1,537 @@
+/*
+ * Timeline (components/timeline.md, mockups #ds-timeline, SCR-PLAN-04): a raised chart
+ * with a sticky 280px name column, 40px rows on hairlines, faint period lines, an accent
+ * today line, campaign bars as tints with ink text, white task bars with a status dot
+ * and milestone diamonds. Values only from --eo-* tokens. Ships in
+ * orbit-ui-timeline.css with the lazy timeline chunk.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-timeline {
+		--eo-timeline-label: calc(var(--eo-space-16) * 4 + var(--eo-space-6));
+		--eo-timeline-row: var(--eo-space-10);
+
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+		min-width: 0;
+		color: var(--eo-color-ink);
+		font: var(--eo-text-md);
+	}
+
+	/* Toolbar: Today ‹ › 2 Nov – 6 Dec 2026 … the screen's controls and the zoom. */
+	:is(.eo-root, .eo-portal) .eo-timeline__toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3);
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__nav,
+	:is(.eo-root, .eo-portal) .eo-timeline__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__title {
+		margin: 0;
+		margin-inline-start: var(--eo-space-2);
+		color: var(--eo-color-ink);
+		font: var(--eo-text-section-title);
+	}
+
+	/* The chevrons point the way time runs, so they mirror in RTL. */
+	:is(.eo-root, .eo-portal) [dir="rtl"] .eo-timeline__step svg {
+		transform: scaleX(-1);
+	}
+
+	/* The chart scrolls inside its own box, never the page (EO-DS-003, WCAG 1.4.10). */
+	:is(.eo-root, .eo-portal) .eo-timeline__scroll {
+		min-width: 0;
+		overflow-x: auto;
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__grid {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		min-width: 100%;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__row {
+		position: relative;
+		display: flex;
+		min-height: var(--eo-timeline-row);
+		border-block-end: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__row:last-child {
+		border-block-end: 0;
+	}
+
+	/* 1 Scale: one column per period, Inter 12px with tabular figures. */
+	/* Period names at the top; the Today pill under them, over the line. */
+	:is(.eo-root, .eo-portal) .eo-timeline__head {
+		min-height: var(--eo-space-12);
+		position: sticky;
+		inset-block-start: 0;
+		z-index: var(--eo-z-raised);
+		background: var(--eo-color-surface);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__scale {
+		position: relative;
+		display: flex;
+		flex: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__period {
+		display: flex;
+		flex: none;
+		align-items: flex-start;
+		padding-block-start: var(--eo-space-2);
+		box-sizing: border-box;
+		min-width: 0;
+		padding-inline: var(--eo-space-2);
+		overflow: hidden;
+		color: var(--eo-color-ink-3);
+		font: var(--eo-text-sm);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__period--today {
+		color: var(--eo-color-accent);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__today-label {
+		position: absolute;
+		inset-block-end: var(--eo-space-0-5);
+		padding: 0 var(--eo-space-1);
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-accent);
+		color: var(--eo-color-on-accent);
+		font: var(--eo-text-sm);
+		font-weight: var(--eo-font-weight-medium);
+		transform: translateX(-50%);
+		white-space: nowrap;
+	}
+
+	:is(.eo-root, .eo-portal) [dir="rtl"] .eo-timeline__today-label {
+		transform: translateX(50%);
+	}
+
+	/* Period lines, weekends and today behind the rows; they start after the names. */
+	:is(.eo-root, .eo-portal) .eo-timeline__lines {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: var(--eo-timeline-label);
+		pointer-events: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__line {
+		position: absolute;
+		inset-block: 0;
+		border-inline-start: var(--eo-border-width-hairline) solid var(--eo-color-chart-grid);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__weekend {
+		position: absolute;
+		inset-block: 0;
+		background: var(--eo-color-surface-weekend);
+	}
+
+	/* 5 Today: a 1px accent line. */
+	:is(.eo-root, .eo-portal) .eo-timeline__today {
+		position: absolute;
+		inset-block: 0;
+		z-index: var(--eo-z-raised);
+		border-inline-start: var(--eo-border-width-hairline) solid var(--eo-color-accent);
+	}
+
+	/* 2 Row label: sticky, indented 20px a level, chevron, ⋯ on hover and focus. */
+	:is(.eo-root, .eo-portal) .eo-timeline__label {
+		position: sticky;
+		inset-inline-start: 0;
+		z-index: var(--eo-z-raised);
+		display: flex;
+		flex: 0 0 var(--eo-timeline-label);
+		gap: var(--eo-space-1);
+		align-items: center;
+		box-sizing: border-box;
+		width: var(--eo-timeline-label);
+		min-width: 0;
+		padding-inline: var(--eo-space-3) var(--eo-space-2);
+		border-inline-end: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		background: var(--eo-color-surface);
+		font: var(--eo-text-md);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__label--head {
+		color: var(--eo-color-ink-2);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__row--campaign .eo-timeline__name {
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__name {
+		flex: 1 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__chevron,
+	:is(.eo-root, .eo-portal) .eo-timeline__chevron-space {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: var(--eo-size-target-min);
+		height: var(--eo-size-target-min);
+		border-radius: var(--eo-radius-xs);
+		color: var(--eo-color-ink-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__chevron {
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__chevron:hover {
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__chevron svg {
+		transition: transform var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__chevron--closed svg {
+		transform: rotate(-90deg);
+	}
+
+	:is(.eo-root, .eo-portal) [dir="rtl"] .eo-timeline__chevron--closed svg {
+		transform: rotate(90deg);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__menu {
+		flex: none;
+		opacity: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__row:hover .eo-timeline__menu,
+	:is(.eo-root, .eo-portal) .eo-timeline__row:focus-within .eo-timeline__menu,
+	:is(.eo-root, .eo-portal) .eo-timeline__menu[aria-expanded="true"] {
+		opacity: 1;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__label:focus-visible,
+	:is(.eo-root, .eo-portal) .eo-timeline__cell:focus-visible {
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: calc(var(--eo-focus-width) * -1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__cell {
+		position: relative;
+		flex: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__skeleton {
+		position: absolute;
+		inset-block-start: var(--eo-space-2);
+	}
+
+	/* 3 and 4 Bars: 24px tall in the 40px row, radius 6, at least 24px wide. */
+	:is(.eo-root, .eo-portal) .eo-timeline__bar,
+	:is(.eo-root, .eo-portal) .eo-timeline__ghost {
+		position: absolute;
+		inset-block-start: var(--eo-space-2);
+		box-sizing: border-box;
+		height: var(--eo-size-target-min);
+		border-radius: var(--eo-radius-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__bar {
+		display: flex;
+		align-items: center;
+		min-width: var(--eo-size-target-min);
+		padding-inline: var(--eo-space-2);
+		background: var(--eo-color-surface);
+		box-shadow:
+			inset 0 0 0 var(--eo-border-width-hairline) var(--eo-color-line),
+			var(--eo-shadow-control);
+		color: var(--eo-color-ink);
+		font: var(--eo-text-sm);
+		font-weight: var(--eo-font-weight-medium);
+		text-decoration: none;
+		cursor: pointer;
+		transition: box-shadow var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	/* Campaign: 12% tint of its colour with a 25% inset border, ink text. */
+	:is(.eo-root, .eo-portal) .eo-timeline__bar--tinted {
+		background:
+			linear-gradient(180deg, color-mix(in srgb, var(--eo-timeline-tint) 9%, var(--eo-color-surface)), color-mix(in srgb, var(--eo-timeline-tint) 15%, var(--eo-color-surface)));
+		box-shadow:
+			inset 0 0 0 var(--eo-border-width-hairline) color-mix(in srgb, var(--eo-timeline-tint) 28%, transparent),
+			0 1px var(--eo-space-0-5) color-mix(in srgb, var(--eo-timeline-tint) 14%, transparent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__bar--campaign:not(.eo-timeline__bar--tinted) {
+		background: var(--eo-color-accent-tint);
+		box-shadow: inset 0 0 0 var(--eo-border-width-hairline) var(--eo-color-accent-tint-strong);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__bar--cut-start {
+		border-start-start-radius: 0;
+		border-end-start-radius: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__bar--cut-end {
+		border-start-end-radius: 0;
+		border-end-end-radius: 0;
+	}
+
+	/* Milestone: a 10px diamond in the middle of its day. */
+	:is(.eo-root, .eo-portal) .eo-timeline__bar--milestone {
+		justify-content: center;
+		padding: 0;
+		background: none;
+		box-shadow: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__diamond {
+		width: calc(var(--eo-space-2) + var(--eo-space-0-5));
+		height: calc(var(--eo-space-2) + var(--eo-space-0-5));
+		border-radius: var(--eo-space-0-5);
+		background: var(--eo-color-ink-2);
+		box-shadow: var(--eo-shadow-ring-white);
+		transform: rotate(45deg);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__bar--tinted .eo-timeline__diamond {
+		background: var(--eo-timeline-tint);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__bar--editable {
+		cursor: grab;
+		touch-action: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__bar:hover {
+		z-index: var(--eo-z-raised);
+		box-shadow: inset 0 0 0 var(--eo-border-width-hairline) var(--eo-color-line-input);
+		color: var(--eo-color-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__bar--milestone:hover {
+		box-shadow: none;
+	}
+
+	/* The ring itself is shadow.focus-filled (styles/focus.css). */
+	:is(.eo-root, .eo-portal) .eo-timeline__bar:focus-visible {
+		z-index: var(--eo-z-raised);
+	}
+
+	/* Active: lifted with the drag shadow over a dashed ghost of the old dates. */
+	:is(.eo-root, .eo-portal) .eo-timeline__bar--lifted {
+		z-index: var(--eo-z-raised);
+		box-shadow: var(--eo-shadow-drag);
+		cursor: grabbing;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__bar--held {
+		outline: var(--eo-border-width-control) dashed var(--eo-color-accent);
+		outline-offset: var(--eo-border-width-control);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__ghost {
+		outline: var(--eo-border-width-hairline) dashed var(--eo-color-line-strong);
+		outline-offset: calc(var(--eo-border-width-hairline) * -1);
+		background: var(--eo-color-surface-2);
+		opacity: 0.6;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__ghost--milestone {
+		display: none;
+	}
+
+	/* Resize handles at both ends, on hover of an editable bar. */
+	:is(.eo-root, .eo-portal) .eo-timeline__handle {
+		position: absolute;
+		inset-block: 0;
+		width: var(--eo-space-2);
+		cursor: ew-resize;
+		opacity: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__handle::after {
+		position: absolute;
+		inset-block: var(--eo-space-1);
+		inset-inline-start: calc(50% - var(--eo-border-width-hairline));
+		border-inline-start: var(--eo-border-width-control) solid var(--eo-color-line-strong);
+		border-radius: var(--eo-radius-pill);
+		content: "";
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__handle--start {
+		inset-inline-start: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__handle--end {
+		inset-inline-end: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__bar:hover .eo-timeline__handle,
+	:is(.eo-root, .eo-portal) .eo-timeline__bar--lifted .eo-timeline__handle {
+		opacity: 1;
+	}
+
+	/* Exact dates above the bar on hover and focus; the live label while it moves. */
+	:is(.eo-root, .eo-portal) .eo-timeline__tip {
+		position: absolute;
+		inset-block-end: calc(100% + var(--eo-space-1));
+		inset-inline-start: 0;
+		padding: var(--eo-space-0-5) var(--eo-space-2);
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-ink);
+		color: var(--eo-color-surface);
+		font: var(--eo-text-sm);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity var(--eo-motion-duration-fast) var(--eo-motion-easing-standard) var(--eo-motion-delay-tooltip);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__bar:hover .eo-timeline__tip,
+	:is(.eo-root, .eo-portal) .eo-timeline__bar:focus-visible .eo-timeline__tip,
+	:is(.eo-root, .eo-portal) .eo-timeline__tip--live {
+		opacity: 1;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__tip--live {
+		transition: none;
+	}
+
+	/* The first rows have no room above: their tip goes below the bar. */
+	:is(.eo-root, .eo-portal) .eo-timeline__head + .eo-timeline__row .eo-timeline__tip {
+		inset-block: calc(100% + var(--eo-space-1)) auto;
+	}
+
+	/* Error: a warning (dates outside the parent) is an amber "!", never a block. */
+	:is(.eo-root, .eo-portal) .eo-timeline__warning {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: var(--eo-space-4);
+		height: var(--eo-space-4);
+		margin-inline-start: var(--eo-space-1);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-flag-at-risk-bg);
+		color: var(--eo-color-flag-at-risk-text);
+		font: var(--eo-text-sm);
+		font-weight: var(--eo-font-weight-bold);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__bar--milestone .eo-timeline__warning {
+		position: absolute;
+		inset-inline-start: 100%;
+	}
+
+	/* TimelineBar: dot, title, folded count, health. */
+
+	/*
+	 * Short bars (R865): the dot, words and flag sit just after the bar instead of being
+	 * cut to a letter; milestones name themselves beside the diamond.
+	 */
+	:is(.eo-root, .eo-portal) .eo-timeline__bar--label-outside .eo-timeline-bar {
+		position: absolute;
+		inset-inline-start: calc(100% + var(--eo-space-2));
+		width: max-content;
+		max-width: calc(var(--eo-space-16) * 4);
+		color: var(--eo-color-ink);
+		pointer-events: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__milestone-label {
+		position: absolute;
+		inset-inline-start: calc(100% + var(--eo-space-1));
+		overflow: hidden;
+		max-width: calc(var(--eo-space-16) * 4);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		pointer-events: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__bar--milestone:has(.eo-timeline__warning) .eo-timeline__milestone-label {
+		inset-inline-start: calc(100% + var(--eo-space-6));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline-bar {
+		display: flex;
+		flex: 1 1 auto;
+		gap: var(--eo-space-2);
+		align-items: center;
+		min-width: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline-bar__dot,
+	:is(.eo-root, .eo-portal) .eo-timeline-bar__flag,
+	:is(.eo-root, .eo-portal) .eo-timeline-bar__count {
+		flex: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline-bar__title {
+		flex: 0 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline-bar__count {
+		padding: 0 var(--eo-space-1);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-surface);
+		color: var(--eo-color-ink-2);
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* Under 600px: a List grouped by campaign. */
+	:is(.eo-root, .eo-portal) .eo-timeline__list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-timeline__list-open {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-align: start;
+		cursor: pointer;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is(.eo-root, .eo-portal) .eo-timeline__chevron svg,
+		:is(.eo-root, .eo-portal) .eo-timeline__tip {
+			transition: none;
+		}
+	}
+}

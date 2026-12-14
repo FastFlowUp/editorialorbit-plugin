@@ -1,0 +1,199 @@
+/*
+ * Stepper (components/stepper.md, mockups #ds-stepper). Values only from --eo-* tokens.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-stepper {
+		box-sizing: border-box;
+		min-width: 0;
+		color: var(--eo-color-ink-2);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper__list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper__step {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	/* Horizontal connector: 24px × 1.5px before every step but the first. */
+	:is(.eo-root, .eo-portal) .eo-stepper--horizontal .eo-stepper__step + .eo-stepper__step::before {
+		content: "";
+		flex: none;
+		width: var(--eo-space-6);
+		height: var(--eo-border-width-control);
+		background: var(--eo-color-line-control);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper__item {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		min-height: var(--eo-size-target-min);
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: var(--eo-radius-xs);
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper__item--button {
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper__item--button:hover .eo-stepper__label {
+		text-decoration: underline;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper__marker {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		width: var(--eo-size-icon-md);
+		height: var(--eo-size-icon-md);
+		border: var(--eo-border-width-control) solid var(--eo-color-line-control);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-surface);
+		color: var(--eo-color-on-accent);
+		font-feature-settings: var(--eo-font-feature-numeric);
+		line-height: 1;
+	}
+
+	/* Horizontal markers carry no number; vertical markers do. */
+	:is(.eo-root, .eo-portal) .eo-stepper--horizontal .eo-stepper__number {
+		display: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper--horizontal .eo-stepper__marker svg {
+		display: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper__step[data-status="done"] .eo-stepper__marker {
+		border-color: var(--eo-color-notice-success-icon);
+		background: var(--eo-color-notice-success-icon);
+		box-shadow: inset 0 0 0 var(--eo-space-0-5) var(--eo-color-surface);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper__step[data-status="current"] {
+		color: var(--eo-color-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper__step[data-status="current"] .eo-stepper__item {
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper__step[data-status="current"] .eo-stepper__marker {
+		border-color: var(--eo-color-accent);
+		background: var(--eo-color-accent);
+		box-shadow:
+			0 0 0 var(--eo-border-width-focus) var(--eo-color-accent-tint),
+			inset 0 0 0 var(--eo-space-0-5) var(--eo-color-surface);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper__step[data-status="current"] .eo-stepper__marker:has(.eo-spinner) {
+		border-color: transparent;
+		background: transparent;
+		box-shadow: none;
+		color: var(--eo-color-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper__step[data-status="error"] .eo-stepper__marker {
+		border-color: var(--eo-color-danger);
+		color: var(--eo-color-danger);
+		font-weight: var(--eo-font-weight-bold);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper--horizontal .eo-stepper__step[data-status="error"] .eo-stepper__number {
+		display: inline;
+		font-size: var(--eo-font-size-2xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper__step[data-status="unavailable"] {
+		color: var(--eo-color-ink-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper__step[data-status="unavailable"] .eo-stepper__marker {
+		border-style: dashed;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper__optional {
+		color: var(--eo-color-ink-3);
+		font-weight: var(--eo-font-weight-regular);
+	}
+
+	/* Vertical: the wizard rail, 24px numbered markers joined by a line. */
+	:is(.eo-root, .eo-portal) .eo-stepper--vertical .eo-stepper__list {
+		flex-direction: column;
+		gap: var(--eo-space-4);
+		align-items: stretch;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper--vertical .eo-stepper__step {
+		position: relative;
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper--vertical .eo-stepper__step:not(:last-child)::after {
+		content: "";
+		position: absolute;
+		inset-block: var(--eo-size-avatar-sm) calc(var(--eo-space-4) * -1);
+		inset-inline-start: calc(var(--eo-space-3) - 1px);
+		width: var(--eo-space-0-5);
+		background: var(--eo-color-line);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper--vertical .eo-stepper__item {
+		gap: var(--eo-space-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper--vertical .eo-stepper__marker {
+		width: var(--eo-size-avatar-sm);
+		height: var(--eo-size-avatar-sm);
+		border-color: var(--eo-color-line-input);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-2xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper--vertical .eo-stepper__step:is([data-status="done"], [data-status="current"]) .eo-stepper__marker {
+		color: var(--eo-color-on-accent);
+		box-shadow: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper--vertical .eo-stepper__step[data-status="current"] .eo-stepper__marker {
+		box-shadow: 0 0 0 var(--eo-border-width-focus) var(--eo-color-accent-tint);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-stepper__counter {
+		display: none;
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-sm);
+		font-feature-settings: var(--eo-font-feature-numeric);
+	}
+
+	/* counterOnly: under 600px both orientations fold to "Step 2 of 4 · Features". */
+	@media (max-width: 599px) {
+		:is(.eo-root, .eo-portal) .eo-stepper__list {
+			display: none;
+		}
+
+		:is(.eo-root, .eo-portal) .eo-stepper__counter {
+			display: block;
+		}
+	}
+}

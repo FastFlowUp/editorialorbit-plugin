@@ -1,0 +1,84 @@
+/*
+ * Related posts on the site (EO-CORE-023): layout only.
+ * Colours, fonts and sizes come from the theme (theme.json,
+ * the block's style supports). Loaded only where the list shows.
+ */
+.eorb-related-posts {
+	margin-block: var(--wp--style--block-gap, 2em);
+}
+
+.eorb-related-posts__heading {
+	margin-block: 0 0.75em;
+}
+
+.eorb-related-posts__list {
+	display: grid;
+	gap: var(--wp--style--block-gap, 1.5em);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.eorb-related-posts--grid .eorb-related-posts__list {
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+
+.eorb-related-posts__item {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5em;
+	margin: 0;
+}
+
+.eorb-related-posts--list .eorb-related-posts__item {
+	flex-direction: row;
+	align-items: flex-start;
+}
+
+.eorb-related-posts--list .eorb-related-posts__image {
+	flex: 0 0 min(30%, 8rem);
+}
+
+.eorb-related-posts__image img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+.eorb-related-posts__body {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25em;
+	min-width: 0;
+}
+
+.eorb-related-posts__title {
+	margin: 0;
+	font-size: inherit;
+	line-height: 1.3;
+}
+
+/* The whole card follows the title's link; keyboard focus shows on the card. */
+.eorb-related-posts__title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.eorb-related-posts__item:focus-within {
+	outline: 2px solid currentcolor;
+	outline-offset: 4px;
+}
+
+.eorb-related-posts__title a:focus {
+	outline: none;
+}
+
+.eorb-related-posts__date,
+.eorb-related-posts__excerpt {
+	margin: 0;
+	font-size: 0.875em;
+}

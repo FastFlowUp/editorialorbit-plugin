@@ -1,0 +1,53 @@
+/*
+ * IconTile (components/icon-tile.md, mockups #ds-icon-tile, R869): the pastel tint as the
+ * tile, its ink as the icon. 24 / 32 / 44px with 6 / 8 / 12px corners. Values only from
+ * --eo-* tokens.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-icon-tile {
+		display: inline-grid;
+		flex: none;
+		place-items: center;
+		box-sizing: border-box;
+		width: var(--eo-size-control-sm);
+		height: var(--eo-size-control-sm);
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-tile-bg, var(--eo-tint-lilac));
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eo-tile-ink, var(--eo-tint-lilac-ink)) 10%, transparent);
+		color: var(--eo-tile-ink, var(--eo-tint-lilac-ink));
+		vertical-align: middle;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-icon-tile--sm {
+		width: var(--eo-size-avatar-sm);
+		height: var(--eo-size-avatar-sm);
+		border-radius: var(--eo-radius-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-icon-tile--lg {
+		width: calc(var(--eo-space-10) + var(--eo-space-1));
+		height: calc(var(--eo-space-10) + var(--eo-space-1));
+		border-radius: var(--eo-radius-md);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-icon-tile svg {
+		display: block;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-icon-tile--sky { --eo-tile-bg: var(--eo-tint-sky); --eo-tile-ink: var(--eo-tint-sky-ink); }
+	:is(.eo-root, .eo-portal) .eo-icon-tile--mint { --eo-tile-bg: var(--eo-tint-mint); --eo-tile-ink: var(--eo-tint-mint-ink); }
+	:is(.eo-root, .eo-portal) .eo-icon-tile--lilac { --eo-tile-bg: var(--eo-tint-lilac); --eo-tile-ink: var(--eo-tint-lilac-ink); }
+	:is(.eo-root, .eo-portal) .eo-icon-tile--pink { --eo-tile-bg: var(--eo-tint-pink); --eo-tile-ink: var(--eo-tint-pink-ink); }
+	:is(.eo-root, .eo-portal) .eo-icon-tile--peach { --eo-tile-bg: var(--eo-tint-peach); --eo-tile-ink: var(--eo-tint-peach-ink); }
+	:is(.eo-root, .eo-portal) .eo-icon-tile--yellow { --eo-tile-bg: var(--eo-tint-yellow); --eo-tile-ink: var(--eo-tint-yellow-ink); }
+	:is(.eo-root, .eo-portal) .eo-icon-tile--lime { --eo-tile-bg: var(--eo-tint-lime); --eo-tile-ink: var(--eo-tint-lime-ink); }
+	:is(.eo-root, .eo-portal) .eo-icon-tile--teal { --eo-tile-bg: var(--eo-tint-teal); --eo-tile-ink: var(--eo-tint-teal-ink); }
+
+	/* Forced colours: the tile keeps an edge, the icon takes the text colour. */
+	@media (forced-colors: active) {
+		:is(.eo-root, .eo-portal) .eo-icon-tile {
+			border: 1px solid CanvasText;
+			color: CanvasText;
+		}
+	}
+}

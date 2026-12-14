@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editorialorbit.com/schemas/connector/v1/media-response.json",
+  "title": "Answer to POST /connector/media",
+  "type": "object",
+  "required": [ "attachment_id", "url", "reused" ],
+  "properties": {
+    "attachment_id": { "type": "integer", "minimum": 1 },
+    "url": { "type": "string" },
+    "reused": { "type": "boolean" }
+  }
+}

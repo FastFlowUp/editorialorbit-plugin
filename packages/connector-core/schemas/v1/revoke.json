@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editorialorbit.com/schemas/connector/v1/revoke.json",
+  "title": "Body of POST /connector/revoke (main site → site) and POST {api}/editorialorbit/v1/connector/v1/revoke (site → main site)",
+  "type": "object",
+  "properties": {
+    "reason": { "type": [ "string", "null" ], "maxLength": 200 }
+  }
+}

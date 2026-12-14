@@ -1,0 +1,32 @@
+// ColumnPicker (SCR-PLAN-03 "Columns"). Tokens only, inside Orbit UI's layers.
+@layer eo.patterns {
+
+	.eo-portal .eo-column-picker__count {
+		margin: 0 0 var(--eo-space-2);
+		color: var(--eo-color-ink-3);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-portal .eo-column-picker__list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-portal .eo-column-picker__row {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: space-between;
+		min-height: var(--eo-size-control-md);
+		margin: 0;
+	}
+
+	.eo-portal .eo-column-picker__move {
+		display: inline-flex;
+		gap: var(--eo-space-0-5);
+	}
+}

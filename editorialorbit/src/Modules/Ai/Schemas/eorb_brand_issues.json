@@ -1,0 +1,22 @@
+{
+	"type": "object",
+	"additionalProperties": false,
+	"required": [ "issues" ],
+	"properties": {
+		"issues": {
+			"type": "array",
+			"maxItems": 20,
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": [ "quote", "rule", "suggestion", "severity" ],
+				"properties": {
+					"quote": { "type": "string", "maxLength": 300 },
+					"rule": { "type": "string", "maxLength": 200 },
+					"suggestion": { "type": "string", "maxLength": 400 },
+					"severity": { "type": "string", "enum": [ "high", "medium", "low" ] }
+				}
+			}
+		}
+	}
+}

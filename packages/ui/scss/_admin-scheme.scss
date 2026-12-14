@@ -1,0 +1,35 @@
+// EditorialOrbit admin colour scheme variables (tokens 3.4.0, tokens.md §7).
+// Generated from packages/ui/tokens/tokens.json by packages/ui/scripts/build-tokens.mjs. Do not edit: change tokens.json and run `npm run tokens`.
+// Used by M1-T63: set these, then import core's wp-admin/css/colors/_admin.scss.
+
+$base-color: #FFFFFF; // color.surface (menu background)
+$text-color: #334155; // color.ink-menu (menu text)
+$icon-color: #848E9E; // color.line-strong (menu icons)
+$highlight-color: #6D3FD6; // color.accent
+$notification-color: #C8372B; // color.bubble
+$menu-highlight-background: #F3F4F6; // color.surface-2 (hover)
+$menu-highlight-text: #0F172A; // color.ink (hover)
+$menu-current-background: #F5F1FE; // color.accent-tint
+$menu-current-text: #6D3FD6; // color.accent
+$menu-current-icon: #6D3FD6; // color.accent
+$menu-submenu-background: #FFFFFF; // color.surface
+$menu-submenu-text: #566881; // color.ink-2
+$menu-submenu-focus-text: #6D3FD6; // color.accent
+$menu-submenu-current-text: #6D3FD6; // color.accent
+$menu-bubble-background: #C8372B; // color.bubble
+$adminbar-background: #FFFFFF; // color.surface
+$adminbar-text: #0F172A; // color.ink
+$adminbar-icon: #566881; // color.ink-2
+$adminbar-submenu-background: #FFFFFF; // color.surface
+$link: #6D3FD6; // color.accent
+$link-focus: #592FBC; // color.accent-hover
+$button-color: #6D3FD6; // color.accent
+$form-checked: #6D3FD6; // color.accent
+$eo-wp-admin-theme-color: #6D3FD6; // color.accent (--wp-admin-theme-color)
+$eo-wp-admin-theme-color-darker-10: #592FBC; // color.accent-hover (--wp-admin-theme-color-darker-10)
+$eo-wp-admin-theme-color-darker-20: #4A2999; // color.accent-pressed (--wp-admin-theme-color-darker-20)
+$eo-menu-border: #E5E7EB; // color.line (1px right border of the menu, bottom border of the admin bar)
+$eo-menu-current-marker: #6D3FD6; // color.accent (3px inset left marker on the current item)
+
+$eo-admin-scheme-swatches: ( #FFFFFF, #F7F8FA, #6D3FD6, #0F172A );
+$eo-admin-scheme-icons: ( "base": #848E9E, "focus": #6D3FD6, "current": #6D3FD6 );

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editorialorbit.com/schemas/import/v1/manifest.schema.json",
+  "title": "EditorialOrbit import bundle manifest",
+  "description": "manifest.json at the root of every import bundle (importer-bundle.md §1.1, EO-IMP-001).",
+  "type": "object",
+  "required": [ "bundle_schema_version", "generator", "source", "created_at", "counts", "files", "options", "warnings" ],
+  "properties": {
+    "bundle_schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+    "generator": {
+      "type": "object",
+      "required": [ "name", "version" ],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [ "platform", "tenant" ],
+      "properties": {
+        "platform": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "tenant": { "type": "string" },
+        "tenant_id": { "type": [ "string", "null" ] },
+        "api_base": { "type": [ "string", "null" ] }
+      }
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "counts": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [ "path", "entity", "sha256", "bytes" ],
+        "properties": {
+          "path": { "type": "string", "pattern": "^[a-z0-9_./-]+$" },
+          "entity": { "enum": [ "labels", "fields", "users", "teams", "workflows", "campaigns", "tasks", "history", "briefs", "comments", "assets", "asset_file" ] },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "bytes": { "type": "integer", "minimum": 0 },
+          "records": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "options": {
+      "type": "object",
+      "required": [ "includes_history", "includes_assets" ],
+      "properties": {
+        "includes_history": { "type": "boolean" },
+        "includes_assets": { "type": "boolean" },
+        "partial": { "type": "boolean" },
+        "since": { "type": [ "string", "null" ], "format": "date-time" },
+        "required_features": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [ "code", "message" ],
+        "properties": {
+          "code": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "message": { "type": "string" },
+          "count": { "type": "integer", "minimum": 0 },
+          "entity": { "type": "string" },
+          "source_id": { "type": "string" },
+          "row": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}

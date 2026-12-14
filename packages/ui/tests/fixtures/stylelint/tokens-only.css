@@ -1,0 +1,8 @@
+@layer eo.components {
+	.eo-root .eo-fixture {
+		color: var(--eo-color-accent);
+		padding: var(--eo-space-3);
+		border: 1px solid var(--eo-color-line);
+		margin: 0;
+	}
+}

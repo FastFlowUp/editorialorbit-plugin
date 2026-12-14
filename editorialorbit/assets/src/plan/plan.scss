@@ -1,0 +1,52 @@
+// The Plan page frame (SCR-PLAN-01/02/03): 24px between the header
+// and the toolbar, 16px between toolbar rows. Tokens only, inside
+// Orbit UI's layers.
+@layer eo.patterns {
+
+	.eo-root .eo-plan {
+		max-width: 1600px;
+		margin: var(--eo-space-6) 0 var(--eo-space-8);
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+	}
+
+	.eo-root .eo-plan .eo-page-header {
+		margin-block-end: var(--eo-space-6);
+	}
+
+	.eo-root .eo-plan__toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-4);
+		align-items: center;
+		justify-content: space-between;
+		margin-block-end: var(--eo-space-4);
+
+		.eo-tabs__list {
+			margin: 0 0 0 calc(var(--eo-space-0-5) * -1);
+		}
+	}
+
+	.eo-root .eo-plan__views {
+		margin-block-end: var(--eo-space-2);
+	}
+
+	.eo-root .eo-plan__filters {
+		margin-block-end: var(--eo-space-4);
+	}
+
+	.eo-root .eo-plan__view {
+		min-height: 240px;
+	}
+
+	@media (max-width: 600px) {
+
+		.eo-root .eo-plan {
+			margin-block-start: var(--eo-space-4);
+		}
+
+		.eo-root .eo-plan__toolbar {
+			gap: var(--eo-space-2);
+		}
+	}
+}

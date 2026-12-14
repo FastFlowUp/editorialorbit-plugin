@@ -1,0 +1,104 @@
+/*
+ * SidePanel (components/side-panel.md, mockups #ds-side-panel, task-page.md): a white
+ * rail with a hairline start border beside the content, text tabs with a 2px accent
+ * underline, a body that scrolls on its own; collapsed to a 48px strip of icon buttons.
+ * Values only from --eo-* tokens.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-side-panel {
+		position: sticky;
+		inset-block-start: var(--eo-side-panel-top, var(--eo-space-0));
+		display: flex;
+		flex: none;
+		flex-direction: column;
+		box-sizing: border-box;
+		max-height: calc(100vh - var(--eo-side-panel-top, var(--eo-space-0)));
+		color: var(--eo-color-ink);
+		font: var(--eo-text-md);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-side-panel--docked {
+		width: var(--eo-side-panel-width, var(--eo-size-layout-rail));
+		border-inline-start: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		background: var(--eo-color-surface);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-side-panel--docked.eo-side-panel--collapsed,
+	:is(.eo-root, .eo-portal) .eo-side-panel--overlay {
+		width: var(--eo-space-12);
+		border-inline-start: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		background: var(--eo-color-surface);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-side-panel--sheet {
+		position: static;
+		max-height: none;
+	}
+
+	/* 1 Tabs and 2 collapse on one line. */
+	:is(.eo-root, .eo-portal) .eo-side-panel__head {
+		display: flex;
+		flex: none;
+		gap: var(--eo-space-2);
+		align-items: flex-end;
+		padding: var(--eo-space-2) var(--eo-space-4) 0 var(--eo-space-6);
+		border-block-end: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-side-panel__head .eo-tabs__list {
+		flex: 1 1 auto;
+		min-width: 0;
+		margin: 0;
+		border-block-end: 0;
+	}
+
+	/* The toggle's aria-expanded isn't a pressed state: keep it a quiet icon button. */
+	:is(.eo-root, .eo-portal) .eo-side-panel .eo-side-panel__toggle[aria-expanded="true"]:not(:hover) {
+		background: transparent;
+		color: var(--eo-color-ink-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-side-panel__head .eo-side-panel__toggle {
+		margin-block-end: var(--eo-space-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-side-panel__drawer .eo-tabs__list {
+		flex: 1 1 auto;
+		margin: 0;
+	}
+
+	/* 3 Body: 13px, padding 20/24, its own scroll. */
+	:is(.eo-root, .eo-portal) .eo-side-panel--docked .eo-side-panel__body {
+		flex: 1 1 auto;
+		min-height: 0;
+		padding: var(--eo-space-5) var(--eo-space-6);
+		overflow-y: auto;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-side-panel__body[hidden] {
+		display: none;
+	}
+
+	/* 4 Strip: 48px of 36px icon buttons with tooltips. */
+	:is(.eo-root, .eo-portal) .eo-side-panel__strip {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		align-items: center;
+		padding: var(--eo-space-3) 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-side-panel__strip .eo-side-panel__toggle {
+		margin-block-end: var(--eo-space-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-side-panel__strip-tab--current {
+		background: var(--eo-color-accent-tint);
+		color: var(--eo-color-accent);
+	}
+
+	/* The panel icons point at the rail, which sits on the left in RTL. */
+	:is(.eo-root, .eo-portal) [dir="rtl"] .eo-side-panel__toggle svg {
+		transform: scaleX(-1);
+	}
+}

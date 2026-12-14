@@ -1,0 +1,199 @@
+/*
+ * Button (components/button.md, mockups #ds-button). Values only from --eo-* tokens.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-button {
+		display: inline-flex;
+		flex: none;
+		gap: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		height: var(--eo-size-control-md);
+		min-width: var(--eo-size-target-min);
+		margin: 0;
+		padding: 0 calc(var(--eo-space-3) + var(--eo-space-0-5));
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line-control);
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-surface);
+		box-shadow: none;
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-medium);
+		line-height: 1;
+		text-decoration: none;
+		white-space: nowrap;
+		cursor: pointer;
+		user-select: none;
+		transition:
+			background-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard),
+			border-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard),
+			color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard),
+			box-shadow var(--eo-motion-duration-fast) var(--eo-motion-easing-standard),
+			transform var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-button__label {
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-button__icon,
+	:is(.eo-root, .eo-portal) .eo-button__trailing {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-button__trailing svg {
+		width: var(--eo-size-icon-sm);
+		height: var(--eo-size-icon-sm);
+	}
+
+	/* Sizes */
+	:is(.eo-root, .eo-portal) .eo-button--sm {
+		gap: var(--eo-space-1);
+		height: var(--eo-size-control-sm);
+		padding: 0 calc(var(--eo-space-2) + var(--eo-space-0-5));
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-button--full-width {
+		display: flex;
+		width: 100%;
+	}
+
+	/* Loading keeps the idle width (set inline); the spinner takes the side padding. */
+	:is(.eo-root, .eo-portal) .eo-button--locked {
+		padding-inline: 0;
+	}
+
+	/* Secondary (default): a hairline with a 1px lift (R271). */
+	:is(.eo-root, .eo-portal) :is(.eo-button--secondary, .eo-button--danger-secondary) {
+		box-shadow: var(--eo-shadow-control);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-button--secondary:not([aria-disabled="true"]):hover,
+	:is(.eo-root, .eo-portal) .eo-button--danger-secondary:not([aria-disabled="true"]):hover {
+		border-color: var(--eo-color-line-field);
+		background: var(--eo-color-page);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-button--secondary:not([aria-disabled="true"]):active,
+	:is(.eo-root, .eo-portal) .eo-button--danger-secondary:not([aria-disabled="true"]):active {
+		background: var(--eo-color-surface-2);
+		box-shadow: var(--eo-shadow-pressed);
+	}
+
+	:is(.eo-root, .eo-portal) :is(.eo-button--primary, .eo-button--secondary, .eo-button--danger, .eo-button--danger-secondary):not([aria-disabled="true"]):active {
+		transform: scale(var(--eo-motion-scale-press));
+	}
+
+	/* Primary */
+	/* Primary: a violet-tinted 1px lift and a top highlight, never flat (R796). */
+	/* R867: a light sheen from the top edge, so the one primary action has depth. */
+	:is(.eo-root, .eo-portal) .eo-button--primary {
+		border-color: var(--eo-color-accent);
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 60%),
+			var(--eo-color-accent);
+		box-shadow: var(--eo-shadow-primary), var(--eo-shadow-primary-glow);
+		color: var(--eo-color-on-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-button--primary:not([aria-disabled="true"]):hover {
+		border-color: var(--eo-color-accent-hover);
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 60%),
+			var(--eo-color-accent-hover);
+		box-shadow: var(--eo-shadow-primary-hover), var(--eo-shadow-primary-glow-hover);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-button--primary:not([aria-disabled="true"]):active {
+		border-color: var(--eo-color-accent-pressed);
+		background: var(--eo-color-accent-pressed);
+		box-shadow: var(--eo-shadow-pressed);
+	}
+
+	/* Tertiary */
+	:is(.eo-root, .eo-portal) .eo-button--tertiary {
+		border-color: transparent;
+		background: transparent;
+		color: var(--eo-color-ink-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-button--tertiary:not([aria-disabled="true"]):hover {
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-button--tertiary:not([aria-disabled="true"]):active {
+		background: var(--eo-color-surface-2);
+		box-shadow: var(--eo-shadow-pressed);
+	}
+
+	/* Danger */
+	:is(.eo-root, .eo-portal) .eo-button--danger {
+		border-color: var(--eo-color-danger);
+		background: var(--eo-color-danger);
+		box-shadow: var(--eo-shadow-control);
+		color: var(--eo-color-on-danger);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-button--danger:not([aria-disabled="true"]):hover {
+		border-color: var(--eo-color-danger-hover);
+		background: var(--eo-color-danger-hover);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-button--danger:not([aria-disabled="true"]):active {
+		border-color: var(--eo-color-danger-hover);
+		background: var(--eo-color-danger-hover);
+		box-shadow: var(--eo-shadow-pressed);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-button--danger-secondary {
+		color: var(--eo-color-danger-hover);
+	}
+
+	/* Link */
+	:is(.eo-root, .eo-portal) .eo-button--link {
+		height: auto;
+		min-height: var(--eo-size-target-min);
+		padding: 0;
+		border-color: transparent;
+		background: transparent;
+		color: var(--eo-color-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-button--link:not([aria-disabled="true"]):hover {
+		color: var(--eo-color-accent-hover);
+		text-decoration: underline;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-button--link:not([aria-disabled="true"]):active {
+		color: var(--eo-color-accent-pressed);
+	}
+
+	/* Disabled (aria-disabled, still focusable) and loading */
+	:is(.eo-root, .eo-portal) .eo-button[aria-disabled="true"]:not([aria-busy="true"]) {
+		opacity: 0.5;
+		box-shadow: none;
+		cursor: not-allowed;
+	}
+
+	/*
+	 * A filled button that can't be used yet goes quiet grey, not washed-out violet
+	 * (R271): violet stays the colour of something you can act on.
+	 */
+	:is(.eo-root, .eo-portal) :is(.eo-button--primary, .eo-button--danger)[aria-disabled="true"]:not([aria-busy="true"]) {
+		border-color: var(--eo-color-line);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-3);
+		opacity: 1;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-button[aria-busy="true"] {
+		cursor: progress;
+	}
+}

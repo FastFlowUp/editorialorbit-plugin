@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editorialorbit.com/schemas/connector/v1/pairing-code.json",
+  "title": "Pairing code payload (connector-protocol.md §3)",
+  "type": "object",
+  "required": [ "v", "master_id", "master_url", "master_name", "master_pk", "api", "nonce", "exp" ],
+  "properties": {
+    "v": { "const": 1 },
+    "master_id": { "type": "string", "pattern": "^[A-Za-z0-9-]{8,64}$" },
+    "master_url": { "type": "string", "format": "uri", "maxLength": 2048 },
+    "master_name": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "master_pk": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$" },
+    "api": { "type": "string", "format": "uri", "maxLength": 2048 },
+    "nonce": { "type": "string", "pattern": "^[A-Za-z0-9_-]{16,64}$" },
+    "exp": { "type": "integer", "minimum": 0 }
+  }
+}

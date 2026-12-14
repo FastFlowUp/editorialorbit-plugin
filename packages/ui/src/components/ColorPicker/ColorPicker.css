@@ -1,0 +1,148 @@
+/*
+ * ColorPicker (components/color-picker.md, mockups #ds-color-picker): 24px swatch
+ * circles 8px apart, the selected one ringed with a ✓; mono hex field; the preview chip.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-color-picker__body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-color-picker__swatches {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		padding: var(--eo-space-0-5);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-color-picker__swatch {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		width: var(--eo-size-target-min);
+		height: var(--eo-size-target-min);
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: var(--eo-radius-pill);
+		cursor: pointer;
+		transition: box-shadow var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-color-picker__swatch:hover {
+		box-shadow: 0 0 0 1px var(--eo-color-surface), 0 0 0 calc(var(--eo-border-width-hairline) * 2) var(--eo-color-ink-3);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-color-picker__swatch[aria-checked="true"] {
+		box-shadow: 0 0 0 calc(var(--eo-border-width-hairline) * 2) var(--eo-color-surface), 0 0 0 calc(var(--eo-border-width-hairline) * 4) var(--eo-color-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-color-picker__swatch:focus-visible {
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: calc(var(--eo-focus-offset) + var(--eo-border-width-hairline) * 2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-color-picker__swatch:disabled {
+		opacity: 0.45;
+		cursor: not-allowed;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-color-picker__name {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-color-picker__custom {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-color-picker__custom .eo-input {
+		min-width: 0;
+		width: calc(var(--eo-space-16) + var(--eo-space-12));
+	}
+
+	:is(.eo-root, .eo-portal) .eo-color-picker__hex-label {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-color-picker__hex-dot,
+	:is(.eo-root, .eo-portal) .eo-color-picker__chip-dot {
+		display: inline-block;
+		flex: none;
+		width: var(--eo-space-2);
+		height: var(--eo-space-2);
+		border-radius: var(--eo-radius-pill);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-color-picker__error {
+		flex-basis: 100%;
+		color: var(--eo-color-danger);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-color-picker__preview {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2) var(--eo-space-3);
+		align-items: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-color-picker__chip {
+		display: inline-flex;
+		gap: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		align-items: center;
+		height: var(--eo-size-pill);
+		padding: 0 var(--eo-space-2);
+		border-radius: var(--eo-radius-pill);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-color-picker__contrast {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-color-picker__warning {
+		flex-basis: 100%;
+		color: var(--eo-color-notice-warning-text);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-color-picker__trigger {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--eo-size-control-sm);
+		height: var(--eo-size-control-sm);
+		margin: 0;
+		padding: 0;
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line-field);
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-surface);
+		cursor: pointer;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-color-picker__trigger:hover {
+		border-color: var(--eo-color-line-field-hover);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-color-picker__trigger:focus-visible {
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: var(--eo-focus-offset);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-color-picker__trigger-dot {
+		width: var(--eo-space-4);
+		height: var(--eo-space-4);
+		border-radius: var(--eo-radius-pill);
+	}
+}

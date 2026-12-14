@@ -1,0 +1,8 @@
+{
+	"type": "object",
+	"additionalProperties": false,
+	"required": [ "sections" ],
+	"properties": {
+		"sections": { "type": "object", "additionalProperties": false, "required": [], "properties": {} }
+	}
+}

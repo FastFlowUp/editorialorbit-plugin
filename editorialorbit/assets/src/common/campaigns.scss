@@ -1,0 +1,920 @@
+// Campaigns list and campaign page (SCR-PLAN-07, SCR-PLAN-08). Layout only:
+// components style themselves (Orbit UI). Tokens only, scoped under .eo-root,
+// inside Orbit UI's pattern layer.
+@layer eo.patterns {
+
+	.eo-root .eo-campaigns,
+	.eo-root .eo-campaign-page {
+		box-sizing: border-box;
+		max-width: 1280px;
+		margin: var(--eo-space-6) 0 var(--eo-space-8);
+		padding-inline-end: var(--eo-space-8);
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+	}
+
+	.eo-root .eo-campaigns .eo-page-header,
+	.eo-root .eo-campaign-page .eo-page-header {
+		margin-block-end: var(--eo-space-6);
+	}
+
+	// The campaign page's header is a plain block (R817). A flex header is
+	// a new block formatting context, so wp-admin's floated Help tab narrowed
+	// all of it and the actions ended about 50px short of the side column.
+	// As a block only the breadcrumb sits beside the float; the title row and
+	// its actions run to the edge.
+	.eo-root .eo-campaign-page .eo-page-header {
+		display: block;
+	}
+
+	// Loading: the title, description and body shapes sit apart (R818).
+	// Margins, not flex: a flex page would narrow itself around the Help
+	// tab, as the header did.
+	.eo-root .eo-campaign-page[aria-busy] > .eo-skeleton + .eo-skeleton {
+		margin-block-start: var(--eo-space-3);
+	}
+
+	// Toolbar: status, owner … hierarchy, search.
+	.eo-root .eo-campaigns__toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3) var(--eo-space-4);
+		align-items: center;
+		margin-block-end: var(--eo-space-4);
+	}
+
+	.eo-root .eo-campaigns__health,
+	.eo-root .eo-campaigns__owner {
+		min-width: 160px;
+	}
+
+	.eo-root .eo-campaigns__spring {
+		flex: 1 1 0;
+	}
+
+	.eo-root .eo-campaigns__search {
+		width: 240px;
+	}
+
+	// Tree cell: indent, chevron, colour, title, "2 sub".
+	.eo-root .eo-campaigns__name {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		min-width: 0;
+	}
+
+	.eo-root .eo-campaigns__spacer {
+		flex: none;
+		width: 32px;
+	}
+
+	.eo-root .eo-campaigns__title,
+	.eo-root .eo-campaign-tasks__title {
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-semibold);
+		text-decoration: none;
+	}
+
+	.eo-root .eo-campaigns__title:hover,
+	.eo-root .eo-campaigns__title:focus-visible,
+	.eo-root .eo-campaign-tasks__title:hover,
+	.eo-root .eo-campaign-tasks__title:focus-visible {
+		color: var(--eo-color-accent);
+		text-decoration: underline;
+	}
+
+	.eo-root .eo-campaigns__footer,
+	.eo-root .eo-campaign-tasks__footer {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2) var(--eo-space-4);
+		align-items: center;
+		justify-content: space-between;
+		margin-block-start: var(--eo-space-3);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-campaign-swatch {
+		display: inline-block;
+		flex: none;
+		width: 10px;
+		height: 10px;
+		border-radius: var(--eo-radius-xs);
+	}
+
+	.eo-root .eo-campaign-swatch--lg {
+		width: 20px;
+		height: 20px;
+		border-radius: var(--eo-radius-sm);
+	}
+
+	.eo-root .eo-campaign-person {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	.eo-root .eo-campaign-muted {
+		color: var(--eo-color-ink-3);
+	}
+
+	// Progress: bar, then "9/24" in tabular Inter (numbers are never mono).
+	.eo-root .eo-campaign-progress {
+		display: inline-flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+		width: 100%;
+	}
+
+	.eo-root .eo-campaign-progress .eo-progress {
+		flex: 1 1 auto;
+		min-width: 96px;
+	}
+
+	.eo-root .eo-campaign-progress__count {
+		flex: none;
+		min-width: 3.5em;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		font-variant-numeric: tabular-nums;
+		text-align: end;
+	}
+
+	.eo-root .eo-campaign-legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-4);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-campaign-legend__item {
+		display: inline-flex;
+		gap: var(--eo-space-1);
+		align-items: center;
+		margin: 0;
+	}
+
+	.eo-root .eo-campaign-legend__item::before {
+		content: "";
+		width: 8px;
+		height: 8px;
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-status-approved-dot);
+	}
+
+	.eo-root .eo-campaign-legend__item--late::before {
+		background: var(--eo-color-status-needs-changes-dot);
+	}
+
+	.eo-root .eo-campaign-legend__item--open::before {
+		border: 1px solid var(--eo-color-line-strong);
+		background: var(--eo-color-surface-2);
+	}
+
+	// Campaign form.
+	// The grid owns the rhythm: fields drop their stacked top margin, so
+	// Start and End date line up and every gap is the same 20px.
+	.eo-root .eo-campaign-form,
+	.eo-portal .eo-campaign-form {
+		display: grid;
+		gap: var(--eo-space-5);
+	}
+
+	.eo-root .eo-campaign-form__row,
+	.eo-portal .eo-campaign-form__row {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-campaign-form__inside,
+	.eo-portal .eo-campaign-form__inside {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	// Campaign page: work area and right panel.
+	.eo-root .eo-campaign-page__title {
+		display: inline-flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+	}
+
+	.eo-root .eo-campaign-page__body {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 352px;
+		gap: var(--eo-space-8);
+		align-items: start;
+	}
+
+	.eo-root .eo-campaign-page__tabs {
+		margin-block-end: var(--eo-space-4);
+	}
+
+	.eo-root .eo-campaign-tasks__toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3) var(--eo-space-4);
+		align-items: center;
+		justify-content: space-between;
+		margin-block-end: var(--eo-space-4);
+	}
+
+	.eo-root .eo-campaign-tasks__search {
+		width: 240px;
+	}
+
+	.eo-root .eo-campaign-tasks__name {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	.eo-root .eo-campaign-tasks__overdue {
+		color: var(--eo-color-flag-overdue-text);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-campaign-panel {
+		display: grid;
+		gap: var(--eo-space-4);
+	}
+
+	// Right column: members, progress, then Comments ·
+	// Files (M1-T105). Round 6: three separate raised
+	// cards 16px apart (supersedes the one surface of R285).
+	.eo-root .eo-campaign-page__side {
+		display: grid;
+		gap: var(--eo-space-4);
+		align-content: start;
+		min-width: 0;
+	}
+
+	.eo-root .eo-campaign-page__side > .eo-card {
+		padding: var(--eo-space-5) var(--eo-space-6);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	// Progress card: the campaign's colour washes its top corner.
+	.eo-root .eo-campaign-page__side > .eo-campaign-panel {
+		background:
+			radial-gradient(120% 70% at 100% 0%, color-mix(in srgb, var(--eo-campaign-color) 10%, transparent), transparent 60%),
+			var(--eo-color-surface);
+	}
+
+	.eo-root .eo-campaign-side__tabs {
+		margin-block-end: var(--eo-space-4);
+	}
+
+	// Health: chip and Change, where it came from, the note set by hand (M1-T104).
+	.eo-root .eo-campaign-panel__health {
+		display: grid;
+		gap: var(--eo-space-1);
+	}
+
+	.eo-root .eo-campaign-panel__health-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-campaign-panel__health-source,
+	.eo-root .eo-campaign-panel__health-note {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-campaign-panel__health-note {
+		color: var(--eo-color-ink);
+		overflow-wrap: anywhere;
+	}
+
+	.eo-root .eo-campaign-panel__dates {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--eo-space-4);
+		margin: 0;
+	}
+
+	.eo-root .eo-campaign-panel__dates dt {
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-campaign-panel__dates dd {
+		margin: var(--eo-space-1) 0 0;
+		color: var(--eo-color-ink-2);
+	}
+
+	.eo-root .eo-campaign-panel__stats {
+		display: grid;
+		gap: var(--eo-space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-campaign-panel__stats li {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin: 0;
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-campaign-panel__summary {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-campaign-details {
+		display: grid;
+		grid-template-columns: max-content 1fr;
+		gap: var(--eo-space-3) var(--eo-space-6);
+		margin: 0;
+	}
+
+	.eo-root .eo-campaign-details dt {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-campaign-details dd {
+		margin: 0;
+	}
+
+	.eo-root .eo-campaign-details__list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2) var(--eo-space-4);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-campaign-details__list li {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		margin: 0;
+	}
+
+	// Sub-campaigns (M1-T100, M1-T101).
+	.eo-root .eo-campaign-details__add {
+		margin-block-start: var(--eo-space-2);
+	}
+
+	.eo-root .eo-campaign-details dd:has(.eo-campaign-details__add) {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.eo-root .eo-campaign-page__warning {
+		margin-block-end: var(--eo-space-4);
+	}
+
+	.eo-root .eo-campaign-panel__scope {
+		margin: 0;
+		color: var(--eo-color-ink-3);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-campaigns__dates {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	.eo-root .eo-campaign-form__warning,
+	.eo-portal .eo-campaign-form__warning {
+		margin: 0;
+	}
+
+	.eo-root .eo-campaign-delete__choice,
+	.eo-portal .eo-campaign-delete__choice {
+		display: grid;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-campaign-delete__counts,
+	.eo-portal .eo-campaign-delete__counts {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		font-weight: 600;
+	}
+
+	.eo-root .eo-campaign-page__description {
+		max-width: 72ch;
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		white-space: pre-line;
+	}
+
+	// ── UI round 6: the Campaigns list ───────────────────────────────
+
+	.eo-root .eo-campaigns__kpis {
+		margin-block-end: var(--eo-space-6);
+	}
+
+	.eo-root .eo-campaigns__kpis .eo-stat {
+		padding: var(--eo-space-4) var(--eo-space-5);
+	}
+
+	.eo-root .eo-campaigns__kpis .eo-stat--with-icon .eo-stat__value {
+		margin-block: var(--eo-space-3) 0;
+	}
+
+	// The campaign's mark: its colour as a soft tile with a solid core.
+	.eo-root .eo-campaigns__mark {
+		display: inline-grid;
+		flex: none;
+		place-items: center;
+		width: 32px;
+		height: 32px;
+		border-radius: var(--eo-radius-md);
+		background: color-mix(in srgb, var(--eo-campaign-color) 16%, var(--eo-color-surface));
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eo-campaign-color) 22%, transparent);
+	}
+
+	.eo-root .eo-campaigns__mark::after {
+		content: "";
+		width: 12px;
+		height: 12px;
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-campaign-color);
+	}
+
+	.eo-root .eo-campaigns__text {
+		display: grid;
+		gap: 2px;
+		min-width: 0;
+	}
+
+	.eo-root .eo-campaigns__line {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		min-width: 0;
+	}
+
+	.eo-root .eo-campaigns__sub {
+		color: var(--eo-color-ink-3);
+		font-size: var(--eo-font-size-xs);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.eo-root .eo-campaigns__table .eo-table__cell {
+		height: 64px;
+		transition: background-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	.eo-root .eo-campaigns__table .eo-table__row:last-child > .eo-table__cell {
+		border-bottom: 0;
+	}
+
+	.eo-root .eo-campaigns__table .eo-table__row:not(.eo-table__row--empty, .eo-table__row--error, .eo-table__row--skeleton):hover > .eo-table__cell {
+		background: color-mix(in srgb, var(--eo-color-accent-tint) 45%, var(--eo-color-surface));
+	}
+
+	// Hover actions: the row's ⋯ is quiet until the row is hovered or focused.
+	.eo-root .eo-campaigns__table .eo-table__cell:last-child .eo-icon-button {
+		opacity: 0.7;
+		transition: opacity var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	.eo-root .eo-campaigns__table .eo-table__row:is(:hover, :focus-within) .eo-table__cell:last-child .eo-icon-button,
+	.eo-root .eo-campaigns__table .eo-table__cell:last-child .eo-icon-button[aria-expanded="true"] {
+		opacity: 1;
+	}
+
+	.eo-root .eo-campaigns__table .eo-campaign-progress .eo-progress {
+		min-width: 120px;
+	}
+
+	// ── UI round 6: the campaign hero, KPI tiles, task cards ──────────
+
+	// Hero: the campaign's colour as a soft band behind the header and
+	// its numbers. `clear` keeps it under wp-admin's floated Help tab.
+	.eo-root .eo-campaign-hero {
+		position: relative;
+		clear: both;
+		margin-block: calc(var(--eo-space-10) + var(--eo-space-4)) var(--eo-space-6);
+		padding: var(--eo-space-5) var(--eo-space-6) var(--eo-space-6);
+		overflow: hidden;
+		border: var(--eo-border-width-hairline) solid color-mix(in srgb, var(--eo-campaign-color) 18%, var(--eo-color-line));
+		border-radius: var(--eo-radius-lg);
+		background:
+			radial-gradient(70% 120% at 100% 0%, color-mix(in srgb, var(--eo-campaign-color) 16%, transparent), transparent 70%),
+			linear-gradient(180deg, color-mix(in srgb, var(--eo-campaign-color) 9%, var(--eo-color-surface)), var(--eo-color-surface) 75%);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	.eo-root .eo-campaign-hero::before {
+		content: "";
+		position: absolute;
+		inset: 0 0 auto;
+		height: 4px;
+		background: linear-gradient(90deg, var(--eo-campaign-color), color-mix(in srgb, var(--eo-campaign-color) 35%, var(--eo-color-surface)));
+	}
+
+	.eo-root .eo-campaign-page .eo-campaign-hero .eo-page-header {
+		margin-block-end: var(--eo-space-5);
+	}
+
+	.eo-root .eo-campaign-hero__mark {
+		display: inline-grid;
+		flex: none;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border-radius: var(--eo-radius-md);
+		background: color-mix(in srgb, var(--eo-campaign-color) 18%, var(--eo-color-surface));
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eo-campaign-color) 24%, transparent);
+		color: color-mix(in srgb, var(--eo-campaign-color) 78%, var(--eo-color-ink));
+	}
+
+	.eo-root .eo-campaign-hero__mark svg {
+		display: block;
+	}
+
+	.eo-root .eo-campaign-hero__meta {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	.eo-root .eo-campaign-hero__chip {
+		display: inline-flex;
+		gap: calc(var(--eo-space-1) + var(--eo-space-0-5));
+		align-items: center;
+		min-height: 24px;
+		padding: 0 calc(var(--eo-space-2) + var(--eo-space-0-5)) 0 var(--eo-space-2);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		border-radius: var(--eo-radius-pill);
+		background: color-mix(in srgb, var(--eo-color-surface) 80%, transparent);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-campaign-hero__chip svg {
+		color: var(--eo-color-ink-3);
+	}
+
+	.eo-root .eo-campaign-hero__kpis .eo-stat {
+		padding: var(--eo-space-4) var(--eo-space-5);
+	}
+
+	.eo-root .eo-campaign-hero__kpis .eo-stat--with-icon .eo-stat__value {
+		margin-block: var(--eo-space-3) 0;
+	}
+
+	// Tasks toolbar: search … sub-campaigns, Grid | List.
+	.eo-root .eo-campaign-tasks__spring {
+		flex: 1 1 0;
+	}
+
+	// Task cards.
+	.eo-root .eo-campaign-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+		gap: var(--eo-space-4);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-campaign-card {
+		--eo-card-tint: var(--eo-tint-lilac);
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+		transition:
+			transform var(--eo-motion-duration-fast) var(--eo-motion-easing-standard),
+			box-shadow var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	.eo-root .eo-campaign-card:hover {
+		box-shadow: var(--eo-shadow-overlay);
+		transform: translateY(-2px);
+	}
+
+	.eo-root .eo-campaign-card:focus-within {
+		outline: var(--eo-focus-width) solid var(--eo-color-focus);
+		outline-offset: 2px;
+	}
+
+	.eo-root .eo-campaign-card--sky {
+		--eo-card-tint: var(--eo-tint-sky);
+	}
+
+	.eo-root .eo-campaign-card--mint {
+		--eo-card-tint: var(--eo-tint-mint);
+	}
+
+	.eo-root .eo-campaign-card--pink {
+		--eo-card-tint: var(--eo-tint-pink);
+	}
+
+	.eo-root .eo-campaign-card--peach {
+		--eo-card-tint: var(--eo-tint-peach);
+	}
+
+	.eo-root .eo-campaign-card--yellow {
+		--eo-card-tint: var(--eo-tint-yellow);
+	}
+
+	.eo-root .eo-campaign-card--lime {
+		--eo-card-tint: var(--eo-tint-lime);
+	}
+
+	.eo-root .eo-campaign-card--teal {
+		--eo-card-tint: var(--eo-tint-teal);
+	}
+
+	.eo-root .eo-campaign-card__thumb {
+		position: relative;
+		display: block;
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+		background:
+			radial-gradient(90% 120% at 0% 100%, color-mix(in srgb, var(--eo-campaign-color) 14%, transparent), transparent 65%),
+			linear-gradient(135deg, var(--eo-card-tint), color-mix(in srgb, var(--eo-card-tint) 35%, var(--eo-color-surface)));
+	}
+
+	.eo-root .eo-campaign-card__thumb img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.eo-root .eo-campaign-card__placeholder {
+		display: grid;
+		place-items: center;
+		height: 100%;
+	}
+
+	.eo-root .eo-campaign-card__placeholder .eo-icon-tile {
+		background: color-mix(in srgb, var(--eo-color-surface) 70%, transparent);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	.eo-root .eo-campaign-card__ref {
+		position: absolute;
+		inset-block-start: var(--eo-space-3);
+		inset-inline-start: var(--eo-space-3);
+		padding: 2px var(--eo-space-2);
+		border-radius: var(--eo-radius-sm);
+		background: color-mix(in srgb, var(--eo-color-surface) 88%, transparent);
+		color: var(--eo-color-ink-2);
+		font-family: var(--eo-font-family-mono);
+		font-size: var(--eo-font-size-xs);
+		letter-spacing: 0.02em;
+	}
+
+	.eo-root .eo-campaign-card__body {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		padding: var(--eo-space-4) var(--eo-space-4) var(--eo-space-4);
+	}
+
+	.eo-root .eo-campaign-card__title {
+		display: -webkit-box;
+		overflow: hidden;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-semibold);
+		line-height: 1.35;
+		text-decoration: none;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+	}
+
+	// The title is the card's one link; it covers the card.
+	.eo-root .eo-campaign-card__title::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+	}
+
+	.eo-root .eo-campaign-card__title:focus-visible {
+		outline: none;
+	}
+
+	.eo-root .eo-campaign-card:hover .eo-campaign-card__title {
+		color: var(--eo-color-accent);
+	}
+
+	.eo-root .eo-campaign-card__from {
+		color: var(--eo-color-ink-3);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-campaign-card__meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		margin-block-start: auto;
+		padding-block-start: var(--eo-space-2);
+	}
+
+	.eo-root .eo-campaign-card__due {
+		display: inline-flex;
+		gap: var(--eo-space-1);
+		align-items: center;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.eo-root .eo-campaign-card__due--late {
+		padding: 1px var(--eo-space-2);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-tint-pink);
+		color: var(--eo-tint-pink-ink);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-campaign-card__who {
+		position: relative;
+		z-index: 1;
+		margin-inline-start: auto;
+	}
+
+	// Progress card head: ring, "Progress", "3 of 12 published".
+	.eo-root .eo-campaign-panel__head {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+	}
+
+	.eo-root .eo-campaign-panel__head-text {
+		display: grid;
+		gap: 2px;
+	}
+
+	.eo-root .eo-campaign-panel__title {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-campaign-panel__subtitle {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-campaign-ring {
+		position: relative;
+		display: inline-grid;
+		flex: none;
+		place-items: center;
+		width: 48px;
+		height: 48px;
+	}
+
+	.eo-root .eo-campaign-ring svg {
+		position: absolute;
+		inset: 0;
+		transform: rotate(-90deg);
+	}
+
+	.eo-root .eo-campaign-ring circle {
+		fill: none;
+		stroke-width: 5;
+	}
+
+	.eo-root .eo-campaign-ring__track {
+		stroke: color-mix(in srgb, var(--eo-campaign-color) 14%, var(--eo-color-surface-2));
+	}
+
+	.eo-root .eo-campaign-ring__value {
+		stroke: var(--eo-campaign-color);
+		stroke-linecap: round;
+	}
+
+	.eo-root .eo-campaign-ring__text {
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-xs);
+		font-variant-numeric: tabular-nums;
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+
+		.eo-root .eo-campaign-card {
+			transition: none;
+		}
+
+		.eo-root .eo-campaign-card:hover {
+			transform: none;
+		}
+	}
+
+	@media (max-width: 1100px) {
+
+		.eo-root .eo-campaign-page__body {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (max-width: 782px) {
+
+		.eo-root .eo-campaigns,
+		.eo-root .eo-campaign-page {
+			margin-block-start: var(--eo-space-4);
+			padding-inline-end: var(--eo-space-3);
+		}
+
+		.eo-root .eo-campaigns__spring {
+			display: none;
+		}
+
+		.eo-root .eo-campaigns__search,
+		.eo-root .eo-campaign-tasks__search {
+			width: 100%;
+		}
+
+		.eo-root .eo-campaign-form__row,
+		.eo-portal .eo-campaign-form__row {
+			grid-template-columns: 1fr;
+		}
+
+		.eo-root .eo-campaign-hero {
+			margin-block-start: 0;
+			padding: var(--eo-space-4);
+		}
+
+		.eo-root .eo-campaign-hero .eo-stat-group {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--eo-space-3);
+		}
+
+		.eo-root .eo-campaign-hero__kpis .eo-stat {
+			padding: var(--eo-space-3) var(--eo-space-4);
+		}
+
+		.eo-root .eo-campaign-tasks__spring {
+			display: none;
+		}
+
+		.eo-root .eo-campaign-grid {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--eo-space-3);
+		}
+
+		// Phones: each card is a row, the thumbnail a square at its start.
+		.eo-root .eo-campaign-card {
+			flex-direction: row;
+		}
+
+		.eo-root .eo-campaign-card__thumb {
+			flex: none;
+			width: 96px;
+			aspect-ratio: auto;
+		}
+
+		.eo-root .eo-campaign-card__placeholder .eo-icon-tile {
+			width: var(--eo-size-control-sm);
+			height: var(--eo-size-control-sm);
+		}
+
+		.eo-root .eo-campaign-card__ref {
+			inset-block: auto var(--eo-space-2);
+			inset-inline-start: var(--eo-space-2);
+		}
+
+		.eo-root .eo-campaign-card__body {
+			min-width: 0;
+			padding: var(--eo-space-3);
+		}
+	}
+}

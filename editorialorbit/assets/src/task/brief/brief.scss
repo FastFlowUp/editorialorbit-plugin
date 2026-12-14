@@ -1,0 +1,272 @@
+// The Brief panel and the brief form (SCR-BRF-01, -02, -04).
+// Layout only: components style themselves (Orbit UI).
+// Tokens only, scoped under .eo-root.
+@layer eo.patterns {
+
+	.eo-root .eo-brief {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-brief--empty {
+		align-items: flex-start;
+		padding-block: var(--eo-space-4);
+	}
+
+	.eo-root .eo-brief__intro,
+	.eo-root .eo-brief__muted,
+	.eo-root .eo-brief__byline,
+	.eo-root .eo-brief__start-hint,
+	.eo-root .eo-brief__readonly {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	// The campaign brief link above the task brief (EO-BRF-008).
+	.eo-root .eo-brief__campaign {
+		margin: 0;
+		padding: var(--eo-space-2) var(--eo-space-3);
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-surface-2);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-brief__campaign-name {
+		color: var(--eo-color-ink-2);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-brief__sections {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-brief__section {
+		margin: 0;
+	}
+
+	.eo-root .eo-brief__label {
+		margin: 0 0 var(--eo-space-1);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-semibold);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	// Plain text with its line breaks (never HTML, TC-BRF-001j).
+	.eo-root .eo-brief__text {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-sm);
+		line-height: var(--eo-font-line-height-normal);
+		white-space: pre-line;
+		overflow-wrap: anywhere;
+	}
+
+	.eo-root .eo-brief__links {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		margin: 0;
+		padding: 0;
+		font-size: var(--eo-font-size-sm);
+		list-style: none;
+		overflow-wrap: anywhere;
+	}
+
+	.eo-root .eo-brief__other {
+		padding-block-start: var(--eo-space-3);
+		border-block-start: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	.eo-root .eo-brief__other-list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		margin: 0;
+	}
+
+	.eo-root .eo-brief__other-list dt {
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-brief__other-list dd {
+		margin: 0;
+	}
+
+	.eo-root .eo-brief__meter {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	.eo-root .eo-brief__meter-track {
+		flex: 1;
+		overflow: hidden;
+		block-size: 6px;
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-surface-2);
+	}
+
+	.eo-root .eo-brief__meter-fill {
+		display: block;
+		block-size: 100%;
+		border-radius: inherit;
+		background: var(--eo-color-accent);
+	}
+
+	.eo-root .eo-brief__meter-track[data-over] .eo-brief__meter-fill {
+		background: var(--eo-color-notice-warning-icon);
+	}
+
+	.eo-root .eo-brief__meter-text {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-brief__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	.eo-root .eo-brief__folds {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		padding-block-start: var(--eo-space-2);
+		border-block-start: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	// History.
+	.eo-root .eo-brief-history {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+	.eo-root .eo-brief-history__list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-brief-history__head {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-brief-history__changes {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		margin: var(--eo-space-2) 0 0;
+	}
+
+	.eo-root .eo-brief-history__changes dt {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-brief-history__changes dd {
+		margin: 0;
+	}
+
+	.eo-root .eo-brief-diff {
+		margin: 0;
+		font-size: var(--eo-font-size-sm);
+		white-space: pre-line;
+		overflow-wrap: anywhere;
+	}
+
+	.eo-root .eo-brief-diff--empty {
+		color: var(--eo-color-ink-2);
+		font-style: italic;
+	}
+
+	// Insertions green, deletions red and struck through, as in Version history.
+	.eo-root .eo-brief-diff ins {
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-notice-success-bg);
+		color: var(--eo-color-notice-success-text);
+		text-decoration: none;
+	}
+
+	.eo-root .eo-brief-diff del {
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-notice-error-bg);
+		color: var(--eo-color-notice-error-text);
+		text-decoration: line-through;
+	}
+
+	// The form.
+	.eo-root .eo-brief-editor__body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-brief-editor__links {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		align-items: flex-start;
+		min-inline-size: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.eo-root .eo-brief-editor__legend {
+		margin-block-end: var(--eo-space-2);
+		padding: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-brief-editor__error {
+		margin: 0;
+		color: var(--eo-color-notice-error-text);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-brief-editor__link {
+		display: grid;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) auto;
+		gap: var(--eo-space-2);
+		align-items: start;
+		inline-size: 100%;
+	}
+
+	// Level with the inputs, below their labels.
+	.eo-root .eo-brief-editor__remove {
+		margin-block-start: var(--eo-space-6);
+	}
+
+	@media (max-width: 599px) {
+
+		.eo-root .eo-brief-editor__link {
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
+
+		.eo-root .eo-brief-editor__link > :first-child {
+			grid-column: 1 / -1;
+		}
+	}
+}

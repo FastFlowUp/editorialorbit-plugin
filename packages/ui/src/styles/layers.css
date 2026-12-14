@@ -1,0 +1,5 @@
+/*
+ * Orbit UI cascade layers, in order (design-system README §7). This statement comes
+ * first in orbit-ui.css so the order holds whatever loads first.
+ */
+@layer eo.reset, eo.tokens, eo.base, eo.components, eo.patterns, eo.utilities;

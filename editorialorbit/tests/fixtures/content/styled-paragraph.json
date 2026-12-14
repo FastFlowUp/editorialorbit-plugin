@@ -1,0 +1,54 @@
+{
+	"type": "doc",
+	"content": [
+		{
+			"type": "paragraph",
+			"attrs": {
+				"wpAttrs": "{\"block\":\"core/paragraph\",\"attrs\":{\"align\":\"center\",\"className\":\"is-style-lead\",\"style\":{\"typography\":{\"lineHeight\":\"1.6\"}},\"backgroundColor\":\"pale-yellow\",\"textColor\":\"vivid-red\",\"fontSize\":\"large\"},\"html\":\" id=\\\"intro\\\" class=\\\"has-text-align-center is-style-lead has-vivid-red-color has-pale-yellow-background-color has-text-color has-background has-large-font-size\\\" style=\\\"line-height:1.6\\\"\"}"
+			},
+			"content": [
+				{
+					"type": "text",
+					"text": "Lead with "
+				},
+				{
+					"type": "text",
+					"text": "bold",
+					"marks": [
+						{
+							"type": "bold"
+						}
+					]
+				},
+				{
+					"type": "text",
+					"text": " & more."
+				}
+			]
+		},
+		{
+			"type": "paragraph",
+			"attrs": {
+				"wpAttrs": "{\"block\":\"core/paragraph\",\"attrs\":{\"style\":{\"color\":{\"background\":\"#fff3cd\"}}},\"html\":\" class=\\\"has-background\\\" style=\\\"background-color:#fff3cd\\\"\"}"
+			},
+			"content": [
+				{
+					"type": "text",
+					"text": "Highlighted note."
+				}
+			]
+		},
+		{
+			"type": "paragraph",
+			"attrs": {
+				"wpAttrs": "{\"block\":\"core/paragraph\",\"attrs\":{},\"html\":\" class=\\\"note\\\" dir=\\\"rtl\\\" lang=\\\"ar\\\" data-source=\\\"cms\\\"\"}"
+			},
+			"content": [
+				{
+					"type": "text",
+					"text": "Only element attributes."
+				}
+			]
+		}
+	]
+}

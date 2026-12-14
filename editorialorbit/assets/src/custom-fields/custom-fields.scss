@@ -1,0 +1,71 @@
+// Custom fields editor (SCR-SET-11). Layout only, tokens only, in Orbit UI's
+// pattern layer like the free settings styles.
+@layer eo.patterns {
+
+	:is(.eo-root, .eo-portal) .eo-custom-fields__form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-custom-fields__choices {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-custom-fields__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-custom-fields__choices-add {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-custom-fields__note {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-custom-fields__error {
+		margin: 0;
+		color: var(--eo-color-danger-hover);
+		font: var(--eo-text-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-custom-fields__inline-group .eo-checkbox-group {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2) var(--eo-space-5);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-custom-fields__adopt-toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3);
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-custom-fields__groups {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-custom-fields__key {
+		padding: 0;
+		background: none;
+		color: var(--eo-color-ink-1);
+		font: var(--eo-text-mono);
+		overflow-wrap: anywhere;
+	}
+}

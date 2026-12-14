@@ -1,0 +1,167 @@
+{
+	"type": "doc",
+	"content": [
+		{
+			"type": "paragraph",
+			"content": [
+				{
+					"type": "text",
+					"text": "Plain & simple <text> with \"quotes\"."
+				}
+			]
+		},
+		{
+			"type": "paragraph",
+			"content": [
+				{
+					"type": "text",
+					"text": "Bold ",
+					"marks": [
+						{
+							"type": "bold"
+						}
+					]
+				},
+				{
+					"type": "text",
+					"text": "bold italic",
+					"marks": [
+						{
+							"type": "bold"
+						},
+						{
+							"type": "italic"
+						}
+					]
+				},
+				{
+					"type": "text",
+					"text": " and "
+				},
+				{
+					"type": "text",
+					"text": "a link",
+					"marks": [
+						{
+							"type": "link",
+							"attrs": {
+								"href": "https://example.com/?a=1&b=2",
+								"target": "_blank",
+								"rel": null,
+								"class": null
+							}
+						}
+					]
+				},
+				{
+					"type": "text",
+					"text": ", "
+				},
+				{
+					"type": "text",
+					"text": "code",
+					"marks": [
+						{
+							"type": "code"
+						}
+					]
+				},
+				{
+					"type": "text",
+					"text": ", "
+				},
+				{
+					"type": "text",
+					"text": "struck",
+					"marks": [
+						{
+							"type": "strike"
+						}
+					]
+				},
+				{
+					"type": "text",
+					"text": ", "
+				},
+				{
+					"type": "text",
+					"text": "under",
+					"marks": [
+						{
+							"type": "underline"
+						}
+					]
+				},
+				{
+					"type": "text",
+					"text": ", H"
+				},
+				{
+					"type": "text",
+					"text": "2",
+					"marks": [
+						{
+							"type": "subscript"
+						}
+					]
+				},
+				{
+					"type": "text",
+					"text": "O and x"
+				},
+				{
+					"type": "text",
+					"text": "2",
+					"marks": [
+						{
+							"type": "superscript"
+						}
+					]
+				},
+				{
+					"type": "text",
+					"text": "."
+				}
+			]
+		},
+		{
+			"type": "paragraph",
+			"content": [
+				{
+					"type": "text",
+					"text": "Line one"
+				},
+				{
+					"type": "hardBreak"
+				},
+				{
+					"type": "text",
+					"text": "line two"
+				}
+			]
+		},
+		{
+			"type": "paragraph"
+		},
+		{
+			"type": "paragraph",
+			"content": [
+				{
+					"type": "text",
+					"text": "Unsafe link",
+					"marks": [
+						{
+							"type": "link",
+							"attrs": {
+								"href": "javascript:alert(1)",
+								"target": null,
+								"rel": null,
+								"class": null
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,47 @@
+// Keyboard shortcuts dialog (ux-guidelines §11, R286).
+// The dialog renders in Orbit UI's portal, so it's
+// scoped under .eo-portal. Tokens only.
+@layer eo.patterns {
+
+	.eo-portal .eo-shortcuts__group + .eo-shortcuts__group {
+		margin-block-start: var(--eo-space-5);
+	}
+
+	.eo-portal .eo-shortcuts__title {
+		margin: 0 0 var(--eo-space-1);
+		color: var(--eo-color-ink);
+		font: var(--eo-text-label);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-portal .eo-shortcuts__list {
+		margin: 0;
+	}
+
+	.eo-portal .eo-shortcuts__row {
+		display: flex;
+		gap: var(--eo-space-4);
+		align-items: center;
+		justify-content: space-between;
+		min-height: var(--eo-size-control-md);
+		border-block-end: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	.eo-portal .eo-shortcuts__row:last-child {
+		border-block-end: 0;
+	}
+
+	.eo-portal .eo-shortcuts__label {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font: var(--eo-text-md);
+	}
+
+	.eo-portal .eo-shortcuts__keys {
+		display: inline-flex;
+		flex: none;
+		gap: var(--eo-space-1);
+		align-items: center;
+		margin: 0;
+	}
+}

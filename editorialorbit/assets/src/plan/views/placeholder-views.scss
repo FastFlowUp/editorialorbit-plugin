@@ -1,0 +1,169 @@
+// Interim Calendar, Board and List views (replaced by M1-T26, M1-T28, M1-T29).
+// Tokens only, inside Orbit UI's layers.
+@layer eo.patterns {
+
+	// Board: one column per status.
+	.eo-root .eo-plan-board {
+		display: grid;
+		grid-auto-columns: minmax(232px, 1fr);
+		grid-auto-flow: column;
+		gap: var(--eo-space-3);
+		align-items: start;
+		padding-block-end: var(--eo-space-4);
+		overflow-x: auto;
+	}
+
+	.eo-root .eo-plan-board__column {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		min-height: 160px;
+		padding: var(--eo-space-3) var(--eo-space-2);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface-2);
+	}
+
+	.eo-root .eo-plan-board__head {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		padding: 0 var(--eo-space-1) var(--eo-space-1);
+	}
+
+	.eo-root .eo-plan-board__count {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.eo-root .eo-plan-board__cards,
+	.eo-root .eo-plan-agenda__tasks {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		> li {
+			margin: 0;
+		}
+	}
+
+	// Calendar stand-in: tasks by day.
+	.eo-root .eo-plan-agenda {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+		max-width: 880px;
+	}
+
+	.eo-root .eo-plan-agenda__day {
+		padding: var(--eo-space-3) var(--eo-space-4) var(--eo-space-4);
+		border: 1px solid var(--eo-color-line);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+
+		&.is-today {
+			border-color: var(--eo-color-accent);
+		}
+	}
+
+	.eo-root .eo-plan-agenda__head {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: space-between;
+		margin-block-end: var(--eo-space-2);
+	}
+
+	.eo-root .eo-plan-agenda__date {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-plan-agenda__today {
+		padding: 0 var(--eo-space-2);
+		border-radius: var(--eo-radius-pill);
+		background: var(--eo-color-accent);
+		color: var(--eo-color-on-accent);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	// List stand-in: a plain table.
+	.eo-root .eo-plan-list__bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-block-end: var(--eo-space-3);
+	}
+
+	.eo-root .eo-plan-list__total {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-plan-list__scroll {
+		overflow-x: auto;
+		border: 1px solid var(--eo-color-line);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+	}
+
+	.eo-root .eo-plan-list__table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: var(--eo-font-size-md);
+
+		th,
+		td {
+			height: var(--eo-size-row-table);
+			padding: 0 var(--eo-space-4);
+			border-block-end: 1px solid var(--eo-color-line);
+			text-align: start;
+			white-space: nowrap;
+		}
+
+		th {
+			color: var(--eo-color-ink-2);
+			font-size: var(--eo-font-size-sm);
+			font-weight: var(--eo-font-weight-medium);
+		}
+
+		tbody tr:last-child td {
+			border-block-end: 0;
+		}
+
+		tbody tr:hover {
+			background: var(--eo-color-surface-2);
+		}
+	}
+
+	.eo-root .eo-plan-list__title {
+		color: var(--eo-color-ink);
+		font-weight: var(--eo-font-weight-medium);
+		text-decoration: none;
+		white-space: normal;
+
+		&:hover {
+			color: var(--eo-color-accent);
+		}
+	}
+
+	.eo-root .eo-plan-list__person {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	.eo-root .eo-plan-list__overdue {
+		color: var(--eo-color-danger);
+		font-weight: var(--eo-font-weight-medium);
+	}
+}

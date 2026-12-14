@@ -1,0 +1,115 @@
+/**
+ * Settings › EditorialOrbit Cloud (SCR-CLD-06): intro, cloud code form,
+ * service rows.
+ */
+// Layout only, in Orbit UI's pattern layer like settings.scss.
+@layer eo.patterns {
+
+	.eo-root .eo-cloud {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4, 16px);
+		max-width: 760px;
+	}
+
+	.eo-root .eo-cloud__card > * + * {
+		margin-top: var(--eo-space-4, 16px);
+	}
+
+	.eo-root .eo-cloud__intro {
+		margin: 0;
+		color: var(--eo-color-ink-2, #566881);
+		line-height: 1.55;
+	}
+
+	.eo-root .eo-cloud__intro strong {
+		color: var(--eo-color-ink, #0f172a);
+	}
+
+	.eo-root .eo-cloud__connect {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--eo-space-3, 12px);
+		flex-wrap: wrap;
+		padding: var(--eo-space-4, 16px);
+		border: 1px solid var(--eo-color-line, #e5e7eb);
+		border-radius: 10px;
+		background: var(--eo-color-level-canvas, #f8fafc);
+	}
+
+	.eo-root .eo-cloud__connect > :first-child {
+		flex: 1 1 320px;
+		margin: 0;
+	}
+
+	.eo-root .eo-cloud__connect > .eo-button {
+		margin-top: 26px;
+	}
+
+	.eo-root .eo-cloud__subhead {
+		margin: var(--eo-space-5, 20px) 0 0;
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
+		color: var(--eo-color-ink-3, #5f6e85);
+	}
+
+	.eo-root .eo-cloud__services {
+		margin: var(--eo-space-2, 8px) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-cloud__service {
+		margin: 0;
+		padding: var(--eo-space-3, 12px) 0;
+		border-top: 1px solid var(--eo-color-line, #e5e7eb);
+	}
+
+	.eo-root .eo-cloud__service:last-child {
+		border-bottom: 1px solid var(--eo-color-line, #e5e7eb);
+	}
+
+	.eo-root .eo-cloud__service .eo-toggle {
+		width: 100%;
+	}
+
+	.eo-root .eo-cloud__service-help,
+	.eo-root .eo-cloud__service-usage {
+		display: block;
+	}
+
+	.eo-root .eo-cloud__service-usage {
+		margin-top: 2px;
+		color: var(--eo-color-ink, #0f172a);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.eo-root .eo-cloud__muted {
+		margin: 0;
+		color: var(--eo-color-ink-3, #5f6e85);
+		font-size: 13px;
+		line-height: 1.5;
+	}
+
+	.eo-root .eo-cloud__sent-list {
+		margin: 0 0 var(--eo-space-3, 12px);
+		padding-left: 1.2em;
+		color: var(--eo-color-ink-2, #566881);
+		line-height: 1.55;
+	}
+
+	.eo-root .eo-cloud__sent-list li + li {
+		margin-top: 4px;
+	}
+
+	.eo-root .eo-cloud__footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--eo-space-3, 12px);
+		padding-top: var(--eo-space-3, 12px);
+		border-top: 1px solid var(--eo-color-line, #e5e7eb);
+	}
+}

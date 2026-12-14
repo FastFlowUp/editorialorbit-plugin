@@ -1,0 +1,32 @@
+// The Checks button count and panel on the Write tab (EO-WF-015, M1-T45).
+@layer eo.patterns {
+
+	.eo-root .eo-checks-count {
+		font-variant-numeric: tabular-nums;
+		color: var(--eo-color-ink-3);
+	}
+
+	.eo-root .eo-checks-count[data-state="blocking"] {
+		color: var(--eo-color-notice-error-text);
+	}
+
+	.eo-root .eo-checks-count[data-state="advisory"] {
+		color: var(--eo-color-notice-warning-text);
+	}
+
+	.eo-root .eo-checks {
+		display: grid;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-checks__summary {
+		margin: 0;
+		font-weight: 600;
+	}
+
+	.eo-root .eo-checks__help {
+		margin: 0;
+		color: var(--eo-color-ink-3);
+		font-size: var(--eo-font-size-sm);
+	}
+}

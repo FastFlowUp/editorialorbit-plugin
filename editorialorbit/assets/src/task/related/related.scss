@@ -1,0 +1,67 @@
+// More › Related tasks (SCR-WF-11). Layout only: components style themselves
+// (Orbit UI). Tokens only, scoped under .eo-root, in the pattern layer.
+@layer eo.patterns {
+
+	.eo-root .eo-task-related {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-task-related .eo-task-history__head {
+		margin-block-end: 0;
+	}
+
+	.eo-root .eo-task-related__bar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3);
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.eo-root .eo-task-related__intro {
+		flex: 1 1 280px;
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-task-related__add {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3);
+		align-items: flex-end;
+		padding: var(--eo-space-4);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	.eo-root .eo-task-related__add > :first-child {
+		flex: 1 1 280px;
+		min-width: 0;
+	}
+
+	.eo-root .eo-task-related__add-actions {
+		display: flex;
+		gap: var(--eo-space-2);
+		padding-block-end: var(--eo-space-6);
+	}
+
+	.eo-root .eo-task-related__meta {
+		display: inline-flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	// An archived linked task: greyed, still removable (EO-PLAN-037 AC4).
+	.eo-root .eo-task-related__row.is-archived .eo-list__title,
+	.eo-root .eo-task-related__row.is-archived .eo-list__target {
+		color: var(--eo-color-ink-2);
+	}
+
+	.eo-root .eo-task-related__row.is-archived {
+		opacity: 0.72;
+	}
+}

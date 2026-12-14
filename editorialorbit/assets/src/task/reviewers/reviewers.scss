@@ -1,0 +1,55 @@
+// Several reviewers in the Steps panel (SCR-WF-02, EO-WF-036, M1-T115).
+// Layout only: components style themselves (Orbit UI). Tokens only, scoped
+// under .eo-root.
+@layer eo.patterns {
+
+	.eo-root .eo-task-reviewers {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-task-reviewers__rule,
+	.eo-root .eo-task-reviewers__detail {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-sm);
+	}
+
+	.eo-root .eo-task-reviewers__list {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-task-reviewers__row {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		padding: var(--eo-space-2) 0;
+		border-top: 1px solid var(--eo-color-line);
+	}
+
+	.eo-root .eo-task-reviewers__head {
+		display: flex;
+		gap: var(--eo-space-2);
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.eo-root .eo-task-reviewers__name {
+		min-width: 0;
+		color: var(--eo-color-ink);
+		font: var(--eo-text-sm);
+		font-weight: var(--eo-font-weight-medium);
+		overflow-wrap: anywhere;
+	}
+
+	.eo-root .eo-task-reviewers__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+	}
+}

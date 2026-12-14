@@ -1,0 +1,32 @@
+# PHPStan for EditorialOrbit (free). Level 8; the baseline may hold only
+# gaps in third-party stubs (docs/03-architecture/codebase.md §4).
+includes:
+  - vendor/szepeviktor/phpstan-wordpress/extension.neon
+  - phpstan-baseline.neon
+
+parameters:
+  level: 8
+  phpVersion: 80100
+  paths:
+    - editorialorbit.php
+    - src
+  scanFiles:
+    - vendor/php-stubs/wp-cli-stubs/wp-cli-stubs.php
+    - vendor/woocommerce/action-scheduler/functions.php
+  scanDirectories:
+    - vendor/woocommerce/action-scheduler/classes
+    # Prefixed PHPWord (R76), read by the campaign brief's DOCX conversion.
+    - vendor-prefixed/phpoffice/phpword/src
+    # Prefixed connector-core (R310): the Sites module's master and destination sides.
+    - vendor-prefixed/editorialorbit/connector-core/src
+    # Prefixed opis/json-schema: the import bundle validator (M2-T09).
+    - vendor-prefixed/opis/json-schema/src
+    # Prefixed enshrined/svg-sanitize (R64f): safe SVG uploads (EO-IMG-011).
+    - vendor-prefixed/enshrined/svg-sanitize/src
+    # Prefixed phpseclib 3: ID token signatures for OpenID Connect sign-in (R523).
+    - vendor-prefixed/phpseclib/phpseclib/phpseclib
+    # Prefixed php-saml and xmlseclibs: SAML sign-in (R521, R522).
+    - vendor-prefixed/onelogin/php-saml/src
+    - vendor-prefixed/robrichards/xmlseclibs/src
+  bootstrapFiles:
+    - tests/php/phpstan-bootstrap.php

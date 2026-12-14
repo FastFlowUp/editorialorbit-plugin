@@ -1,0 +1,200 @@
+// Campaign page › Brief tab (M1-T107, EO-BRF-008): file bar, PDF viewer,
+// written brief. Layout only; tokens only.
+@layer eo.patterns {
+
+	.eo-root .eo-campaign-brief {
+		display: grid;
+		gap: var(--eo-space-4);
+	}
+
+	// The empty Brief tab's three ways to start, in a row (R285).
+	.eo-root .eo-campaign-brief__start {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		justify-content: center;
+	}
+
+	.eo-root .eo-campaign-brief--empty .eo-empty-state__message {
+		max-width: 52ch;
+	}
+
+	.eo-root .eo-campaign-brief__head {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2) var(--eo-space-4);
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.eo-root .eo-campaign-brief__byline {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-campaign-brief__actions {
+		display: flex;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-campaign-brief__file {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+		padding: var(--eo-space-3) var(--eo-space-4);
+		border: 1px solid var(--eo-color-line);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface);
+	}
+
+	.eo-root .eo-campaign-brief__file-type {
+		display: grid;
+		place-items: center;
+		min-width: 40px;
+		height: 40px;
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-campaign-brief__file-main {
+		display: grid;
+		flex: 1;
+		gap: var(--eo-space-1);
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.eo-root .eo-campaign-brief__file-facts,
+	.eo-root .eo-campaign-brief__note {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-campaign-brief__prose {
+		max-width: 72ch;
+		color: var(--eo-color-ink);
+		line-height: 1.6;
+		overflow-wrap: anywhere;
+	}
+
+	.eo-root .eo-campaign-brief__prose h2,
+	.eo-root .eo-campaign-brief__prose h3,
+	.eo-root .eo-campaign-brief__prose h4 {
+		margin: var(--eo-space-4) 0 var(--eo-space-2);
+		color: var(--eo-color-ink);
+	}
+
+	.eo-root .eo-campaign-brief__prose ul,
+	.eo-root .eo-campaign-brief__prose ol {
+		margin: var(--eo-space-2) 0;
+		padding-inline-start: var(--eo-space-6);
+	}
+
+	.eo-root .eo-campaign-brief__prose ul {
+		list-style: disc;
+	}
+
+	.eo-root .eo-campaign-brief__prose ol {
+		list-style: decimal;
+	}
+
+	.eo-root .eo-campaign-brief__history {
+		margin: 0;
+	}
+
+	// PDF viewer.
+	.eo-root .eo-pdf-viewer {
+		display: grid;
+		border: 1px solid var(--eo-color-line);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface-2);
+		overflow: hidden;
+	}
+
+	.eo-root .eo-pdf-viewer__bar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+		padding: var(--eo-space-2) var(--eo-space-3);
+		border-block-end: 1px solid var(--eo-color-line);
+		background: var(--eo-color-surface);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-pdf-viewer__page,
+	.eo-root .eo-pdf-viewer__zoom {
+		min-width: 48px;
+		color: var(--eo-color-ink-2);
+		text-align: center;
+	}
+
+	.eo-root .eo-pdf-viewer__sep {
+		width: 1px;
+		height: 20px;
+		background: var(--eo-color-line);
+	}
+
+	.eo-root .eo-pdf-viewer__spacer {
+		flex: 1;
+	}
+
+	.eo-root .eo-pdf-viewer__stage {
+		display: grid;
+		justify-items: center;
+		max-height: 80vh;
+		padding: var(--eo-space-4);
+		overflow: auto;
+	}
+
+	.eo-root .eo-pdf-viewer__canvas {
+		max-width: none;
+		background: var(--eo-color-surface);
+	}
+
+	// Write a brief.
+	.eo-root .eo-written-brief__tools,
+	.eo-root .eo-written-brief__link {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-1);
+		align-items: center;
+		margin-block-end: var(--eo-space-2);
+	}
+
+	.eo-root .eo-written-brief__field {
+		min-height: 240px;
+		max-height: 50vh;
+		padding: var(--eo-space-3);
+		border: 1px solid var(--eo-color-line-field);
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-control);
+		overflow: auto;
+		transition:
+			border-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard),
+			box-shadow var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	.eo-root .eo-written-brief__field:focus-visible {
+		border-color: var(--eo-color-focus);
+		outline: none;
+		box-shadow: var(--eo-shadow-focus);
+	}
+
+	.eo-root .eo-written-brief__count {
+		margin: var(--eo-space-1) 0 0;
+		color: var(--eo-color-ink-3);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	.eo-root .eo-written-brief__error {
+		margin: var(--eo-space-1) 0 0;
+		color: var(--eo-color-flag-overdue-text);
+		font-size: var(--eo-font-size-sm);
+	}
+}

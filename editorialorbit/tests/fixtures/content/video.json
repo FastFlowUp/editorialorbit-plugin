@@ -1,0 +1,16 @@
+{
+	"type": "doc",
+	"content": [
+		{
+			"type": "video",
+			"attrs": {
+				"src": "https://example.com/wp-content/uploads/launch.mp4",
+				"id": 31,
+				"caption": "Launch film",
+				"poster": "https://example.com/wp-content/uploads/launch.jpg",
+				"muted": true,
+				"playsInline": true
+			}
+		}
+	]
+}

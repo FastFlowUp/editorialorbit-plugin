@@ -1,0 +1,26 @@
+# Everything listed here stays out of the wordpress.org zip.
+/.git
+/.github
+/.wordpress-org
+/node_modules
+/assets/src
+/tests
+/vendor/bin
+.distignore
+.editorconfig
+.gitignore
+.nvmrc
+.wp-env.json
+.phpunit.cache
+composer.json
+composer.lock
+package.json
+package-lock.json
+phpcs.xml.dist
+phpstan.neon.dist
+phpstan-baseline.neon
+phpunit.xml.dist
+webpack.config.js
+webpack.chunk-map.js
+jest.config.js
+.plugin-check-accepted.md

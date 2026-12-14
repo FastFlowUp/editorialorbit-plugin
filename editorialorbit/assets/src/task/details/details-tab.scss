@@ -1,0 +1,167 @@
+// Details tab (SCR-WF-09, M1-T71): Basics and the label and custom field rows.
+// Layout only; components style themselves (Orbit UI).
+// Tokens only, scoped under .eo-root, in the pattern layer.
+@layer eo.patterns {
+
+	.eo-root .eo-details {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+		max-width: 960px;
+	}
+
+	.eo-root .eo-details__intro,
+	.eo-root .eo-details__readonly {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	// The grid owns the gaps, so fields side by side line up.
+	.eo-root .eo-details__basics {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: var(--eo-space-5) var(--eo-space-4);
+	}
+
+	.eo-root .eo-details__loading {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+	}
+
+	.eo-root .eo-details__rows {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-details__row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-1) var(--eo-space-2);
+		align-items: flex-start;
+		padding: var(--eo-space-2);
+		border: 1px solid transparent;
+		border-radius: var(--eo-radius-md);
+	}
+
+	.eo-root .eo-details__field {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+
+	.eo-root .eo-details__row--needed {
+		border-color: var(--eo-color-notice-warning-border);
+		background: var(--eo-color-notice-warning-bg);
+	}
+
+	.eo-root .eo-details__row--dragging {
+		opacity: 0.5;
+	}
+
+	.eo-root .eo-details__row--over {
+		box-shadow: inset 0 2px 0 var(--eo-color-accent);
+	}
+
+	.eo-root .eo-details__needed {
+		flex-basis: 100%;
+		margin: 0;
+		padding-inline-start: var(--eo-space-8);
+		color: var(--eo-color-notice-warning-text);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-details__step .eo-details__needed {
+		padding-inline-start: 0;
+	}
+
+	.eo-root .eo-details__asterisk {
+		color: var(--eo-color-notice-error-text);
+	}
+
+	.eo-root .eo-details__step-tag {
+		margin-inline-start: var(--eo-space-2);
+		vertical-align: middle;
+	}
+
+	.eo-root .eo-details__handle {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: var(--eo-space-6);
+		height: var(--eo-space-6);
+		margin-top: var(--eo-space-1);
+		padding: 0;
+		border: 0;
+		border-radius: var(--eo-radius-sm);
+		background: transparent;
+		color: var(--eo-color-ink-3);
+		cursor: grab;
+	}
+
+	.eo-root .eo-details__handle:hover {
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink);
+	}
+
+	.eo-root .eo-details__handle:focus-visible {
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: var(--eo-focus-offset);
+	}
+
+	.eo-root .eo-details__step {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		margin-bottom: var(--eo-space-4);
+		padding-bottom: var(--eo-space-4);
+		border-bottom: 1px solid var(--eo-color-line);
+	}
+
+	.eo-root .eo-details__step-title {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: baseline;
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-details__step-count {
+		color: var(--eo-color-ink-2);
+		font-weight: var(--eo-font-weight-regular);
+	}
+
+	.eo-root .eo-details__foot {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2) var(--eo-space-4);
+		align-items: center;
+		margin-top: var(--eo-space-3);
+	}
+
+	.eo-root .eo-details__order-note {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-details__image {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2);
+		align-items: center;
+	}
+
+	.eo-root .eo-details__image-text {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+}

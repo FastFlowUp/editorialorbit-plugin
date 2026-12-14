@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editorialorbit.com/schemas/connector/v1/pair-complete-response.json",
+  "title": "200 answer to pair/complete, signed with the main site's key (connector-protocol.md §3)",
+  "type": "object",
+  "required": [ "master_key_id", "hub_id", "accepted_protocol" ],
+  "properties": {
+    "master_key_id": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+    "hub_id": { "type": [ "string", "integer" ] },
+    "accepted_protocol": { "type": "integer", "minimum": 1 },
+    "min_connector_core": { "type": "string", "maxLength": 20 }
+  }
+}

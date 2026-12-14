@@ -1,0 +1,24 @@
+{
+	"type": "object",
+	"additionalProperties": false,
+	"required": [ "tone", "audience", "do", "dont", "preferred_terms" ],
+	"properties": {
+		"tone": { "type": "array", "maxItems": 5, "items": { "type": "string", "maxLength": 40 } },
+		"audience": { "type": "string", "maxLength": 300 },
+		"do": { "type": "array", "maxItems": 10, "items": { "type": "string", "maxLength": 300 } },
+		"dont": { "type": "array", "maxItems": 10, "items": { "type": "string", "maxLength": 300 } },
+		"preferred_terms": {
+			"type": "array",
+			"maxItems": 20,
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": [ "term", "replacement" ],
+				"properties": {
+					"term": { "type": "string", "maxLength": 100 },
+					"replacement": { "type": "string", "maxLength": 100 }
+				}
+			}
+		}
+	}
+}

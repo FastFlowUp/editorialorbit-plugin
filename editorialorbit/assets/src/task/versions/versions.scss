@@ -1,0 +1,351 @@
+// More › Version history (SCR-WF-06) and the diff (M1-T84). Layout only:
+// components style themselves (Orbit UI). Tokens only, scoped under .eo-root,
+// in the pattern layer.
+@layer eo.patterns {
+
+	.eo-root .eo-versions {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-versions__head {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-3);
+		align-items: center;
+	}
+
+	.eo-root .eo-versions__task {
+		min-width: 0;
+		overflow: hidden;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-versions__grow {
+		flex: 1 1 auto;
+	}
+
+	// The list beside the diff; stacked on narrow screens.
+	.eo-root .eo-versions__body {
+		display: grid;
+		grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+		gap: var(--eo-space-4);
+		align-items: start;
+	}
+
+	.eo-root .eo-versions__diff {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+		min-width: 0;
+		padding: var(--eo-space-5) var(--eo-space-6) var(--eo-space-8);
+		border-radius: var(--eo-radius-lg);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-raised);
+	}
+
+	// Each day is a ListGroup with its own raised List.
+	.eo-root .eo-versions__list {
+		position: sticky;
+		top: calc(var(--wp-admin--admin-bar--height, 32px) + var(--eo-space-4));
+		min-width: 0;
+		max-height: calc(100vh - var(--wp-admin--admin-bar--height, 32px) - var(--eo-space-8));
+		padding: var(--eo-space-1);
+		overflow-y: auto;
+	}
+
+	.eo-root .eo-versions__list .eo-list-group {
+		margin-block-end: var(--eo-space-4);
+	}
+
+	.eo-root .eo-versions__row--compared {
+		background: var(--eo-color-surface-2);
+	}
+
+	.eo-root .eo-versions__time {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		white-space: nowrap;
+	}
+
+	.eo-root .eo-versions__skeleton {
+		display: flex;
+		gap: var(--eo-space-3);
+		align-items: center;
+		padding: var(--eo-space-4);
+	}
+
+	.eo-root .eo-versions__more {
+		display: flex;
+		justify-content: center;
+		padding: var(--eo-space-4);
+	}
+
+	.eo-root .eo-versions__about {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+	}
+
+	.eo-root .eo-versions__about-title {
+		margin: 0;
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-md);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-versions__about-note,
+	.eo-root .eo-versions__dialog-note {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-versions__diff-loading {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-3);
+	}
+
+	// The diff.
+	.eo-root .eo-vdiff {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+	}
+
+	.eo-root .eo-vdiff__bar {
+		position: sticky;
+		top: var(--wp-admin--admin-bar--height, 32px);
+		z-index: var(--eo-z-sticky);
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-2) var(--eo-space-3);
+		align-items: center;
+		padding-block: var(--eo-space-2);
+		border-block-end: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		background: var(--eo-color-surface);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-vdiff__grow {
+		flex: 1 1 auto;
+	}
+
+	.eo-root .eo-vdiff__stat {
+		color: var(--eo-color-ink-2);
+	}
+
+	.eo-root .eo-vdiff__stat--added {
+		color: var(--eo-color-notice-success-text);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-vdiff__stat--removed {
+		color: var(--eo-color-notice-error-text);
+		font-weight: var(--eo-font-weight-medium);
+	}
+
+	.eo-root .eo-vdiff__same {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-vdiff__heads {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--eo-space-6);
+		color: var(--eo-color-ink-2);
+		font: var(--eo-text-label);
+	}
+
+	.eo-root .eo-vdiff__doc {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+		color: var(--eo-color-ink);
+		font: var(--eo-text-editor);
+		overflow-wrap: break-word;
+	}
+
+	.eo-root .eo-vdiff__block {
+		scroll-margin-block: var(--eo-space-16);
+	}
+
+	.eo-root .eo-vdiff__block:focus {
+		outline: none;
+	}
+
+	.eo-root .eo-vdiff__block:focus-visible,
+	.eo-root .eo-vdiff__block[data-active] {
+		box-shadow: 0 0 0 var(--eo-border-width-focus) var(--eo-color-focus);
+	}
+
+	.eo-root .eo-vdiff[data-mode="side"] .eo-vdiff__block {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--eo-space-6);
+	}
+
+	// A changed block gets a bar at its start, like a margin mark.
+	.eo-root .eo-vdiff[data-mode="inline"] .eo-vdiff__block:not(.eo-vdiff__block--equal) {
+		padding-inline-start: var(--eo-space-3);
+		border-inline-start: var(--eo-border-width-focus) solid var(--eo-color-line-strong);
+	}
+
+	.eo-root .eo-vdiff__side[data-empty] {
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-surface-2);
+	}
+
+	.eo-root .eo-vdiff__content {
+		position: relative;
+		padding-inline-start: calc(var(--eo-vdiff-depth, 0) * var(--eo-space-6));
+	}
+
+	.eo-root .eo-vdiff__content[data-quote] {
+		border-inline-start: 2px solid var(--eo-color-line-strong);
+	}
+
+	.eo-root .eo-vdiff__marker {
+		position: absolute;
+		inset-inline-start: calc((var(--eo-vdiff-depth, 1) - 1) * var(--eo-space-6));
+		color: var(--eo-color-ink-2);
+	}
+
+	.eo-root .eo-vdiff__doc :where(p, pre, figure, hr) {
+		margin: 0;
+	}
+
+	// One step smaller than the editor: the diff sits in a narrower column.
+	.eo-root .eo-vdiff__title {
+		font: var(--eo-text-editor-h2);
+	}
+
+	.eo-root .eo-vdiff__heading {
+		font: var(--eo-text-editor);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-vdiff__heading[data-level="2"] {
+		font: var(--eo-text-editor-h3);
+	}
+
+	.eo-root .eo-vdiff__code,
+	.eo-root .eo-vdiff__html {
+		padding: var(--eo-space-4);
+		overflow-x: auto;
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-surface-2);
+		font-family: var(--eo-font-family-mono);
+		font-size: var(--eo-font-size-md);
+		line-height: var(--eo-font-line-height-normal);
+		white-space: pre-wrap;
+	}
+
+	.eo-root .eo-vdiff__row {
+		display: grid;
+		grid-auto-columns: minmax(0, 1fr);
+		grid-auto-flow: column;
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	.eo-root .eo-vdiff__row[data-header] {
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-vdiff__cell {
+		padding: var(--eo-space-2) var(--eo-space-3);
+	}
+
+	.eo-root .eo-vdiff__cell + .eo-vdiff__cell {
+		border-inline-start: var(--eo-border-width-hairline) solid var(--eo-color-line);
+	}
+
+	.eo-root .eo-vdiff__figure img {
+		display: block;
+		max-width: 100%;
+		max-height: 320px;
+		height: auto;
+		border-radius: var(--eo-radius-md);
+	}
+
+	.eo-root .eo-vdiff__figure figcaption,
+	.eo-root .eo-vdiff__embed,
+	.eo-root .eo-vdiff__note {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	.eo-root .eo-vdiff__note {
+		margin: var(--eo-space-1) 0 0;
+	}
+
+	.eo-root .eo-vdiff__rule {
+		border: 0;
+		border-block-start: var(--eo-border-width-hairline) solid var(--eo-color-line-strong);
+	}
+
+	.eo-root .eo-vdiff__link {
+		color: var(--eo-color-accent);
+		text-decoration: underline;
+	}
+
+	// Insertions green, deletions red and struck through (SCR-WF-06).
+	.eo-root .eo-vdiff ins {
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-notice-success-bg);
+		color: var(--eo-color-notice-success-text);
+		text-decoration: none;
+	}
+
+	.eo-root .eo-vdiff del {
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-notice-error-bg);
+		color: var(--eo-color-notice-error-text);
+		text-decoration: line-through;
+	}
+
+	.eo-root .eo-vdiff .eo-vdiff__atom-change {
+		display: block;
+		padding: var(--eo-space-2);
+	}
+
+	.eo-root .eo-vdiff del.eo-vdiff__atom-change img {
+		opacity: 0.6;
+	}
+
+	.eo-root .eo-vdiff__format {
+		text-decoration: underline dotted var(--eo-color-accent);
+		text-underline-offset: 3px;
+	}
+
+	@media (max-width: 1023px) {
+
+		.eo-root .eo-versions__body {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.eo-root .eo-versions__list {
+			position: static;
+			max-height: 320px;
+		}
+	}
+
+	@media (max-width: 781px) {
+
+		.eo-root .eo-versions__diff {
+			padding: var(--eo-space-4);
+		}
+
+		.eo-root .eo-vdiff[data-mode="side"] .eo-vdiff__block,
+		.eo-root .eo-vdiff__heads {
+			gap: var(--eo-space-3);
+		}
+	}
+}

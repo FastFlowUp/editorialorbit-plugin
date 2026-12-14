@@ -1,0 +1,34 @@
+{
+	"compilerOptions": {
+		"target": "ES2020",
+		"lib": [ "DOM", "DOM.Iterable", "ES2022" ],
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"jsx": "react-jsx",
+		"strict": true,
+		"noUncheckedIndexedAccess": false,
+		"noFallthroughCasesInSwitch": true,
+		"esModuleInterop": true,
+		"skipLibCheck": true,
+		"isolatedModules": true,
+		"resolveJsonModule": true,
+		"noEmit": true,
+		"baseUrl": ".",
+		"paths": {
+			"@editorialorbit/ui": [ "./src/index.ts" ],
+			"@editorialorbit/ui/wp": [ "./src/wp/index.ts" ],
+			"@editorialorbit/ui/table": [ "./src/views/DataTable/index.ts" ],
+			"@editorialorbit/ui/date": [ "./src/components/DatePicker/index.ts" ],
+			"@editorialorbit/ui/palette": [ "./src/components/CommandPalette/index.ts" ],
+			"@editorialorbit/ui/filters": [ "./src/components/FilterBar/index.ts" ],
+			"@editorialorbit/ui/comments": [ "./src/components/CommentThread/index.ts" ],
+			"@editorialorbit/ui/dnd": [ "./src/views/dnd/index.ts" ],
+			"@editorialorbit/ui/calendar": [ "./src/views/Calendar/index.ts" ],
+			"@editorialorbit/ui/board": [ "./src/views/Board/index.ts" ],
+			"@editorialorbit/ui/timeline": [ "./src/views/Timeline/index.ts" ],
+			"@editorialorbit/ui/editor": [ "./src/views/EditorToolbar/index.ts" ]
+		},
+		"types": [ "jest", "node" ]
+	},
+	"include": [ "src", "tests" ]
+}

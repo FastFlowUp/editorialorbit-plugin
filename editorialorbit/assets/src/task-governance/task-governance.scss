@@ -1,0 +1,90 @@
+// Governance on the task page: brand-voice line (EO-AI-014),
+// AI use (EO-AI-015) and the AI-marked text in the editor.
+@layer eo.patterns {
+
+	:is(.eo-root, .eo-portal) {
+
+		.eo-editor--show-ai .eo-editor__ai {
+			background: var(--eo-color-accent-soft, rgba(91, 76, 255, 0.12));
+			box-shadow: inset 0 -2px 0 var(--eo-color-accent);
+		}
+
+		.eo-voice-line {
+			display: flex;
+			flex-direction: column;
+			gap: var(--eo-space-2, 8px);
+			margin-block: var(--eo-space-2, 8px);
+			padding: var(--eo-space-2, 8px) var(--eo-space-3, 12px);
+			border-inline-start: 3px solid var(--eo-color-line-2);
+			border-radius: var(--eo-radius-sm, 4px);
+			background: var(--eo-color-surface-2);
+			font-size: var(--eo-font-size-sm, 13px);
+
+			&--ok {
+				border-inline-start-color: var(--eo-color-ok, #15803d);
+			}
+
+			&--warn {
+				border-inline-start-color: var(--eo-color-warn, #b45309);
+			}
+
+			&__text {
+				margin: 0;
+			}
+
+			&__issues {
+				display: flex;
+				flex-direction: column;
+				gap: var(--eo-space-2, 8px);
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+
+			&__issue {
+				display: flex;
+				flex-direction: column;
+				gap: 2px;
+			}
+
+			&__quote {
+				font-style: italic;
+			}
+
+			&__rule,
+			&__fix {
+				color: var(--eo-color-ink-2);
+			}
+		}
+
+		.eo-ai-use {
+
+			&__summary {
+				margin: 0 0 var(--eo-space-3, 12px);
+			}
+
+			&__records {
+				display: flex;
+				flex-direction: column;
+				gap: var(--eo-space-2, 8px);
+				margin: 0 0 var(--eo-space-3, 12px);
+				padding: 0;
+				list-style: none;
+			}
+
+			&__record {
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--eo-space-1, 4px) var(--eo-space-3, 12px);
+			}
+
+			&__part {
+				font-weight: 600;
+			}
+
+			&__who {
+				color: var(--eo-color-ink-2);
+			}
+		}
+	}
+}

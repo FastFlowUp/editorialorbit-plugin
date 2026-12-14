@@ -1,0 +1,27 @@
+{
+	"type": "doc",
+	"content": [
+		{
+			"type": "image",
+			"attrs": {
+				"src": "https://example.com/wp-content/uploads/cat.jpg",
+				"alt": "A cat \"sitting\"",
+				"title": null,
+				"id": 42,
+				"caption": "Our cat & friend",
+				"width": null,
+				"height": null
+			}
+		},
+		{
+			"type": "image",
+			"attrs": {
+				"src": "https://cdn.example.com/x.png",
+				"alt": "",
+				"title": "Title",
+				"id": null,
+				"caption": null
+			}
+		}
+	]
+}

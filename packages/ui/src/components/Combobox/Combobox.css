@@ -1,0 +1,175 @@
+/*
+ * Combobox (components/combobox.md, mockups #ds-combobox): an input-styled box that
+ * holds tokens and the input; the list is the shared floating list.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-combobox {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: var(--eo-space-1);
+		align-items: center;
+		box-sizing: border-box;
+		width: 100%;
+		min-height: var(--eo-size-control-md);
+		padding: var(--eo-space-0-5) var(--eo-space-3);
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line-field);
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-surface);
+		box-shadow: var(--eo-shadow-control);
+		color: var(--eo-color-ink);
+		font-family: var(--eo-font-family-sans);
+		font-size: var(--eo-font-size-md);
+		vertical-align: middle;
+		transition:
+			border-color var(--eo-motion-duration-fast) var(--eo-motion-easing-standard),
+			box-shadow var(--eo-motion-duration-fast) var(--eo-motion-easing-standard);
+	}
+
+	/* Tight start only once a token sits there; an empty field keeps the
+	   placeholder where every other field puts its text. */
+	:is(.eo-root, .eo-portal) .eo-combobox--tokens:has(.eo-combobox__token) {
+		padding-inline-start: var(--eo-space-1);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox--sm {
+		min-height: var(--eo-size-control-sm);
+		padding-inline: var(--eo-space-2);
+		border-radius: var(--eo-radius-xs);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox--inline {
+		width: auto;
+		min-height: 0;
+		padding: 0;
+		border-color: transparent;
+		background: transparent;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox:not([data-disabled]):hover {
+		border-color: var(--eo-color-line-field-hover);
+	}
+
+
+	:is(.eo-root, .eo-portal) .eo-combobox[data-invalid] {
+		border-color: var(--eo-color-danger-hover);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox[data-disabled] {
+		border-color: var(--eo-color-line);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink-2);
+		cursor: not-allowed;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox__input {
+		flex: 1 1 calc(var(--eo-space-16) + var(--eo-space-4));
+		box-sizing: border-box;
+		min-width: calc(var(--eo-space-16) + var(--eo-space-4));
+		height: calc(var(--eo-size-control-md) - var(--eo-space-1) - var(--eo-border-width-hairline) * 2);
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		box-shadow: none;
+		color: inherit;
+		font: inherit;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox--sm .eo-combobox__input {
+		height: calc(var(--eo-size-control-sm) - var(--eo-space-1) - var(--eo-border-width-hairline) * 2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox__input::placeholder {
+		color: var(--eo-color-ink-3);
+		opacity: 1;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox__input:focus {
+		outline: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox__input:disabled {
+		cursor: not-allowed;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox__tokens {
+		display: contents;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox__token {
+		display: inline-flex;
+		gap: var(--eo-space-0-5);
+		align-items: center;
+		max-width: 100%;
+		height: calc(var(--eo-size-control-sm) - var(--eo-space-1));
+		padding-inline: var(--eo-space-2) var(--eo-space-0-5);
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-surface-2);
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox[data-disabled] .eo-combobox__token {
+		padding-inline-end: var(--eo-space-2);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox__token-label {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox__token-remove {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--eo-size-icon-lg);
+		height: var(--eo-size-icon-lg);
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: var(--eo-radius-xs);
+		background: transparent;
+		color: var(--eo-color-ink-2);
+		cursor: pointer;
+	}
+
+	/* The token is the target; its 24px row height meets the minimum (WCAG 2.5.8). */
+	:is(.eo-root, .eo-portal) .eo-combobox__token-remove:hover {
+		color: var(--eo-color-ink);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox__token-remove:focus-visible {
+		outline: var(--eo-focus-width) solid var(--eo-focus-color);
+		outline-offset: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox__more {
+		padding-inline: var(--eo-space-1);
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox__option[data-active-item],
+	:is(.eo-root, .eo-portal) .eo-combobox__create[data-active-item] {
+		background: var(--eo-color-accent-tint);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox__option--people {
+		min-height: var(--eo-size-control-lg);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox__check {
+		margin-inline-start: auto;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox__create,
+	:is(.eo-root, .eo-portal) .eo-combobox__create .eo-option__icon {
+		color: var(--eo-color-accent);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-combobox__error {
+		justify-content: space-between;
+	}
+}

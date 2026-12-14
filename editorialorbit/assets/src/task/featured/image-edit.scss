@@ -1,0 +1,245 @@
+// Edit image (SCR-WF-23, R66): canvas with the crop box on the left,
+// controls on the right; stacked on narrow screens. Layout only:
+// components style themselves (Orbit UI). Tokens only, scoped under
+// .eo-root, in the pattern layer.
+@layer eo.patterns {
+	// 1040px wide from 600px up (full screen below).
+	@media (min-width: 600px) {
+
+		:is(.eo-root, .eo-portal) .eo-dialog.eo-image-edit {
+			width: min(1040px, calc(100% - var(--eo-space-8)));
+		}
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 300px;
+		gap: var(--eo-space-5);
+		align-items: start;
+	}
+
+	@media (max-width: 781px) {
+
+		:is(.eo-root, .eo-portal) .eo-image-edit__layout {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__canvas {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		align-items: center;
+		min-width: 0;
+		padding: var(--eo-space-3);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-page);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__canvas > .eo-skeleton {
+		align-self: stretch;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__stage {
+		position: relative;
+		overflow: hidden;
+		touch-action: none;
+		user-select: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__stage:not([data-loaded]) {
+		position: absolute;
+		visibility: hidden;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__image {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		max-width: none;
+		pointer-events: none;
+	}
+
+	// The box darkens everything outside it with a wide shadow.
+	:is(.eo-root, .eo-portal) .eo-image-edit__box {
+		position: absolute;
+		box-sizing: border-box;
+		border: 1px solid var(--eo-color-on-accent);
+		box-shadow: 0 0 0 9999px color-mix(in srgb, var(--eo-color-ink) 55%, transparent);
+		cursor: move;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__box:focus-visible {
+		outline: 2px solid var(--eo-color-focus);
+		outline-offset: 2px;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__third {
+		position: absolute;
+		background: var(--eo-color-on-accent);
+		opacity: 0.5;
+		pointer-events: none;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__third--v1,
+	:is(.eo-root, .eo-portal) .eo-image-edit__third--v2 {
+		top: 0;
+		bottom: 0;
+		width: 1px;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__third--v1 {
+		left: 33.333%;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__third--v2 {
+		left: 66.667%;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__third--h1,
+	:is(.eo-root, .eo-portal) .eo-image-edit__third--h2 {
+		right: 0;
+		left: 0;
+		height: 1px;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__third--h1 {
+		top: 33.333%;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__third--h2 {
+		top: 66.667%;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__handle {
+		position: absolute;
+		width: 14px;
+		height: 14px;
+		margin: -7px 0 0 -7px;
+		border: 2px solid var(--eo-color-accent);
+		border-radius: var(--eo-radius-xs);
+		background: var(--eo-color-surface);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__handle[data-handle="nw"] {
+		top: 0;
+		left: 0;
+		cursor: nwse-resize;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__handle[data-handle="n"] {
+		top: 0;
+		left: 50%;
+		cursor: ns-resize;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__handle[data-handle="ne"] {
+		top: 0;
+		left: 100%;
+		cursor: nesw-resize;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__handle[data-handle="e"] {
+		top: 50%;
+		left: 100%;
+		cursor: ew-resize;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__handle[data-handle="se"] {
+		top: 100%;
+		left: 100%;
+		cursor: nwse-resize;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__handle[data-handle="s"] {
+		top: 100%;
+		left: 50%;
+		cursor: ns-resize;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__handle[data-handle="sw"] {
+		top: 100%;
+		left: 0;
+		cursor: nesw-resize;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__handle[data-handle="w"] {
+		top: 50%;
+		left: 0;
+		cursor: ew-resize;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__keys {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+		text-align: center;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__controls {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-4);
+		min-width: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__group {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-2);
+		align-items: flex-start;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__label {
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-sm);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__ratios {
+		flex-wrap: wrap;
+		max-width: 100%;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__size {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+		gap: var(--eo-space-2);
+		align-items: end;
+		width: 100%;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__size .eo-form-field {
+		min-width: 0;
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__times {
+		padding-block-end: var(--eo-space-2);
+		color: var(--eo-color-ink-2);
+		line-height: var(--eo-size-control-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__crop-size,
+	:is(.eo-root, .eo-portal) .eo-image-edit__note {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__error {
+		margin: 0;
+		color: var(--eo-color-notice-error-text);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__small {
+		margin: 0;
+		color: var(--eo-color-notice-warning-text);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-image-edit__turns {
+		display: flex;
+		gap: var(--eo-space-2);
+	}
+}

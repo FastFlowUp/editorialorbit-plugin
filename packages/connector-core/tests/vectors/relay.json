@@ -1,0 +1,247 @@
+{
+    "description": "Relay countersignature (cloud.md §10.3). The cloud key signs \"EO1RELAY\\n{delivery id}\\n{METHOD}\\n{path}\\n{original X-EO-Nonce}\\n{relay timestamp}\\n{relay nonce}\\n{X-EO-Content-SHA256}\". `countersign` must give `expect` byte for byte; each verdict is the full request check on a connected site (signer key \"master\" known, relay key as named, null = not connected to the cloud); `relay_ok` is what the countersignature check alone answers.",
+    "keys": {
+        "cloud": {
+            "seed_hex": "ee83a907777b61a8f1874a3079bc5411604ddfa7a4aae35ea85b35ea7f227eb3",
+            "public_key": "ibhVx15sksACoKpLMzwnBsTSylcNA_rK4huX0ZvVJA8",
+            "key_id": "fd5afc77f560fd40"
+        }
+    },
+    "countersign": {
+        "signer": "cloud",
+        "delivery_id": "3f6c2b1e-8a4d-4c5e-9f70-1b2c3d4e5f60",
+        "method": "PUT",
+        "path": "/editorialorbit/v1/connector/publications/pt_01",
+        "headers": {
+            "X-EO-Protocol": "1",
+            "X-EO-Key-Id": "c64acf078eaa8bb9",
+            "X-EO-Timestamp": "1780000000",
+            "X-EO-Nonce": "bm9uY2Utb25lLTAwMDAwMQ",
+            "X-EO-Content-SHA256": "30ab1567683edf5c9e4dbeaa94aa2ec49705db38f143545b8daca20743534a4e",
+            "X-EO-Signature": "2X3Py3Isj71BuC7HGAlidfzZILsVONlPWhD3YnSfXwGOvT8C2LfaibmJJbt8TNsjYQkJtBLNGjgBpzO6YAVrAw"
+        },
+        "timestamp": 1780010800,
+        "nonce": "cmVsYXktbm9uY2UtMDAwMDAx",
+        "expect": {
+            "canonical": "EO1RELAY\n3f6c2b1e-8a4d-4c5e-9f70-1b2c3d4e5f60\nPUT\n/editorialorbit/v1/connector/publications/pt_01\nbm9uY2Utb25lLTAwMDAwMQ\n1780010800\ncmVsYXktbm9uY2UtMDAwMDAx\n30ab1567683edf5c9e4dbeaa94aa2ec49705db38f143545b8daca20743534a4e",
+            "headers": {
+                "X-EO-Relay-Id": "3f6c2b1e-8a4d-4c5e-9f70-1b2c3d4e5f60",
+                "X-EO-Relay-Timestamp": "1780010800",
+                "X-EO-Relay-Nonce": "cmVsYXktbm9uY2UtMDAwMDAx",
+                "X-EO-Relay-Signature": "EC-Ar_P909SpZjtvKqQkdz_XyueuPUmuETXfnclx-vNF59G6JdR3LSX3d4TERvx4UvPd__eOYFtBzqOGrBhCAQ"
+            }
+        }
+    },
+    "verdicts": [
+        {
+            "name": "relayed 3 hours later",
+            "method": "PUT",
+            "path": "/editorialorbit/v1/connector/publications/pt_01",
+            "body": "{\"remote_id\":\"pt_01\",\"post_type\":\"post\",\"title\":\"Q4 pricing explainer\",\"content_html\":\"<p>Tiers</p>\",\"status\":\"publish\",\"content_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+            "headers": {
+                "X-EO-Protocol": "1",
+                "X-EO-Key-Id": "c64acf078eaa8bb9",
+                "X-EO-Timestamp": "1780000000",
+                "X-EO-Nonce": "bm9uY2Utb25lLTAwMDAwMQ",
+                "X-EO-Content-SHA256": "30ab1567683edf5c9e4dbeaa94aa2ec49705db38f143545b8daca20743534a4e",
+                "X-EO-Signature": "2X3Py3Isj71BuC7HGAlidfzZILsVONlPWhD3YnSfXwGOvT8C2LfaibmJJbt8TNsjYQkJtBLNGjgBpzO6YAVrAw",
+                "X-EO-Relay-Id": "3f6c2b1e-8a4d-4c5e-9f70-1b2c3d4e5f60",
+                "X-EO-Relay-Timestamp": "1780010800",
+                "X-EO-Relay-Nonce": "cmVsYXktbm9uY2UtMDAwMDAx",
+                "X-EO-Relay-Signature": "EC-Ar_P909SpZjtvKqQkdz_XyueuPUmuETXfnclx-vNF59G6JdR3LSX3d4TERvx4UvPd__eOYFtBzqOGrBhCAQ"
+            },
+            "now": 1780010800,
+            "relay_key": "cloud",
+            "seen_nonces": [],
+            "expect": {
+                "ok": true
+            },
+            "relay_ok": true
+        },
+        {
+            "name": "site not connected to the cloud",
+            "method": "PUT",
+            "path": "/editorialorbit/v1/connector/publications/pt_01",
+            "body": "{\"remote_id\":\"pt_01\",\"post_type\":\"post\",\"title\":\"Q4 pricing explainer\",\"content_html\":\"<p>Tiers</p>\",\"status\":\"publish\",\"content_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+            "headers": {
+                "X-EO-Protocol": "1",
+                "X-EO-Key-Id": "c64acf078eaa8bb9",
+                "X-EO-Timestamp": "1780000000",
+                "X-EO-Nonce": "bm9uY2Utb25lLTAwMDAwMQ",
+                "X-EO-Content-SHA256": "30ab1567683edf5c9e4dbeaa94aa2ec49705db38f143545b8daca20743534a4e",
+                "X-EO-Signature": "2X3Py3Isj71BuC7HGAlidfzZILsVONlPWhD3YnSfXwGOvT8C2LfaibmJJbt8TNsjYQkJtBLNGjgBpzO6YAVrAw",
+                "X-EO-Relay-Id": "3f6c2b1e-8a4d-4c5e-9f70-1b2c3d4e5f60",
+                "X-EO-Relay-Timestamp": "1780010800",
+                "X-EO-Relay-Nonce": "cmVsYXktbm9uY2UtMDAwMDAx",
+                "X-EO-Relay-Signature": "EC-Ar_P909SpZjtvKqQkdz_XyueuPUmuETXfnclx-vNF59G6JdR3LSX3d4TERvx4UvPd__eOYFtBzqOGrBhCAQ"
+            },
+            "now": 1780010800,
+            "relay_key": null,
+            "seen_nonces": [],
+            "expect": {
+                "ok": false,
+                "code": "eorb_connector_stale",
+                "status": 401
+            },
+            "relay_ok": true
+        },
+        {
+            "name": "relay timestamp 301 s old",
+            "method": "PUT",
+            "path": "/editorialorbit/v1/connector/publications/pt_01",
+            "body": "{\"remote_id\":\"pt_01\",\"post_type\":\"post\",\"title\":\"Q4 pricing explainer\",\"content_html\":\"<p>Tiers</p>\",\"status\":\"publish\",\"content_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+            "headers": {
+                "X-EO-Protocol": "1",
+                "X-EO-Key-Id": "c64acf078eaa8bb9",
+                "X-EO-Timestamp": "1780000000",
+                "X-EO-Nonce": "bm9uY2Utb25lLTAwMDAwMQ",
+                "X-EO-Content-SHA256": "30ab1567683edf5c9e4dbeaa94aa2ec49705db38f143545b8daca20743534a4e",
+                "X-EO-Signature": "2X3Py3Isj71BuC7HGAlidfzZILsVONlPWhD3YnSfXwGOvT8C2LfaibmJJbt8TNsjYQkJtBLNGjgBpzO6YAVrAw",
+                "X-EO-Relay-Id": "3f6c2b1e-8a4d-4c5e-9f70-1b2c3d4e5f60",
+                "X-EO-Relay-Timestamp": "1780010800",
+                "X-EO-Relay-Nonce": "cmVsYXktbm9uY2UtMDAwMDAx",
+                "X-EO-Relay-Signature": "EC-Ar_P909SpZjtvKqQkdz_XyueuPUmuETXfnclx-vNF59G6JdR3LSX3d4TERvx4UvPd__eOYFtBzqOGrBhCAQ"
+            },
+            "now": 1780011101,
+            "relay_key": "cloud",
+            "seen_nonces": [],
+            "expect": {
+                "ok": false,
+                "code": "eorb_connector_stale",
+                "status": 401
+            },
+            "relay_ok": false
+        },
+        {
+            "name": "main signature 25 hours and 1 s old",
+            "method": "PUT",
+            "path": "/editorialorbit/v1/connector/publications/pt_01",
+            "body": "{\"remote_id\":\"pt_01\",\"post_type\":\"post\",\"title\":\"Q4 pricing explainer\",\"content_html\":\"<p>Tiers</p>\",\"status\":\"publish\",\"content_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+            "headers": {
+                "X-EO-Protocol": "1",
+                "X-EO-Key-Id": "c64acf078eaa8bb9",
+                "X-EO-Timestamp": "1780000000",
+                "X-EO-Nonce": "bm9uY2Utb25lLTAwMDAwMQ",
+                "X-EO-Content-SHA256": "30ab1567683edf5c9e4dbeaa94aa2ec49705db38f143545b8daca20743534a4e",
+                "X-EO-Signature": "2X3Py3Isj71BuC7HGAlidfzZILsVONlPWhD3YnSfXwGOvT8C2LfaibmJJbt8TNsjYQkJtBLNGjgBpzO6YAVrAw",
+                "X-EO-Relay-Id": "3f6c2b1e-8a4d-4c5e-9f70-1b2c3d4e5f60",
+                "X-EO-Relay-Timestamp": "1780090001",
+                "X-EO-Relay-Nonce": "cmVsYXktbm9uY2UtMDAwMDAx",
+                "X-EO-Relay-Signature": "YgRrGYvQnPZLzKNTCZ179aZuniYVcALUAO-JEB04p29chfa-afHK7vKtqtxVIx0pc15MpX5ds3o4XxBt60qNAw"
+            },
+            "now": 1780090001,
+            "relay_key": "cloud",
+            "seen_nonces": [],
+            "expect": {
+                "ok": false,
+                "code": "eorb_connector_stale",
+                "status": 401
+            },
+            "relay_ok": false
+        },
+        {
+            "name": "countersigned by another key",
+            "method": "PUT",
+            "path": "/editorialorbit/v1/connector/publications/pt_01",
+            "body": "{\"remote_id\":\"pt_01\",\"post_type\":\"post\",\"title\":\"Q4 pricing explainer\",\"content_html\":\"<p>Tiers</p>\",\"status\":\"publish\",\"content_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+            "headers": {
+                "X-EO-Protocol": "1",
+                "X-EO-Key-Id": "c64acf078eaa8bb9",
+                "X-EO-Timestamp": "1780000000",
+                "X-EO-Nonce": "bm9uY2Utb25lLTAwMDAwMQ",
+                "X-EO-Content-SHA256": "30ab1567683edf5c9e4dbeaa94aa2ec49705db38f143545b8daca20743534a4e",
+                "X-EO-Signature": "2X3Py3Isj71BuC7HGAlidfzZILsVONlPWhD3YnSfXwGOvT8C2LfaibmJJbt8TNsjYQkJtBLNGjgBpzO6YAVrAw",
+                "X-EO-Relay-Id": "3f6c2b1e-8a4d-4c5e-9f70-1b2c3d4e5f60",
+                "X-EO-Relay-Timestamp": "1780010800",
+                "X-EO-Relay-Nonce": "cmVsYXktbm9uY2UtMDAwMDAx",
+                "X-EO-Relay-Signature": "u1lpGTE_768x_Pyn84QIACHjTPgQ-WBM0fPbDswNy1WmQtaO7B_ojE29nY_rOItwxf0LoC172FSMGiFhhVwkAw"
+            },
+            "now": 1780010800,
+            "relay_key": "cloud",
+            "seen_nonces": [],
+            "expect": {
+                "ok": false,
+                "code": "eorb_connector_signature",
+                "status": 401
+            },
+            "relay_ok": false
+        },
+        {
+            "name": "delivery id changed after signing",
+            "method": "PUT",
+            "path": "/editorialorbit/v1/connector/publications/pt_01",
+            "body": "{\"remote_id\":\"pt_01\",\"post_type\":\"post\",\"title\":\"Q4 pricing explainer\",\"content_html\":\"<p>Tiers</p>\",\"status\":\"publish\",\"content_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+            "headers": {
+                "X-EO-Relay-Id": "00000000-0000-4000-8000-000000000000",
+                "X-EO-Protocol": "1",
+                "X-EO-Key-Id": "c64acf078eaa8bb9",
+                "X-EO-Timestamp": "1780000000",
+                "X-EO-Nonce": "bm9uY2Utb25lLTAwMDAwMQ",
+                "X-EO-Content-SHA256": "30ab1567683edf5c9e4dbeaa94aa2ec49705db38f143545b8daca20743534a4e",
+                "X-EO-Signature": "2X3Py3Isj71BuC7HGAlidfzZILsVONlPWhD3YnSfXwGOvT8C2LfaibmJJbt8TNsjYQkJtBLNGjgBpzO6YAVrAw",
+                "X-EO-Relay-Timestamp": "1780010800",
+                "X-EO-Relay-Nonce": "cmVsYXktbm9uY2UtMDAwMDAx",
+                "X-EO-Relay-Signature": "EC-Ar_P909SpZjtvKqQkdz_XyueuPUmuETXfnclx-vNF59G6JdR3LSX3d4TERvx4UvPd__eOYFtBzqOGrBhCAQ"
+            },
+            "now": 1780010800,
+            "relay_key": "cloud",
+            "seen_nonces": [],
+            "expect": {
+                "ok": false,
+                "code": "eorb_connector_signature",
+                "status": 401
+            },
+            "relay_ok": false
+        },
+        {
+            "name": "relay nonce replayed",
+            "method": "PUT",
+            "path": "/editorialorbit/v1/connector/publications/pt_01",
+            "body": "{\"remote_id\":\"pt_01\",\"post_type\":\"post\",\"title\":\"Q4 pricing explainer\",\"content_html\":\"<p>Tiers</p>\",\"status\":\"publish\",\"content_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+            "headers": {
+                "X-EO-Protocol": "1",
+                "X-EO-Key-Id": "c64acf078eaa8bb9",
+                "X-EO-Timestamp": "1780000000",
+                "X-EO-Nonce": "bm9uY2Utb25lLTAwMDAwMQ",
+                "X-EO-Content-SHA256": "30ab1567683edf5c9e4dbeaa94aa2ec49705db38f143545b8daca20743534a4e",
+                "X-EO-Signature": "2X3Py3Isj71BuC7HGAlidfzZILsVONlPWhD3YnSfXwGOvT8C2LfaibmJJbt8TNsjYQkJtBLNGjgBpzO6YAVrAw",
+                "X-EO-Relay-Id": "3f6c2b1e-8a4d-4c5e-9f70-1b2c3d4e5f60",
+                "X-EO-Relay-Timestamp": "1780010800",
+                "X-EO-Relay-Nonce": "cmVsYXktbm9uY2UtMDAwMDAx",
+                "X-EO-Relay-Signature": "EC-Ar_P909SpZjtvKqQkdz_XyueuPUmuETXfnclx-vNF59G6JdR3LSX3d4TERvx4UvPd__eOYFtBzqOGrBhCAQ"
+            },
+            "now": 1780010800,
+            "relay_key": "cloud",
+            "seen_nonces": [
+                "cmVsYXktbm9uY2UtMDAwMDAx"
+            ],
+            "expect": {
+                "ok": false,
+                "code": "eorb_connector_replay",
+                "status": 401
+            },
+            "relay_ok": true
+        },
+        {
+            "name": "fresh request with no relay headers",
+            "method": "PUT",
+            "path": "/editorialorbit/v1/connector/publications/pt_01",
+            "body": "{\"remote_id\":\"pt_01\",\"post_type\":\"post\",\"title\":\"Q4 pricing explainer\",\"content_html\":\"<p>Tiers</p>\",\"status\":\"publish\",\"content_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+            "headers": {
+                "X-EO-Protocol": "1",
+                "X-EO-Key-Id": "c64acf078eaa8bb9",
+                "X-EO-Timestamp": "1780000000",
+                "X-EO-Nonce": "bm9uY2Utb25lLTAwMDAwMQ",
+                "X-EO-Content-SHA256": "30ab1567683edf5c9e4dbeaa94aa2ec49705db38f143545b8daca20743534a4e",
+                "X-EO-Signature": "2X3Py3Isj71BuC7HGAlidfzZILsVONlPWhD3YnSfXwGOvT8C2LfaibmJJbt8TNsjYQkJtBLNGjgBpzO6YAVrAw"
+            },
+            "now": 1780000000,
+            "relay_key": "cloud",
+            "seen_nonces": [],
+            "expect": {
+                "ok": true
+            },
+            "relay_ok": null
+        }
+    ]
+}

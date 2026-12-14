@@ -1,0 +1,1484 @@
+/* stylelint-disable no-descending-specificity, selector-id-pattern --
+ * This sheet overrides core's login.css, whose selectors use IDs (#login_error,
+ * #loginform); specificity follows core's, not source order. */
+
+/**
+ * The EditorialOrbit sign-in page (SCR-AUTH-01, EO-AUTH-001).
+ *
+ * Restyles core's wp-login.php markup with the Orbit UI tokens (`--eo-*`
+ * from build/orbit-tokens.css, active because the body carries `eo-root`).
+ * Cool-grey canvas, one white raised card (radius 16, shadow-floating),
+ * Inter, violet only on `.button-primary`, 44 px controls, 390 px layout,
+ * RTL through logical properties.
+ *
+ * The card is a CSS grid on #login: its white background is #login::before
+ * spanning the head, message, form and nav rows, so core's markup needs no
+ * wrapper.
+ *
+ * @see docs/02-design/screens/SCR-AUTH-01-sign-in.md
+ */
+
+// Fallbacks match tokens 3.0.0, for a page where the token file is missing.
+$ink: var(--eo-color-ink, #0f172a);
+$ink-2: var(--eo-color-ink-2, #566881);
+$canvas: var(--eo-color-level-canvas, #f9fafb);
+$surface: var(--eo-color-surface, #fff);
+$line: var(--eo-color-line, #e5e7eb);
+$line-control: var(--eo-color-line-control, #dadce2);
+$line-input: var(--eo-color-line-input, #848e9e);
+$accent: var(--eo-color-accent, #6d3fd6);
+$accent-hover: var(--eo-color-accent-hover, #592fbc);
+$accent-pressed: var(--eo-color-accent-pressed, #4a2999);
+$on-accent: var(--eo-color-on-accent, #fff);
+$danger: var(--eo-color-danger, #b23a2e);
+$focus: var(--eo-focus-color, #6d3fd6);
+$focus-halo: var(--eo-color-focus-halo, rgba(109, 63, 214, 0.16));
+$focus-filled: var(--eo-color-focus-filled, #9b7bf2);
+$shadow-focus: 0 0 0 1px $focus, 0 0 0 4px $focus-halo;
+$shadow-focus-filled: 0 0 0 2px $focus-filled, 0 0 0 5px $focus-halo;
+$line-field: var(--eo-color-line-field, #d0d5dd);
+$line-field-hover: var(--eo-color-line-field-hover, #a9b1bd);
+$sans: var(--eo-font-family-sans, "Inter", -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif);
+$mono: var(--eo-font-family-mono, "JetBrains Mono", ui-monospace, sfmono-regular, menlo, consolas, monospace);
+$shadow-floating: var(--eo-shadow-floating, 0 0 0 1px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.07), 0 16px 32px -8px rgba(15, 23, 42, 0.12));
+$radius-card: var(--eo-radius-xl, 16px);
+$radius-control: 10px;
+$underline: #cbd2dc;
+
+// Icons for the message box (24 px stroke icons, as in the mockup).
+$icon-error: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4M12 16h.01'/%3E%3C/svg%3E");
+$icon-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
+$icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m8 12.5 2.5 2.5L16 9.5'/%3E%3C/svg%3E");
+$icon-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4M12 8h.01'/%3E%3C/svg%3E");
+$icon-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 19-7-7 7-7M19 12H5'/%3E%3C/svg%3E");
+$tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E");
+
+// Focus (R795): text and borderless things get the 2px outline; a
+// control with an edge turns that edge violet with a soft halo (no
+// outline, no gap); a filled button gets a lighter ring on its fill.
+@mixin focus-ring {
+	outline: 2px solid $focus;
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+@mixin focus-field {
+	border-color: $focus;
+	outline: none;
+	box-shadow: $shadow-focus;
+}
+
+@mixin focus-halo {
+	border-color: $focus;
+	outline: none;
+	box-shadow: 0 0 0 4px $focus-halo;
+}
+
+@mixin focus-filled {
+	outline: none;
+	box-shadow: $shadow-focus-filled;
+}
+
+@mixin text-link {
+	color: $ink-2;
+	font-weight: 400;
+	text-decoration: underline;
+	text-decoration-color: $underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+
+	&:hover {
+		color: $ink;
+		text-decoration-color: currentcolor;
+	}
+
+	&:focus {
+		color: $ink;
+		border-radius: 4px;
+
+		@include focus-ring;
+	}
+}
+
+html:has(> body.eo-login) {
+	background: $canvas;
+}
+
+body.login.eo-login {
+	min-height: 100vh;
+	margin: 0;
+	background: $canvas;
+	color: $ink;
+	font-family: $sans;
+	font-size: 14px;
+	line-height: 20px;
+	font-feature-settings: "cv11", "ss01";
+	font-variant-numeric: normal;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizelegibility;
+
+	// One h1 on the page: the card heading (SCR-AUTH-01 accessibility notes).
+	// Core's screen-reader h1 goes on every page that has the card heading
+	// (sign in, reset, invite), not only the sign-in form.
+	&:has(.eo-login__title) > h1.screen-reader-text {
+		display: none;
+	}
+
+	// ---- the card grid
+	#login {
+		position: relative;
+		box-sizing: border-box;
+		display: grid;
+		grid-template-columns: [full-start] 40px [content-start] minmax(0, 1fr) [mid] minmax(0, 1fr) [content-end] 40px [full-end];
+		grid-template-rows: [logo] auto [head] auto [error] auto [message] auto [body] auto [nav] auto [pad] 40px [foot] auto;
+		width: 400px;
+		max-width: 100%;
+		margin: 0 auto;
+		padding: 64px 0 40px;
+
+		// The white card behind the head, message, form and nav rows.
+		&::before {
+			content: "";
+			z-index: 0;
+			grid-column: full-start / full-end;
+			grid-row: head / foot;
+			border-radius: $radius-card;
+			background: $surface;
+			box-shadow: $shadow-floating;
+		}
+
+		// The card's bottom padding.
+		&::after {
+			content: "";
+			grid-column: content-start / content-end;
+			grid-row: pad;
+		}
+
+		> * {
+			z-index: 1;
+			grid-column: content-start / content-end;
+			min-width: 0;
+			margin: 0;
+		}
+	}
+
+	// ---- mark and site name
+	#login h1.wp-login-logo {
+		grid-column: full-start / full-end;
+		grid-row: logo;
+		justify-self: center;
+		margin: 0 0 28px;
+		font: inherit;
+
+		a {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			width: auto;
+			height: auto;
+			margin: 0;
+			padding: 2px 4px;
+			overflow: visible;
+			border-radius: 8px;
+			background: none;
+			color: $ink;
+			font-size: 17px;
+			font-weight: 600;
+			line-height: 24px;
+			letter-spacing: -0.01em;
+			text-decoration: none;
+			text-indent: 0;
+
+			&:focus {
+
+				@include focus-ring;
+			}
+		}
+	}
+
+	.eo-login__mark {
+		display: inline-flex;
+		flex: 0 0 30px;
+		width: 30px;
+		height: 30px;
+		color: $ink;
+
+		svg,
+		img {
+			width: 30px;
+			height: 30px;
+		}
+
+		img {
+			border-radius: 6px;
+			object-fit: cover;
+		}
+	}
+
+	.eo-login__site {
+		overflow: hidden;
+		max-width: 320px;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	// ---- heading
+	.eo-login__head {
+		grid-row: head;
+		padding-top: 40px;
+		text-align: start;
+	}
+
+	#login .eo-login__title {
+		margin: 0;
+		padding: 0;
+		text-align: start;
+		color: $ink;
+		font-size: 24px;
+		font-weight: 600;
+		line-height: 32px;
+		letter-spacing: -0.02em;
+	}
+
+	.eo-login__lead {
+		margin: 6px 0 0;
+		color: $ink-2;
+		font-size: 14px;
+		line-height: 22px;
+	}
+
+	// ---- message box
+	#login_error,
+	#login-message,
+	#login > :where(.notice, .message, .success) {
+		display: flex;
+		gap: 10px;
+		margin: 24px 0 0;
+		padding: 12px 14px;
+		border: 0;
+		border-radius: $radius-control;
+		background: var(--eo-color-notice-info-bg, #f2f5f9);
+		box-shadow: inset 0 0 0 1px var(--eo-color-notice-info-border, #d9e1ec);
+		color: $ink;
+		font-size: 13px;
+		line-height: 20px;
+		overflow-wrap: anywhere;
+
+		&::before {
+			content: "";
+			flex: 0 0 18px;
+			width: 18px;
+			height: 18px;
+			margin-top: 1px;
+			background-color: var(--eo-color-notice-info-icon, #4a6285);
+			mask: $icon-info center / 18px 18px no-repeat;
+		}
+
+		> p,
+		> ul {
+			flex: 1 1 auto;
+			min-width: 0;
+			margin: 0;
+			padding: 0;
+		}
+
+		p + p {
+			margin-top: 4px;
+		}
+
+		strong,
+		b {
+			font-weight: 600;
+		}
+
+		a {
+			color: $ink;
+			text-decoration: underline;
+			text-underline-offset: 2px;
+		}
+	}
+
+	#login_error {
+		grid-row: error;
+		background: var(--eo-color-notice-error-bg, #fbefed);
+		box-shadow: inset 0 0 0 1px var(--eo-color-notice-error-border, #f2cdc7);
+
+		&::before {
+			background-color: var(--eo-color-notice-error-icon, #b23a2e);
+			mask-image: $icon-error;
+		}
+	}
+
+	#login-message,
+	#login > .message {
+		grid-row: message;
+	}
+
+	&.eo-login--signed-out #login-message {
+		background: var(--eo-color-notice-success-bg, #eef7f2);
+		box-shadow: inset 0 0 0 1px var(--eo-color-notice-success-border, #cde7d8);
+
+		&::before {
+			background-color: var(--eo-color-notice-success-icon, #0f7a4c);
+			mask-image: $icon-check;
+		}
+	}
+
+	// Support reference under a message:
+	// "Details for support · AUTH-7KQ2M9XA · Copy".
+	.eo-login__ref {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+		margin-top: 6px;
+		color: $ink-2;
+		font-size: 12px;
+		line-height: 18px;
+	}
+
+	.eo-login__ref-code {
+		padding: 0 6px;
+		border-radius: 5px;
+		background: rgba(255, 255, 255, 0.75);
+		color: $ink;
+		font-family: $mono;
+		font-size: 11px;
+		font-weight: 500;
+		line-height: 18px;
+	}
+
+	.eo-login__copy {
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		cursor: pointer;
+
+		@include text-link;
+	}
+
+	// ---- the form
+	#login > form {
+		grid-row: body;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		margin: 28px 0 0;
+		padding: 0;
+		overflow: visible;
+		border: 0;
+		background: none;
+		box-shadow: none;
+		font-weight: 400;
+
+		> p,
+		> div {
+			margin: 0;
+		}
+
+		> p:empty {
+			display: none;
+		}
+	}
+
+	#login label {
+		display: block;
+		margin: 0;
+		color: $ink;
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 20px;
+	}
+
+	#login > form > p:has(> label + .input),
+	#loginform > p:first-child,
+	.user-pass-wrap {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.eo-login__label-row {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 12px;
+
+		a {
+			font-size: 13px;
+			line-height: 20px;
+
+			@include text-link;
+		}
+	}
+
+	#login form .input,
+	#login input[type="text"],
+	#login input[type="email"],
+	#login input[type="password"] {
+		box-sizing: border-box;
+		width: 100%;
+		height: 44px;
+		min-height: 44px;
+		max-height: none;
+		margin: 0;
+		padding: 0 12px;
+		border: 1px solid $line-field;
+		border-radius: $radius-control;
+		background: $surface;
+		box-shadow: var(--eo-shadow-control, 0 1px 2px rgba(15, 23, 42, 0.05));
+		color: $ink;
+		font-family: $sans;
+		font-size: 14px;
+		line-height: 20px;
+		transition: border-color 120ms ease, box-shadow 120ms ease;
+
+		&:hover {
+			border-color: $line-field-hover;
+		}
+
+		&:focus {
+			border-color: $accent;
+
+			@include focus-field;
+		}
+
+		&[aria-invalid="true"] {
+			border-color: $danger;
+			box-shadow: 0 0 0 1px $danger;
+
+			&:focus {
+				box-shadow: 0 0 0 1px $danger;
+			}
+		}
+	}
+
+	// Password field with the Show button inside it.
+	.wp-pwd {
+		position: relative;
+
+		.input,
+		input[type="password"],
+		input[type="text"] {
+			padding-inline-end: 64px;
+		}
+	}
+
+	#login .button.wp-hide-pw {
+		position: absolute;
+		top: 4px;
+		inset-inline-end: 4px;
+		left: auto;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: auto;
+		min-width: 52px;
+		height: 36px;
+		min-height: 36px;
+		margin: 0;
+		padding: 0 10px;
+		border: 0;
+		border-radius: 8px;
+		background: none;
+		box-shadow: none;
+		color: $ink-2;
+		font-family: $sans;
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 20px;
+
+		.dashicons {
+			display: none;
+		}
+
+		&:hover {
+			background: var(--eo-color-surface-2, #f3f4f6);
+			color: $ink;
+		}
+
+		&:focus {
+
+			@include focus-ring;
+		}
+	}
+
+	.eo-login__field-error {
+		display: block;
+		margin-top: 0;
+		color: $danger;
+		font-size: 12px;
+		line-height: 18px;
+	}
+
+	// "Enter your password again", printed after the password field
+	// (login_form) after wrong details.
+	#loginform > .eo-login__field-error {
+		margin-top: -10px;
+	}
+
+	// Keep me signed in.
+	#login .forgetmenot {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		float: none;
+		height: auto;
+		min-height: 0;
+		margin: 0;
+
+		label {
+			color: $ink;
+			font-size: 14px;
+			font-weight: 400;
+			line-height: 20px;
+			cursor: pointer;
+		}
+
+		// Core's help bubble isn't part of the card; the session length
+		// is set in Settings › Sign-in.
+		.wp-tooltip {
+			display: none;
+		}
+	}
+
+	#login input[type="checkbox"] {
+		flex: 0 0 18px;
+		width: 18px;
+		min-width: 18px;
+		height: 18px;
+		margin: 0;
+		padding: 0;
+		border: 1.5px solid $line-input;
+		border-radius: 5px;
+		background: $surface;
+		box-shadow: none;
+		cursor: pointer;
+		appearance: none;
+
+		&::before {
+			content: none;
+		}
+
+		&:checked {
+			border-color: $ink;
+			background: $ink $tick center / 14px 14px no-repeat;
+		}
+
+		&:focus {
+
+			@include focus-halo;
+		}
+	}
+
+	// ---- buttons
+	#login .submit {
+		position: relative;
+		display: block;
+		margin: 0;
+		padding: 0;
+	}
+
+	#login .button-primary,
+	#login .button.button-large.button-primary {
+		box-sizing: border-box;
+		float: none;
+		display: block;
+		width: 100%;
+		height: 44px;
+		min-height: 44px;
+		margin: 0;
+		padding: 0 16px;
+		border: 0;
+		border-radius: $radius-control;
+		background: $accent;
+		box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+		color: $on-accent;
+		font-family: $sans;
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 20px;
+		text-shadow: none;
+		cursor: pointer;
+		transition: background-color 120ms ease;
+
+		&:hover {
+			background: $accent-hover;
+			color: $on-accent;
+		}
+
+		&:active {
+			background: $accent-pressed;
+			transform: none;
+		}
+
+		&:focus {
+			background: $accent;
+			color: $on-accent;
+
+			@include focus-filled;
+		}
+	}
+
+	// Loading: spinner and "Signing in…" over the pressed button.
+	.eo-login__submit--busy .button-primary {
+		color: transparent !important;
+		pointer-events: none;
+	}
+
+	.eo-login__busy {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		color: $on-accent;
+		font-size: 14px;
+		font-weight: 500;
+		pointer-events: none;
+	}
+
+	.eo-login__spinner {
+		width: 16px;
+		height: 16px;
+		box-sizing: border-box;
+		border: 2px solid rgba(255, 255, 255, 0.35);
+		border-top-color: $on-accent;
+		border-radius: 50%;
+		animation: eo-login-spin 700ms linear infinite;
+	}
+
+	.eo-login__button {
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		height: 44px;
+		padding: 0 16px;
+		border-radius: $radius-control;
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 20px;
+		text-decoration: none;
+
+		&:focus {
+
+			@include focus-field;
+		}
+	}
+
+	.eo-login__button--secondary {
+		background: $surface;
+		box-shadow: inset 0 0 0 1px $line-control;
+		color: $ink;
+
+		&:hover {
+			background: $canvas;
+			color: $ink;
+		}
+	}
+
+	#login > .eo-login__after {
+		grid-row: body;
+		margin-top: 28px;
+	}
+
+	// ---- links under the form
+	#nav {
+		grid-row: nav;
+		margin: 16px 0 0;
+		padding: 0;
+		color: $ink-2;
+		font-size: 13px;
+		line-height: 20px;
+		text-align: center;
+
+		a {
+
+			@include text-link;
+		}
+	}
+
+	// With script, "Forgot password?" moves beside the Password label;
+	// the row then goes.
+	&.js.eo-login--login #nav {
+		visibility: hidden;
+		animation: eo-login-reveal 0s linear 3s forwards;
+	}
+
+	&.eo-login--enhanced #nav {
+		visibility: visible;
+		animation: none;
+	}
+
+	#nav.eo-login__nav--empty {
+		display: none;
+	}
+
+	// ---- locked out
+	&.eo-login--locked #loginform,
+	&.eo-login--locked #nav {
+		display: none;
+	}
+
+	&.eo-login--locked #login_error {
+		background: var(--eo-color-notice-warning-bg, #fbf5e8);
+		box-shadow: inset 0 0 0 1px var(--eo-color-notice-warning-border, #f1dfb6);
+
+		&::before {
+			background-color: var(--eo-color-notice-warning-icon, #a86b0e);
+			mask-image: $icon-clock;
+		}
+	}
+
+	// ---- forgot and reset password, accept invite (SCR-AUTH-03, SCR-AUTH-04)
+	.eo-login__button--primary {
+		background: $accent;
+		box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+		color: $on-accent;
+
+		&:hover,
+		&:focus {
+			background: $accent-hover;
+			color: $on-accent;
+		}
+	}
+
+	// "Log in" back link: a Lucide arrow drawn with a mask,
+	// never a text arrow (R960).
+	#nav .wp-login-log-in::before {
+		content: "";
+		display: inline-block;
+		width: 14px;
+		height: 14px;
+		margin-inline-end: 6px;
+		vertical-align: -2px;
+		background-color: currentcolor;
+		mask: $icon-arrow-left center / 14px 14px no-repeat;
+	}
+
+	&.rtl #nav .wp-login-log-in::before {
+		transform: scaleX(-1);
+	}
+
+	&.eo-login--reset-sent #login-message {
+		background: var(--eo-color-notice-success-bg, #eef7f2);
+		box-shadow: inset 0 0 0 1px var(--eo-color-notice-success-border, #cde7d8);
+
+		&::before {
+			background-color: var(--eo-color-notice-success-icon, #0f7a4c);
+			mask-image: $icon-check;
+		}
+
+		&:focus {
+			outline: none;
+		}
+
+		&:focus-visible {
+			outline: 2px solid $focus;
+			outline-offset: 2px;
+		}
+	}
+
+	&.eo-login--link-expired #login_error,
+	&.eo-login--invite-expired #login_error {
+		background: var(--eo-color-notice-warning-bg, #fbf5e8);
+		box-shadow: inset 0 0 0 1px var(--eo-color-notice-warning-border, #f1dfb6);
+
+		&::before {
+			background-color: var(--eo-color-notice-warning-icon, #a86b0e);
+			mask-image: $icon-clock;
+		}
+	}
+
+	// Core's strength box, weak-password tick box and second field
+	// give way to one meter.
+	#pass-strength-result,
+	.pw-weak,
+	&.js .user-pass2-wrap {
+		display: none !important;
+	}
+
+	.eo-login__strength {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		min-height: 18px;
+		margin-top: 2px;
+		color: $ink-2;
+		font-size: 12px;
+		line-height: 18px;
+
+		&[data-level="empty"] {
+			visibility: hidden;
+		}
+	}
+
+	.eo-login__meter {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 4px;
+		flex: 1 1 auto;
+		max-width: 160px;
+
+		> span {
+			height: 4px;
+			border-radius: 2px;
+			background: var(--eo-color-line, #e5e7eb);
+		}
+	}
+
+	.eo-login__strength[data-level="weak"] {
+
+		.eo-login__meter > span:nth-child(-n + 1) {
+			background: var(--eo-color-danger, #b23a2e);
+		}
+
+		.eo-login__meter-word {
+			color: var(--eo-color-danger, #b23a2e);
+			font-weight: 500;
+		}
+	}
+
+	.eo-login__strength[data-level="fair"] {
+
+		.eo-login__meter > span:nth-child(-n + 2) {
+			background: var(--eo-color-notice-warning-icon, #a86b0e);
+		}
+
+		.eo-login__meter-word {
+			color: var(--eo-color-notice-warning-icon, #a86b0e);
+			font-weight: 500;
+		}
+	}
+
+	.eo-login__strength[data-level="strong"] {
+
+		.eo-login__meter > span:nth-child(-n + 3) {
+			background: var(--eo-color-notice-success-icon, #0f7a4c);
+		}
+
+		.eo-login__meter-word {
+			color: var(--eo-color-notice-success-icon, #0f7a4c);
+			font-weight: 500;
+		}
+	}
+
+	.eo-login__strength[data-level="very-strong"] {
+
+		.eo-login__meter > span:nth-child(-n + 4) {
+			background: var(--eo-color-notice-success-icon, #0f7a4c);
+		}
+
+		.eo-login__meter-word {
+			color: var(--eo-color-notice-success-icon, #0f7a4c);
+			font-weight: 500;
+		}
+	}
+
+	#login .indicator-hint,
+	#login .description {
+		margin: 0;
+		color: $ink-2;
+		font-size: 12px;
+		line-height: 18px;
+	}
+
+	// Core's reset form: "Suggest a password" as a quiet text button above Save.
+	#login .reset-pass-submit {
+		display: flex;
+		flex-direction: column-reverse;
+		gap: 12px;
+
+		.wp-generate-pw {
+			align-self: center;
+			width: auto;
+			height: auto;
+			min-height: 0;
+			margin: 0;
+			padding: 2px 4px;
+			border: 0;
+			background: none;
+			box-shadow: none;
+			font-family: $sans;
+			font-size: 13px;
+			line-height: 20px;
+
+			@include text-link;
+		}
+	}
+
+	// Accept invite.
+	.eo-login__inviter {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 0 0 14px;
+		color: $ink-2;
+		font-size: 13px;
+		line-height: 20px;
+	}
+
+	.eo-login__avatar {
+		display: inline-flex;
+		flex: 0 0 28px;
+		align-items: center;
+		justify-content: center;
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		background: var(--eo-color-avatar-violet-bg, #efe9fd);
+		color: var(--eo-color-avatar-violet-text, #5a30bd);
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+	}
+
+	.eo-login__readonly {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	.eo-login__readonly-label {
+		color: $ink-2;
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 20px;
+	}
+
+	.eo-login__readonly-value {
+		color: $ink;
+		font-size: 14px;
+		line-height: 22px;
+		overflow-wrap: anywhere;
+	}
+
+	// The email again, for password managers to save with the new password.
+	#login input.eo-login__username-hint {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		min-height: 0;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		border: 0;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.eo-login__methods {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.eo-login__divider {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		color: $ink-2;
+		font-size: 12px;
+		line-height: 18px;
+
+		&::before,
+		&::after {
+			content: "";
+			flex: 1 1 auto;
+			height: 1px;
+			background: $line;
+		}
+	}
+
+	.eo-login__terms {
+		color: $ink-2;
+		font-size: 12px;
+		line-height: 18px;
+		text-align: center;
+
+		a {
+
+			@include text-link;
+		}
+	}
+
+	// ---- footer
+	#backtoblog,
+	#login > .privacy-policy-page-link {
+		grid-row: foot;
+		margin: 24px 0 0;
+		padding: 0;
+		color: $ink-2;
+		font-size: 13px;
+		line-height: 20px;
+		text-align: center;
+
+		a {
+
+			@include text-link;
+		}
+	}
+
+	#backtoblog {
+		grid-column: full-start / full-end;
+	}
+
+	#login:has(> .privacy-policy-page-link) {
+
+		#backtoblog {
+			grid-column: full-start / mid;
+			justify-self: end;
+			padding-inline-end: 5px;
+		}
+
+		.privacy-policy-page-link {
+			grid-column: mid / full-end;
+			justify-self: start;
+			width: auto;
+
+			&::before {
+				content: "·";
+				padding-inline-end: 10px;
+				color: $ink-2;
+			}
+		}
+	}
+
+	.language-switcher {
+		margin: 8px auto 40px;
+		color: $ink-2;
+		font-size: 13px;
+
+		label {
+			color: $ink-2;
+			font-size: 13px;
+		}
+	}
+
+	// ---- narrow screens
+	@media (max-width: 479px) {
+
+		#login {
+			grid-template-columns: [full-start] 24px [content-start] minmax(0, 1fr) [mid] minmax(0, 1fr) [content-end] 24px [full-end];
+			grid-template-rows: [logo] auto [head] auto [error] auto [message] auto [body] auto [nav] auto [pad] 24px [foot] auto;
+			width: auto;
+			padding: 40px 16px 32px;
+		}
+
+		.eo-login__head {
+			padding-top: 24px;
+		}
+
+		.eo-login__site {
+			max-width: 240px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+
+		.eo-login__spinner {
+			animation-duration: 2s;
+		}
+
+		#login .button-primary,
+		#login .input {
+			transition: none;
+		}
+	}
+
+	// ---- M5
+	// M5 ways to sign in (SCR-AUTH-01 providers, SCR-AUTH-02 sign-in links, SCR-
+	// AUTH-05 set-up, SCR-AUTH-06 two-step check; EO-AUTH-009…019). Google and
+	// Microsoft buttons follow the providers' branding rules and are never
+	// recoloured: they don't use `.button-primary`, so Branding (EO-ADM-006)
+	// leaves them alone.
+
+	// Core prints `login_form` after the password; the providers go first.
+	#loginform .eo-login__methods--providers {
+		order: -2;
+	}
+
+	#loginform .eo-login__divider--providers {
+		order: -1;
+		margin: 0;
+	}
+
+	#loginform .eo-login__link-request {
+		order: 10;
+		margin: 0;
+		text-align: center;
+	}
+
+	.eo-login-provider {
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		width: 100%;
+		height: 44px;
+		padding: 0 12px;
+		border-radius: 8px;
+		background: #fff;
+		text-decoration: none;
+		transition: background-color 120ms ease, box-shadow 120ms ease;
+
+		&:focus {
+
+			@include focus-field;
+		}
+
+		&:focus:not(:focus-visible) {
+			outline: none;
+		}
+	}
+
+	.eo-login-provider__logo {
+		display: inline-flex;
+		flex: none;
+
+		svg {
+			display: block;
+		}
+	}
+
+	.eo-login-provider--google {
+		box-shadow: inset 0 0 0 1px #747775;
+		color: #1f1f1f;
+		font-family: Roboto, $sans;
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 20px;
+
+		&:hover {
+			background: #f8fafd;
+			color: #1f1f1f;
+		}
+	}
+
+	.eo-login-provider--microsoft {
+		box-shadow: inset 0 0 0 1px #8c8c8c;
+		color: #5e5e5e;
+		font-family: "Segoe UI", $sans;
+		font-size: 15px;
+		font-weight: 600;
+		line-height: 20px;
+		gap: 12px;
+
+		&:hover {
+			background: #f6f6f6;
+			color: #5e5e5e;
+		}
+	}
+
+	.eo-login__methods--providers {
+		gap: 10px;
+	}
+
+	// Email and password off: only the other ways show (EO-AUTH-002, EO-AUTH-009).
+	&.eo-login--no-password #loginform {
+
+		> p:has(#user_login),
+		.user-pass-wrap,
+		.forgetmenot,
+		.submit,
+		.eo-login__divider--providers {
+			display: none;
+		}
+	}
+
+	&.eo-login--no-password #nav {
+		display: none;
+	}
+
+	// ---- one panel below the heading (pages without core's form)
+	#login > .eo-login__panel {
+		grid-row: body;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		margin: 28px 0 0;
+
+		> p {
+			margin: 0;
+		}
+	}
+
+	.eo-login__actions {
+		margin: 0;
+	}
+
+	.eo-login__help {
+		margin: 0;
+		color: $ink-2;
+		font-size: 13px;
+		line-height: 20px;
+	}
+
+	.eo-login__text-button,
+	.eo-login__back-link {
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		font-size: 13px;
+		line-height: 20px;
+		cursor: pointer;
+
+		@include text-link;
+
+		&:focus {
+
+			@include focus-ring;
+		}
+	}
+
+	.eo-login__switch,
+	.eo-login__back {
+		margin: 0;
+		text-align: center;
+	}
+
+	.eo-login__consent {
+		display: block;
+		margin-top: 6px;
+
+		a {
+
+			@include text-link;
+		}
+	}
+
+	// ---- icon above a heading (two-step, inbox)
+	.eo-login__icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		margin-bottom: 16px;
+		border-radius: 12px;
+		background: var(--eo-color-accent-subtle, #f3effc);
+		color: $accent;
+	}
+
+	// ---- code field (SCR-AUTH-06): one input, large tabular digits
+	#login .eo-login__code {
+		height: 52px;
+		font-family: $sans;
+		font-size: 20px;
+		font-variant-numeric: tabular-nums;
+		font-weight: 500;
+		letter-spacing: 0.3em;
+		text-align: center;
+	}
+
+	#login .eo-login__code--backup {
+		font-family: $mono;
+		font-size: 18px;
+		letter-spacing: 0.08em;
+		text-transform: lowercase;
+	}
+
+	.eo-login__remember-device {
+		margin: 0;
+	}
+
+	// ---- set-up stepper (SCR-AUTH-05)
+	.eo-login__stepper {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px 16px;
+		margin: 0 0 20px;
+		padding: 0;
+		list-style: none;
+		color: $ink-2;
+		font-size: 12px;
+		font-weight: 500;
+		line-height: 18px;
+	}
+
+	.eo-login__step {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		margin: 0;
+	}
+
+	.eo-login__step-number {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 20px;
+		height: 20px;
+		border-radius: 50%;
+		box-shadow: inset 0 0 0 1px $line-control;
+		font-size: 11px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.eo-login__step--current {
+		color: $ink;
+
+		.eo-login__step-number {
+			background: $accent;
+			box-shadow: none;
+			color: $on-accent;
+		}
+	}
+
+	.eo-login__step--done .eo-login__step-number {
+		background: var(--eo-color-accent-subtle, #f3effc);
+		box-shadow: none;
+		color: $accent;
+	}
+
+	.eo-login__qr {
+		display: grid;
+		grid-template-columns: 176px 1fr;
+		gap: 16px;
+		align-items: center;
+	}
+
+	.eo-login__qr-code {
+		box-sizing: border-box;
+		width: 176px;
+		height: 176px;
+		padding: 0;
+		border-radius: 12px;
+		box-shadow: inset 0 0 0 1px $line;
+		overflow: hidden;
+
+		svg {
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	.eo-login__qr-text p {
+		margin: 0;
+	}
+
+	.eo-login__qr-account {
+		color: $ink;
+		font-weight: 500;
+		overflow-wrap: anywhere;
+	}
+
+	.eo-login__qr-help {
+		margin-top: 12px !important;
+		color: $ink-2;
+		font-size: 13px;
+	}
+
+	.eo-login__key {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 4px 10px;
+		margin-top: 4px !important;
+	}
+
+	.eo-login__key-value {
+		padding: 0;
+		background: none;
+		color: $ink;
+		font-family: $mono;
+		font-size: 13px;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+		word-spacing: 0.2em;
+	}
+
+	// ---- backup codes (shown once)
+	.eo-login__codes {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 8px 16px;
+		margin: 0;
+		padding: 16px;
+		border-radius: $radius-control;
+		background: $canvas;
+		box-shadow: inset 0 0 0 1px $line;
+		list-style: none;
+
+		li {
+			margin: 0;
+		}
+
+		code {
+			padding: 0;
+			background: none;
+			color: $ink;
+			font-family: $mono;
+			font-size: 14px;
+			font-weight: 500;
+			letter-spacing: 0.04em;
+		}
+	}
+
+	.eo-login__codes-actions {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 8px;
+		margin: 0;
+
+		.eo-login__button {
+			height: 36px;
+			padding: 0 8px;
+			font-size: 13px;
+		}
+	}
+
+	.eo-login__saved {
+		margin: 0;
+	}
+
+	.eo-login__done[aria-disabled="true"] {
+		opacity: 0.5;
+		pointer-events: none;
+	}
+
+	@media (max-width: 480px) {
+
+		.eo-login__qr {
+			grid-template-columns: 1fr;
+			justify-items: center;
+			text-align: center;
+		}
+
+		.eo-login__key {
+			justify-content: center;
+		}
+	}
+
+	@media print {
+
+		#login > :not(.eo-login__panel, .eo-login__head),
+		.eo-login__codes-actions,
+		.eo-login__saved,
+		.eo-login__actions {
+			display: none !important;
+		}
+	}
+}
+
+@keyframes eo-login-spin {
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes eo-login-reveal {
+
+	to {
+		visibility: visible;
+	}
+}

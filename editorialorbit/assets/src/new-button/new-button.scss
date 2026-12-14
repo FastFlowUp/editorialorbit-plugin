@@ -1,0 +1,95 @@
+// "+ New" in the admin bar (SCR-CORE-04). Unlayered on purpose:
+// wp-admin's admin bar rules are unlayered ID selectors (#wpadminbar *),
+// so these match their weight. The menu and the quick create dialog
+// render in Orbit UI's portal root, outside the admin bar.
+
+#wpadminbar #wp-admin-bar-eo-new.eo-new--ready > .ab-item {
+	display: none;
+}
+
+#wpadminbar #wp-admin-bar-eo-new #eo-new-button {
+	display: flex;
+	align-items: center;
+	height: 32px;
+	padding: 0 6px;
+}
+
+#wpadminbar #wp-admin-bar-eo-new .eo-new-button__trigger {
+	display: inline-flex;
+	gap: 4px;
+	align-items: center;
+	box-sizing: border-box;
+	height: 26px;
+	margin: 0;
+	padding: 0 8px 0 7px;
+	border: 1px solid var(--eo-color-line-control, #c9ced6);
+	border-radius: var(--eo-radius-sm, 6px);
+	background: var(--eo-color-surface, #fff);
+	box-shadow: none;
+	color: var(--eo-color-ink, #1d2230);
+	font-family: var(--eo-font-family-sans, sans-serif);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1;
+	cursor: pointer;
+
+	* {
+		color: inherit;
+		font: inherit;
+		line-height: 1;
+	}
+
+	svg {
+		width: 14px;
+		height: 14px;
+		flex: none;
+	}
+
+	.eo-new-button__plus {
+		color: var(--eo-color-accent, #6d3fd6);
+	}
+
+	.eo-new-button__chevron {
+		color: var(--eo-color-ink-3, #6b7280);
+	}
+
+	&:hover,
+	&[aria-expanded="true"] {
+		background: var(--eo-color-surface-2, #f4f5f7);
+	}
+
+	// One focus shape (R795): the edge turns violet with a soft halo.
+	&:focus-visible {
+		border-color: var(--eo-color-focus, #6d3fd6);
+		outline: none;
+		box-shadow: var(--eo-shadow-focus, 0 0 0 1px #6d3fd6);
+	}
+}
+
+// Phones: the admin bar is 46px and shows icons only;
+// keep the button, drop the word.
+@media screen and (max-width: 782px) {
+
+	#wpadminbar li#wp-admin-bar-eo-new {
+		display: block;
+	}
+
+	#wpadminbar #wp-admin-bar-eo-new #eo-new-button {
+		height: 46px;
+	}
+
+	#wpadminbar #wp-admin-bar-eo-new .eo-new-button__trigger {
+		height: 34px;
+		padding: 0 8px;
+
+		> span,
+		.eo-new-button__chevron {
+			display: none;
+		}
+
+		svg {
+			width: 18px;
+			height: 18px;
+		}
+	}
+}

@@ -1,0 +1,19 @@
+/*
+ * Menu (components/menu.md, mockups #ds-menu): the surface and rows come from
+ * FloatingList.css; this adds the menu's own details.
+ */
+@layer eo.components {
+	:is(.eo-root, .eo-portal) .eo-menu__check {
+		inline-size: var(--eo-size-icon-md);
+	}
+
+	:is(.eo-root, .eo-portal) .eo-menu__submenu-icon {
+		color: var(--eo-color-ink-3);
+	}
+
+	:is(.eo-root, .eo-portal) [dir="rtl"] .eo-menu__submenu-icon,
+	:is(.eo-root, .eo-portal) .eo-menu[dir="rtl"] .eo-menu__submenu-icon {
+		transform: scaleX(-1);
+	}
+
+}

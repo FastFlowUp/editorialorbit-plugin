@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editorialorbit.com/schemas/connector/v1/resolve.json",
+  "title": "POST /connector/publications/{remote_id}/resolve body (EO-HUB-004, EO-HUB-014)",
+  "type": "object",
+  "required": [ "winner" ],
+  "properties": {
+    "winner": { "enum": [ "master", "hub" ] },
+    "payload": { "type": [ "object", "null" ] }
+  }
+}

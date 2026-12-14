@@ -1,0 +1,140 @@
+// Focal point and crop previews on the featured image (SCR-WF-09)
+// and the focal marker in Edit image (SCR-WF-23). Tokens only; the
+// marker itself is image-tools' (SCR-IMG-03).
+
+@layer eo.patterns {
+
+	// The previews join the thumbnail column; the stage takes the
+	// thumbnail's place.
+	.eo-root .eo-fip {
+		display: contents;
+	}
+
+	.eo-root .eo-featured__media:has(.eo-fip__stage) > .eo-featured__thumb {
+		display: none;
+	}
+
+	.eo-root .eo-fip__stage {
+		order: -1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		aspect-ratio: 16 / 10;
+		overflow: hidden;
+		border: var(--eo-border-width-hairline) solid var(--eo-color-line);
+		border-radius: var(--eo-radius-md);
+		background: var(--eo-color-page);
+	}
+
+	.eo-root .eo-fip__frame {
+		max-inline-size: 100%;
+		max-block-size: 100%;
+
+		img {
+			block-size: 100%;
+			object-fit: cover;
+		}
+
+		&[data-disabled] {
+			cursor: default;
+		}
+	}
+
+	.eo-root .eo-fip__previews {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+		gap: var(--eo-space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.eo-root .eo-fip__preview {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eo-space-1);
+		block-size: 100%;
+	}
+
+	.eo-root .eo-fip__crop {
+		position: relative;
+		display: block;
+		overflow: hidden;
+		inline-size: 100%;
+		border-radius: var(--eo-radius-sm);
+		background: var(--eo-color-page);
+
+		img {
+			position: absolute;
+			max-inline-size: none;
+		}
+	}
+
+	.eo-root .eo-fip__name {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--eo-space-1);
+		color: var(--eo-color-ink);
+		font-size: var(--eo-font-size-xs);
+		font-weight: var(--eo-font-weight-semibold);
+	}
+
+	.eo-root .eo-fip__site {
+		display: inline-grid;
+		place-items: center;
+		inline-size: 16px;
+		block-size: 16px;
+		border-radius: var(--eo-radius-sm);
+		object-fit: cover;
+	}
+
+	.eo-root .eo-fip__site--letter {
+		background: var(--eo-color-accent-tint);
+		color: var(--eo-color-accent);
+		font-size: 10px;
+	}
+
+	.eo-root .eo-fip__use {
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	.eo-root .eo-fip__note {
+		color: var(--eo-color-notice-warning-text);
+		font-size: var(--eo-font-size-xs);
+	}
+
+	.eo-root .eo-fip__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: flex-end;
+		gap: var(--eo-space-2);
+
+		> :first-child {
+			margin-inline-end: auto;
+		}
+	}
+
+	.eo-root .eo-fip__where,
+	.eo-root .eo-fip__usage {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
+	// Edit image: the read-only focal marker on the canvas.
+	.eo-root .eo-image-edit__focal,
+	.eo-portal .eo-image-edit__focal {
+		position: absolute;
+		z-index: 1;
+		inline-size: 14px;
+		block-size: 14px;
+		margin: -7px 0 0 -7px;
+		border: 2px solid #fff;
+		border-radius: 50%;
+		box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6), 0 1px 4px rgb(0 0 0 / 0.4);
+		pointer-events: none;
+	}
+}
