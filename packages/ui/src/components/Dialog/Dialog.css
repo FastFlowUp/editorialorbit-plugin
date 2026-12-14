@@ -26,9 +26,8 @@
 		margin-inline: auto;
 		overflow: hidden;
 		border-radius: var(--eo-radius-xl);
-		background:
-			radial-gradient(120% calc(var(--eo-space-16) * 2) at 0% 0%, var(--eo-color-glow-soft), transparent 70%),
-			var(--eo-color-surface);
+		isolation: isolate;
+		background: var(--eo-color-surface);
 		box-shadow: var(--eo-shadow-overlay);
 		color: var(--eo-color-ink);
 		font-family: var(--eo-font-family-sans);
@@ -36,6 +35,21 @@
 			opacity var(--eo-motion-duration-base) var(--eo-motion-easing-exit),
 			transform var(--eo-motion-duration-base) var(--eo-motion-easing-exit);
 		animation: eo-dialog-in var(--eo-motion-duration-moderate) var(--eo-motion-easing-enter);
+	}
+
+	/* The glow in the top corner (120% x 128px at the top left, fading out at 70%): a
+	   solid colour through a pre-rendered alpha mask, so it draws the same pixels every
+	   frame (R983; see Stat.css). */
+	:is(.eo-root, .eo-portal) .eo-dialog::before {
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		background-color: var(--eo-color-glow-soft);
+		content: "";
+		pointer-events: none;
+		mask-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAQAAACmLXceAAAA1ElEQVR4AZXBUYrbMBQAwGnQ/e/pfJXakfT8JLlQQukuuxTP/Lh+aQ6Hw2G3O+wOu91hd9jtDrvuj+Jp6JounFIahmmapmlZluWteJpS6KqqaroQTqeUUkrDW7FZhhS6rqqql6rpui6cTstbsblMKYXQNE1VVS9V0zTdX8XTsgwphdA1TVNV1UtV/aPYXJYppRRC1zVNU1XNB8XmsizDcEohhK7pquGTYsMyTcNwSiGELn2heLosyzQN6ZTC5RvF5nJZpmlY/qP46ZaHmx5uerjp4abfcb60qJvVTikAAAAASUVORK5CYII=");
+		mask-repeat: no-repeat;
+		mask-size: 100% calc(var(--eo-space-16) * 2);
 	}
 
 	/* Enters with a keyframe (rise 8px, scale from 0.98); leaves with a transition that

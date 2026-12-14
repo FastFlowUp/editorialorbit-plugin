@@ -18,11 +18,29 @@
 	/* Each tile is its own raised card (R864), with a faint violet wash in its top corner. */
 	:is(.eo-root, .eo-portal) dl.eo-stat,
 	:is(.eo-root, .eo-portal) .eo-stat-group > .eo-stat {
+		--eo-stat-wash: color-mix(in srgb, var(--eo-color-accent-tint) 70%, transparent);
+		isolation: isolate;
 		border-radius: var(--eo-radius-lg);
-		background:
-			radial-gradient(140% 90% at 100% 0%, color-mix(in srgb, var(--eo-color-accent-tint) 70%, transparent), transparent 55%),
-			var(--eo-color-surface);
+		background: var(--eo-color-surface);
 		box-shadow: var(--eo-shadow-raised);
+	}
+
+	/* The wash (R983): a solid colour through a small pre-rendered alpha mask of the same
+	   ellipse (140% x 90% at the top right, fading out at 55%). Chromium dithers a CSS
+	   gradient per raster tile, so a gradient tile re-rastered with its text drew
+	   different pixels from frame to frame; an image mask is sampled the same each time. */
+	:is(.eo-root, .eo-portal) dl.eo-stat::before,
+	:is(.eo-root, .eo-portal) .eo-stat-group > .eo-stat::before {
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		border-radius: inherit;
+		background-color: var(--eo-stat-wash);
+		content: "";
+		pointer-events: none;
+		mask-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAQAAACmLXceAAAAr0lEQVR4AZXB20rEMBQAwOlJ0gvY/P9fiujatF23IviwiyJ2pjvcmVXVrKqqWVXNqlk1mz0Zs3tXu91ut1n1miJLOoer5kXO7i2KLElCh8PN1WrxZtQrInv06nC4+bDbrBYXk9GgVySRPTq82m1Wi3cXk9Go1yuypMt+apqLyWQyGvR6RZaFLvtd0zwbDQZFUSRJ6LK/NM2XkCUhyP7jZvMtnBROCieFk8JJ4aRw0iegtDD026a2hgAAAABJRU5ErkJggg==");
+		mask-repeat: no-repeat;
+		mask-size: 100% 100%;
 	}
 
 	:is(.eo-root, .eo-portal) .eo-stat :is(dt, dd) {
@@ -64,9 +82,7 @@
 
 	:is(.eo-root, .eo-portal) .eo-stat-group > .eo-stat--toned,
 	:is(.eo-root, .eo-portal) dl.eo-stat--toned {
-		background:
-			radial-gradient(140% 90% at 100% 0%, color-mix(in srgb, var(--eo-stat-ink) 7%, transparent), transparent 55%),
-			var(--eo-color-surface);
+		--eo-stat-wash: color-mix(in srgb, var(--eo-stat-ink) 7%, transparent);
 	}
 
 	:is(.eo-root, .eo-portal) .eo-stat--with-icon .eo-stat__value {

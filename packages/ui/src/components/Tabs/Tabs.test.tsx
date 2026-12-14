@@ -49,8 +49,8 @@ describe( 'Tabs', () => {
 			'write',
 		] );
 		expect( write ).toHaveAttribute( 'aria-selected', 'true' );
-		await flush();
-		const panel = screen.getByRole( 'tabpanel' );
+		// The Publish panel may still be leaving on a slow runner: wait until only one shows.
+		const panel = await screen.findByRole( 'tabpanel' );
 		expect( write ).toHaveAttribute( 'aria-controls', panel.id );
 		expect( panel ).toHaveAttribute( 'aria-labelledby', write.id );
 		expect( panel ).toHaveTextContent( 'Write panel' );
