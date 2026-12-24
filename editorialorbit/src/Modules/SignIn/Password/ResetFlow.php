@@ -305,10 +305,17 @@ final class ResetFlow {
 			$link,
 			array(
 				__( 'The link works for 1 hour.', 'editorialorbit' ),
-				__( 'If you didn\'t ask for this, you can ignore this email.', 'editorialorbit' ),
 			),
 			array(
 				'preheader' => __( 'Choose a new password. The link works for 1 hour.', 'editorialorbit' ),
+				'eyebrow'   => array(
+					'text' => __( 'Password reset', 'editorialorbit' ),
+					'tone' => 'neutral',
+				),
+				'callout'   => array(
+					'title' => __( 'Didn\'t ask for this?', 'editorialorbit' ),
+					'text'  => __( 'You can ignore this email. Your password stays the same until someone uses the link.', 'editorialorbit' ),
+				),
 				/* translators: %s: site name. */
 				'reason'    => sprintf( __( 'You get this email because someone asked to reset the password for this address on %s.', 'editorialorbit' ), $site ),
 			)

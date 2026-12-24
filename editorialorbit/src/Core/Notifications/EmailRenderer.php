@@ -27,6 +27,50 @@ class EmailRenderer {
 	public const SUBJECT_MAX = 78;
 
 	/**
+	 * The chip and top-edge tone per event (R995): good news is success, something to act on
+	 * soon is warning, something that failed or bypassed a rule is danger; the rest stay neutral.
+	 * Events added through `eorb_notification_event_types` are neutral.
+	 *
+	 * @var array<string, string>
+	 */
+	public const TONES = array(
+		'approved'                 => 'success',
+		'scheduled'                => 'success',
+		'published'                => 'success',
+		'bulk_offload_done'        => 'success',
+		'import_finished'          => 'success',
+		'changes_requested'        => 'warning',
+		'sent_back'                => 'warning',
+		'approval_reset'           => 'warning',
+		'due_soon'                 => 'warning',
+		'overdue'                  => 'warning',
+		'escalated'                => 'warning',
+		'site_post_changed'        => 'warning',
+		'brand_check_issues'       => 'warning',
+		'agent_disconnected'       => 'warning',
+		'asset_expiring'           => 'warning',
+		'storage_errors'           => 'warning',
+		'ai_cap_80'                => 'warning',
+		'google_reconnect'         => 'warning',
+		'sync_failing'             => 'warning',
+		'publishing_paused'        => 'warning',
+		'sso_certificate_expiring' => 'warning',
+		'sso_metadata_failed'      => 'warning',
+		'sso_sign_in_failures'     => 'warning',
+		'sso_work_unassigned'      => 'warning',
+		'sso_off_plan_changed'     => 'warning',
+		'agent_rate_limited'       => 'warning',
+		'license_changed'          => 'warning',
+		'instance_changed'         => 'warning',
+		'publish_blocked'          => 'danger',
+		'gate_overridden'          => 'danger',
+		'publish_target_failed'    => 'danger',
+		'storage_paused'           => 'danger',
+		'sso_emergency_login'      => 'danger',
+		'scim_errors'              => 'danger',
+	);
+
+	/**
 	 * Build the email for a recipient and their notifications (oldest first).
 	 *
 	 * @param WP_User $user          Recipient.
@@ -94,10 +138,16 @@ class EmailRenderer {
 			),
 			'footer'    => $this->footer( $user, $notifications, $vars['site'] ),
 		);
+		$tone    = 1 === count( $notifications ) ? ( self::TONES[ $first['event_type'] ] ?? 'neutral' ) : 'neutral';
 		if ( '' !== $ref ) {
 			$content['eyebrow'] = array(
 				'text' => $ref,
-				'tone' => 'neutral',
+				'tone' => $tone,
+			);
+		} elseif ( EventTypes::GROUP_ADMIN === ( EventTypes::get( $first['event_type'] )['group'] ?? '' ) ) {
+			$content['eyebrow'] = array(
+				'text' => __( 'Admin alert', 'editorialorbit' ),
+				'tone' => $tone,
 			);
 		}
 

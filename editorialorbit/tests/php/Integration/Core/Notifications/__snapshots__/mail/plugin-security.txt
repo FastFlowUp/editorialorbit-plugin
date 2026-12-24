@@ -17,4 +17,4 @@ If you didn't change it, reset your password now and tell your administrator.
 
 —
 You get this email because of your account on Lumen Media.
-Sent by Lumen Media with EditorialOrbit for WordPress
+Lumen Media · lumen.test

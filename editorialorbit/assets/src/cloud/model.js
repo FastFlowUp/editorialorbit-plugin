@@ -8,8 +8,8 @@ export const ACCOUNT_URL = 'https://editorialorbit.com/account';
 export const PLANS_URL = 'https://editorialorbit.com/account/plans';
 export const HELP_URL =
 	'https://editorialorbit.com/docs/go/eorb-settings.cloud';
-export const TERMS_URL = 'https://editorialorbit.com/legal/terms';
-export const PRIVACY_URL = 'https://editorialorbit.com/legal/privacy';
+export const TERMS_URL = 'https://editorialorbit.com/terms';
+export const PRIVACY_URL = 'https://editorialorbit.com/privacy';
 
 /**
  * Services the cloud offers that this plugin doesn't use yet: shown, not switchable. The relay

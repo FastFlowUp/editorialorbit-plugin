@@ -2,6 +2,7 @@ Subject: Your sign-in link for Lumen Media
 
 Lumen Media
 
+[Sign-in link]
 Sign in to Lumen Media
 
 Use this button to sign in as maya@lumen.test. No password needed.
@@ -17,4 +18,4 @@ Ignore this email. Nobody can sign in without the link, and it stops working on 
 
 —
 You get this email because someone asked for a sign-in link for this address on Lumen Media.
-Sent by Lumen Media with EditorialOrbit for WordPress
+Lumen Media · lumen.test

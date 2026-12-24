@@ -55,6 +55,10 @@ class SignInLinkMailer {
 			array(
 				/* translators: %s: time, e.g. "3:45 pm". */
 				'preheader' => sprintf( __( 'One click signs you in. The link stops working at %s.', 'editorialorbit' ), wp_date( (string) get_option( 'time_format' ), $expires ) ),
+				'eyebrow'   => array(
+					'text' => __( 'Sign-in link', 'editorialorbit' ),
+					'tone' => 'neutral',
+				),
 				'callout'   => array(
 					'title' => __( 'Didn\'t ask for this?', 'editorialorbit' ),
 					'text'  => __( 'Ignore this email. Nobody can sign in without the link, and it stops working on its own.', 'editorialorbit' ),

@@ -12,11 +12,21 @@ declare(strict_types=1);
 
 namespace EditorialOrbit\Tests\Integration\Core\Notifications;
 
+use EditorialOrbit\Core\Auth\AuthEvents;
+use EditorialOrbit\Core\Auth\AuthSettings;
+use EditorialOrbit\Core\Auth\Limits\Lockout;
+use EditorialOrbit\Core\Auth\Limits\RateLimiter;
 use EditorialOrbit\Core\Notifications\EmailLayout;
 use EditorialOrbit\Core\Notifications\EmailRenderer;
+use EditorialOrbit\Modules\SignIn\Emergency\EmergencyAdmin;
 use EditorialOrbit\Modules\SignIn\Invite\InviteMailer;
 use EditorialOrbit\Modules\SignIn\Link\SignInLinkMailer;
+use EditorialOrbit\Modules\SignIn\Mail\AccountNotice;
 use EditorialOrbit\Modules\SignIn\Mail\AuthEmail;
+use EditorialOrbit\Modules\SignIn\Password\ResetFlow;
+use EditorialOrbit\Plugin;
+use PHPMailer\PHPMailer\PHPMailer;
+use ReflectionMethod;
 use WP_UnitTestCase;
 use WP_User;
 
@@ -41,6 +51,7 @@ final class EmailLayoutTest extends WP_UnitTestCase {
 		parent::set_up();
 		update_option( 'blogname', 'Lumen Media' );
 		update_option( 'time_format', 'H:i' );
+		update_option( 'date_format', 'j F Y' );
 		update_option( 'timezone_string', 'UTC' );
 		$this->user = new WP_User(
 			self::factory()->user->create(
@@ -131,14 +142,132 @@ final class EmailLayoutTest extends WP_UnitTestCase {
 			)
 		);
 
+		$one = fn( string $event, array $data, array $over = array() ): array => $renderer->render( $this->user, array( array_merge( $row( $event, $data ), $over ) ) );
+
 		return array(
-			'plugin-approval' => $approval,
-			'plugin-mention'  => $mention,
-			'plugin-grouped'  => $grouped,
-			'plugin-sign-in'  => ( new SignInLinkMailer() )->build( $this->user, 'https://lumen.test/wp-login.php?action=eorb_link&eorb_key=abc&u=7', (int) gmmktime( 14, 18, 0, 12, 7, 2026 ), 'Chrome on macOS' ),
-			'plugin-invite'   => ( new InviteMailer() )->build( $this->user, $this->user, 'https://lumen.test/wp-login.php?action=eorb_invite&eorb_key=abc' ),
-			'plugin-security' => $security,
+			'plugin-approval'       => $approval,
+			'plugin-approved'       => $one( 'approved', array() ),
+			'plugin-changes'        => $one( 'changes_requested', array( 'comment' => 'Lead with the 40% speed-up and cut the second chart.' ) ),
+			'plugin-overdue'        => $one(
+				'overdue',
+				array(
+					'step' => 'Edit',
+					'due'  => 'Fri 4 Dec',
+				)
+			),
+			'plugin-published'      => $one( 'published', array( 'permalink' => 'https://lumen.test/introducing-lumen-3/' ) ),
+			'plugin-publish-failed' => $one(
+				'publish_target_failed',
+				array(
+					'target_site' => 'Lumen Blog',
+					'n'           => '3',
+				)
+			),
+			'plugin-admin-alert'    => $one(
+				'google_reconnect',
+				array( 'time' => '7 December 2026 06:00' ),
+				array(
+					'task_id'     => null,
+					'object_type' => null,
+					'object_id'   => null,
+					'link'        => 'admin.php?page=eorb-settings&tab=analytics',
+				)
+			),
+			'plugin-mention'        => $mention,
+			'plugin-grouped'        => $grouped,
+			'plugin-sign-in'        => ( new SignInLinkMailer() )->build( $this->user, 'https://lumen.test/wp-login.php?action=eorb_link&eorb_key=abc&u=7', (int) gmmktime( 14, 18, 0, 12, 7, 2026 ), 'Chrome on macOS' ),
+			'plugin-invite'         => ( new InviteMailer() )->build( $this->user, $this->user, 'https://lumen.test/wp-login.php?action=eorb_invite&eorb_key=abc' ),
+			'plugin-security'       => $security,
+		) + $this->sent_emails();
+	}
+
+	/**
+	 * The security emails as their own code sends them (captured before `wp_mail` sends).
+	 *
+	 * @return array<string, array{subject: string, html: string, text: string}>
+	 */
+	private function sent_emails(): array {
+		$c      = Plugin::instance()->container();
+		$events = $c->get( AuthEvents::class );
+		$admin  = new WP_User(
+			self::factory()->user->create(
+				array(
+					'user_email'   => 'daniel@lumen.test',
+					'display_name' => 'Daniel Okafor',
+					'role'         => 'administrator',
+				)
+			)
 		);
+
+		self::factory()->user->create(
+			array(
+				'user_email'   => 'priya@lumen.test',
+				'display_name' => 'Priya Nair',
+				'role'         => 'administrator',
+			)
+		);
+
+		$_SERVER['REMOTE_ADDR']     = '198.51.100.20';
+		$_SERVER['HTTP_USER_AGENT'] = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+
+		$lockout   = new Lockout( new RateLimiter(), new AuthSettings(), $events, static fn(): string => '198.51.100.20' );
+		$reset     = new ResetFlow( new RateLimiter(), $lockout, new AuthSettings(), $events );
+		$emergency = new EmergencyAdmin( new AuthSettings(), $events );
+		$private   = static function ( object $on, string $method, array $args ): void {
+			$m = new ReflectionMethod( $on, $method );
+			$m->setAccessible( true );
+			$m->invokeArgs( $on, $args );
+		};
+
+		return array(
+			'plugin-reset'            => $this->capture( fn() => $reset->send_reset_email( $this->user ) ),
+			'plugin-password-changed' => $this->capture( fn() => $reset->finish_reset( $this->user ) ),
+			'plugin-lockout'          => $this->capture( fn() => $private( $lockout, 'email_owner', array( $this->user ) ) ),
+			'plugin-new-method'       => $this->capture( fn() => AccountNotice::new_method( $this->user, 'Google' ) ),
+			'plugin-two-step-off'     => $this->capture( fn() => AccountNotice::two_step_off( $this->user, $admin ) ),
+			'plugin-emergency-used'   => $this->capture( fn() => $private( $emergency, 'email_admins', array( $admin ) ), $admin->user_email ),
+			'plugin-emergency-lost'   => $this->capture( fn() => $private( $emergency, 'lose', array( $admin->ID ) ), 'priya@lumen.test' ),
+		);
+	}
+
+	/**
+	 * The email a call sends: subject, HTML and the text part PHPMailer would carry.
+	 *
+	 * @param callable $send Sends one or more emails.
+	 * @param string   $to   Keep the email to this address ('' for the first one).
+	 * @return array{subject: string, html: string, text: string}
+	 */
+	private function capture( callable $send, string $to = '' ): array {
+		$mails = array();
+		$grab  = static function ( $short, array $atts ) use ( &$mails ) {
+			$mailer = new PHPMailer();
+			do_action_ref_array( 'phpmailer_init', array( &$mailer ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core's hook, run the way wp_mail() runs it.
+			$mails[] = array(
+				'to'      => implode( ',', (array) $atts['to'] ),
+				'subject' => (string) $atts['subject'],
+				'html'    => (string) $atts['message'],
+				'text'    => (string) $mailer->AltBody, // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- PHPMailer property.
+			);
+			return true;
+		};
+		add_filter( 'pre_wp_mail', $grab, 10, 2 );
+		$when = (string) wp_date( 'j F Y H:i' );
+		try {
+			$send();
+		} finally {
+			remove_filter( 'pre_wp_mail', $grab, 10 );
+		}
+		foreach ( $mails as $mail ) {
+			if ( '' === $to || str_contains( $mail['to'], $to ) ) {
+				$this->assertNotSame( '', $mail['text'], "{$mail['subject']}: a text part." );
+				return array(
+					'subject' => $mail['subject'],
+					'html'    => str_replace( $when, '7 December 2026 14:03', $mail['html'] ),
+					'text'    => str_replace( $when, '7 December 2026 14:03', $mail['text'] ),
+				);
+			}
+		}
+		$this->fail( 'No email was sent.' );
 	}
 
 	/**
@@ -148,8 +277,12 @@ final class EmailLayoutTest extends WP_UnitTestCase {
 	 */
 	private static function normalise( string $s ): string {
 		$s = str_replace( array( untrailingslashit( home_url() ), str_replace( '/', '\/', untrailingslashit( home_url() ) ) ), 'https://lumen.test', $s );
+		$s = str_replace( '>' . wp_parse_url( home_url(), PHP_URL_HOST ) . '<', '>lumen.test<', $s );
+		$s = str_replace( ' · ' . wp_parse_url( home_url(), PHP_URL_HOST ) . "\n", " · lumen.test\n", $s );
 		$s = (string) preg_replace( '/([?&;]u=)\d+/', '${1}7', $s );
 		$s = (string) preg_replace( '/([?&;]t=)[A-Za-z0-9_-]+/', '${1}TOKEN', $s );
+		$s = (string) preg_replace( '/([?&;](?:amp;|#038;)?key=)[A-Za-z0-9_-]+/', '${1}KEY', $s );
+		$s = (string) preg_replace( '/([?&;](?:amp;|#038;)?login=)[A-Za-z0-9%._-]+/', '${1}maya', $s );
 
 		return $s;
 	}
@@ -181,7 +314,9 @@ final class EmailLayoutTest extends WP_UnitTestCase {
 			$this->assertStringContainsString( '[data-ogsc]', $html, $name );
 			$this->assertSame( 0, preg_match( '/<table(?![^>]*role="presentation")/', $html ), "{$name}: every table is presentational." );
 			$this->assertSame( 0, preg_match( '/<img\b|src=|url\(/i', $html ), "{$name}: no remote images, no tracking." );
-			$this->assertStringContainsString( 'Sent by Lumen Media with EditorialOrbit for WordPress', $email['text'], $name );
+			$this->assertStringContainsString( "\nLumen Media · lumen.test\n", self::normalise( $email['text'] ), "{$name}: the footer names the sending site, not EditorialOrbit (R134, R995)." );
+			$this->assertStringNotContainsString( 'EditorialOrbit for WordPress', $email['text'], $name );
+			$this->assertSame( 1, preg_match( '/<td height="4" bgcolor="#[0-9A-F]{6}"/', $html ), "{$name}: one coloured top edge." );
 			$this->assertStringNotContainsString( 'rhy.io', $html, "{$name}: no author byline in emails to users (R134)." );
 			$this->assertSame( 0, preg_match( '/<[a-z]/i', $email['text'] ), "{$name}: the text part is plain." );
 		}
@@ -247,5 +382,66 @@ final class EmailLayoutTest extends WP_UnitTestCase {
 		$locked = $renderer->render( $this->user, array( array_merge( $row, array( 'event_type' => 'gate_overridden' ) ) ) );
 		$this->assertStringNotContainsString( 'profile.php#eo-notifications', $locked['html'] );
 		$this->assertStringNotContainsString( 'action=eorb_unsubscribe', $locked['html'] );
+	}
+
+	/**
+	 * R995: the top edge and chip follow the email's tone; alert cards, the secondary link and the
+	 * sign-off render in both parts; admin alerts without a task say so in the chip.
+	 */
+	public function test_tones_alerts_secondary_link_and_sign_off(): void {
+		$email = EmailLayout::render(
+			array(
+				'subject'   => 'S',
+				'heading'   => 'H',
+				'eyebrow'   => array(
+					'text' => 'Not published',
+					'tone' => 'danger',
+				),
+				'body'      => array(
+					array(
+						'alert' => 'Lumen Blog didn\'t accept it.',
+						'title' => 'Couldn\'t publish',
+						'tone'  => 'danger',
+					),
+				),
+				'action'    => array(
+					'label' => 'Open the task',
+					'url'   => 'https://lumen.test/a',
+				),
+				'secondary' => array(
+					'label' => 'Check the connection',
+					'url'   => 'https://lumen.test/b',
+				),
+				'signoff'   => 'Lumen Media',
+				'footer'    => array( 'reason' => 'R' ),
+			),
+			'Lumen Media'
+		);
+
+		$this->assertStringContainsString( '<td height="4" bgcolor="#C2402F"', $email['html'] );
+		$this->assertStringContainsString( 'class="eo-tone-danger"', $email['html'] );
+		$this->assertStringContainsString( 'class="eo-alert-danger"', $email['html'] );
+		$this->assertStringContainsString( 'href="https://lumen.test/b"', $email['html'] );
+		$this->assertStringContainsString( "Couldn't publish\nLumen Blog didn't accept it.\n\nOpen the task: https://lumen.test/a\n\nCheck the connection: https://lumen.test/b\n\nLumen Media\n", $email['text'] );
+
+		$plain = EmailLayout::render(
+			array(
+				'subject' => 'S',
+				'heading' => 'H',
+				'footer'  => array( 'reason' => 'R' ),
+			),
+			'Lumen Media'
+		);
+		$this->assertStringContainsString( '<td height="4" bgcolor="#6D3FD6"', $plain['html'], 'The brand violet without a status.' );
+
+		$samples = $this->samples();
+		$this->assertStringContainsString( 'class="eo-tone-success"', $samples['plugin-approved']['html'] );
+		$this->assertStringContainsString( 'class="eo-tone-warning"', $samples['plugin-changes']['html'] );
+		$this->assertStringContainsString( 'class="eo-tone-danger"', $samples['plugin-publish-failed']['html'] );
+		$this->assertStringContainsString( 'class="eo-tone-neutral"', $samples['plugin-approval']['html'] );
+		$this->assertStringContainsString( "[Admin alert]\n", $samples['plugin-admin-alert']['text'] );
+		foreach ( $samples as $name => $sample ) {
+			$this->assertLessThanOrEqual( EmailRenderer::SUBJECT_MAX, mb_strlen( $sample['subject'] ), $name );
+		}
 	}
 }

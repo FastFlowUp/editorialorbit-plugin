@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13T03:27:12+00:00\n"
+"POT-Creation-Date: 2026-12-24T18:36:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: editorialorbit\n"
@@ -1026,7 +1026,8 @@ msgid "Someone typed the wrong password for your %s account several times, so we
 msgstr ""
 
 #: src/Core/Auth/Limits/Lockout.php:624
-#: src/Modules/SignIn/Password/ResetFlow.php:490
+#: src/Modules/SignIn/Mail/AccountNotice.php:54
+#: src/Modules/SignIn/Password/ResetFlow.php:497
 msgid "Account"
 msgstr ""
 
@@ -1036,7 +1037,8 @@ msgstr ""
 #: src/Modules/Governance/ApprovalRecord/PdfRenderer.php:83
 #: src/Modules/Governance/ApprovalRecord/PdfRenderer.php:107
 #: src/Modules/Governance/ApprovalRecord/PdfRenderer.php:123
-#: src/Modules/SignIn/Password/ResetFlow.php:494
+#: src/Modules/SignIn/Mail/AccountNotice.php:58
+#: src/Modules/SignIn/Password/ResetFlow.php:501
 #: build/activity-log-section.js:2
 #: build/brand-rules-disclosures.js:1
 #: build/network-sso.js:73
@@ -1059,12 +1061,13 @@ msgstr ""
 #: src/Core/Auth/Limits/Lockout.php:643
 #: src/Modules/SignIn/Login/LoginMessages.php:283
 #: src/Modules/SignIn/Password/ResetFlow.php:304
-#: src/Modules/SignIn/Password/ResetFlow.php:386
+#: src/Modules/SignIn/Password/ResetFlow.php:393
 msgid "Choose a new password"
 msgstr ""
 
 #: src/Core/Auth/Limits/Lockout.php:649
-#: src/Modules/SignIn/Password/ResetFlow.php:499
+#: src/Modules/SignIn/Mail/AccountNotice.php:65
+#: src/Modules/SignIn/Password/ResetFlow.php:506
 msgid "Wasn't you?"
 msgstr ""
 
@@ -1073,8 +1076,8 @@ msgid "If it wasn't you, your account is still safe. Choosing a new password is 
 msgstr ""
 
 #: src/Core/Auth/Limits/Lockout.php:654
-#: src/Modules/SignIn/Mail/AccountNotice.php:47
-#: src/Modules/SignIn/Password/ResetFlow.php:485
+#: src/Modules/SignIn/Mail/AccountNotice.php:49
+#: src/Modules/SignIn/Password/ResetFlow.php:492
 msgid "Security notice"
 msgstr ""
 
@@ -2287,36 +2290,33 @@ msgid_plural "Notifications, %s unread"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Core/Notifications/EmailLayout.php:135
+#: src/Core/Notifications/EmailLayout.php:181
 msgid "Button not working? Paste this link into your browser:"
 msgstr ""
 
-#. translators: %s: site name.
-#: src/Core/Notifications/EmailLayout.php:162
-#: src/Core/Notifications/EmailLayout.php:226
-#, php-format
-msgid "Sent by %s with EditorialOrbit for WordPress"
-msgstr ""
-
 #. translators: %d: number of updates (2 or more). Keep {task} as it is.
-#: src/Core/Notifications/EmailRenderer.php:63
+#: src/Core/Notifications/EmailRenderer.php:107
 #, php-format
 msgid "%d update on {task}"
 msgid_plural "%d updates on {task}"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Core/Notifications/EmailRenderer.php:83
+#: src/Core/Notifications/EmailRenderer.php:127
 #: src/Modules/Workflows/Editor/ClassicNotice.php:112
 #: build/editor-sidebar.js:15
 msgid "Open the task"
 msgstr ""
 
-#: src/Core/Notifications/EmailRenderer.php:83
+#: src/Core/Notifications/EmailRenderer.php:127
 msgid "Open EditorialOrbit"
 msgstr ""
 
-#: src/Core/Notifications/EmailRenderer.php:158
+#: src/Core/Notifications/EmailRenderer.php:149
+msgid "Admin alert"
+msgstr ""
+
+#: src/Core/Notifications/EmailRenderer.php:208
 #: src/Modules/Plan/Watchers/AutoWatch.php:307
 #: src/Modules/Sites/Pause.php:318
 #: src/Modules/Sites/Targets/Drift.php:221
@@ -2331,22 +2331,22 @@ msgid "Someone"
 msgstr ""
 
 #. translators: %s: site name.
-#: src/Core/Notifications/EmailRenderer.php:241
+#: src/Core/Notifications/EmailRenderer.php:291
 #, php-format
 msgid "You get this email because you look after EditorialOrbit on %s."
 msgstr ""
 
 #. translators: %s: site name.
-#: src/Core/Notifications/EmailRenderer.php:243
+#: src/Core/Notifications/EmailRenderer.php:293
 #, php-format
 msgid "You get this email because of your notification choices on %s."
 msgstr ""
 
-#: src/Core/Notifications/EmailRenderer.php:248
+#: src/Core/Notifications/EmailRenderer.php:298
 msgid "Email preferences"
 msgstr ""
 
-#: src/Core/Notifications/EmailRenderer.php:254
+#: src/Core/Notifications/EmailRenderer.php:304
 msgid "Unsubscribe from these emails"
 msgstr ""
 
@@ -10796,8 +10796,8 @@ msgstr ""
 
 #: src/Modules/SignIn/Invite/InviteFlow.php:311
 #: src/Modules/SignIn/Login/LoginStyles.php:144
-#: src/Modules/SignIn/Password/ResetFlow.php:416
-#: src/Modules/SignIn/Password/ResetFlow.php:521
+#: src/Modules/SignIn/Password/ResetFlow.php:423
+#: src/Modules/SignIn/Password/ResetFlow.php:528
 msgid "Choose a stronger password. Try a few unrelated words."
 msgstr ""
 
@@ -10840,7 +10840,7 @@ msgid "Show password"
 msgstr ""
 
 #: src/Modules/SignIn/Invite/InviteFlow.php:626
-#: src/Modules/SignIn/Password/ResetFlow.php:579
+#: src/Modules/SignIn/Password/ResetFlow.php:586
 msgid "Use three or more unrelated words. A password manager can make one for you."
 msgstr ""
 
@@ -10900,25 +10900,29 @@ msgstr ""
 msgid "If you weren't expecting it, you can ignore this email."
 msgstr ""
 
+#: src/Modules/SignIn/Invite/InviteMailer.php:70
+msgid "Invitation"
+msgstr ""
+
 #. translators: %s: site name.
-#: src/Modules/SignIn/Invite/InviteMailer.php:89
+#: src/Modules/SignIn/Invite/InviteMailer.php:95
 #, php-format
 msgid "You'll manage %s."
 msgstr ""
 
-#: src/Modules/SignIn/Invite/InviteMailer.php:91
+#: src/Modules/SignIn/Invite/InviteMailer.php:97
 msgid "You'll plan, edit and publish."
 msgstr ""
 
-#: src/Modules/SignIn/Invite/InviteMailer.php:93
+#: src/Modules/SignIn/Invite/InviteMailer.php:99
 msgid "You'll review and approve posts."
 msgstr ""
 
-#: src/Modules/SignIn/Invite/InviteMailer.php:95
+#: src/Modules/SignIn/Invite/InviteMailer.php:101
 msgid "You'll write and submit posts for review."
 msgstr ""
 
-#: src/Modules/SignIn/Invite/InviteMailer.php:97
+#: src/Modules/SignIn/Invite/InviteMailer.php:103
 msgid "You'll write drafts."
 msgstr ""
 
@@ -11012,7 +11016,7 @@ msgstr ""
 
 #: src/Modules/SignIn/Link/SignInLinkController.php:581
 #: src/Modules/SignIn/Login/LoginMessages.php:518
-#: src/Modules/SignIn/Mail/AccountNotice.php:124
+#: src/Modules/SignIn/Mail/AccountNotice.php:143
 #: build/settings-branding.js:3
 msgid "Sign in"
 msgstr ""
@@ -11030,7 +11034,7 @@ msgid "This link has expired. Get a new one."
 msgstr ""
 
 #: src/Modules/SignIn/Link/SignInLinkController.php:619
-#: src/Modules/SignIn/Password/ResetFlow.php:678
+#: src/Modules/SignIn/Password/ResetFlow.php:685
 msgid "Email me a new link"
 msgstr ""
 
@@ -11065,15 +11069,20 @@ msgid "One click signs you in. The link stops working at %s."
 msgstr ""
 
 #: src/Modules/SignIn/Link/SignInLinkMailer.php:59
+msgid "Sign-in link"
+msgstr ""
+
+#: src/Modules/SignIn/Link/SignInLinkMailer.php:63
+#: src/Modules/SignIn/Password/ResetFlow.php:316
 msgid "Didn't ask for this?"
 msgstr ""
 
-#: src/Modules/SignIn/Link/SignInLinkMailer.php:60
+#: src/Modules/SignIn/Link/SignInLinkMailer.php:64
 msgid "Ignore this email. Nobody can sign in without the link, and it stops working on its own."
 msgstr ""
 
 #. translators: %s: site name.
-#: src/Modules/SignIn/Link/SignInLinkMailer.php:63
+#: src/Modules/SignIn/Link/SignInLinkMailer.php:67
 #, php-format
 msgid "You get this email because someone asked for a sign-in link for this address on %s."
 msgstr ""
@@ -11111,10 +11120,10 @@ msgstr ""
 #: src/Modules/SignIn/Login/LoginMessages.php:275
 #: src/Modules/SignIn/Login/LoginScreen.php:195
 #: src/Modules/SignIn/Password/ResetFlow.php:299
-#: src/Modules/SignIn/Password/ResetFlow.php:480
-#: src/Modules/SignIn/Password/ResetFlow.php:648
-#: src/Modules/SignIn/Password/ResetFlow.php:671
-#: src/Modules/SignIn/Password/ResetFlow.php:709
+#: src/Modules/SignIn/Password/ResetFlow.php:487
+#: src/Modules/SignIn/Password/ResetFlow.php:655
+#: src/Modules/SignIn/Password/ResetFlow.php:678
+#: src/Modules/SignIn/Password/ResetFlow.php:716
 msgid "Reset your password"
 msgstr ""
 
@@ -11345,43 +11354,47 @@ msgid "Saving…"
 msgstr ""
 
 #. translators: 1: Google or Microsoft, 2: site name.
-#: src/Modules/SignIn/Mail/AccountNotice.php:86
+#: src/Modules/SignIn/Mail/AccountNotice.php:105
 #, php-format
 msgid "%1$s is now a way to sign in to %2$s"
 msgstr ""
 
 #. translators: 1: Google or Microsoft, 2: site name.
-#: src/Modules/SignIn/Mail/AccountNotice.php:89
+#: src/Modules/SignIn/Mail/AccountNotice.php:108
 #, php-format
-msgid "%1$s is now a way to sign in to your %2$s account. If this wasn't you, change your password."
+msgid "You can now sign in to your %2$s account with %1$s."
 msgstr ""
 
-#: src/Modules/SignIn/Mail/AccountNotice.php:91
+#: src/Modules/SignIn/Mail/AccountNotice.php:110
 msgid "Change your password"
 msgstr ""
 
-#: src/Modules/SignIn/Mail/AccountNotice.php:111
+#: src/Modules/SignIn/Mail/AccountNotice.php:112
+msgid "Change your password now and tell your administrator."
+msgstr ""
+
+#: src/Modules/SignIn/Mail/AccountNotice.php:131
 msgid "Your authenticator app, backup codes and remembered devices no longer work for this account."
 msgstr ""
 
 #. translators: %s: administrator's name.
-#: src/Modules/SignIn/Mail/AccountNotice.php:114
+#: src/Modules/SignIn/Mail/AccountNotice.php:134
 #, php-format
 msgid "%s reset it, so your authenticator app, backup codes and remembered devices no longer work. You were signed out everywhere."
 msgstr ""
 
-#: src/Modules/SignIn/Mail/AccountNotice.php:115
+#: src/Modules/SignIn/Mail/AccountNotice.php:135
 msgid "Set it up again from your profile after you sign in."
 msgstr ""
 
-#: src/Modules/SignIn/Mail/AccountNotice.php:117
-msgid "If you didn't expect this, change your password and tell your administrator."
+#. translators: %s: site name.
+#: src/Modules/SignIn/Mail/AccountNotice.php:141
+#, php-format
+msgid "Two-step verification is off for your %s account"
 msgstr ""
 
-#. translators: %s: site name.
-#: src/Modules/SignIn/Mail/AccountNotice.php:122
-#, php-format
-msgid "Two-step verification was turned off for your %s account"
+#: src/Modules/SignIn/Mail/AccountNotice.php:145
+msgid "If you didn't expect this, change your password and tell your administrator."
 msgstr ""
 
 #. translators: %s: site name.
@@ -11400,75 +11413,79 @@ msgstr ""
 msgid "The link works for 1 hour."
 msgstr ""
 
-#: src/Modules/SignIn/Password/ResetFlow.php:308
-msgid "If you didn't ask for this, you can ignore this email."
-msgstr ""
-
-#: src/Modules/SignIn/Password/ResetFlow.php:311
+#: src/Modules/SignIn/Password/ResetFlow.php:310
 msgid "Choose a new password. The link works for 1 hour."
 msgstr ""
 
+#: src/Modules/SignIn/Password/ResetFlow.php:312
+msgid "Password reset"
+msgstr ""
+
+#: src/Modules/SignIn/Password/ResetFlow.php:317
+msgid "You can ignore this email. Your password stays the same until someone uses the link."
+msgstr ""
+
 #. translators: %s: site name.
-#: src/Modules/SignIn/Password/ResetFlow.php:313
+#: src/Modules/SignIn/Password/ResetFlow.php:320
 #, php-format
 msgid "You get this email because someone asked to reset the password for this address on %s."
 msgstr ""
 
 #. translators: %s: email address.
-#: src/Modules/SignIn/Password/ResetFlow.php:388
+#: src/Modules/SignIn/Password/ResetFlow.php:395
 #, php-format
 msgid "for %s"
 msgstr ""
 
 #. translators: %s: site name.
-#: src/Modules/SignIn/Password/ResetFlow.php:474
+#: src/Modules/SignIn/Password/ResetFlow.php:481
 #, php-format
 msgid "Your %s password was changed"
 msgstr ""
 
-#: src/Modules/SignIn/Password/ResetFlow.php:475
+#: src/Modules/SignIn/Password/ResetFlow.php:482
 msgid "Your password was changed"
 msgstr ""
 
 #. translators: 1: email address, 2: site name.
-#: src/Modules/SignIn/Password/ResetFlow.php:478
+#: src/Modules/SignIn/Password/ResetFlow.php:485
 #, php-format
 msgid "The password for %1$s on %2$s was changed just now, and you were signed out everywhere else."
 msgstr ""
 
-#: src/Modules/SignIn/Password/ResetFlow.php:500
+#: src/Modules/SignIn/Password/ResetFlow.php:507
 msgid "If you didn't change it, reset your password now and tell your administrator."
 msgstr ""
 
-#: src/Modules/SignIn/Password/ResetFlow.php:604
+#: src/Modules/SignIn/Password/ResetFlow.php:611
 msgid "Email me a reset link"
 msgstr ""
 
-#: src/Modules/SignIn/Password/ResetFlow.php:606
+#: src/Modules/SignIn/Password/ResetFlow.php:613
 msgid "Save password and sign in"
 msgstr ""
 
-#: src/Modules/SignIn/Password/ResetFlow.php:608
+#: src/Modules/SignIn/Password/ResetFlow.php:615
 msgid "Suggest a password"
 msgstr ""
 
-#: src/Modules/SignIn/Password/ResetFlow.php:610
-#: src/Modules/SignIn/Password/ResetFlow.php:655
-#: src/Modules/SignIn/Password/ResetFlow.php:680
+#: src/Modules/SignIn/Password/ResetFlow.php:617
+#: src/Modules/SignIn/Password/ResetFlow.php:662
+#: src/Modules/SignIn/Password/ResetFlow.php:687
 msgid "Back to sign in"
 msgstr ""
 
-#: src/Modules/SignIn/Password/ResetFlow.php:612
+#: src/Modules/SignIn/Password/ResetFlow.php:619
 msgid "New password again"
 msgstr ""
 
 #. translators: %s: the email or username the person typed.
-#: src/Modules/SignIn/Password/ResetFlow.php:642
+#: src/Modules/SignIn/Password/ResetFlow.php:649
 #, php-format
 msgid "If there's an account for %s, we've sent a link to reset the password. It works for 1 hour."
 msgstr ""
 
-#: src/Modules/SignIn/Password/ResetFlow.php:668
+#: src/Modules/SignIn/Password/ResetFlow.php:675
 msgid "This link has expired or was already used. Reset links work for 1 hour."
 msgstr ""
 

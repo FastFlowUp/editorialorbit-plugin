@@ -27,8 +27,9 @@ final class AccountNotice {
 	 * @param string[] $lines   Paragraphs.
 	 * @param string   $button  Button label, or ''.
 	 * @param string   $link    Button address.
+	 * @param string   $wasnt   What to do if it wasn't them ("Wasn't you?" callout), or ''.
 	 */
-	public static function send( WP_User $user, string $subject, array $lines, string $button = '', string $link = '' ): bool {
+	public static function send( WP_User $user, string $subject, array $lines, string $button = '', string $link = '', string $wasnt = '' ): bool {
 		if ( '' === (string) $user->user_email ) {
 			return false;
 		}
@@ -42,11 +43,29 @@ final class AccountNotice {
 				$button,
 				$link,
 				array(),
-				array(
-					'eyebrow' => array(
-						'text' => __( 'Security notice', 'editorialorbit' ),
-						'tone' => 'warning',
+				array_merge(
+					array(
+						'eyebrow' => array(
+							'text' => __( 'Security notice', 'editorialorbit' ),
+							'tone' => 'warning',
+						),
+						'facts'   => array(
+							array(
+								'label' => __( 'Account', 'editorialorbit' ),
+								'value' => (string) $user->user_email,
+							),
+							array(
+								'label' => __( 'When', 'editorialorbit' ),
+								'value' => (string) wp_date( (string) get_option( 'date_format' ) . ' ' . (string) get_option( 'time_format' ) ),
+							),
+						),
 					),
+					'' !== $wasnt ? array(
+						'callout' => array(
+							'title' => __( 'Wasn\'t you?', 'editorialorbit' ),
+							'text'  => $wasnt,
+						),
+					) : array()
 				)
 			)
 		);
@@ -86,10 +105,11 @@ final class AccountNotice {
 					sprintf( __( '%1$s is now a way to sign in to %2$s', 'editorialorbit' ), $provider, $site ),
 					array(
 						/* translators: 1: Google or Microsoft, 2: site name. */
-						sprintf( __( '%1$s is now a way to sign in to your %2$s account. If this wasn\'t you, change your password.', 'editorialorbit' ), $provider, $site ),
+						sprintf( __( 'You can now sign in to your %2$s account with %1$s.', 'editorialorbit' ), $provider, $site ),
 					),
 					__( 'Change your password', 'editorialorbit' ),
-					wp_lostpassword_url()
+					wp_lostpassword_url(),
+					__( 'Change your password now and tell your administrator.', 'editorialorbit' )
 				);
 			}
 		);
@@ -114,15 +134,15 @@ final class AccountNotice {
 					$lines[] = sprintf( __( '%s reset it, so your authenticator app, backup codes and remembered devices no longer work. You were signed out everywhere.', 'editorialorbit' ), $by->display_name );
 					$lines[] = __( 'Set it up again from your profile after you sign in.', 'editorialorbit' );
 				}
-				$lines[] = __( 'If you didn\'t expect this, change your password and tell your administrator.', 'editorialorbit' );
 
 				return self::send(
 					$user,
 					/* translators: %s: site name. */
-					sprintf( __( 'Two-step verification was turned off for your %s account', 'editorialorbit' ), $site ),
+					sprintf( __( 'Two-step verification is off for your %s account', 'editorialorbit' ), $site ),
 					$lines,
 					__( 'Sign in', 'editorialorbit' ),
-					wp_login_url()
+					wp_login_url(),
+					__( 'If you didn\'t expect this, change your password and tell your administrator.', 'editorialorbit' )
 				);
 			}
 		);

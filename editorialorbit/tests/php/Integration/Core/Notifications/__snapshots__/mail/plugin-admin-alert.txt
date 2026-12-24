@@ -1,0 +1,14 @@
+Subject: [Lumen Media] Reconnect Google to keep reports up to date
+
+Lumen Media
+
+[Admin alert]
+Reconnect Google to keep reports up to date
+
+Reports stopped updating at 7 December 2026 06:00.
+
+Reconnect Google: https://lumen.test/wp-admin/admin.php?page=eorb-settings&tab=analytics
+
+—
+You get this email because you look after EditorialOrbit on Lumen Media.
+Lumen Media · lumen.test

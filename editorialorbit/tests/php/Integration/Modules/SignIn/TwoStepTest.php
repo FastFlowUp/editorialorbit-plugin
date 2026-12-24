@@ -325,7 +325,7 @@ final class TwoStepTest extends SignInMethodsTestCase {
 		$this->assertSame( array(), \WP_Session_Tokens::get_instance( $this->editor->ID )->get_all() );
 		$row = $this->auth_rows( 'auth.two_step_reset' )[0];
 		$this->assertSame( $admin, (int) $row->actor_id );
-		$this->assertStringContainsString( 'Two-step verification was turned off', (string) tests_retrieve_phpmailer_instance()->get_sent()->subject );
+		$this->assertStringContainsString( 'Two-step verification is off for your', (string) tests_retrieve_phpmailer_instance()->get_sent()->subject );
 
 		$own = new WP_REST_Request( 'DELETE', '/editorialorbit/v1/users/' . $admin . '/two-step' );
 		$own->set_param( 'confirm', true );

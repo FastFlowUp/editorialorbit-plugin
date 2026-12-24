@@ -1,0 +1,19 @@
+Subject: Reset your Lumen Media password
+
+Lumen Media
+
+[Password reset]
+Reset your password
+
+Someone asked to reset the password for maya@lumen.test on Lumen Media.
+
+Choose a new password: https://lumen.test/wp-login.php?action=rp&key=KEY&login=maya
+
+The link works for 1 hour.
+
+Didn't ask for this?
+You can ignore this email. Your password stays the same until someone uses the link.
+
+—
+You get this email because someone asked to reset the password for this address on Lumen Media.
+Lumen Media · lumen.test

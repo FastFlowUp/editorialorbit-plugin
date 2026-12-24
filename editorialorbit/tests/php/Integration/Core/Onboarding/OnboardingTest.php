@@ -565,4 +565,31 @@ final class OnboardingTest extends RestTestCase {
 		$service->maybe_redirect(); // Setup is finished, so no redirect (and no exit).
 		$this->assertFalse( get_transient( OnboardingService::REDIRECT_TRANSIENT ) );
 	}
+
+	/**
+	 * A form post is never sent to the wizard (R989): admin-post.php or any request that isn't
+	 * GET keeps the flag for the next page view, so the post isn't lost to the redirect.
+	 */
+	public function test_a_form_post_keeps_the_flag_and_is_not_redirected(): void {
+		set_transient( OnboardingService::REDIRECT_TRANSIENT, 1, DAY_IN_SECONDS );
+		$service = Plugin::instance()->container()->get( OnboardingService::class );
+		$this->as_role( 'administrator' );
+
+		$pagenow                   = $GLOBALS['pagenow'] ?? null;
+		$method                    = $_SERVER['REQUEST_METHOD'] ?? null;
+		$GLOBALS['pagenow']        = 'admin-post.php'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- the request under test.
+		$_SERVER['REQUEST_METHOD'] = 'GET';
+		try {
+			$service->maybe_redirect(); // Setup isn't finished: a redirect here would exit.
+			$this->assertNotFalse( get_transient( OnboardingService::REDIRECT_TRANSIENT ), 'admin-post.php' );
+
+			$GLOBALS['pagenow']        = 'admin.php'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- the request under test.
+			$_SERVER['REQUEST_METHOD'] = 'POST';
+			$service->maybe_redirect();
+			$this->assertNotFalse( get_transient( OnboardingService::REDIRECT_TRANSIENT ), 'POST' );
+		} finally {
+			$GLOBALS['pagenow']        = $pagenow; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- the request under test.
+			$_SERVER['REQUEST_METHOD'] = $method;
+		}
+	}
 }

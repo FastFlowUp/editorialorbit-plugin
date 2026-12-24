@@ -369,7 +369,11 @@ final class OnboardingService {
 			return;
 		}
 
-		$special = wp_doing_ajax() || wp_doing_cron() || is_network_admin() || ( defined( 'WP_CLI' ) && WP_CLI );
+		// A form post (admin-post.php, or any request that isn't GET) is never sent to the wizard:
+		// the redirect would drop what it posted. The flag waits for the next page view (R989).
+		$method  = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : 'GET';
+		$posting = 'GET' !== $method || 'admin-post.php' === ( $GLOBALS['pagenow'] ?? '' );
+		$special = $posting || wp_doing_ajax() || wp_doing_cron() || is_network_admin() || ( defined( 'WP_CLI' ) && WP_CLI );
 		$can     = current_user_can( 'eorb_manage_settings' );
 		if ( $special || ! $can ) {
 			return;

@@ -1,0 +1,15 @@
+Subject: Choose a new emergency admin for Lumen Media
+
+Lumen Media
+
+Choose a new emergency admin for Lumen Media
+
+The emergency admin is no longer an administrator, so Email and password is on again for everyone.
+
+Choose a new emergency admin in Settings › Sign-in.
+
+Open Settings › Sign-in: https://lumen.test/wp-admin/admin.php?page=eorb-settings&tab=sign-in
+
+—
+You get this email because of your account on Lumen Media.
+Lumen Media · lumen.test

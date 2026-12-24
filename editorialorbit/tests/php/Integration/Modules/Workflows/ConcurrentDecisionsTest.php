@@ -82,12 +82,15 @@ final class ConcurrentDecisionsTest extends WorkflowsTestCase {
 		$task_id    = $this->make_task( array( 'create_post' => false ) );
 		$repository = Plugin::instance()->container()->get( TaskRepository::class );
 		$stale      = $this->task( $task_id );
+		// Future dates: a past `planned_at` asks for confirmation first (eorb_confirm_required).
+		$first  = gmdate( 'Y-m-d 10:00:00', time() + 30 * DAY_IN_SECONDS );
+		$second = gmdate( 'Y-m-d\T10:00:00\Z', time() + 29 * DAY_IN_SECONDS );
 
 		// The first edit lands (a second later, so `updated_at` moves on).
 		$repository->update(
 			$task_id,
 			array(
-				'planned_at' => '2026-12-21 10:00:00',
+				'planned_at' => $first,
 				'updated_at' => gmdate( 'Y-m-d H:i:s', strtotime( $stale->updated_at . ' UTC' ) + 1 ),
 			)
 		);
@@ -97,7 +100,7 @@ final class ConcurrentDecisionsTest extends WorkflowsTestCase {
 			$this->service()->update(
 				$stale,
 				array(
-					'planned_at'          => '2026-12-20T10:00:00Z',
+					'planned_at'          => $second,
 					'expected_updated_at' => $stale->updated_at,
 				)
 			);
@@ -108,6 +111,6 @@ final class ConcurrentDecisionsTest extends WorkflowsTestCase {
 		}
 
 		$repository->forget();
-		$this->assertSame( '2026-12-21 10:00:00', $repository->get( $task_id )?->planned_at );
+		$this->assertSame( $first, $repository->get( $task_id )?->planned_at );
 	}
 }

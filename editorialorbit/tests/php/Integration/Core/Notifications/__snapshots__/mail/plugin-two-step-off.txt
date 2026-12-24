@@ -1,0 +1,22 @@
+Subject: Two-step verification is off for your Lumen Media account
+
+Lumen Media
+
+[Security notice]
+Two-step verification is off for your Lumen Media account
+
+Daniel Okafor reset it, so your authenticator app, backup codes and remembered devices no longer work. You were signed out everywhere.
+
+Set it up again from your profile after you sign in.
+
+Account: maya@lumen.test
+When: 7 December 2026 14:03
+
+Sign in: https://lumen.test/wp-login.php
+
+Wasn't you?
+If you didn't expect this, change your password and tell your administrator.
+
+—
+You get this email because of your account on Lumen Media.
+Lumen Media · lumen.test

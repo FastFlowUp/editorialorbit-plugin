@@ -102,7 +102,7 @@ final class ResetFlowTest extends AuthTestCase {
 		$this->assertStringStartsWith( 'Reset your ', $sent[0]['subject'] );
 		$this->assertStringEndsWith( ' password', $sent[0]['subject'] );
 		$this->assertStringContainsString( 'Choose a new password', $sent[0]['body'] );
-		$this->assertStringContainsString( 'If you didn&#039;t ask for this, you can ignore this email.', $sent[0]['body'] );
+		$this->assertStringContainsString( 'You can ignore this email. Your password stays the same until someone uses the link.', $sent[0]['body'] );
 		$this->assertStringContainsString( 'action=rp', $sent[0]['body'] );
 		// No author byline in emails to users (R134).
 		$this->assertStringNotContainsString( 'rhy.io', $sent[0]['body'] );

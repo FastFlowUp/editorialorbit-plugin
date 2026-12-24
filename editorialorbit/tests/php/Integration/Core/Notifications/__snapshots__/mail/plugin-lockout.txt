@@ -1,0 +1,23 @@
+Subject: Someone tried to sign in to your Lumen Media account
+
+Lumen Media
+
+[Security notice]
+We paused sign-in to your account
+
+Someone typed the wrong password for your Lumen Media account several times, so we paused sign-in for a while from where they tried.
+
+Account: maya@lumen.test
+When: 7 December 2026 14:03
+IP address: 198.51.100.20
+
+If this was you, wait a few minutes and try again, or choose a new password:
+
+Choose a new password: https://lumen.test/wp-login.php?action=lostpassword
+
+Wasn't you?
+If it wasn't you, your account is still safe. Choosing a new password is a good idea anyway.
+
+—
+You get this email because of your account on Lumen Media.
+Lumen Media · lumen.test

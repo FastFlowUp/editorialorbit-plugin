@@ -64,6 +64,12 @@ final class InviteMailer {
 			array(
 				__( 'This invite works for 7 days.', 'editorialorbit' ),
 				__( 'If you weren\'t expecting it, you can ignore this email.', 'editorialorbit' ),
+			),
+			array(
+				'eyebrow' => array(
+					'text' => __( 'Invitation', 'editorialorbit' ),
+					'tone' => 'accent',
+				),
 			)
 		);
 

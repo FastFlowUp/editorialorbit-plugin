@@ -2,6 +2,7 @@ Subject: Maya Chen invited you to Lumen Media
 
 Lumen Media
 
+[Invitation]
 Maya Chen invited you to Lumen Media
 
 Maya Chen added you to Lumen Media.
@@ -18,4 +19,4 @@ If you weren't expecting it, you can ignore this email.
 
 —
 You get this email because of your account on Lumen Media.
-Sent by Lumen Media with EditorialOrbit for WordPress
+Lumen Media · lumen.test

@@ -1,0 +1,16 @@
+Subject: [TSK-1842] Changes needed: Introducing Lumen 3.0: faster dashboards
+
+Lumen Media
+
+[TSK-1842]
+Changes needed: Introducing Lumen 3.0: faster dashboards
+
+Daniel Okafor asked for changes on "Introducing Lumen 3.0: faster dashboards": "Lead with the 40% speed-up and cut the second chart.".
+
+Open the task: https://lumen.test/wp-admin/admin.php?page=eorb-task&id=1842
+
+—
+You get this email because of your notification choices on Lumen Media.
+Email preferences: https://lumen.test/wp-admin/profile.php#eo-notifications
+Unsubscribe from these emails: https://lumen.test/wp-admin/admin-post.php?action=eorb_unsubscribe&u=7&e=changes_requested&t=TOKEN
+Lumen Media · lumen.test

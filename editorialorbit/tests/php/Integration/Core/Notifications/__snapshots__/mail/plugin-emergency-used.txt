@@ -1,0 +1,21 @@
+Subject: Daniel Okafor used the emergency sign-in on Lumen Media
+
+Lumen Media
+
+[Emergency sign-in]
+Someone used the emergency sign-in
+
+Daniel Okafor signed in with the emergency password on 7 December 2026 14:03.
+
+Who: Daniel Okafor
+Device: Chrome on macOS
+IP address: 198.51.100.20
+
+Open the Activity log: https://lumen.test/wp-admin/admin.php?page=eorb-settings&tab=activity
+
+Not planned?
+If this wasn't planned, check Settings › Activity log and change that account's password.
+
+—
+You get this email because you're an administrator of Lumen Media. It can't be turned off.
+Lumen Media · lumen.test
