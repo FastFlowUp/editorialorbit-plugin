@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace EditorialOrbit\Modules\Sso\Admin;
 
+use EditorialOrbit\Core\Auth\ProviderRoles;
 use EditorialOrbit\Core\Container;
 use EditorialOrbit\Core\Teams\TeamRepository;
 use EditorialOrbit\Modules\Sso\Connections\ConnectionResolver;
@@ -78,8 +79,9 @@ final class SsoAdmin {
 		$roles = array();
 		foreach ( wp_roles()->get_names() as $key => $name ) {
 			$roles[] = array(
-				'key'  => (string) $key,
-				'name' => translate_user_role( (string) $name ),
+				'key'      => (string) $key,
+				'name'     => translate_user_role( (string) $name ),
+				'provider' => ProviderRoles::allowed( (string) $key ),
 			);
 		}
 
@@ -135,7 +137,6 @@ final class SsoAdmin {
 			'administrators'     => self::people( array( 'role' => 'administrator' ) ),
 			'workOwners'         => self::people( array( 'capability' => 'eorb_edit_all_tasks' ) ),
 			'currentUserId'      => get_current_user_id(),
-			'scimBaseUrl'        => rest_url( 'editorialorbit/v1/scim/v2' ),
 			'siteName'           => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
 		);
 	}

@@ -1,6 +1,6 @@
 <?php
 /**
- * Minimum versions: PHP 8.1 and WordPress 6.6 (EO-CORE-004).
+ * Minimum versions: PHP 8.1 and WordPress 6.9 (EO-CORE-004).
  *
  * This class is loaded before Composer and may run on PHP versions older than
  * the plugin supports, so it uses only syntax that old PHP can parse.
@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 final class Requirements {
 
 	public const MIN_PHP = '8.1';
-	public const MIN_WP  = '6.6';
+	public const MIN_WP  = '6.9';
 
 	/**
 	 * Whether this PHP and WordPress can run the plugin.
@@ -86,7 +86,7 @@ final class Requirements {
 		);
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only check of WordPress's own activation request.
-		$activating = isset( $_GET['action'] ) && 'activate' === $_GET['action'];
+		$activating = isset( $_GET['action'] ) && 'activate' === sanitize_key( wp_unslash( $_GET['action'] ) );
 
 		if ( $activating && function_exists( 'deactivate_plugins' ) ) {
 			deactivate_plugins( plugin_basename( $plugin_file ) );

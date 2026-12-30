@@ -2,7 +2,7 @@
 /**
  * What the "Only when…" editor can offer, and rules that name deleted things (EO-WF-037).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -254,12 +254,12 @@ final class RuleSchema {
 	}
 
 	/**
-	 * Content types that have tasks (the gated post types).
+	 * Content types that have tasks.
 	 *
 	 * @return list<array{value: string, label: string}>
 	 */
 	private function post_types(): array {
-		$types = $this->container->has( PostLinker::class ) ? $this->container->get( PostLinker::class )->gated_post_types() : array( 'post' );
+		$types = $this->container->has( PostLinker::class ) ? $this->container->get( PostLinker::class )->task_post_types() : array( 'post' );
 		$out   = array();
 		foreach ( $types as $type ) {
 			$object = get_post_type_object( (string) $type );

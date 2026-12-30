@@ -1,7 +1,7 @@
 <?php
 /**
- * Register the switched-on abilities with the WordPress Abilities API (WordPress 7.0+,
- * agents.md §10, EO-AGT-002).
+ * Register the switched-on abilities with the WordPress Abilities API (in core since
+ * WordPress 6.9; agents.md §10, EO-AGT-002).
  *
  * @package EditorialOrbit
  */
@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Category `editorialorbit`; names `editorialorbit/<name>`. Execution and permission go through
  * AbilityRegistry (channel `abilities`), so the same checks, limits and call log apply as for
- * MCP. Abilities switched off aren't registered. Nothing here runs below 7.0.
+ * MCP. Abilities switched off aren't registered.
  */
 final class WpAbilitiesBridge {
 
@@ -31,17 +31,10 @@ final class WpAbilitiesBridge {
 	}
 
 	/**
-	 * Whether WordPress has the Abilities API.
-	 */
-	public static function available(): bool {
-		return function_exists( 'wp_register_ability' ) && function_exists( 'wp_register_ability_category' );
-	}
-
-	/**
 	 * `wp_abilities_api_categories_init`.
 	 */
 	public function register_category(): void {
-		if ( function_exists( 'wp_has_ability_category' ) && wp_has_ability_category( 'editorialorbit' ) ) {
+		if ( wp_has_ability_category( 'editorialorbit' ) ) {
 			return;
 		}
 		wp_register_ability_category(
@@ -58,7 +51,7 @@ final class WpAbilitiesBridge {
 	 */
 	public function register_abilities(): void {
 		foreach ( $this->registry->all() as $ability ) {
-			if ( ! $this->settings->ability_on( $ability->name() ) || ( function_exists( 'wp_has_ability' ) && wp_has_ability( $ability->wp_name() ) ) ) {
+			if ( ! $this->settings->ability_on( $ability->name() ) || wp_has_ability( $ability->wp_name() ) ) {
 				continue;
 			}
 			$name        = $ability->name();

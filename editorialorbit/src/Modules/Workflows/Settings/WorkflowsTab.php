@@ -76,7 +76,8 @@ final class WorkflowsTab implements TabSchema {
 		return array(
 			'gated_post_types'     => array(
 				'type'     => 'custom',
-				'default'  => array( 'post' ),
+				// Nothing until an administrator chooses it, in setup or here (R1002).
+				'default'  => array(),
 				'validate' => array( self::class, 'validate_post_types' ),
 			),
 			'default_workflow_id'  => array(
@@ -198,7 +199,7 @@ final class WorkflowsTab implements TabSchema {
 	}
 
 	/**
-	 * `post_type_workflows` (Pro): eligible post type => active workflow ID.
+	 * `post_type_workflows`: eligible post type => active workflow ID.
 	 *
 	 * @param mixed $value Submitted value.
 	 * @return array<string, int>

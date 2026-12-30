@@ -65,7 +65,7 @@ final class HomeSetupChecklistTest extends HomeTestCase {
 		$this->assertContains( 'team', $keys );
 		$loader  = Plugin::instance()->container()->get( ModuleLoader::class );
 		$keys_on = $loader->is_effective( 'storage' ) || $loader->is_effective( 'ai' ) || $loader->is_effective( 'analytics' );
-		$this->assertSame( $keys_on, in_array( 'pro_keys', $keys, true ), 'The keys step only while a module takes keys.' );
+		$this->assertSame( $keys_on, in_array( 'service_keys', $keys, true ), 'The keys step only while a module takes keys.' );
 		$this->assertFalse( $checklist['dismissed'] );
 		$this->assertFalse( $checklist['completed'] );
 		$this->assertSame( count( $keys ), $checklist['total'] );

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace EditorialOrbit\Modules\Cloud;
 
+use EditorialOrbit\Support\RemoteData;
 use WP_REST_Request;
 
 defined( 'ABSPATH' ) || exit;
@@ -78,8 +79,8 @@ class CloudRelay {
 			$publication['request']['query'] = (object) ( is_array( $publication['request']['query'] ?? null ) ? $publication['request']['query'] : array() );
 		}
 		$result   = $this->client->request( 'POST', '/v1/relay/publications', $publication );
-		$delivery = $result->ok() && is_array( $result->body()['delivery'] ?? null ) ? $result->body()['delivery'] : null;
-		if ( null === $delivery || ! is_string( $delivery['id'] ?? null ) || '' === $delivery['id'] ) {
+		$delivery = $result->ok() && is_array( $result->body()['delivery'] ?? null ) ? self::clean_delivery( $result->body()['delivery'] ) : null;
+		if ( null === $delivery || '' === $delivery['id'] ) {
 			return null;
 		}
 
@@ -134,12 +135,13 @@ class CloudRelay {
 				break;
 			}
 			foreach ( (array) ( $result->body()['deliveries'] ?? array() ) as $delivery ) {
-				$id = is_array( $delivery ) && is_string( $delivery['id'] ?? null ) ? $delivery['id'] : '';
+				$delivery = self::clean_delivery( is_array( $delivery ) ? $delivery : array() );
+				$id       = $delivery['id'];
 				if ( ! isset( $pending[ $id ] ) ) {
 					continue;
 				}
 				$this->tell( $pending[ $id ], $delivery );
-				if ( in_array( $delivery['status'] ?? '', self::TERMINAL, true ) ) {
+				if ( in_array( $delivery['status'], self::TERMINAL, true ) ) {
 					unset( $pending[ $id ] );
 				}
 			}
@@ -151,6 +153,26 @@ class CloudRelay {
 		}
 		update_option( self::PENDING_OPTION, $pending, false );
 		wp_schedule_single_event( time() + MINUTE_IN_SECONDS, self::POLL_JOB );
+	}
+
+	/**
+	 * The fields of a delivery this site uses, cleaned. `response` stays as the target site sent
+	 * it: it is JSON, and Pusher cleans each value it takes out of it.
+	 *
+	 * @param array<mixed> $delivery Delivery from the cloud.
+	 * @return array{id: string, status: string, attempts: int, last_status: int, last_error: string, response: string}
+	 */
+	private static function clean_delivery( array $delivery ): array {
+		$id = is_string( $delivery['id'] ?? null ) && 1 === preg_match( '/^[A-Za-z0-9_.:-]{1,100}$/D', $delivery['id'] ) ? $delivery['id'] : '';
+
+		return array(
+			'id'          => $id,
+			'status'      => is_string( $delivery['status'] ?? null ) ? sanitize_key( $delivery['status'] ) : 'queued',
+			'attempts'    => is_numeric( $delivery['attempts'] ?? null ) ? (int) $delivery['attempts'] : 0,
+			'last_status' => is_numeric( $delivery['last_status'] ?? null ) ? (int) $delivery['last_status'] : 0,
+			'last_error'  => RemoteData::text( $delivery['last_error'] ?? '', 500 ),
+			'response'    => is_string( $delivery['response'] ?? null ) ? $delivery['response'] : '',
+		);
 	}
 
 	/**
@@ -260,9 +282,12 @@ class CloudRelay {
 			}
 		}
 
-		$user     = get_current_user_id();
-		$response = rest_do_request( $rest );
-		wp_set_current_user( $user ); // The route ran as the acts-as user; the job carries on as before.
+		$user = get_current_user_id();
+		try {
+			$response = rest_do_request( $rest );
+		} finally {
+			wp_set_current_user( $user ); // The route ran as the acts-as user; the job carries on as before.
+		}
 		$server = rest_get_server();
 		$data   = $server->response_to_data( $response, false );
 

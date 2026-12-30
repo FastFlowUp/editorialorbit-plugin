@@ -185,7 +185,7 @@ final class Unsubscribe {
 			admin_url( 'admin-post.php' )
 		);
 		wp_die(
-			'<p>' . esc_html__( 'Stop these EditorialOrbit emails?', 'editorialorbit' ) . '</p><ul><li>' . implode( '</li><li>', array_map( 'esc_html', $labels ) ) . '</li></ul>'
+			'<p>' . esc_html__( 'Stop these emails?', 'editorialorbit' ) . '</p><ul><li>' . implode( '</li><li>', array_map( 'esc_html', $labels ) ) . '</li></ul>'
 			. '<form method="post" action="' . esc_url( $action ) . '"><input type="hidden" name="List-Unsubscribe" value="One-Click" /><p><button type="submit" class="button button-primary">' . esc_html__( 'Unsubscribe', 'editorialorbit' ) . '</button></p></form>',
 			esc_html__( 'Unsubscribe', 'editorialorbit' ),
 			array( 'response' => 200 )

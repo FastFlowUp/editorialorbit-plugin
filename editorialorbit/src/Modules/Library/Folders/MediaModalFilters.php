@@ -143,9 +143,15 @@ final class MediaModalFilters {
 			return;
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list filter.
-		$input = wp_unslash( $_GET );
-		$args  = $this->apply( array(), is_array( $input ) ? $input : array() ); // @phpstan-ignore ternary.elseUnreachable
+		$input = array();
+		foreach ( array( 'eorb_folder', 'eorb_subfolders', 'eorb_status', 'eorb_rights', 'eorb_label' ) as $key ) {
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only list filter.
+			if ( isset( $_GET[ $key ] ) && is_string( $_GET[ $key ] ) ) {
+				$input[ $key ] = sanitize_text_field( wp_unslash( $_GET[ $key ] ) );
+			}
+			// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		}
+		$args = $this->apply( array(), $input );
 		foreach ( $args as $key => $value ) {
 			$query->set( $key, $value );
 		}

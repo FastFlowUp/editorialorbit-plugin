@@ -572,10 +572,11 @@ export function CampaignBrief( {
 	} else {
 		body = (
 			<p className="eo-campaign-brief__note">
-				{ __(
-					'This document can’t be shown here. Download it to read it.',
-					'editorialorbit'
-				) }
+				{ brief.document_note ||
+					__(
+						'This document can’t be shown here. Download it to read it.',
+						'editorialorbit'
+					) }
 			</p>
 		);
 	}

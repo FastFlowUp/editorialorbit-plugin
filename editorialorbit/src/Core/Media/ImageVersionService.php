@@ -298,10 +298,8 @@ final class ImageVersionService {
 	 * @throws RestError `500 eorb_image_edit_failed`.
 	 */
 	private function insert( WP_Post $original, string $path, string $mime ): int {
-		require_once ABSPATH . 'wp-admin/includes/image.php';
-
-		$uploads = wp_upload_dir();
-		$url     = trailingslashit( (string) $uploads['url'] ) . wp_basename( $path );
+		$uploads = wp_upload_dir( null, false );
+		$url     = str_replace( (string) $uploads['basedir'], (string) $uploads['baseurl'], $path );
 		$title   = '' !== trim( $original->post_title ) ? $original->post_title : pathinfo( wp_basename( $path ), PATHINFO_FILENAME );
 
 		$new_id = wp_insert_attachment(
@@ -323,6 +321,9 @@ final class ImageVersionService {
 		}
 		$new_id = (int) $new_id;
 
+		if ( ! function_exists( 'wp_generate_attachment_metadata' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/image.php';
+		}
 		wp_update_attachment_metadata( $new_id, wp_generate_attachment_metadata( $new_id, $path ) );
 
 		$alt = (string) get_post_meta( $original->ID, '_wp_attachment_image_alt', true );
@@ -377,7 +378,7 @@ final class ImageVersionService {
 	}
 
 	/**
-	 * Where the new version goes: `{name}-edited-{n}.{ext}` in the current uploads folder, with
+	 * Where the new version goes: `{name}-edited-{n}.{ext}` in this month's MediaFolder, with
 	 * `-scaled`, `-rotated`, WordPress's own edit suffix and an earlier `-edited-{n}` taken off.
 	 *
 	 * @param int    $attachment_id Original attachment.
@@ -385,8 +386,8 @@ final class ImageVersionService {
 	 * @throws RestError `500 eorb_image_edit_failed` when the folder can't be used.
 	 */
 	private static function target_path( int $attachment_id, string $mime ): string {
-		$uploads = wp_upload_dir();
-		if ( ! empty( $uploads['error'] ) || ! wp_mkdir_p( (string) $uploads['path'] ) ) {
+		$media = MediaFolder::open();
+		if ( null === $media ) {
 			self::fail_edit();
 		}
 
@@ -403,7 +404,7 @@ final class ImageVersionService {
 			$extension = $current;
 		}
 
-		$folder = untrailingslashit( (string) $uploads['path'] );
+		$folder = $media['path'];
 		$number = 1;
 		while ( array() !== (array) glob( $folder . '/' . self::glob_escape( $name ) . '-edited-' . $number . '.*' ) ) {
 			++$number;

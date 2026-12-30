@@ -59,9 +59,6 @@ final class ImportCommand extends Command {
 	 * [--keep-bundle]
 	 * : Keep the unpacked bundle after the import.
 	 *
-	 * [--report=<dir>]
-	 * : Also copy report.json and report.html to this folder.
-	 *
 	 * [--only=<entities>]
 	 * : Comma-separated entities to import (labels, fields, users, teams, workflows, campaigns, tasks, history, briefs, comments, assets).
 	 *
@@ -103,8 +100,25 @@ final class ImportCommand extends Command {
 			}
 		}
 
-		$service = ( $this->service )();
+		$previous = get_current_user_id();
 		wp_set_current_user( $user->ID );
+		try {
+			$this->import( $bundle, $user, $only, $assoc_args );
+		} finally {
+			wp_set_current_user( $previous );
+		}
+	}
+
+	/**
+	 * Make (or resume) the run and drive it to its end.
+	 *
+	 * @param string                $bundle     Bundle path.
+	 * @param WP_User               $user       Who it runs as.
+	 * @param string[]              $only       Entities to import (all when empty).
+	 * @param array<string, string> $assoc_args Options.
+	 */
+	private function import( string $bundle, WP_User $user, array $only, array $assoc_args ): void {
+		$service = ( $this->service )();
 		try {
 			$made = $service->create_cli(
 				$bundle,
@@ -149,16 +163,16 @@ final class ImportCommand extends Command {
 		}
 		$progress->finish();
 
-		$this->summarise( $run, isset( $assoc_args['report'] ) ? (string) $assoc_args['report'] : null );
+		$this->summarise( $run );
 	}
 
 	/**
-	 * Print totals and the report path; exit 1 when anything failed.
+	 * Print totals and the report path (in the run's own private folder); exit 1 when anything
+	 * failed.
 	 *
-	 * @param ImportRun   $run    Finished run.
-	 * @param string|null $copy_to Folder to copy the reports to.
+	 * @param ImportRun $run Finished run.
 	 */
-	private function summarise( ImportRun $run, ?string $copy_to ): void {
+	private function summarise( ImportRun $run ): void {
 		$rows = array();
 		foreach ( $run->totals as $entity => $row ) {
 			$rows[] = array(
@@ -175,13 +189,6 @@ final class ImportCommand extends Command {
 		}
 
 		$report = $run->report_path;
-		if ( null !== $report && null !== $copy_to && '' !== $copy_to ) {
-			if ( wp_mkdir_p( $copy_to ) ) {
-				copy( $report, rtrim( $copy_to, '/' ) . '/report.json' );
-				copy( dirname( $report ) . '/report.html', rtrim( $copy_to, '/' ) . '/report.html' );
-				$report = rtrim( $copy_to, '/' ) . '/report.json';
-			}
-		}
 		if ( null !== $report ) {
 			/* translators: %s: file path. */
 			WP_CLI::log( sprintf( __( 'Report: %s', 'editorialorbit' ), $report ) );

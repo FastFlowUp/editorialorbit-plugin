@@ -161,6 +161,9 @@ final class FeaturedImageSuggest {
 			}
 		}
 		$type = 'image/png' === wp_check_filetype( $source )['type'] ? 'image/png' : 'image/jpeg';
+		if ( ! function_exists( 'wp_tempnam' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
 		$temp = wp_tempnam( 'eorb-thumb' );
 		$file = $temp . ( 'image/png' === $type ? '.png' : '.jpg' );
 		$done = $editor->save( $file, $type );

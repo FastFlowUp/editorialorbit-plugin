@@ -1,8 +1,8 @@
 <?php
 /**
- * Campaign briefs (EO-BRF-008, M1-T107): Pro's addition to the free Briefs module.
+ * Campaign briefs (EO-BRF-008, M1-T107): the module's addition to the Briefs module.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -83,12 +83,12 @@ final class CampaignBriefExtension implements ServiceProvider {
 	}
 
 	/**
-	 * Nothing to install: `eorb_briefs` comes with the free plugin's schema.
+	 * Nothing to install: `eorb_briefs` comes with Core's schema.
 	 */
 	public function activate(): void {}
 
 	/**
-	 * Briefs stay when Pro is off.
+	 * Briefs stay when the module is off.
 	 */
 	public function deactivate(): void {}
 

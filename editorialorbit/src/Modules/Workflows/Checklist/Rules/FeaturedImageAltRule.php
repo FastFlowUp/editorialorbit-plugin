@@ -2,7 +2,7 @@
 /**
  * Checklist rule "Featured image has alt text" (EO-WF-015, EO-WF-039, R66).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

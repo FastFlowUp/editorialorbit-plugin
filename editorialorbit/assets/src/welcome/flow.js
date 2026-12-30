@@ -2,7 +2,7 @@
  * The wizard's order and progress (SCR-CORE-01, EO-CORE-012), from `GET /onboarding`.
  *
  * Screen steps: Welcome, then the server steps in rest-api.md order (`site_mode`, `modules`,
- * `statuses_roles`, `workflow`, `team`, `pro_keys`, `first_task`). Steps of modules that are off stay in the list as unavailable and are passed over.
+ * `statuses_roles`, `workflow`, `team`, `service_keys`, `first_task`). Steps of modules that are off stay in the list as unavailable and are passed over.
  */
 import { __ } from '@wordpress/i18n';
 
@@ -16,7 +16,7 @@ export const STEP_KEYS = [
 	'statuses_roles',
 	'workflow',
 	'team',
-	'pro_keys',
+	'service_keys',
 	'first_task',
 ];
 
@@ -33,7 +33,7 @@ export function stepLabels() {
 		statuses_roles: __( 'Statuses and roles', 'editorialorbit' ),
 		workflow: __( 'Review steps', 'editorialorbit' ),
 		team: __( 'Your team', 'editorialorbit' ),
-		pro_keys: __( 'Your keys', 'editorialorbit' ),
+		service_keys: __( 'Your services', 'editorialorbit' ),
 		first_task: __( 'First task', 'editorialorbit' ),
 	};
 }
@@ -42,7 +42,7 @@ export function stepLabels() {
  * Steps left out entirely when unavailable (This site for people who can't manage the site, Your keys when the server leaves it out, Your team for people who
  * can't add accounts); other unavailable steps show as such.
  */
-const HIDDEN_WHEN_UNAVAILABLE = [ 'site_mode', 'team', 'pro_keys' ];
+const HIDDEN_WHEN_UNAVAILABLE = [ 'site_mode', 'team', 'service_keys' ];
 
 /**
  * The steps the screen shows: Welcome plus the server steps, without Your keys or Your
@@ -232,6 +232,19 @@ export function moduleChanges( modules, chosen ) {
 export function toggleGated( gated, slug, on ) {
 	const rest = ( gated || [] ).filter( ( item ) => item !== slug );
 	return on ? [ ...rest, slug ] : rest;
+}
+
+/**
+ * The content types ticked when Review steps opens: the saved ones, or Posts as an offer while
+ * the step was never saved. Nothing applies until the administrator saves the step (R1002).
+ *
+ * @param {string[]} saved Saved `gated_post_types`.
+ * @param {boolean}  done  Whether the step was saved before.
+ * @return {string[]} Ticked types.
+ */
+export function offeredTypes( saved, done ) {
+	const types = saved || [];
+	return types.length === 0 && ! done ? [ 'post' ] : types;
 }
 
 /**

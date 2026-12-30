@@ -2,7 +2,7 @@
 /**
  * Issued pairing codes on the main site (connector-protocol.md §3).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

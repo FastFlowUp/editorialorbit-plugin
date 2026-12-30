@@ -1,6 +1,6 @@
 <?php
 /**
- * Plain labels for `sso.*` and `scim.*` Activity log rows (EO-SSO-014, sso.md §9).
+ * Plain labels for `sso.*` Activity log rows (EO-SSO-014, sso.md §9).
  *
  * @package EditorialOrbit
  */
@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Added through `eorb_activity_labels`; the rows sit in the "Sign-in and accounts" filter group
- * (AuthEvents::filter_group(), prefixes `auth.`, `sso.`, `scim.`).
+ * (AuthEvents::filter_group(), prefixes `auth.`, `sso.`).
  */
 final class SsoActivityLabels {
 
@@ -62,18 +62,6 @@ final class SsoActivityLabels {
 			'sso.emergency_admin_changed'    => __( 'Changed the emergency admin', 'editorialorbit' ),
 			'sso.disabled_by_constant'       => __( 'Single sign-on is turned off in wp-config.php', 'editorialorbit' ),
 			'sso.test_run'                   => __( 'Ran a test sign-in', 'editorialorbit' ),
-			'scim.key_created'               => __( 'Created a provisioning key', 'editorialorbit' ),
-			'scim.key_removed'               => __( 'Removed a provisioning key', 'editorialorbit' ),
-			'scim.user_created'              => __( 'Account created by automatic account updates', 'editorialorbit' ),
-			'scim.user_updated'              => __( 'Account updated by automatic account updates', 'editorialorbit' ),
-			'scim.user_deactivated'          => __( 'Access turned off by automatic account updates', 'editorialorbit' ),
-			'scim.user_deleted'              => __( 'Account unlinked by automatic account updates', 'editorialorbit' ),
-			'scim.group_created'             => __( 'Group added by automatic account updates', 'editorialorbit' ),
-			'scim.group_updated'             => __( 'Group changed by automatic account updates', 'editorialorbit' ),
-			'scim.group_deleted'             => __( 'Group removed by automatic account updates', 'editorialorbit' ),
-			'scim.group_member_added'        => __( 'Added to a group by automatic account updates', 'editorialorbit' ),
-			'scim.group_member_removed'      => __( 'Removed from a group by automatic account updates', 'editorialorbit' ),
-			'scim.request_refused'           => __( 'Refused an automatic account update', 'editorialorbit' ),
 			'task.reassigned'                => __( 'Reassigned the task', 'editorialorbit' ),
 		);
 	}

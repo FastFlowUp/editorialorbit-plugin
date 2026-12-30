@@ -2,7 +2,7 @@
 /**
  * Campaign health: worked out from the tasks, or set by hand with a note (EO-PLAN-027).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

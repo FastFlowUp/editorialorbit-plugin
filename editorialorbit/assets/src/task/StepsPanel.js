@@ -2,7 +2,7 @@
  * The Steps panel (SCR-WF-02, M1-T99, EO-WF-021, EO-WF-005): where the task is in its steps
  * and who acts next. Steps are listed top to bottom with number, name, assignee and status;
  * the current step is open with its actions as secondary buttons (the header holds the one
- * primary, R48). Free's single approval step uses the same layout. Above the list: the
+ * primary, R48). Core's single approval step uses the same layout. Above the list: the
  * task's Started, Due and Completed dates; below it: who follows the task (EO-PLAN-036).
  * Reassign step (EO-WF-016), Reopen task (EO-WF-022) and Change steps (EO-WF-023) open
  * their dialogs here (RunDialogs.js); a published task offers nothing else until reopened.

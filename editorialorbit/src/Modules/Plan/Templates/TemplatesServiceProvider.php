@@ -1,8 +1,8 @@
 <?php
 /**
- * Campaign and task templates (M1-T109, EO-PLAN-029): a child of the Plan Pro module.
+ * Campaign and task templates (M1-T109, EO-PLAN-029): a child of the Campaigns module.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -184,7 +184,7 @@ final class TemplatesServiceProvider implements ServiceProvider {
 	}
 
 	/**
-	 * `eorb_activity_labels`: the History name of a template change (the others are Free's).
+	 * `eorb_activity_labels`: the History name of a template change (the others are Core's).
 	 *
 	 * @param mixed $labels Action => label.
 	 * @return mixed
@@ -201,7 +201,7 @@ final class TemplatesServiceProvider implements ServiceProvider {
 	}
 
 	/**
-	 * Nothing to install: `eorb_templates` comes with the free plugin's schema.
+	 * Nothing to install: `eorb_templates` comes with Core's schema.
 	 */
 	public function activate(): void {}
 

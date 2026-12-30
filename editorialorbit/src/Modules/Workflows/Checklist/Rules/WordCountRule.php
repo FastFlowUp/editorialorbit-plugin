@@ -2,7 +2,7 @@
 /**
  * Checklist rule "Word count between X and Y" (EO-WF-015).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

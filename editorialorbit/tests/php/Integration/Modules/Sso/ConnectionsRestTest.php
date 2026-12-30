@@ -125,33 +125,36 @@ final class ConnectionsRestTest extends SsoTestCase {
 	}
 
 	/**
-	 * Mapping a group to Administrator needs a confirmation.
+	 * A group can't give Administrator, or any role that manages the site.
 	 *
 	 * @covers TC-SSO-006d
 	 */
-	public function test_admin_mapping_needs_confirmation(): void {
+	public function test_rules_never_give_an_administrator_role(): void {
+		add_role( 'site_manager', 'Site manager', array( 'read' => true, 'manage_options' => true ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- short fixture.
 		$this->sign_in( 'administrator' );
-		$id    = $this->connection();
-		$rules = array(
-			array(
-				'group'    => 'x',
-				'role'     => 'administrator',
-				'team_ids' => array(),
-			),
-		);
+		$id = $this->connection();
 
-		$refused = $this->call( 'PATCH', "/sso/connections/{$id}", array( 'group_rules' => $rules ) );
-		$this->assertSame( 'eorb_sso_admin_mapping_unconfirmed', $refused->get_data()['code'] );
-
-		$saved = $this->call(
-			'PATCH',
-			"/sso/connections/{$id}",
-			array(
-				'group_rules'           => $rules,
-				'confirm_admin_mapping' => true,
-			)
-		);
-		$this->assertSame( 'administrator', $saved->get_data()['group_rules'][0]['role'] );
+		foreach ( array( 'administrator', 'site_manager' ) as $role ) {
+			$rules   = array(
+				array(
+					'group'    => 'x',
+					'role'     => $role,
+					'team_ids' => array(),
+				),
+			);
+			$refused = $this->call(
+				'PATCH',
+				"/sso/connections/{$id}",
+				array(
+					'group_rules'           => $rules,
+					'confirm_admin_mapping' => true,
+				)
+			);
+			$this->assertSame( 400, $refused->get_status(), $role );
+			$this->assertSame( 'eorb_sso_admin_role', $refused->get_data()['code'], $role );
+			$this->assertSame( 400, $this->call( 'PATCH', "/sso/connections/{$id}", array( 'default_role' => $role ) )->get_status(), $role );
+		}
+		remove_role( 'site_manager' );
 	}
 
 	/**
@@ -251,8 +254,8 @@ final class ConnectionsRestTest extends SsoTestCase {
 			array( 'DELETE', "/sso/connections/{$id}" ),
 			array( 'POST', "/sso/connections/{$id}/test" ),
 			array( 'GET', '/sso/people' ),
-			array( 'GET', '/sso/scim-keys?connection_id=' . $id ),
-			array( 'GET', '/sso/scim-log' ),
+			array( 'POST', '/sso/people/1/deactivate' ),
+			array( 'POST', '/sso/people/1/reactivate' ),
 		);
 		foreach ( $routes as $route ) {
 			$this->assertSame( 401, $this->route_call( $route ), 'Anonymous: ' . implode( ' ', $route ) );

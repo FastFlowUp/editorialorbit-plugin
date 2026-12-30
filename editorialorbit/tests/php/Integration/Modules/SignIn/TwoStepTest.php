@@ -295,9 +295,17 @@ final class TwoStepTest extends SignInMethodsTestCase {
 		$this->assertSame( 'code_wrong', $this->manager()->verify( $this->editor, $enrolled['codes'][0], true ) );
 
 		wp_set_current_user( $this->editor->ID );
-		ob_start();
-		$this->container()->get( TwoStepSetup::class )->notices();
-		$this->assertStringContainsString( 'You have 9 backup codes left.', (string) ob_get_clean() );
+		$shown = function ( string $screen ): string {
+			set_current_screen( $screen );
+			ob_start();
+			$this->container()->get( TwoStepSetup::class )->notices();
+
+			return (string) ob_get_clean();
+		};
+		$this->assertSame( '', $shown( 'edit-post' ), 'Not on every screen (R1002).' );
+		$this->assertStringContainsString( 'You have 9 backup codes left.', $shown( 'profile' ) );
+		$this->assertSame( '', $shown( 'profile' ), 'Said once.' );
+		$GLOBALS['current_screen'] = null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- reset.
 	}
 
 	/**

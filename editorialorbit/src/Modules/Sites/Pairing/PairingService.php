@@ -2,7 +2,7 @@
 /**
  * Add, re-pair and remove sites (M2-T34, EO-HUB-008).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

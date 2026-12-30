@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Uploads go through `wp_handle_upload` (site size limit and allowed types) and become Media
  * Library attachments. Removing never deletes the media. The expiry date shows with Library
- * Pro (EO-LIB-010). Changes are logged as `task.attachment_added` / `task.attachment_removed`,
+ * on (EO-LIB-010). Changes are logged as `task.attachment_added` / `task.attachment_removed`,
  * or `campaign.attachment_added` / `campaign.attachment_removed` (M1-T105).
  */
 class AttachmentService {

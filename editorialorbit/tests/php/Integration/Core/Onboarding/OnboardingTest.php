@@ -110,7 +110,7 @@ final class OnboardingTest extends RestTestCase {
 
 		$steps = self::steps( $data );
 		$this->assertTrue( $steps['site_mode']['available'] );
-		$this->assertSame( self::keys_module_on(), $steps['pro_keys']['available'] );
+		$this->assertSame( self::keys_module_on(), $steps['service_keys']['available'] );
 		$this->assertTrue( $steps['modules']['available'] );
 		$this->assertTrue( $steps['statuses_roles']['available'] );
 		foreach ( $steps as $step ) {
@@ -128,8 +128,8 @@ final class OnboardingTest extends RestTestCase {
 		$none = new OnboardingService( static fn(): bool => false );
 		$ai   = new OnboardingService( static fn( string $module ): bool => 'ai' === $module );
 
-		$this->assertFalse( $none->is_available( 'pro_keys' ) );
-		$this->assertTrue( $ai->is_available( 'pro_keys' ) );
+		$this->assertFalse( $none->is_available( 'service_keys' ) );
+		$this->assertTrue( $ai->is_available( 'service_keys' ) );
 	}
 
 	/**
@@ -181,11 +181,11 @@ final class OnboardingTest extends RestTestCase {
 		$data = $this->call( 'POST', '/onboarding/steps/workflow', array( 'status' => 'done' ) )->get_data();
 		$this->assertSame( 'team', $data['current'] );
 		$this->assertTrue( self::steps( $data )['team']['available'] );
-		$this->assertSame( array( 'site_mode', 'modules', 'statuses_roles', 'workflow', 'team', 'pro_keys', 'first_task' ), array_column( $data['steps'], 'key' ) );
+		$this->assertSame( array( 'site_mode', 'modules', 'statuses_roles', 'workflow', 'team', 'service_keys', 'first_task' ), array_column( $data['steps'], 'key' ) );
 
 		$data = $this->call( 'POST', '/onboarding/steps/team', array( 'status' => 'skipped' ) )->get_data();
 		$this->assertTrue( self::steps( $data )['team']['skipped'] );
-		$this->assertSame( self::keys_module_on() ? 'pro_keys' : 'first_task', $data['current'], 'The keys step is passed over while no module takes keys.' );
+		$this->assertSame( self::keys_module_on() ? 'service_keys' : 'first_task', $data['current'], 'The keys step is passed over while no module takes keys.' );
 	}
 
 	/**
@@ -480,7 +480,7 @@ final class OnboardingTest extends RestTestCase {
 		$this->assertSame( 400, $this->call( 'POST', '/onboarding/steps/nope', array( 'status' => 'done' ) )->get_status() );
 		$this->assertSame( 400, $this->call( 'POST', '/onboarding/steps/modules', array( 'status' => 'maybe' ) )->get_status() );
 		if ( ! self::keys_module_on() ) {
-			$this->assertSame( 400, $this->call( 'POST', '/onboarding/steps/pro_keys', array( 'status' => 'done' ) )->get_status(), 'No module takes keys.' );
+			$this->assertSame( 400, $this->call( 'POST', '/onboarding/steps/service_keys', array( 'status' => 'done' ) )->get_status(), 'No module takes keys.' );
 		}
 		$this->assertSame( 400, $this->call( 'POST', '/onboarding/complete', array( 'skipped_steps' => array( 'nope' ) ) )->get_status() );
 		$this->assertSame( 400, $this->call( 'POST', '/onboarding/complete', array( 'skipped_steps' => 'modules' ) )->get_status() );
@@ -530,6 +530,28 @@ final class OnboardingTest extends RestTestCase {
 		update_option( OnboardingService::OPTION, array( 'completed_at' => '2026-12-01 10:00:00' ) );
 		OnboardingService::remember_activation( false );
 		$this->assertFalse( get_transient( OnboardingService::REDIRECT_TRANSIENT ), 'Not after setup was finished.' );
+	}
+
+	/**
+	 * Once offered, activating again doesn't redirect again; activating several plugins at once
+	 * never does (Guideline 11, R1002).
+	 */
+	public function test_redirect_is_offered_once_and_never_in_bulk(): void {
+		$_POST['checked'] = array( 'a/a.php', 'editorialorbit/editorialorbit.php' );
+		OnboardingService::remember_activation( false );
+		unset( $_POST['checked'] );
+		$this->assertFalse( get_transient( OnboardingService::REDIRECT_TRANSIENT ), 'Bulk activation.' );
+
+		OnboardingService::remember_activation( false );
+		$this->as_role( 'administrator' );
+		$_GET['page'] = 'eorb-welcome'; // Already there: used up without a redirect (and no exit).
+		Plugin::instance()->container()->get( OnboardingService::class )->maybe_redirect();
+		unset( $_GET['page'] );
+		$this->assertFalse( get_transient( OnboardingService::REDIRECT_TRANSIENT ) );
+		$this->assertFalse( Plugin::instance()->container()->get( OnboardingService::class )->is_completed() );
+
+		OnboardingService::remember_activation( false );
+		$this->assertFalse( get_transient( OnboardingService::REDIRECT_TRANSIENT ), 'Activated again.' );
 	}
 
 	/**

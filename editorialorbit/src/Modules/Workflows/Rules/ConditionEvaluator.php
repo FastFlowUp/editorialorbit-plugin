@@ -2,7 +2,7 @@
 /**
  * Checks an "Only when…" rule against a task (EO-WF-037, M1-T116).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

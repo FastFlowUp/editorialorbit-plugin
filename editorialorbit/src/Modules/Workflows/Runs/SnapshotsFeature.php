@@ -2,7 +2,7 @@
 /**
  * Runs are snapshots, per-post-type workflows (EO-WF-009, EO-WF-014; M1-T42).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

@@ -50,8 +50,21 @@ class JsonFeed {
 
 		$context = $wp_query instanceof WP_Query ? self::context( $wp_query ) : array();
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a public, read-only feed; FeedQuery::parse() accepts slugs and IDs only.
-		$response = $this->build( wp_unslash( $_GET ), FeedResponse::request_headers(), $context );
+		$params = array();
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- a public, read-only feed; FeedQuery::parse() accepts slugs and IDs only.
+		foreach ( array( 'category', 'label' ) as $key ) {
+			if ( isset( $_GET[ $key ] ) ) {
+				$params[ $key ] = map_deep( wp_unslash( $_GET[ $key ] ), 'sanitize_text_field' );
+			}
+		}
+		foreach ( array( 'campaign', 'paged' ) as $key ) {
+			if ( isset( $_GET[ $key ] ) && is_string( $_GET[ $key ] ) ) {
+				$params[ $key ] = sanitize_text_field( wp_unslash( $_GET[ $key ] ) );
+			}
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+		$response = $this->build( $params, FeedResponse::request_headers(), $context );
 		$response->send();
 	}
 

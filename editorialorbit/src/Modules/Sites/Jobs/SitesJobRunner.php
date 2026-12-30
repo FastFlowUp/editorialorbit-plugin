@@ -2,7 +2,7 @@
 /**
  * The Sites module's background jobs (jobs.md "Sites", M2-T36, T40, T41, T43, T45).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -32,7 +32,7 @@ defined( 'ABSPATH' ) || exit;
  * - `eorb_publish_target_push` `{target_id, action, attempt}`: Pusher.
  * - `eorb_webhook_process` `{sync_event_id}`: Drift.
  * - `eorb_publish_resume`: Pause::resume().
- * - `eorb_preview_cleanup` (the free plugin's hourly job, remote branch): copies on connected
+ * - `eorb_preview_cleanup` (Core's hourly job, remote branch): copies on connected
  *   sites 24 h after their last preview are deleted there (`DELETE /connector/previews/{key}`).
  */
 class SitesJobRunner extends Repository {

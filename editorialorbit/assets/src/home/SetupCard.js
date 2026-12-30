@@ -66,15 +66,16 @@ function itemCopy( base ) {
 			actionLabel: __( 'Choose steps', 'editorialorbit' ),
 			actionHref: settings( 'steps' ),
 		},
-		pro_keys: {
-			label: __( 'Add your keys', 'editorialorbit' ),
+		service_keys: {
+			label: __( 'Connect your own services', 'editorialorbit' ),
 			open: __(
-				'Add your license and connect Storage, AI, Analytics and your other sites.',
+				'Optional: add your own accounts for media storage, AI and Google Analytics. Everything else works without them.',
 				'editorialorbit'
 			),
-			done: __( 'Your keys are in.', 'editorialorbit' ),
-			actionLabel: __( 'Add keys', 'editorialorbit' ),
-			actionHref: settings( 'license' ),
+			done: __( 'Your services are connected.', 'editorialorbit' ),
+			actionLabel: __( 'Choose services', 'editorialorbit' ),
+			// The wizard's step lists the Settings tabs that take keys.
+			actionHref: `${ base }admin.php?page=eorb-welcome&step=service_keys`,
 		},
 		first_task: {
 			label: __( 'Plan your first task', 'editorialorbit' ),
@@ -105,7 +106,7 @@ const STEP_TILES = {
 	modules: [ IconModules, 'sky' ],
 	statuses_roles: [ IconLabels, 'pink' ],
 	workflow: [ IconSteps, 'lilac' ],
-	pro_keys: [ IconSignIn, 'yellow' ],
+	service_keys: [ IconSignIn, 'yellow' ],
 	first_task: [ IconPlus, 'mint' ],
 	team: [ IconUsers, 'peach' ],
 };

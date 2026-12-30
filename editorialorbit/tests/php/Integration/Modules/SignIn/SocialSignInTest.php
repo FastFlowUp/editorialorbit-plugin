@@ -429,7 +429,7 @@ final class SocialSignInTest extends SignInMethodsTestCase {
 		$this->come_back( $this->start( 'google' ), $this->google_claims( 'g-new', 'newhire@lumen.com' ) );
 		$new = get_user_by( 'email', 'newhire@lumen.com' );
 		$this->assertInstanceOf( WP_User::class, $new );
-		$this->assertSame( array( 'contributor' ), array_values( $new->roles ) );
+		$this->assertSame( array( 'subscriber' ), array_values( $new->roles ) );
 		$this->assertSame( 'New Hire', $new->display_name );
 		$this->assertSame( '1', (string) get_user_meta( $new->ID, IdentityLinker::META_NO_PASSWORD, true ) );
 		$this->assertNotEmpty( $this->auth_rows( 'auth.user_created' ) );

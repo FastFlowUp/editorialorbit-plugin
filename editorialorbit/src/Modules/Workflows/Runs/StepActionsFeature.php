@@ -3,7 +3,7 @@
  * Ask for changes to any step and skip (EO-WF-011, EO-WF-012; M1-T43), and switch workflow
  * ("Change steps", EO-WF-023; M1-T97).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -29,7 +29,7 @@ defined( 'ABSPATH' ) || exit;
  * Part of MultiStepExtension (like SnapshotsFeature):
  *
  * - `rest_api_init` (after the free routes): `POST /tasks/{id}/run/send-back`, `…/run/skip` and
- *   `…/run/switch` replace the free plugin's `403 eorb_requires_pro` answers;
+ *   `…/run/switch` are registered here;
  * - `eorb_run_actions`: the Run shape lists `send_back`, `skip` and `switch_workflow` for who
  *   may use them, so the Steps panel offers "Send it back to" in Ask for changes, Skip step and
  *   Change steps.

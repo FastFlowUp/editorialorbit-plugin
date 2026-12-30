@@ -2,9 +2,10 @@
  * Review steps (the `workflow` step): who approves before publishing, and which content
  * needs that approval. Saves with the routes of Settings › Steps (EO-SET-005, EO-WF-001):
  * `PUT /workflows/{id}` for the default set's approvers (a new version, so tasks in
- * progress keep theirs) and `PUT /settings/workflows` for `gated_post_types`.
+ * progress keep theirs) and `PUT /settings/workflows` for `gated_post_types`. On a new site
+ * Posts is ticked as an offer; no type has review steps until this step is saved (R1002).
  */
-import { useEffect, useMemo, useState } from '@wordpress/element';
+import { useEffect, useMemo, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 import {
@@ -23,7 +24,7 @@ import {
 	eligibleTypes,
 	stepsForSave,
 } from '../../settings/sections/steps-utils';
-import { sameSet, toggleGated } from '../flow';
+import { offeredTypes, sameSet, toggleGated } from '../flow';
 import { StepHeading } from './StepHeading';
 
 const APPROVER_ROLE = 'eorb_approver';
@@ -95,8 +96,10 @@ function approversOf( workflow ) {
  * @param {Function} props.api        REST fetcher.
  * @param {Object}   props.headingRef Heading ref.
  * @param {Object}   props.saveRef    Gets this step's save.
+ * @param {boolean}  props.done       Whether the step was saved before.
  */
-export function WorkflowStep( { boot, api, headingRef, saveRef } ) {
+export function WorkflowStep( { boot, api, headingRef, saveRef, done } ) {
+	const savedBefore = useRef( done );
 	const toast = useToast();
 	const [ workflow, setWorkflow ] = useState( null );
 	const [ approvers, setApprovers ] = useState( {} );
@@ -135,7 +138,7 @@ export function WorkflowStep( { boot, api, headingRef, saveRef } ) {
 				setWorkflow( body );
 				setApprovers( approversOf( body ) );
 				setSavedGated( current );
-				setGated( current );
+				setGated( offeredTypes( current, savedBefore.current ) );
 				setTypes( asObject( postTypes ) );
 			},
 			( failure ) => live && setError( errorMessage( failure ) )
@@ -273,6 +276,12 @@ export function WorkflowStep( { boot, api, headingRef, saveRef } ) {
 							}
 						/>
 					) ) }
+					<p className="eo-welcome__types-help">
+						{ __(
+							'For the content you choose, Add New in WordPress opens the EditorialOrbit editor and publishing waits for approval. Everything else in WordPress stays as it is.',
+							'editorialorbit'
+						) }
+					</p>
 				</fieldset>
 			</div>
 		);
@@ -289,7 +298,7 @@ export function WorkflowStep( { boot, api, headingRef, saveRef } ) {
 					'editorialorbit'
 				) }
 				lead={ __(
-					'Nothing is published until the last step is approved. You can add steps later in Settings › Steps.',
+					'Content you choose here is published only after the last step is approved. You can add steps later in Settings › Steps.',
 					'editorialorbit'
 				) }
 			/>

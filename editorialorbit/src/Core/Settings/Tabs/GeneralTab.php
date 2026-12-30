@@ -33,10 +33,9 @@ final class GeneralTab implements TabSchema {
 
 	/**
 	 * Admin alerts (notifications.md §4) and the module they need on this site: a module key,
-	 * null for always, or false for not offered yet (`license_changed` returns with cloud plans,
-	 * M8). Alerts not listed here (added through `eorb_notification_event_types`) always show.
+	 * or null for always. Alerts not listed here (added through `eorb_notification_event_types`) always show.
 	 *
-	 * @var array<string, string|false|null>
+	 * @var array<string, string|null>
 	 */
 	public const ADMIN_ALERT_NEEDS = array(
 		'asset_expiring'           => 'library',
@@ -52,12 +51,10 @@ final class GeneralTab implements TabSchema {
 		'sso_emergency_login'      => 'sso',
 		'sso_sign_in_failures'     => 'sso',
 		'sso_work_unassigned'      => 'sso',
-		'scim_errors'              => 'sso',
 		'sso_off_plan_changed'     => 'sso',
 		'agent_connected'          => 'agents',
 		'agent_rate_limited'       => 'agents',
 		'agent_access_changed'     => 'agents',
-		'license_changed'          => false,
 		'import_finished'          => null,
 		'instance_changed'         => null,
 	);
@@ -129,7 +126,7 @@ final class GeneralTab implements TabSchema {
 			),
 			'color_scheme_default'            => array(
 				'type'    => 'bool',
-				'default' => true,
+				'default' => false,
 			),
 			'editor_version_interval_minutes' => array(
 				'type'    => 'int',
@@ -228,7 +225,7 @@ final class GeneralTab implements TabSchema {
 				continue;
 			}
 			$needs = self::ADMIN_ALERT_NEEDS[ $key ] ?? null;
-			if ( false === $needs || ( null !== $needs && ! $module_on( $needs ) ) ) {
+			if ( null !== $needs && ! $module_on( $needs ) ) {
 				continue;
 			}
 			$alerts[] = array(

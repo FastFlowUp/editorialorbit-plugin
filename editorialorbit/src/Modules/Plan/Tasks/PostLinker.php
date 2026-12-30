@@ -89,7 +89,8 @@ class PostLinker {
 
 	/**
 	 * Post types that go through the workflow (`eorb_settings_workflows.gated_post_types`,
-	 * default `post`, filtered by `eorb_gated_post_types`).
+	 * none until an administrator chooses them in setup or Settings › Steps (R1002), filtered by
+	 * `eorb_gated_post_types`).
 	 *
 	 * @return list<string>
 	 */
@@ -97,7 +98,7 @@ class PostLinker {
 		$settings = get_option( 'eorb_settings_workflows', array() );
 		$types    = is_array( $settings ) && isset( $settings['gated_post_types'] ) && is_array( $settings['gated_post_types'] )
 			? $settings['gated_post_types']
-			: array( 'post' );
+			: array();
 
 		/**
 		 * Filters the post types that go through the workflow.
@@ -126,6 +127,26 @@ class PostLinker {
 	}
 
 	/**
+	 * Post types a task can be for: posts, and every type that goes through the workflow. A task
+	 * for a type without review steps has no run and no approval check; WordPress's own screens
+	 * stay as they are for its post (R1002).
+	 *
+	 * @return list<string>
+	 */
+	public function task_post_types(): array {
+		return array_values( array_unique( array_merge( post_type_exists( 'post' ) ? array( 'post' ) : array(), $this->gated_post_types() ) ) );
+	}
+
+	/**
+	 * Whether a task can be for a post type.
+	 *
+	 * @param string $post_type Post type.
+	 */
+	public function takes_tasks( string $post_type ): bool {
+		return in_array( $post_type, $this->task_post_types(), true );
+	}
+
+	/**
 	 * Whether this class is inserting a post right now.
 	 */
 	public function is_creating(): bool {
@@ -145,7 +166,7 @@ class PostLinker {
 			self::fail_already_linked();
 		}
 
-		if ( ! $this->is_gated( $task->post_type ) ) {
+		if ( ! $this->takes_tasks( $task->post_type ) ) {
 			self::fail_not_gated();
 		}
 
@@ -192,7 +213,7 @@ class PostLinker {
 			throw new RestError( 'rest_forbidden', __( 'Sorry, you are not allowed to do that.', 'editorialorbit' ), 403 );
 		}
 
-		if ( ! $this->is_gated( $post->post_type ) ) {
+		if ( ! $this->takes_tasks( $post->post_type ) ) {
 			self::fail_not_gated();
 		}
 

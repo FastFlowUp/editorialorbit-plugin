@@ -583,7 +583,7 @@ function GeneralForm() {
 							'editorialorbit'
 						) }
 						help={ __(
-							'Used in wp-admin by people who never picked a colour scheme. Default: on.',
+							'A light colour scheme for the whole of wp-admin, for editorial roles that never picked one. Everyone can choose it in their profile. Default: off.',
 							'editorialorbit'
 						) }
 						error={ errors.color_scheme_default }

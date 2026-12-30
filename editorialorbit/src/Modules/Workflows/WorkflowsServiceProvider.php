@@ -101,7 +101,7 @@ final class WorkflowsServiceProvider implements ServiceProvider {
 		$container->singleton( PostStatusRepository::class, static fn(): PostStatusRepository => new PostStatusRepository() );
 		$container->singleton( DefaultWorkflowInstaller::class, static fn( Container $c ): DefaultWorkflowInstaller => new DefaultWorkflowInstaller( $c->get( WorkflowRepository::class ) ) );
 
-		// Checklist rules (M1-T45, EO-WF-015): Pro registers the rules through `eorb_checklist_rules`.
+		// Checklist rules (M1-T45, EO-WF-015): a module registers the rules through `eorb_checklist_rules`.
 		$container->singleton( ChecklistRegistry::class, static fn(): ChecklistRegistry => new ChecklistRegistry() );
 		$container->singleton(
 			ChecklistService::class,
@@ -126,7 +126,7 @@ final class WorkflowsServiceProvider implements ServiceProvider {
 				$engine = new SingleStepEngine();
 
 				/**
-				 * Filters the workflow engine (Pro: MultiStepEngine).
+				 * Filters the workflow engine (MultiStepEngine).
 				 *
 				 * @param WorkflowEngine $engine The engine.
 				 */
@@ -550,6 +550,11 @@ final class WorkflowsServiceProvider implements ServiceProvider {
 			if ( $with_run ) {
 				// Like `GET /tasks/{id}/run`: an approval past its undo window opens the gate (R51e).
 				$service->finalize_due( $task );
+				$started = $service->start_missing( $task );
+				if ( $started !== $task ) {
+					$task           = $started;
+					$data['status'] = $task->status;
+				}
 			}
 			$data['run']                  = $service->run_summary( $task );
 			$data['changes_requested_by'] = $service->changes_requested_by( $task );

@@ -60,7 +60,7 @@ import { useInlineComments } from './InlineComments';
 import { stillOpenText, useSuggestions } from './Suggestions';
 import { writePanels } from './panels';
 import { useEditLock } from './useEditLock';
-import { removedParamsText, withoutParams } from './seo-model';
+import { removedCodeText, removedParamsText, withoutParams } from './seo-model';
 import { useSeoAnalysis } from './seo-analysis/useSeoAnalysis';
 import { WriteStrip } from './WriteStrip';
 import { SheetTitle } from './SheetTitle';
@@ -345,6 +345,9 @@ export function WriteTab( {
 			version: Number( load.content.version ) || 0,
 			save: async ( body ) => {
 				const result = await calls.save( taskId, body );
+				if ( result?.removed_code ) {
+					toast.show( { message: removedCodeText() } );
+				}
 				const removed = result?.removed_canonical_params;
 				if ( Array.isArray( removed ) && removed.length ) {
 					toast.show( { message: removedParamsText( removed ) } );

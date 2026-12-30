@@ -135,15 +135,12 @@ final class StorageTab implements TabSchema {
 	}
 
 	/**
-	 * Provider choice; EditorialOrbit Cloud is refused until it ships (EO-STO-001).
+	 * Provider choice (EO-STO-001).
 	 *
 	 * @param mixed $value Submitted.
 	 * @throws InvalidArgumentException With the inline message.
 	 */
 	public static function validate_provider( $value ): string {
-		if ( 'cloud' === $value ) {
-			throw new InvalidArgumentException( __( 'Coming in EditorialOrbit Cloud.', 'editorialorbit' ) );
-		}
 		if ( ! is_string( $value ) || ! in_array( $value, Endpoints::CHOICES, true ) ) {
 			throw new InvalidArgumentException( __( 'Choose a storage service.', 'editorialorbit' ) );
 		}

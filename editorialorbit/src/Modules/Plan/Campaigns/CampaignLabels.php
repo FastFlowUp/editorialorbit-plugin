@@ -2,7 +2,7 @@
 /**
  * Labels on campaigns (`eorb_object_terms`, object type `campaign`).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

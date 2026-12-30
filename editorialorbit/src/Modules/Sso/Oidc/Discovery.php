@@ -64,13 +64,13 @@ class Discovery {
 		}
 
 		$config = array(
-			'issuer'                                => $issuer,
+			'issuer'                                => sanitize_text_field( $issuer ), // Not a URL sanitiser: Entra's shared issuer holds `{tenantid}`.
 			'authorization_endpoint'                => self::url( $doc, 'authorization_endpoint', true ),
 			'token_endpoint'                        => self::url( $doc, 'token_endpoint', true ),
 			'userinfo_endpoint'                     => self::url( $doc, 'userinfo_endpoint', false ),
 			'jwks_uri'                              => self::url( $doc, 'jwks_uri', true ),
 			'end_session_endpoint'                  => self::url( $doc, 'end_session_endpoint', false ),
-			'id_token_signing_alg_values_supported' => array_values( array_filter( array_map( 'strval', (array) ( $doc['id_token_signing_alg_values_supported'] ?? array() ) ) ) ),
+			'id_token_signing_alg_values_supported' => array_values( array_filter( array_map( static fn( $alg ): string => is_string( $alg ) ? sanitize_text_field( $alg ) : '', (array) ( $doc['id_token_signing_alg_values_supported'] ?? array() ) ) ) ),
 			'fetched_at'                            => gmdate( 'Y-m-d H:i:s' ),
 		);
 
@@ -104,7 +104,7 @@ class Discovery {
 	 * @throws RestError `502 eorb_oidc_discovery_failed` when a required one is missing or not HTTPS.
 	 */
 	private static function url( array $doc, string $key, bool $required ): string {
-		$value = isset( $doc[ $key ] ) && is_string( $doc[ $key ] ) ? $doc[ $key ] : '';
+		$value = isset( $doc[ $key ] ) && is_string( $doc[ $key ] ) ? esc_url_raw( $doc[ $key ], array( 'http', 'https' ) ) : '';
 		if ( '' === $value && ! $required ) {
 			return '';
 		}

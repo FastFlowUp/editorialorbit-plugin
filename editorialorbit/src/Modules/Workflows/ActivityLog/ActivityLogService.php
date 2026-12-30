@@ -2,7 +2,7 @@
 /**
  * The Activity log: filters, pages and the shape of each entry (EO-WF-017, SCR-CORE-03).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -40,7 +40,7 @@ class ActivityLogService {
 	 *
 	 * @param ActivityLogRepository $repository Storage.
 	 * @param ActivityLabels        $labels     Action labels.
-	 * @param ActivityController    $history    Free's per-object shape, reused for each entry.
+	 * @param ActivityController    $history    Core's per-object shape, reused for each entry.
 	 */
 	public function __construct( private ActivityLogRepository $repository, private ActivityLabels $labels, private ActivityController $history ) {}
 
@@ -100,7 +100,7 @@ class ActivityLogService {
 	}
 
 	/**
-	 * The public shape of one entry: free's `GET /activity` shape plus `type`, `type_label`,
+	 * The public shape of one entry: Core's `GET /activity` shape plus `type`, `type_label`,
 	 * `task` and `campaign` (rest-api.md: `ActivityEntry + task:{id,title}`).
 	 *
 	 * @param array $row Stored row with titles.

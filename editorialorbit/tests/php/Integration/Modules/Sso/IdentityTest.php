@@ -82,6 +82,36 @@ final class IdentityTest extends SsoTestCase {
 	}
 
 	/**
+	 * With nothing chosen, a new account can only read.
+	 *
+	 * @covers TC-SSO-005h
+	 */
+	public function test_new_accounts_are_subscribers_by_default(): void {
+		$this->sign_in( 'administrator' );
+		$made = $this->call(
+			'POST',
+			'/sso/connections',
+			array(
+				'name'     => 'Lumen',
+				'protocol' => 'saml',
+			)
+		);
+		$this->assertSame( 201, $made->get_status() );
+		$this->assertSame( 'subscriber', $made->get_data()['default_role'] );
+		wp_set_current_user( 0 );
+
+		$this->sign_in_as(
+			(int) $made->get_data()['id'],
+			array(
+				'external_id' => 'kc-newhire',
+				'email'       => 'newhire@lumen.com',
+			)
+		);
+
+		$this->assertSame( array( 'subscriber' ), array_values( get_user_by( 'email', 'newhire@lumen.com' )->roles ) );
+	}
+
+	/**
 	 * An existing user with a verified email in an allowed domain is linked.
 	 *
 	 * @covers TC-SSO-005b
@@ -368,6 +398,51 @@ final class IdentityTest extends SsoTestCase {
 		);
 
 		$this->assertSame( array( 'administrator' ), array_values( get_userdata( $admin )->roles ) );
+	}
+
+	/**
+	 * A stored rule for Administrator gives nothing: the next matching rule or the default role
+	 * applies, and someone an administrator promoted keeps that role on their next sign-in.
+	 *
+	 * @covers TC-SSO-006g
+	 */
+	public function test_provider_never_gives_or_takes_administrator(): void {
+		$id    = $this->connection(
+			array(
+				'default_role' => 'author',
+				'group_rules'  => array(
+					array(
+						'group'    => 'it-admins',
+						'role'     => 'administrator',
+						'team_ids' => array(),
+					),
+				),
+			)
+		);
+		$aisha = array(
+			'external_id' => 'kc-aisha',
+			'email'       => 'aisha@lumen.com',
+			'groups'      => array( 'it-admins' ),
+		);
+
+		$this->sign_in_as( $id, $aisha );
+		$user = get_user_by( 'email', 'aisha@lumen.com' );
+		$this->assertSame( array( 'author' ), array_values( $user->roles ) );
+
+		$user->set_role( 'administrator' );
+		$this->sign_in_as(
+			$id,
+			array_merge(
+				$aisha,
+				array(
+					'groups' => array(),
+					'email'  => 'other@lumen.com',
+				)
+			)
+		);
+		$this->assertSame( $user->ID, get_current_user_id() );
+		$this->assertSame( array( 'administrator' ), array_values( get_userdata( $user->ID )->roles ) );
+		$this->assertSame( 'aisha@lumen.com', get_userdata( $user->ID )->user_email, 'The provider can\'t change an administrator\'s email.' );
 	}
 
 	/**

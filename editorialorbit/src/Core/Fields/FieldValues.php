@@ -2,7 +2,7 @@
 /**
  * Custom field values on tasks and campaigns: check, read and write (EO-SET-007).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

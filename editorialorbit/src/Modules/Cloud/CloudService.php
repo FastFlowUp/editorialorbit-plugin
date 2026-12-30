@@ -267,7 +267,6 @@ class CloudService {
 			'services'       => $summary['services'] ?? null,
 			'usage'          => $summary['usage'] ?? null,
 			'credits'        => $summary['credits'] ?? null,
-			'updates'        => $summary['updates'] ?? ( $summary['site']['update_policy'] ?? null ),
 			'intake'         => $summary['intake'] ?? null,
 		);
 	}
@@ -288,13 +287,13 @@ class CloudService {
 	}
 
 	/**
-	 * Keep the known parts of an answer, as plain scalars and lists (it is shown and stored).
+	 * Keep the known parts of an answer (an older cloud also sends `updates`, which is dropped), as plain scalars and lists (it is shown and stored).
 	 *
 	 * @param array<string, mixed> $body Answer.
 	 * @return array<string, mixed>
 	 */
 	public static function clean_summary( array $body ): array {
-		$keys = array( 'site', 'organization', 'plan', 'sites_used', 'site_allowance', 'services', 'usage', 'credits', 'updates', 'intake' );
+		$keys = array( 'site', 'organization', 'plan', 'sites_used', 'site_allowance', 'services', 'usage', 'credits', 'intake' );
 		$out  = array();
 		foreach ( $keys as $key ) {
 			if ( array_key_exists( $key, $body ) ) {

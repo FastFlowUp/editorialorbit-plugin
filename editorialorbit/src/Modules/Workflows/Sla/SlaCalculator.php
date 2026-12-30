@@ -3,7 +3,7 @@
  * Step due dates and escalation times (EO-WF-013): calendar or business days, in the site's
  * timezone.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

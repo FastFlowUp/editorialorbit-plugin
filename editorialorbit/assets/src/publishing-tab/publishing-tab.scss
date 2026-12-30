@@ -1,5 +1,5 @@
 // Connected-site cards under "Where to publish" (SCR-WF-10, M2-T39).
-// They reuse the free plugin's .eo-publish-card layout; this adds the
+// They reuse Core's .eo-publish-card layout; this adds the
 // thumbnail, notes and the Add a site row. Tokens only, scoped under
 // .eo-root, in the pattern layer.
 @layer eo.patterns {

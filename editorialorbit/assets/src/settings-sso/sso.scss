@@ -1,5 +1,5 @@
 /**
- * Settings › Single sign-on (SCR-SSO-01, SCR-SSO-02): layout only,
+ * Settings › Single sign-on (SCR-SSO-01): layout only,
  * in Orbit UI's pattern layer like settings.scss.
  */
 @layer eo.patterns {
@@ -7,7 +7,7 @@
 	.eo-root .eo-sso,
 	.eo-root .eo-sso__overview,
 	.eo-root .eo-sso__connection,
-	.eo-root .eo-sso__provisioning {
+	.eo-root .eo-sso__people {
 		display: flex;
 		flex-direction: column;
 		gap: var(--eo-space-4, 16px);
@@ -405,41 +405,12 @@
 		gap: var(--eo-space-2, 8px);
 	}
 
-	// Automatic account updates.
-	.eo-root .eo-sso__provisioning-head h2 {
+	// People.
+	.eo-root .eo-sso__people-head h2 {
 		margin: 0 0 var(--eo-space-1, 4px);
 		font-size: 16px;
 		font-weight: 600;
 		line-height: 24px;
-	}
-
-	.eo-root .eo-sso-keys {
-		display: flex;
-		flex-direction: column;
-		gap: var(--eo-space-2, 8px);
-		width: 100%;
-	}
-
-	.eo-root .eo-sso-keys__row {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--eo-space-3, 12px);
-		padding: var(--eo-space-2, 8px) 0;
-		border-bottom: var(--eo-border-width-hairline, 1px) solid var(--eo-color-line, #e5e7eb);
-
-		> .eo-sso__muted {
-			flex: 1 1 auto;
-		}
-	}
-
-	.eo-root .eo-sso-keys__name {
-		color: var(--eo-color-ink, #0f172a);
-		font-weight: var(--eo-font-weight-medium, 500);
-	}
-
-	.eo-root .eo-sso__tabs-card .eo-tabs__list {
-		padding: 0 var(--eo-space-4, 16px);
 	}
 
 	.eo-root .eo-sso-tab {

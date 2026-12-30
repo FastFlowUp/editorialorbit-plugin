@@ -61,8 +61,9 @@ final class RedirectsCommandTest extends RedirectsTestCase {
 		$this->assertSame( 'cli', $this->service()->match_row( '/cli-old/' )['origin'] );
 
 		$file = get_temp_dir() . 'eorb-redirects-' . wp_rand() . '.csv';
-		$this->command()->export( array( $file ), array() );
-		$this->assertFileExists( $file );
+		ob_start();
+		$this->command()->export( array(), array() );
+		file_put_contents( $file, (string) ob_get_clean() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- what `> file` does on the command line.
 		$this->service()->delete( array_column( $this->rows(), 'id' ) );
 
 		WP_CLI::$lines = array();

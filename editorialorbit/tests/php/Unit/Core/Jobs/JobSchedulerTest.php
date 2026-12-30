@@ -23,7 +23,7 @@ final class JobSchedulerTest extends TestCase {
 		$this->assertSame( 'editorialorbit-core', JobScheduler::group( 'core' ) );
 		$this->assertContains( 'editorialorbit-workflows', JobScheduler::groups() );
 		$this->assertContains( 'editorialorbit-images', JobScheduler::groups() );
-		$this->assertCount( 13, JobScheduler::groups() );
+		$this->assertCount( 12, JobScheduler::groups() );
 	}
 
 	public function test_next_daily_run_is_later_today_in_site_time(): void {

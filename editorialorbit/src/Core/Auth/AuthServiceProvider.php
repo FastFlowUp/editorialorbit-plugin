@@ -79,7 +79,8 @@ final class AuthServiceProvider implements ServiceProvider {
 			static fn( Container $c ): SignInSettingsScreen => new SignInSettingsScreen(
 				$c->get( ConflictDetector::class ),
 				$c->get( AuthEvents::class ),
-				static fn(): bool => ! $c->has( ModuleLoader::class ) || $c->get( ModuleLoader::class )->is_effective( 'sign_in' )
+				static fn(): bool => ! $c->has( ModuleLoader::class ) || $c->get( ModuleLoader::class )->is_effective( 'sign_in' ),
+				static fn(): bool => $c->has( ModuleLoader::class ) && $c->get( ModuleLoader::class )->is_effective( 'sso' )
 			)
 		);
 	}

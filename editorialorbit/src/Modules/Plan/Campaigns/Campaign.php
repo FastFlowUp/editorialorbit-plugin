@@ -2,7 +2,7 @@
 /**
  * One campaign row (`eorb_campaigns`, data-model.md §3.3).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

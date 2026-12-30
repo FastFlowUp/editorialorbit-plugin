@@ -25,8 +25,6 @@ defined( 'ABSPATH' ) || exit;
  */
 class Extension {
 
-	public const ABOUT = 'https://editorialorbit.com/docs/json-feed-extension/v1';
-
 	/**
 	 * Build the extension builder.
 	 *
@@ -128,7 +126,7 @@ class Extension {
 		$field_keys  = $this->marked_fields();
 		$values      = $this->values( $post, $label_types, $field_keys );
 
-		$ext = array( 'about' => self::ABOUT );
+		$ext = array(); // No `about` link: a public feed carries no address of ours (Guideline 10, R1002).
 		if ( array() !== $label_types ) {
 			$ext['labels'] = (object) $values['labels'];
 		}
@@ -160,8 +158,8 @@ class Extension {
 		 */
 		$ext = is_array( $filtered ) ? $filtered : $ext;
 
-		// Only `about` (and nothing marked): omit entirely.
-		return count( $ext ) <= 1 ? null : $ext;
+		// Nothing marked and no image: omit entirely.
+		return array() === $ext ? null : $ext;
 	}
 
 	/**

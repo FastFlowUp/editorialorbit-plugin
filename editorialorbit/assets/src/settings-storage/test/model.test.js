@@ -32,7 +32,7 @@ import {
 } from '../model';
 
 describe( 'providers', () => {
-	it( 'lists the services with Cloud disabled', () => {
+	it( 'lists only services that work today', () => {
 		const options = providerOptions();
 		expect( options.map( ( o ) => o.value ) ).toEqual( [
 			'aws',
@@ -41,11 +41,8 @@ describe( 'providers', () => {
 			'b2',
 			'spaces',
 			'other',
-			'cloud',
 		] );
-		const cloud = options.find( ( o ) => o.value === 'cloud' );
-		expect( cloud.disabled ).toBe( true );
-		expect( cloud.description ).toBe( 'Coming in EditorialOrbit Cloud' );
+		expect( options.some( ( o ) => o.disabled ) ).toBe( false );
 		expect( providerName( 'r2' ) ).toBe( 'Cloudflare R2' );
 	} );
 

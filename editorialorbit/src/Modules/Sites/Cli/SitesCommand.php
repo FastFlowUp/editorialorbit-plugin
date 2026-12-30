@@ -2,7 +2,7 @@
 /**
  * `wp editorialorbit sites …` (codebase.md WP-CLI table, M2-T36, M2-T43).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

@@ -89,6 +89,8 @@ const seoWorker = {
 			String( rule.test ).includes( 'sx?$' )
 		),
 	},
+	// WordPress ships lodash: core-lodash.js loads that copy into the worker (R1003).
+	externals: { lodash: 'self._' },
 	resolve: {
 		...defaultConfig.resolve,
 		// htmlparser2 3 (used by yoastseo) needs Node's `events` and `buffer`.

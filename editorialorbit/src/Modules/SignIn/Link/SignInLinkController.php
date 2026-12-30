@@ -227,7 +227,7 @@ class SignInLinkController {
 		$key     = isset( $_REQUEST[ self::KEY_PARAM ] ) && is_string( $_REQUEST[ self::KEY_PARAM ] ) ? sanitize_text_field( wp_unslash( $_REQUEST[ self::KEY_PARAM ] ) ) : '';
 		$user_id = isset( $_REQUEST['u'] ) && is_numeric( $_REQUEST['u'] ) ? (int) $_REQUEST['u'] : 0;
 		// phpcs:enable WordPress.Security.NonceVerification
-		$method = isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_key( $_SERVER['REQUEST_METHOD'] ) ) : 'GET';
+		$method = isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : 'GET';
 
 		if ( '' !== $key || $user_id > 0 ) {
 			if ( 'POST' === $method ) {

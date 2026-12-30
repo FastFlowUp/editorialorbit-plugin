@@ -1,6 +1,6 @@
 <?php
 /**
- * Reads the Free parts of `eorb_settings_auth` with the defaults from settings-schema.md §12e.
+ * Reads Core's parts of `eorb_settings_auth` with the defaults from settings-schema.md §12e.
  *
  * @package EditorialOrbit
  */
@@ -55,7 +55,7 @@ final class AuthSettings {
 	}
 
 	/**
-	 * Whether Email and password is on (always on in Free; `false` needs Pro and an emergency admin).
+	 * Whether Email and password is on (on by default; `false` needs another way to sign in and an emergency admin).
 	 */
 	public function password_on(): bool {
 		$value = $this->value( 'methods', 'password' );
@@ -152,15 +152,6 @@ final class AuthSettings {
 	 */
 	public function create_accounts(): bool {
 		return true === $this->value( 'create_accounts' );
-	}
-
-	/**
-	 * Role for accounts created on first sign-in (Contributor by default, R55c; never Administrator).
-	 */
-	public function default_role(): string {
-		$value = $this->value( 'default_role' );
-
-		return is_string( $value ) && '' !== $value && 'administrator' !== $value ? $value : 'contributor';
 	}
 
 	/**

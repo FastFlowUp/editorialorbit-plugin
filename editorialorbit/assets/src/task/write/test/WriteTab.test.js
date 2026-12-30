@@ -292,6 +292,35 @@ describe( 'WriteTab', () => {
 		);
 	} );
 
+	it( 'says so when the server took scripts out', async () => {
+		const ui = require( '@editorialorbit/ui' );
+		ui.__toast.show.mockClear();
+		const api = fakeApi( {
+			'GET /tasks/9/content': () => content( { excerpt: '' } ),
+			'PUT /tasks/9/content': () => ( {
+				version: 8,
+				sync_state: 'ok',
+				removed_code: true,
+			} ),
+		} );
+		await renderTab( api );
+		await act( async () => {
+			fireEvent.click( screen.getByText( 'SEO' ) );
+		} );
+		await act( async () => {} );
+		await act( async () => {
+			fireEvent.change( await screen.findByLabelText( 'Original page' ), {
+				target: { value: 'https://lumen.com/p' },
+			} );
+		} );
+		await pressSave();
+
+		expect( ui.__toast.show ).toHaveBeenCalledWith( {
+			message:
+				'Saved without its scripts. EditorialOrbit keeps only the HTML that WordPress allows in posts.',
+		} );
+	} );
+
 	it( 'is read-only without edit rights', async () => {
 		const api = fakeApi( {
 			'GET /tasks/9/content': () => content( { can_edit: false } ),

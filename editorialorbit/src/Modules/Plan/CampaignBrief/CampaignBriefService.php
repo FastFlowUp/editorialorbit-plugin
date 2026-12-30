@@ -3,7 +3,7 @@
  * Campaign brief rules (EO-BRF-008, M1-T107): one brief per campaign, from a brief template,
  * written, or an uploaded PDF or DOCX.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -226,6 +226,7 @@ class CampaignBriefService {
 			'other_sections' => (object) $other,
 			'links'          => CampaignBrief::KIND_STRUCTURED === $brief->kind ? $brief->links : array(),
 			'document_html'  => CampaignBrief::KIND_DOCUMENT === $brief->kind ? $brief->document_html : null,
+			'document_note'  => $this->document_note( $brief ),
 			'document'       => null === $brief->document_attachment_id ? null : self::document( $brief->document_attachment_id ),
 			'version'        => $brief->version,
 			'author'         => self::person( $brief->author_id ),
@@ -468,6 +469,20 @@ class CampaignBriefService {
 			'document_attachment_id' => $id,
 			'document_html'          => $is_docx && is_string( $path ) ? $this->docx->to_html( $path ) : '',
 		);
+	}
+
+	/**
+	 * Why an uploaded Word document has no text here: a PHP extension this server doesn't have.
+	 *
+	 * @param CampaignBrief $brief The brief.
+	 */
+	private function document_note( CampaignBrief $brief ): ?string {
+		$is_docx = get_post_mime_type( (int) $brief->document_attachment_id ) === self::MIME_TYPES[1];
+		if ( 'upload' !== $brief->source() || '' !== $brief->document_html || ! $is_docx ) {
+			return null;
+		}
+
+		return $this->docx->unavailable_message();
 	}
 
 	/**

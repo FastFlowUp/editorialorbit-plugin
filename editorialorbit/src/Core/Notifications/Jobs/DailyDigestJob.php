@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Runs once per site day (option `eorb_digest_sent` holds the last date). Modules contribute
  * their sections on `eorb_daily_digest_run` and send them through the Notifier as admin alerts
- * (`storage_errors` from Storage, `asset_expiring` from Library Pro), only for items not yet
+ * (`storage_errors` from Storage, `asset_expiring` from the Library), only for items not yet
  * notified. Per-user activity digests are Later (CORE scope).
  */
 class DailyDigestJob {

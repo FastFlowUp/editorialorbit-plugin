@@ -28,7 +28,7 @@ use WP_REST_Server;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Linked people with status, source and last sign-in; turning access off or on by hand.
+ * Linked people with status and last sign-in; turning access off or on by hand.
  */
 final class PeopleController extends RestController {
 
@@ -78,10 +78,6 @@ final class PeopleController extends RestController {
 						'enum'    => array( 'active', 'off', 'all' ),
 						'default' => 'all',
 					),
-					'source'        => array(
-						'type' => 'string',
-						'enum' => array( 'sso', 'scim', 'manual' ),
-					),
 					'search'        => array( 'type' => 'string' ),
 					'page'          => array(
 						'type'    => 'integer',
@@ -127,7 +123,6 @@ final class PeopleController extends RestController {
 	public function get_items( $request ): WP_REST_Response {
 		$connection_id = (int) $request->get_param( 'connection_id' );
 		$status        = (string) $request->get_param( 'status' );
-		$source        = (string) $request->get_param( 'source' );
 		$search        = strtolower( trim( (string) $request->get_param( 'search' ) ) );
 		$roles         = wp_roles()->get_names();
 		$items         = array();
@@ -150,10 +145,6 @@ final class PeopleController extends RestController {
 			if ( ( 'active' === $status && $off ) || ( 'off' === $status && ! $off ) ) {
 				continue;
 			}
-			$link_source = $off && is_array( $meta ) && 'manual' === ( $meta['source'] ?? '' ) ? 'manual' : (string) $link['source'];
-			if ( '' !== $source && $source !== $link_source ) {
-				continue;
-			}
 			if ( '' !== $search && ! str_contains( strtolower( $user->display_name . ' ' . $user->user_email . ' ' . $user->user_login ), $search ) ) {
 				continue;
 			}
@@ -174,7 +165,6 @@ final class PeopleController extends RestController {
 					'id'   => $connection->id(),
 					'name' => $connection->name(),
 				),
-				'source'         => $link_source,
 				'active'         => ! $off,
 				'role'           => '' === $role ? '' : translate_user_role( (string) ( $roles[ $role ] ?? $role ) ),
 				'teams'          => $teams,
@@ -211,7 +201,7 @@ final class PeopleController extends RestController {
 					}
 				}
 
-				return $this->deps['deactivator']->deactivate( (int) $request->get_param( 'user_id' ), 'manual', get_current_user_id(), $target );
+				return $this->deps['deactivator']->deactivate( (int) $request->get_param( 'user_id' ), get_current_user_id(), $target );
 			}
 		);
 	}
@@ -225,7 +215,7 @@ final class PeopleController extends RestController {
 	 */
 	public function reactivate( $request ) {
 		return $this->respond(
-			fn(): array => $this->deps['deactivator']->reactivate( (int) $request->get_param( 'user_id' ), 'manual', get_current_user_id() )
+			fn(): array => $this->deps['deactivator']->reactivate( (int) $request->get_param( 'user_id' ), get_current_user_id() )
 		);
 	}
 }

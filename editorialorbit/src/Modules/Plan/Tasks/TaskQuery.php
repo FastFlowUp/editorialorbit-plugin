@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * One query API for every Plan view (Plan rule 1, EO-PLAN-007). Built from the request
  * arguments after the `eorb_task_query_args` filter. Run-based filters (`workflow[]`, `step`,
  * `assignee_current_step_only`, `my_tasks`, `team`) and `site[]` arrive with the modules that
- * own that data; `campaign_ids` is filled by Pro (sub-campaigns already expanded).
+ * own that data; `campaign_ids` is filled by a module (sub-campaigns already expanded).
  */
 final class TaskQuery {
 
@@ -81,7 +81,7 @@ final class TaskQuery {
 	public array $categories = array();
 
 	/**
-	 * Campaign IDs (primary or linked), sub-campaigns already expanded (Pro).
+	 * Campaign IDs (primary or linked), sub-campaigns already expanded.
 	 *
 	 * @var list<int>
 	 */

@@ -1,11 +1,11 @@
 /**
- * Settings › Admin › Single sign-on (SCR-SSO-01, SCR-SSO-02; M6-T15, M6-T16, M6-T20).
+ * Settings › Admin › Single sign-on (SCR-SSO-01; M6-T15, M6-T16, M6-T20).
  *
  * One section with four views chosen by the URL, all on `page=eorb-settings&tab=sso`:
- * - the list (sign-in providers, Sign-in rules, the Automatic account updates strip);
+ * - the list (sign-in providers, Sign-in rules, the People strip);
  * - the setup wizard `&action=setup&step=1…5[&connection={id}]`;
  * - one connection `&connection={id}`;
- * - Automatic account updates `&view=provisioning&connection={id}[&section=people|groups|log]`.
+ * - People `&view=people`.
  *
  * Views move with `history.pushState`; Back and Forward work. With `EORB_SSO_DISABLE` every
  * view is read-only under the wp-config notice (EO-SSO-008).
@@ -18,7 +18,7 @@ import { readContext, readView, viewUrl } from './sso-utils';
 import { ConnectionsOverview } from './ConnectionsOverview';
 import { SetupWizard } from './SetupWizard';
 import { ConnectionPage } from './ConnectionPage';
-import { ProvisioningPage } from './provisioning/ProvisioningPage';
+import { PeoplePage } from './people/PeoplePage';
 import './sso.scss';
 
 /**
@@ -87,13 +87,7 @@ export default function SsoSection() {
 					connectionId={ view.connection }
 				/>
 			) }
-			{ view.name === 'provisioning' && (
-				<ProvisioningPage
-					{ ...shared }
-					connectionId={ view.connection }
-					section={ view.section }
-				/>
-			) }
+			{ view.name === 'people' && <PeoplePage { ...shared } /> }
 			{ view.name === 'list' && <ConnectionsOverview { ...shared } /> }
 		</div>
 	);

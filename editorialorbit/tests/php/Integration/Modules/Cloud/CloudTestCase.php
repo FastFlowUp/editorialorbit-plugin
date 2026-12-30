@@ -13,7 +13,7 @@ use EditorialOrbit\Core\Container;
 use EditorialOrbit\Modules\Cloud\Announcements;
 use EditorialOrbit\Modules\Cloud\CloudServiceProvider;
 use EditorialOrbit\Modules\Cloud\CloudSettings;
-use EditorialOrbit\Modules\Cloud\ManagedUpdates;
+use EditorialOrbit\Modules\Cloud\UpdateHealth;
 use EditorialOrbit\Plugin;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -146,6 +146,6 @@ abstract class CloudTestCase extends WP_UnitTestCase {
 	 */
 	protected function forget_feed(): void {
 		delete_option( Announcements::OPTION );
-		delete_option( ManagedUpdates::OPTION );
+		delete_option( UpdateHealth::OPTION );
 	}
 }

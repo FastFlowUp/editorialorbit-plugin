@@ -1,8 +1,8 @@
 <?php
 /**
- * Saved and shared views (M1-T52, EO-PLAN-015): a child of the Plan Pro module.
+ * Saved and shared views (M1-T52, EO-PLAN-015): a child of the Campaigns module.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -121,7 +121,7 @@ final class SavedViewsServiceProvider implements ServiceProvider {
 	}
 
 	/**
-	 * Nothing to install: the table comes with the free plugin's schema.
+	 * Nothing to install: the table comes with Core's schema.
 	 */
 	public function activate(): void {}
 

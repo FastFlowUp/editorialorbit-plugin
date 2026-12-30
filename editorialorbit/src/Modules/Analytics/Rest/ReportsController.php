@@ -122,11 +122,8 @@ final class ReportsController extends RestController {
 		if ( null === $post ) {
 			return $this->not_found();
 		}
-		$readable = 'private' === $post->post_status
-			? current_user_can( 'read_private_posts' ) || get_current_user_id() === (int) $post->post_author
-			: current_user_can( 'read_post', $post->ID );
 
-		return $readable ? true : $this->not_found();
+		return current_user_can( 'read_post', $post->ID ) ? true : $this->not_found();
 	}
 
 	/**
@@ -138,7 +135,7 @@ final class ReportsController extends RestController {
 	private function filters( WP_REST_Request $request ): ReportFilters {
 		$compare = $this->settings->get( 'compare_default' );
 
-		return ReportFilters::from_params( $request->get_params(), 28, is_string( $compare ) ? $compare : 'previous' );
+		return ReportFilters::from_params( $request->get_params(), 28, is_string( $compare ) ? $compare : 'previous' )->for_reader();
 	}
 
 	/**

@@ -93,7 +93,7 @@ final class AuthEvents {
 	private ?string $last_reference = null;
 
 	/**
-	 * Method for the next `auth.login` (Pro sets it before it calls `wp_set_auth_cookie`).
+	 * Method for the next `auth.login` (a module sets it before it calls `wp_set_auth_cookie`).
 	 *
 	 * @var string
 	 */
@@ -154,7 +154,7 @@ final class AuthEvents {
 	public function on_login_failed( $username, $error = null ): void {
 		$reason = $error instanceof WP_Error ? self::reason_for( $error ) : 'bad_credentials';
 
-		// Two-step (Pro) answers `eorb_two_step_required` after a right password: not a failure.
+		// Two-step answers `eorb_two_step_required` after a right password: not a failure.
 		if ( $error instanceof WP_Error && 'eorb_two_step_required' === $error->get_error_code() ) {
 			return;
 		}
@@ -187,7 +187,7 @@ final class AuthEvents {
 	}
 
 	/**
-	 * Say which method the next `auth.login` used (Pro: google, microsoft, link, sso, emergency).
+	 * Say which method the next `auth.login` used (google, microsoft, link, sso, emergency).
 	 *
 	 * @param string $method One of METHODS.
 	 */
@@ -296,7 +296,7 @@ final class AuthEvents {
 	}
 
 	/**
-	 * The labels of the `auth.*` actions written in Free (M1).
+	 * The labels of the `auth.*` actions written by Core (M1).
 	 *
 	 * @return array<string, string>
 	 */
@@ -321,7 +321,7 @@ final class AuthEvents {
 	}
 
 	/**
-	 * The Activity log filter group these events belong to (Settings › Activity log, Pro).
+	 * The Activity log filter group these events belong to (Settings › Activity log).
 	 *
 	 * @return array{key: string, label: string, prefixes: list<string>}
 	 */
@@ -329,7 +329,7 @@ final class AuthEvents {
 		return array(
 			'key'      => 'sign_in_accounts',
 			'label'    => __( 'Sign-in and accounts', 'editorialorbit' ),
-			'prefixes' => array( 'auth.', 'sso.', 'scim.' ),
+			'prefixes' => array( 'auth.', 'sso.' ),
 		);
 	}
 

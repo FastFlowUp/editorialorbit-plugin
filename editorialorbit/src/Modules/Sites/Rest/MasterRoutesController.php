@@ -2,7 +2,7 @@
 /**
  * The main site's signed routes: pair/complete, revoke and webhooks (connector-protocol.md §3, §8).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

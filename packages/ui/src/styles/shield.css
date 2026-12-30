@@ -7,6 +7,9 @@
  * The second rule does the same for `box-sizing` only, on every element: a plugin's
  * `* { box-sizing: content-box }` otherwise reaches our wrappers (span.eo-input, layout
  * divs), which the first rule leaves alone (R267, TC-DS-002).
+ * The third rule takes back what WordPress draws inside a checked input: its own tick and
+ * dot (`input[type="radio"]:checked::before`), which on WordPress 6.9 show in the admin's
+ * colour next to ours (TC-DS-012d).
  * Nothing else belongs in this file.
  */
 :is(.eo-root, #eo-x) :is(button, input, select, textarea, a, h1, h2, h3, h4, p, ul, ol, li, table, th, td, label, fieldset, legend, img, svg) {
@@ -18,4 +21,8 @@
 :is(.eo-root, #eo-x) ::before,
 :is(.eo-root, #eo-x) ::after {
 	box-sizing: revert-layer;
+}
+
+:is(.eo-root, #eo-x) input::before {
+	all: revert-layer;
 }

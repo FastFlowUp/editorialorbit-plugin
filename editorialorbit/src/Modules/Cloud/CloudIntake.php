@@ -166,7 +166,7 @@ class CloudIntake {
 		if ( ! hash_equals( $this->client->settings()->site_uuid(), $for_site ) ) {
 			return self::error( 403, 'eorb_intake_wrong_site', __( 'This intake request is for another site.', 'editorialorbit' ) );
 		}
-		$external = is_string( $delivery['external_id'] ?? null ) && '' !== $delivery['external_id'] ? mb_substr( $delivery['external_id'], 0, 191 ) : null;
+		$external = is_string( $delivery['external_id'] ?? null ) && '' !== $delivery['external_id'] ? mb_substr( sanitize_text_field( $delivery['external_id'] ), 0, 191 ) : null;
 		$key_name = is_string( $delivery['key_name'] ?? null ) ? mb_substr( sanitize_text_field( $delivery['key_name'] ), 0, 120 ) : '';
 
 		$acting = $this->acting_user();
@@ -184,27 +184,14 @@ class CloudIntake {
 	}
 
 	/**
-	 * The administrator intake acts as: who turned it on, else the first administrator.
+	 * Who intake acts as: the administrator who turned it on, and nobody else. Without them (or
+	 * without their right to create tasks) deliveries are refused until someone turns it on again.
 	 */
 	private function acting_user(): ?WP_User {
 		$id   = (int) $this->client->settings()->get( 'intake_user', 0 );
 		$user = $id > 0 ? get_userdata( $id ) : false;
-		if ( $user instanceof WP_User && user_can( $user, 'eorb_create_tasks' ) ) {
-			return $user;
-		}
-		foreach ( get_users(
-			array(
-				'role'    => 'administrator',
-				'number'  => 5,
-				'orderby' => 'ID',
-			)
-		) as $admin ) {
-			if ( $admin instanceof WP_User && user_can( $admin, 'eorb_create_tasks' ) ) {
-				return $admin;
-			}
-		}
 
-		return null;
+		return $user instanceof WP_User && user_can( $user, 'eorb_create_tasks' ) ? $user : null;
 	}
 
 	/**

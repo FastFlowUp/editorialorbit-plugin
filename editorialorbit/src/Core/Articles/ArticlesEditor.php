@@ -178,9 +178,7 @@ class ArticlesEditor {
 		if ( ! $post instanceof WP_Post || wp_is_post_revision( $post ) || wp_is_post_autosave( $post ) || ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) ) {
 			return;
 		}
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- a nonce, checked below.
-		$nonce = isset( $_POST[ self::NONCE_FIELD ] ) ? wp_unslash( $_POST[ self::NONCE_FIELD ] ) : '';
-		if ( ! is_string( $nonce ) || '' === $nonce || ! wp_verify_nonce( $nonce, self::NONCE_ACTION ) ) {
+		if ( ! isset( $_POST[ self::NONCE_FIELD ] ) || ! is_string( $_POST[ self::NONCE_FIELD ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ self::NONCE_FIELD ] ) ), self::NONCE_ACTION ) ) {
 			return;
 		}
 		if ( empty( $_POST[ self::CLASSIC_FIELD ] ) || ! current_user_can( 'edit_post', (int) $post_id ) ) {

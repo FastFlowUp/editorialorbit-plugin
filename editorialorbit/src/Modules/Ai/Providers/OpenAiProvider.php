@@ -65,7 +65,7 @@ final class OpenAiProvider extends HttpProvider {
 
 		$models = array();
 		foreach ( (array) ( $reply['body']['data'] ?? array() ) as $row ) {
-			$id     = is_array( $row ) && is_string( $row['id'] ?? null ) ? $row['id'] : '';
+			$id     = is_array( $row ) && is_string( $row['id'] ?? null ) ? sanitize_text_field( $row['id'] ) : '';
 			$images = '' !== $id ? PriceTable::openai_model( $id ) : null;
 			if ( null === $images ) {
 				continue;

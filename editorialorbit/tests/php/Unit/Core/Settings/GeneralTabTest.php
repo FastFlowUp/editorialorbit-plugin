@@ -52,7 +52,7 @@ final class GeneralTabTest extends TestCase {
 	}
 
 	/**
-	 * Alerts follow their modules; `license_changed` waits for cloud plans (M8).
+	 * Alerts follow their modules; there is no license, so no license alert (ADR-024).
 	 *
 	 * @covers TC-SET-004g
 	 */

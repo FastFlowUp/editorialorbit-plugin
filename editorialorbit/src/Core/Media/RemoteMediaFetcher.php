@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The one place where a user controls an outgoing request (security.md §5b). Every hop is checked
  * by AddressGuard and pinned to the checked address (`CURLOPT_RESOLVE` on `http_api_curl`);
- * redirects are followed by hand, at most 3; `wp_safe_remote_get` streams to `uploads/eorb-tmp/`
+ * redirects are followed by hand, at most 3; `wp_safe_remote_get` streams to `uploads/editorialorbit/tmp/`
  * with a 10-second timeout and stops just past the maximum upload size; the type is read from
  * the bytes. Nothing reaches the Library until import(). 20 fetches per user per 10 minutes.
  */
@@ -236,7 +236,7 @@ final class RemoteMediaFetcher {
 		require_once ABSPATH . 'wp-admin/includes/media.php';
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 
-		$filename = (string) $data['filename'];
+		$filename = sanitize_file_name( (string) $data['filename'] );
 		$id       = media_handle_sideload(
 			array(
 				'name'     => $filename,
@@ -254,7 +254,7 @@ final class RemoteMediaFetcher {
 
 		$id = (int) $id;
 		update_post_meta( $id, '_wp_attachment_image_alt', $alt );
-		update_post_meta( $id, '_eorb_source_url', (string) $data['source_url'] );
+		update_post_meta( $id, '_eorb_source_url', esc_url_raw( (string) $data['source_url'] ) );
 
 		$meta = wp_get_attachment_metadata( $id );
 

@@ -272,7 +272,8 @@ final class ContentController extends RestController {
 
 	/**
 	 * `PUT /tasks/{id}/content` → `{version, content_hash, sync_state, synced_at, warnings,
-	 * removed_canonical_params?}` (the canonical URL's query parameters that aren't allowed).
+	 * removed_canonical_params?, removed_code?}` (the canonical URL's query parameters that aren't
+	 * allowed; `true` when scripts or other code WordPress doesn't allow in posts were taken out).
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @phpstan-param WP_REST_Request<array<string, mixed>> $request
@@ -300,6 +301,9 @@ final class ContentController extends RestController {
 				);
 				if ( array() !== $result['removed_canonical_params'] ) {
 					$data['removed_canonical_params'] = $result['removed_canonical_params'];
+				}
+				if ( $result['removed_code'] ) {
+					$data['removed_code'] = true;
 				}
 
 				return $data;

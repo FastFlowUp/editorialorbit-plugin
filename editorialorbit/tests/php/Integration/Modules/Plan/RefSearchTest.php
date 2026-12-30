@@ -54,7 +54,7 @@ final class RefSearchTest extends PlanTestCase {
 	}
 
 	/**
-	 * The form shows in wp-admin for people who can see the Plan, and posts to admin-post.php.
+	 * The form shows on EditorialOrbit screens for people who can see the Plan, and posts to admin-post.php.
 	 *
 	 * @covers TC-PLAN-032c
 	 */
@@ -64,6 +64,11 @@ final class RefSearchTest extends PlanTestCase {
 
 		$this->sign_in( 'editor' );
 		$bar = new WP_Admin_Bar();
+		$this->search()->add_node( $bar );
+		$this->assertNull( $bar->get_node( RefSearch::NODE_ID ), 'Not on WordPress\'s own screens (R1002).' );
+
+		$_GET['page'] = 'eorb-plan';
+		$bar          = new WP_Admin_Bar();
 		$this->search()->add_node( $bar );
 		$node = $bar->get_node( RefSearch::NODE_ID );
 		$this->assertNotNull( $node );
@@ -76,6 +81,7 @@ final class RefSearchTest extends PlanTestCase {
 		$this->search()->add_node( $bar );
 		$this->assertNull( $bar->get_node( RefSearch::NODE_ID ) );
 
+		unset( $_GET['page'] );
 		set_current_screen( 'front' );
 	}
 }

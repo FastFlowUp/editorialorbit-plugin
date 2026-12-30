@@ -35,7 +35,7 @@ defined( 'ABSPATH' ) || exit;
  * - **Reset** (`?action=rp`): "Choose a new password for {email}", a strength meter in words, Weak
  *   (zxcvbn below 3, re-checked here) refused, then every session ends, remembered devices are
  *   forgotten, the person is signed in through the normal `authenticate` chain (two-step still
- *   asks, Pro) and lands on Home; a "password was changed" email is sent and `auth.password_reset`
+ *   asks) and lands on Home; a "password was changed" email is sent and `auth.password_reset`
  *   is logged.
  * - An expired, used or wrong link shows "This link has expired or was already used." with
  *   **Email me a new link**, and nothing about the account.
@@ -153,7 +153,7 @@ final class ResetFlow {
 	 * `login_form_lostpassword`: answer a request with the one page, or show the expired-link page.
 	 */
 	public function lost_password_page(): void {
-		$method = isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_key( $_SERVER['REQUEST_METHOD'] ) ) : 'GET';
+		$method = isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : 'GET';
 
 		if ( 'POST' !== $method ) {
 			if ( self::link_error() ) {
@@ -234,12 +234,7 @@ final class ResetFlow {
 
 		if ( null === $user ) {
 			// Spend about what making a reset key costs, so "no account" takes as long.
-			// wp_fast_hash() is WordPress 6.8+; 6.6 and 6.7 hash reset keys with wp_hash_password().
-			if ( function_exists( 'wp_fast_hash' ) ) {
-				wp_fast_hash( wp_generate_password( 20, false ) );
-			} else {
-				wp_hash_password( wp_generate_password( 20, false ) );
-			}
+			wp_fast_hash( wp_generate_password( 20, false ) );
 			return;
 		}
 
@@ -468,7 +463,7 @@ final class ResetFlow {
 	public function finish_reset( WP_User $user ): void {
 		WP_Session_Tokens::get_instance( $user->ID )->destroy_all();
 
-		// Remembered devices (Pro two-step, EO-AUTH-017) are forgotten with the old password.
+		// Remembered devices (two-step, EO-AUTH-017) are forgotten with the old password.
 		delete_user_meta( $user->ID, 'eorb_two_step_devices' );
 
 		$this->events->log( 'auth.password_reset', array(), $user->ID, $user->ID );

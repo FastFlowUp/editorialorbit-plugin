@@ -2,7 +2,7 @@
 /**
  * "Pause all publishing" (M2-T43, EO-HUB-016, R45c).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

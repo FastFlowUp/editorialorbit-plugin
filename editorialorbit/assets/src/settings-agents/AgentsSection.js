@@ -488,15 +488,10 @@ export default function AgentsSection() {
 				</div>
 
 				<p className="eo-agents__muted">
-					{ state.wp_abilities_api
-						? __(
-								'WordPress abilities: shared with WordPress 7.0',
-								'editorialorbit'
-						  )
-						: __(
-								'WordPress abilities: needs WordPress 7.0 or later',
-								'editorialorbit'
-						  ) }
+					{ __(
+						'WordPress abilities: shared with WordPress',
+						'editorialorbit'
+					) }
 				</p>
 
 				<Fold

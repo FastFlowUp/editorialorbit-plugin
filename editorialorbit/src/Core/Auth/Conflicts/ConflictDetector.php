@@ -137,7 +137,7 @@ final class ConflictDetector {
 	}
 
 	/**
-	 * Whether another plugin handles two-step verification (Pro reads this).
+	 * Whether another plugin handles two-step verification (a module reads this).
 	 */
 	public function handles_two_step(): bool {
 		return null !== $this->handled_by( 'two_step' );

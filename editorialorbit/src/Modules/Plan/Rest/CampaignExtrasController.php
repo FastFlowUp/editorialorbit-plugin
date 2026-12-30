@@ -4,7 +4,7 @@
  * `GET|POST /campaigns/{id}/comments`, `GET|POST /campaigns/{id}/attachments`,
  * `DELETE /campaigns/{id}/attachments/{attachment_row_id}`, `PUT|DELETE /campaigns/{id}/watch`.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -25,7 +25,7 @@ use WP_REST_Server;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Permissions (rest-api.md §3 Plan Pro). Every route first needs `eorb_view_plan` and
+ * Permissions (rest-api.md §3 Campaigns). Every route first needs `eorb_view_plan` and
  * `eorb_view_campaign` on the campaign; a campaign the user can't see, or a deleted one,
  * answers `404 eorb_not_found`. Then:
  * - comments, reading files and following: nothing more (campaign members comment);
@@ -44,14 +44,14 @@ final class CampaignExtrasController extends RestController {
 	private CampaignRepository $campaigns;
 
 	/**
-	 * Comment routes of the free plugin (list_for(), create_for()).
+	 * Comment routes of Core (list_for(), create_for()).
 	 *
 	 * @var CommentsController
 	 */
 	private CommentsController $comments;
 
 	/**
-	 * Attachment rules of the free plugin.
+	 * Attachment rules of Core.
 	 *
 	 * @var AttachmentService
 	 */

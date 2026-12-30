@@ -18,8 +18,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Shared by `GET /refs/{ref}` and the reference search in the admin bar. A reference resolves
  * only when the object exists and the current user may see it: tasks through
- * `eorb_view_task`, campaigns through `eorb_view_campaign`, which reads Pro's CampaignLookup
- * (Free's stand-in finds nothing, so `CPN-` references never resolve without Pro).
+ * `eorb_view_task`, campaigns through `eorb_view_campaign`, which reads the module's CampaignLookup
+ * (a stand-in finds nothing, so `CPN-` references never resolve with that module off).
  */
 final class RefResolver {
 

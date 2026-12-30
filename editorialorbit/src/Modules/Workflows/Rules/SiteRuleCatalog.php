@@ -2,7 +2,7 @@
 /**
  * RuleCatalog on this site's data (EO-WF-037).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -18,7 +18,7 @@ use WP_Term;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Label types and labels (taxonomy terms), WordPress categories, campaigns (Plan Pro), content
+ * Label types and labels (taxonomy terms), WordPress categories, campaigns, content
  * types, custom fields (Fields) and sites (`eorb_rule_site_names`, filled by the Sites module in
  * M2). Services are resolved when first asked, so a module that is off simply makes its
  * conditions "can't be checked".
@@ -141,7 +141,7 @@ final class SiteRuleCatalog implements RuleCatalog {
 	}
 
 	/**
-	 * Campaigns, when Plan Pro is on.
+	 * Campaigns, when Campaigns is on.
 	 */
 	public function campaigns(): ?CampaignRepository {
 		return $this->container->has( CampaignRepository::class ) ? $this->container->get( CampaignRepository::class ) : null;

@@ -103,9 +103,6 @@ class ArticlesFrontEnd {
 	 * `init`: both blocks.
 	 */
 	public function register_blocks(): void {
-		if ( ! function_exists( 'register_block_type' ) ) {
-			return;
-		}
 		// `init` can run this again (a connected site re-booting the plugin, tests): register once.
 		$registry = \WP_Block_Type_Registry::get_instance();
 		if ( ! $registry->is_registered( self::RELATED_BLOCK ) ) {

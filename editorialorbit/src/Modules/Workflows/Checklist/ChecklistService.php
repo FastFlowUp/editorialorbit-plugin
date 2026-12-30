@@ -30,7 +30,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * - Before approval: Approve (and Complete on an approval step) is refused with
  *   `409 eorb_checklist_blocking` and `data.rules[]` while a blocking rule fails (TC-WF-015b).
- * - Before publish: Pro adds `checklist:<rule>` reasons to the publish gate (`eorb_gate_check`).
+ * - Before publish: a module adds `checklist:<rule>` reasons to the publish gate (`eorb_gate_check`).
  * - Advisory rules never stop anything; a failing one is logged as `checklist.advisory_failed`.
  */
 class ChecklistService {

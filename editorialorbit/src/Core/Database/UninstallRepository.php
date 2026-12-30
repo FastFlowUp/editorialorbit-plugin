@@ -141,6 +141,11 @@ class UninstallRepository extends Repository {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- uninstall.
 		$this->db->query( (string) $this->db->prepare( 'DELETE FROM %i WHERE slug LIKE %s', $groups, $like ) );
 
+		// Action Scheduler keeps group IDs in the object cache for 10 minutes; ours are gone now.
+		if ( wp_cache_supports( 'flush_group' ) ) {
+			wp_cache_flush_group( 'action_scheduler_groups' );
+		}
+
 		return is_int( $deleted ) ? $deleted : 0;
 	}
 

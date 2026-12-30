@@ -40,8 +40,8 @@ class SearchConsoleClient {
 				continue;
 			}
 			$out[] = array(
-				'site_url'         => $site['siteUrl'],
-				'permission_level' => (string) ( $site['permissionLevel'] ?? '' ),
+				'site_url'         => sanitize_text_field( $site['siteUrl'] ), // A URL, or `sc-domain:…`.
+				'permission_level' => sanitize_text_field( (string) ( $site['permissionLevel'] ?? '' ) ),
 			);
 		}
 

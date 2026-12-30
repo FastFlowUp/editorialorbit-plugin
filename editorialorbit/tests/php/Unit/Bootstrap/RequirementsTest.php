@@ -14,7 +14,7 @@ use EditorialOrbit\Bootstrap\Requirements;
 use EditorialOrbit\Tests\Unit\TestCase;
 
 /**
- * The plugin refuses PHP below 8.1 and WordPress below 6.6.
+ * The plugin refuses PHP below 8.1 and WordPress below 6.9.
  *
  * Unit-level check of the version logic behind TC-CORE-004e; the activation
  * refusal itself is covered by the integration case in the CI matrix.
@@ -29,12 +29,12 @@ final class RequirementsTest extends TestCase {
 	}
 
 	public function test_supported_versions_pass(): void {
-		$this->assertTrue( Requirements::met( '8.1.0', '6.6' ) );
-		$this->assertTrue( Requirements::met( '8.4.2', '6.8.1' ) );
+		$this->assertTrue( Requirements::met( '8.1.0', '6.9' ) );
+		$this->assertTrue( Requirements::met( '8.4.2', '7.2' ) );
 	}
 
 	public function test_old_php_fails_with_a_message_naming_the_minimum(): void {
-		$failures = Requirements::failures( '8.0.30', '6.6' );
+		$failures = Requirements::failures( '8.0.30', '6.9' );
 
 		$this->assertCount( 1, $failures );
 		$this->assertStringContainsString( '8.1', $failures[0] );

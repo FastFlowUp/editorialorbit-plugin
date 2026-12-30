@@ -2,7 +2,7 @@
 /**
  * The Campaigns screens: the list (SCR-PLAN-07) and the campaign page (SCR-PLAN-08).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -10,19 +10,20 @@ declare(strict_types=1);
 namespace EditorialOrbit\Modules\Plan\Admin;
 
 use EditorialOrbit\Core\Admin\AssetLoader;
+use EditorialOrbit\Core\Admin\ScreenQuery;
 use EditorialOrbit\Modules\Plan\Campaigns\CampaignLabels;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The free plugin owns the menu item and the page (`admin.php?page=eorb-campaigns`, shown only
- * while `plan_pro` is on) and prints the mount node with its boot data. This class loads Pro's
+ * Core owns the menu item and the page (`admin.php?page=eorb-campaigns`, shown only
+ * while `plan_pro` is on) and prints the mount node with its boot data. This class loads the module's
  * bundle into it: `campaign-detail` when the URL has `campaign={id}`, else `campaigns`.
  *
  * The bundle also gets `window.editorialOrbitCampaigns` with the label types that apply to
  * campaigns (for the form). Built only on this screen, inside `admin_enqueue_scripts`.
  *
- * On the free Plan page (`admin.php?page=eorb-plan`) it loads `campaign-hierarchy`, which
+ * On the Plan page (`admin.php?page=eorb-plan`) it loads `campaign-hierarchy`, which
  * fills the List's "Show campaign hierarchy" slot (M1-T103, EO-PLAN-026;
  * `window.editorialOrbit.plan.registerListHierarchy`, plan/views/list/hierarchy-slot.js).
  */
@@ -71,7 +72,7 @@ final class CampaignScreens {
 	}
 
 	/**
-	 * The Pro entry for the free Plan page, or '' elsewhere.
+	 * The entry for the Plan page, or '' elsewhere.
 	 *
 	 * @param array<string, mixed> $query The query string (`$_GET`).
 	 */
@@ -85,8 +86,7 @@ final class CampaignScreens {
 	 * `admin_enqueue_scripts`: the screen's bundle and its styles.
 	 */
 	public function enqueue(): void {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reading which screen to load.
-		$query = wp_unslash( $_GET );
+		$query = ScreenQuery::current();
 		$entry = self::entry_for( $query );
 		$entry = '' === $entry ? self::plan_entry_for( $query ) : $entry;
 		if ( '' === $entry || ! current_user_can( 'eorb_view_plan' ) || ! defined( 'EORB_PATH' ) || ! defined( 'EORB_FILE' ) ) {

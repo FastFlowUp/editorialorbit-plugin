@@ -60,7 +60,6 @@ class ConnectionRepository extends Repository {
 		'allowed_domains',
 		'email_domains',
 		'sync_roles',
-		'scim_enabled',
 		'last_test_at',
 		'last_test_result',
 		'last_login_at',

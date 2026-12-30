@@ -2,7 +2,7 @@
  * Campaign and task templates in the browser (EO-PLAN-029, M1-T110; SCR-PLAN-14, SCR-PLAN-15,
  * "+ New › Start from template…"): pure helpers shared by the Settings card and the dialogs.
  *
- * REST shapes are rest-api.md "Plan Pro" (R204): a Template is `{id, type, name, description,
+ * REST shapes are rest-api.md "Campaigns" (R204): a Template is `{id, type, name, description,
  * visibility, dates, summary:{campaigns, tasks, brief, workflows[]}, used, created_by,
  * created_by_name, can:{edit, use}}`, plus `payload` from `GET /templates/{id}`.
  */

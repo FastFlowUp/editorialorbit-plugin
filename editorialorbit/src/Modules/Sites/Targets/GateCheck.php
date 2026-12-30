@@ -2,7 +2,7 @@
 /**
  * Whether the main site's own approval check lets a task go to other sites (EO-HUB-006).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -34,7 +34,7 @@ class GateCheck {
 	/**
 	 * Build the check.
 	 *
-	 * @param PublishGate|null   $gate The free plugin's gate.
+	 * @param PublishGate|null   $gate Core's gate.
 	 * @param RunRepository|null $runs Runs.
 	 */
 	public function __construct( private ?PublishGate $gate = null, private ?RunRepository $runs = null ) {

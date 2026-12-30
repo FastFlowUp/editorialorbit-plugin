@@ -124,4 +124,79 @@ final class CollectionsTest extends LibraryTestCase {
 		$this->assertSame( 2, $zip->numFiles ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- ZipArchive property.
 		$zip->close();
 	}
+
+	/**
+	 * A linked campaign's title, ID and link are for people who may view that campaign: others
+	 * see a collection without one, in the list, alone and by filter, and can't link or unlink it.
+	 *
+	 * @covers TC-LIB-004j
+	 */
+	public function test_a_hidden_campaign_is_not_revealed(): void {
+		global $wpdb;
+		$plugin = \EditorialOrbit\Plugin::instance();
+		if ( ! $plugin->container()->has( \EditorialOrbit\Modules\Plan\Campaigns\CampaignRepository::class ) ) {
+			$plugin->add_provider( new \EditorialOrbit\Modules\Plan\CampaignsServiceProvider() );
+		}
+		$owner = $this->sign_in( 'administrator' );
+		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- test fixture.
+			$wpdb->prefix . 'eorb_campaigns',
+			array(
+				'title'      => 'Secret acquisition',
+				'members'    => '{"users":[],"roles":["administrator"]}',
+				'path'       => '/',
+				'owner_id'   => $owner,
+				'created_at' => '2026-10-01 00:00:00',
+				'updated_at' => '2026-10-01 00:00:00',
+			)
+		);
+		$campaign = (int) $wpdb->insert_id;
+		$wpdb->update( $wpdb->prefix . 'eorb_campaigns', array( 'path' => '/' . $campaign . '/' ), array( 'id' => $campaign ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- test fixture.
+		$made = $this->call(
+			'POST',
+			'/collections',
+			array(
+				'name'        => 'Kit',
+				'campaign_id' => $campaign,
+			)
+		);
+		$this->assertSame( 201, $made->get_status(), (string) wp_json_encode( $made->get_data() ) );
+		$id = (int) $made->get_data()['id'];
+		$this->assertSame( 'Secret acquisition', $made->get_data()['campaign']['title'] );
+
+		$author = $this->sign_in( 'author' );
+		get_userdata( $author )->add_cap( 'eorb_manage_collections' );
+		get_userdata( $author )->add_cap( 'eorb_manage_campaigns', false );
+		wp_set_current_user( 0 );
+		wp_set_current_user( $author );
+		$this->assertFalse( current_user_can( 'eorb_view_campaign', $campaign ) );
+		foreach ( array( $this->call( 'GET', "/collections/$id" )->get_data(), $this->call( 'GET', '/collections' )->get_data()[0] ) as $seen ) {
+			$this->assertNull( $seen['campaign'] );
+			$this->assertNull( $seen['campaign_id'] );
+			$this->assertStringNotContainsString( 'Secret', (string) wp_json_encode( $seen ) );
+		}
+		$this->assertSame( array(), $this->call( 'GET', '/collections', array( 'campaign_id' => $campaign ) )->get_data(), 'The filter doesn\'t give the link away.' );
+		$this->assertSame(
+			400,
+			$this->call(
+				'POST',
+				'/collections',
+				array(
+					'name'        => 'Mine',
+					'campaign_id' => $campaign,
+				)
+			)->get_status()
+		);
+		$saved = $this->call(
+			'PATCH',
+			"/collections/$id",
+			array(
+				'name'        => 'Kit 2',
+				'campaign_id' => null,
+			)
+		);
+		$this->assertSame( 200, $saved->get_status() );
+
+		wp_set_current_user( $owner );
+		$this->assertSame( $campaign, $this->call( 'GET', "/collections/$id" )->get_data()['campaign_id'], 'Saving didn\'t unlink the campaign they can\'t see.' );
+	}
 }

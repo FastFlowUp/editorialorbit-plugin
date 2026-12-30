@@ -363,7 +363,7 @@ class ReportBuilder implements ExportType, ParamColumns {
 				$labels  = $this->label_taxonomies();
 				foreach ( $batch as $row ) {
 					$id = (int) $row['id'];
-					if ( 'private' === $row['post_status'] && ! user_can( $user_id, 'read_private_posts' ) && (int) $row['post_author'] !== $user_id ) {
+					if ( ! user_can( $user_id, 'read_post', $id ) ) {
 						continue;
 					}
 					$m       = $metrics[ $id ] ?? array();

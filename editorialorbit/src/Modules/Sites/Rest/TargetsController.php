@@ -2,7 +2,7 @@
 /**
  * `/tasks/{id}/targets…`: "Where to publish" on the task page (rest-api.md §13, M2-T38…T41, T45).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

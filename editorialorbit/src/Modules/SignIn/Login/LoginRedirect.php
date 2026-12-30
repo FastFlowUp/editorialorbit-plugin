@@ -15,8 +15,10 @@ use WP_User;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * `redirect_to` when it's on this site (`wp_validate_redirect`), otherwise the landing page:
- * Home for people who can open it (Pro Branding may pick another at priority 30, EO-ADM-005).
+ * `redirect_to` when it's on this site (`wp_validate_redirect`), otherwise WordPress's own
+ * landing page (R1002). Only people who review but can't write posts (the Approver role), whom
+ * WordPress would send to their profile, land on Home. An administrator can choose a landing
+ * page per role in Focused admin (priority 30, EO-ADM-005).
  * Someone already signed in who opens wp-login.php without an action goes straight there.
  */
 final class LoginRedirect {
@@ -103,7 +105,7 @@ final class LoginRedirect {
 	 * @param WP_User $user The user.
 	 */
 	public function landing( WP_User $user ): ?string {
-		if ( ! ( $this->home_available )() || ! user_can( $user, 'eorb_view_plan' ) ) {
+		if ( ! ( $this->home_available )() || ! user_can( $user, 'eorb_view_plan' ) || user_can( $user, 'edit_posts' ) ) {
 			return null;
 		}
 

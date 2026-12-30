@@ -2,7 +2,7 @@
 /**
  * Checks a workflow body from the vertical builder (SCR-WF-01; EO-WF-008, EO-WF-021).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

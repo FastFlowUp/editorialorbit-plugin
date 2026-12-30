@@ -36,6 +36,11 @@ class IdentityLinker {
 	/**
 	 * Identities list (user meta).
 	 */
+	/**
+	 * The role of an account someone makes themselves.
+	 */
+	public const NEW_ACCOUNT_ROLE = 'subscriber';
+
 	public const META_IDENTITIES = 'eorb_auth_identities';
 
 	/**
@@ -333,7 +338,8 @@ class IdentityLinker {
 	}
 
 	/**
-	 * Create an account on first sign-in (EO-AUTH-013).
+	 * Create an account on first sign-in (EO-AUTH-013): always a Subscriber, who can only read. An
+	 * administrator gives a role in Users, or invites the person with one first (R999).
 	 *
 	 * @param Provider             $provider Provider.
 	 * @param array<string, mixed> $claims   Claims.
@@ -351,8 +357,7 @@ class IdentityLinker {
 			++$n;
 		}
 
-		$role  = $this->settings->default_role();
-		$role  = 'administrator' === $role || null === get_role( $role ) ? 'contributor' : $role;
+		$role  = null === get_role( self::NEW_ACCOUNT_ROLE ) ? '' : self::NEW_ACCOUNT_ROLE;
 		$names = $provider->names( $claims );
 		$new   = wp_insert_user(
 			array(

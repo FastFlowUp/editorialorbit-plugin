@@ -1,7 +1,7 @@
 /**
  * Templates in the browser (M1-T110; EO-PLAN-029, SCR-PLAN-14, SCR-PLAN-15). Loaded by
- * PlanPro/Templates/TemplatesAssets.php on every EditorialOrbit screen that shows "+ New",
- * for people who can use templates. It fills the free plugin's seams:
+ * Plan/Templates/TemplatesAssets.php on every EditorialOrbit screen that shows "+ New",
+ * for people who can use templates. It fills Core's seams:
  *
  * - "+ New › Start from template…" opens the picker (`newButton.registerItem`, id `template`,
  *   which replaces the link to Settings).

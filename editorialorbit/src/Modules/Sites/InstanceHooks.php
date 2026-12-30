@@ -2,7 +2,7 @@
 /**
  * The Sites module's part of copies and moves of this site (M2-T52, M2-T54, R59).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

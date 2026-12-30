@@ -2,7 +2,7 @@
 /**
  * `GET /tasks/{id}/reviews` (EO-WF-036, EO-WF-037; rest-api.md §4).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

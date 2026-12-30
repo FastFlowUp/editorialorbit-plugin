@@ -112,7 +112,7 @@ final class ReportsController extends RestController {
 	public function get_operations( WP_REST_Request $request ) {
 		return $this->respond(
 			function () use ( $request ): array {
-				$filters = ReportFilters::from_params( $request->get_params(), 90, 'none' );
+				$filters = ReportFilters::from_params( $request->get_params(), 90, 'none' )->for_reader();
 				$report  = $this->stats->report( $filters );
 
 				$report['templates']   = $this->charts->available();
@@ -135,7 +135,7 @@ final class ReportsController extends RestController {
 			function () use ( $request ): array {
 				[ $interval, $group_by ] = self::chart_options( $request->get_params() );
 
-				return $this->charts->chart( (string) $request['template'], ReportFilters::from_params( $request->get_params(), 90, 'none' ), $interval, $group_by );
+				return $this->charts->chart( (string) $request['template'], ReportFilters::from_params( $request->get_params(), 90, 'none' )->for_reader(), $interval, $group_by );
 			}
 		);
 	}
@@ -156,7 +156,7 @@ final class ReportsController extends RestController {
 					throw new RestError( 'eorb_not_found', __( 'We couldn\'t find that chart.', 'editorialorbit' ), 404 ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a JSON message, not HTML.
 				}
 				$params                  = $request->get_params();
-				$filters                 = ReportFilters::from_params( $params, 90, 'none' );
+				$filters                 = ReportFilters::from_params( $params, 90, 'none' )->for_reader();
 				[ $interval, $group_by ] = self::chart_options( $params );
 
 				$id = $this->exports->request(
@@ -192,7 +192,7 @@ final class ReportsController extends RestController {
 				(string) ( $request['question'] ?? '' ),
 				(string) ( $request['label_type'] ?? '' ),
 				(int) ( $request['term'] ?? 0 ),
-				ReportFilters::from_params( $request->get_params(), 90, 'none' )
+				ReportFilters::from_params( $request->get_params(), 90, 'none' )->for_reader()
 			)
 		);
 	}

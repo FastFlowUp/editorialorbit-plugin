@@ -342,7 +342,7 @@ class ApprovalResetWatcher {
 	}
 
 	/**
-	 * Reset unless the workflow keeps approvals on edit (`eorb_reset_approval_on_edit`, Pro).
+	 * Reset unless the workflow keeps approvals on edit (`eorb_reset_approval_on_edit`).
 	 *
 	 * @param Task   $task   Task.
 	 * @param Run    $run    Run.

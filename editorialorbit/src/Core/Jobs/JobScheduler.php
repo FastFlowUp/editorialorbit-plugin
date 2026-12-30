@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
  * Every EditorialOrbit job goes through here:
  * - group `editorialorbit-<module>`;
  * - one associative array argument (IDs, not objects), so the handler receives `array $payload`;
- * - one-off jobs are unique, recurring jobs are scheduled only when none is queued.
+ * - one-off jobs are unique per payload, recurring jobs are scheduled only when none is queued.
  *
  * Calls made before Action Scheduler is ready (it initialises on `plugins_loaded`, which has
  * already run when the plugin is being activated) wait for `action_scheduler_init`.
@@ -34,7 +34,7 @@ class JobScheduler {
 	 *
 	 * @var array<int, string>
 	 */
-	public const MODULES = array( 'core', 'plan', 'workflows', 'library', 'storage', 'ai', 'analytics', 'import', 'license', 'sites', 'sso', 'agents', 'images' );
+	public const MODULES = array( 'core', 'plan', 'workflows', 'library', 'storage', 'ai', 'analytics', 'import', 'sites', 'sso', 'agents', 'images' );
 
 	/**
 	 * Group name for a module, e.g. `editorialorbit-core`.
@@ -62,7 +62,8 @@ class JobScheduler {
 	}
 
 	/**
-	 * Queue a job to run as soon as possible; a pending identical job is not duplicated.
+	 * Queue a job to run as soon as possible; a pending or running job with the same payload is
+	 * not duplicated. A batch job may queue its own next batch (another payload) while it runs.
 	 *
 	 * @param string               $hook    Job name (`eorb_<noun>_<verb>`).
 	 * @param array<string, mixed> $payload The job's one argument.
@@ -77,17 +78,17 @@ class JobScheduler {
 	}
 
 	/**
-	 * Run a job once at a time; a pending identical job is not duplicated.
+	 * Run a job once at a time; a pending or running job with the same payload is not duplicated.
 	 *
-	 * Action Scheduler's `$unique` is per hook and group, not per payload: a job queued once per
-	 * object (e.g. per post) passes `$unique = false` and cancels its earlier action itself
+	 * Action Scheduler 4.0 and later compares hook, group and payload. A job whose newer time must
+	 * win (e.g. per post) passes `$unique = false` and cancels its earlier action itself
 	 * (unschedule_matching()).
 	 *
 	 * @param int                  $timestamp When, as a Unix timestamp.
 	 * @param string               $hook      Job name.
 	 * @param array<string, mixed> $payload   The job's one argument.
 	 * @param string               $module    Module part of the group.
-	 * @param bool                 $unique    Whether a pending action of the hook blocks this one.
+	 * @param bool                 $unique    Whether a pending or running action with the same payload blocks this one.
 	 */
 	public function schedule_single( int $timestamp, string $hook, array $payload = array(), string $module = 'core', bool $unique = true ): void {
 		$this->when_ready(

@@ -193,12 +193,12 @@ describe( 'registerTab()', () => {
 		const Section = () => null;
 		expect(
 			registry.registerTab( {
-				name: 'license',
-				title: 'License',
+				name: 'extra',
+				title: 'Extra',
 				component: Section,
 			} )
 		).toBe( true );
-		expect( registry.getTab( 'license' ).component ).toBe( Section );
+		expect( registry.getTab( 'extra' ).component ).toBe( Section );
 		expect( listener ).toHaveBeenCalledTimes( 1 );
 		expect( registry.getVersion() ).toBe( 1 );
 	} );

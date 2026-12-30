@@ -2,7 +2,7 @@
 /**
  * The site-wide Activity log's wiring (M1-T46), loaded by MultiStepExtension.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -19,10 +19,10 @@ use EditorialOrbit\Core\Exports\ExportService;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Part of the Workflows Pro extension (overview.md §2.1). Adds:
+ * Part of the Workflows extension (overview.md §2.1). Adds:
  * - the `/activity-log` routes;
  * - the `activity_log` CSV export type;
- * - Settings › Activity log (`tab=activity`, SCR-CORE-03): Pro's `build/activity-log.js`
+ * - Settings › Activity log (`tab=activity`, SCR-CORE-03): the module's `build/activity-log.js`
  *   registers the section inside the free Settings shell (codebase.md §2).
  *
  * MultiStepExtension calls register() and boot(); it is kept apart so the extension
@@ -99,14 +99,14 @@ final class ActivityLogFeature {
 	}
 
 	/**
-	 * Register the `activity_log` export type with free's ExportService.
+	 * Register the `activity_log` export type with Core's ExportService.
 	 */
 	public function register_export(): void {
 		$this->container()->get( ExportService::class )->register_type( ActivityLogExport::TYPE, $this->container()->get( ActivityLogExport::class ) );
 	}
 
 	/**
-	 * `eorb_settings_tabs`: the Activity log item loads Pro's section script.
+	 * `eorb_settings_tabs`: the Activity log item loads the module's section script.
 	 *
 	 * @param mixed $tabs Side-navigation items.
 	 * @return mixed

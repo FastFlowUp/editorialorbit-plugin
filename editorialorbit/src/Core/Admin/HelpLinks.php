@@ -105,8 +105,7 @@ final class HelpLinks {
 			return;
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reading the view for a link.
-		$key = self::screen_key( $slug, wp_unslash( $_GET ) );
+		$key = self::screen_key( $slug, ScreenQuery::current() );
 
 		$current->add_help_tab(
 			array(
@@ -121,7 +120,7 @@ final class HelpLinks {
 			. '<p>' . self::link( self::FORUM, __( 'wordpress.org forum', 'editorialorbit' ) ) . '</p>'
 		);
 
-		add_action( 'admin_print_footer_scripts', array( self::class, 'print_script' ) );
+		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ) );
 	}
 
 	/**
@@ -168,7 +167,7 @@ final class HelpLinks {
 	 * Screens change their tab or view without reloading: the docs and support links follow
 	 * the address bar when clicked.
 	 */
-	public static function print_script(): void {
+	public static function enqueue(): void {
 		$script = <<<'JS'
 document.addEventListener( 'click', function ( event ) {
 	var link = event.target.closest && event.target.closest( 'a[data-eorb-help="docs"],a[data-eorb-help="support"]' );
@@ -191,6 +190,8 @@ document.addEventListener( 'click', function ( event ) {
 	link.href = url.toString();
 } );
 JS;
-		wp_print_inline_script_tag( $script, array( 'id' => 'eorb-help-links' ) );
+		wp_register_script( 'editorialorbit-help-links', false, array(), EORB_VERSION, array( 'in_footer' => true ) );
+		wp_enqueue_script( 'editorialorbit-help-links' );
+		wp_add_inline_script( 'editorialorbit-help-links', $script );
 	}
 }

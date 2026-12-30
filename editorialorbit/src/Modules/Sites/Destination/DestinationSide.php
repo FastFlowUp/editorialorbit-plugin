@@ -28,7 +28,7 @@ defined( 'ABSPATH' ) || exit;
  * - the site routes (`/connector/*`) and the site's own `/pairing` routes are registered
  *   (DestinationPairingController), so Settings › Sites & feeds can pair with a main site,
  *   including the `&eorb_pair={code}` connect link;
- * - the free plugin's signed preview links also accept the connector's key
+ * - Core's signed preview links also accept the connector's key
  *   (`eorb_preview_link_secrets`, HKDF of the site's secret key), so copies the main site
  *   makes here open;
  * - the main site's approval counts as this site's (`eorb_gate_approved_elsewhere`) for a post
@@ -185,8 +185,7 @@ final class DestinationSide {
 		if ( ! is_array( $entry ) || ! defined( 'REST_REQUEST' ) || ! REST_REQUEST ) {
 			return $entry;
 		}
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- compared only.
-		$uri = isset( $_SERVER['REQUEST_URI'] ) ? rawurldecode( (string) $_SERVER['REQUEST_URI'] ) : '';
+		$uri = isset( $_SERVER['REQUEST_URI'] ) ? rawurldecode( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) ) : '';
 		if ( str_contains( $uri, 'editorialorbit/v1/connector/' ) && ! str_contains( $uri, 'connector/v1/' ) ) {
 			$entry['source'] = 'hub';
 		}

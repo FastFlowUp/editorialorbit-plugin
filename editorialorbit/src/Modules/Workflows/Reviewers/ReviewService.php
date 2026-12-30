@@ -2,7 +2,7 @@
 /**
  * Several reviewers on one approval step: the runner part (EO-WF-036, R54c; M1-T114).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

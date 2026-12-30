@@ -2,7 +2,7 @@
 /**
  * The campaign Content tab (EO-PLAN-031, M1-T106): `GET /campaigns/{id}?include[]=content`.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

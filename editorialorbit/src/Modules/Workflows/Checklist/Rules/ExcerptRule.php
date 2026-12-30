@@ -2,7 +2,7 @@
 /**
  * Checklist rule "Excerpt or search description set" (EO-WF-015).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

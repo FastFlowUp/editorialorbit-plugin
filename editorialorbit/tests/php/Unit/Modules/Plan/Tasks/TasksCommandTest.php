@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace EditorialOrbit\Tests\Unit\Modules\Plan\Tasks;
 
+use Brain\Monkey\Functions;
 use EditorialOrbit\Modules\Plan\Tasks\Cli\TasksCommand;
 use EditorialOrbit\Modules\Plan\Tasks\TaskBackfill;
 use EditorialOrbit\Tests\Unit\TestCase;
@@ -24,6 +25,7 @@ final class TasksCommandTest extends TestCase {
 	 * @covers TC-WF-018h
 	 */
 	public function test_batches_run_until_a_short_one(): void {
+		Functions\expect( 'wp_cache_flush_runtime' )->times( 3 );
 		$cursors  = array();
 		$results  = array(
 			array(

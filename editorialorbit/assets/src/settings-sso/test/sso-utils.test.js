@@ -5,7 +5,7 @@
  *         (SP Entity ID)", "Single sign-on URL").
  * @covers TC-SSO-001f (unit part) a connection that never passed a test can't be switched on:
  *         "Test sign-in first".
- * @covers TC-SSO-006d (unit part) a rule newly mapped to Administrator needs the confirmation.
+ * @covers TC-SSO-006d (unit part) a rule can't give a role that manages the site.
  * @covers TC-SSO-007  (unit part) the Require single sign-on confirmation lists what changes;
  *         the switch waits for an emergency admin and a provider that's on.
  */
@@ -16,9 +16,8 @@ import {
 	copyRows,
 	expiringCertificate,
 	fingerprintText,
-	maskedKey,
 	moveItem,
-	newAdminGroups,
+	providerRoles,
 	normalizeConnection,
 	parseDomains,
 	parseTarget,
@@ -34,7 +33,6 @@ import {
 	turnOnBlocked,
 	viewUrl,
 	wouldSentence,
-	refusedStreak,
 } from '../sso-utils';
 
 const okta = {
@@ -72,21 +70,10 @@ describe( 'readView and viewUrl', () => {
 			name: 'setup',
 			step: 3,
 			connection: 4,
-			section: '',
 		} );
 		expect( readView( '?action=setup&step=9' ).step ).toBe( 5 );
 		expect( readView( '?connection=7' ).name ).toBe( 'connection' );
-		expect(
-			readView( '?view=provisioning&connection=7&section=log' )
-		).toEqual( {
-			name: 'provisioning',
-			step: 0,
-			connection: 7,
-			section: 'log',
-		} );
-		expect(
-			readView( '?view=provisioning&connection=7&section=nope' ).section
-		).toBe( 'people' );
+		expect( readView( '?view=people' ).name ).toBe( 'people' );
 	} );
 
 	it( 'keeps page and tab only', () => {
@@ -206,19 +193,14 @@ describe( 'switching on', () => {
 } );
 
 describe( 'group rules', () => {
-	it( 'asks only for groups newly mapped to Administrator (TC-SSO-006d)', () => {
-		const saved = [ { group: 'it-admins', role: 'administrator' } ];
+	it( 'never offers a role that manages the site (TC-SSO-006d)', () => {
 		expect(
-			newAdminGroups(
-				[
-					{ group: 'IT-Admins', role: 'administrator' },
-					{ group: 'x', role: 'administrator' },
-					{ group: 'y', role: 'editor' },
-					{ group: '', role: 'administrator' },
-				],
-				saved
-			)
-		).toEqual( [ 'x' ] );
+			providerRoles( [
+				{ key: 'administrator', name: 'Administrator' },
+				{ key: 'site_manager', name: 'Site manager', provider: false },
+				{ key: 'editor', name: 'Editor', provider: true },
+			] )
+		).toEqual( [ { value: 'editor', label: 'Editor' } ] );
 	} );
 
 	it( 'moves rows and cleans them', () => {
@@ -259,7 +241,7 @@ describe( 'normalizeConnection', () => {
 		expect( c.id ).toBe( 4 );
 		expect( c.oidc.client_secret ).toEqual( { set: true, last4: 'x9z1' } );
 		expect( c.endpoints.redirect_uri ).toBe( 'r' );
-		expect( c.default_role ).toBe( 'contributor' );
+		expect( c.default_role ).toBe( 'subscriber' );
 
 		const flat = normalizeConnection( {
 			idp_entity_id: 'e',
@@ -362,11 +344,7 @@ describe( 'test sign-in result', () => {
 	} );
 } );
 
-describe( 'provisioning', () => {
-	it( 'shows keys masked (TC-SSO-016)', () => {
-		expect( maskedKey( 'a91c' ) ).toBe( 'eorb_scim_••••a91c' );
-	} );
-
+describe( 'people', () => {
 	it( 'round-trips where work goes', () => {
 		expect( targetValue( { type: 'team', id: 4 } ) ).toBe( 'team:4' );
 		expect( parseTarget( 'user:12' ) ).toEqual( { type: 'user', id: 12 } );
@@ -378,20 +356,5 @@ describe( 'provisioning', () => {
 		expect( ago( '2026-12-06T09:48:00Z', now ) ).toBe( '12 min ago' );
 		expect( ago( '2026-12-04T10:00:00Z', now ) ).toBe( '2 days ago' );
 		expect( ago( null, now ) ).toBe( '' );
-	} );
-
-	it( 'warns only when the last 20 changes were all refused', () => {
-		const refused = Array.from( { length: 20 }, () => ( {
-			result: 'refused',
-		} ) );
-		expect( refusedStreak( refused ) ).toBe( true );
-		expect(
-			refusedStreak( [ ...refused.slice( 0, 19 ), { result: 'failed' } ] )
-		).toBe( true );
-		expect( refusedStreak( refused.slice( 0, 19 ) ) ).toBe( false );
-		expect(
-			refusedStreak( [ { result: 'done' }, ...refused.slice( 1 ) ] )
-		).toBe( false );
-		expect( refusedStreak( null ) ).toBe( false );
 	} );
 } );

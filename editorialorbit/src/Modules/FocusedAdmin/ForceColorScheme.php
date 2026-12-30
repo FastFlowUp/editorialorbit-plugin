@@ -15,7 +15,7 @@ use WP_User;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The scheme itself and its default are Free (`Core/Admin/ColorScheme`, EO-CORE-014, R29). For the
+ * The scheme itself and its default live in Core (`Core/Admin/ColorScheme`, EO-CORE-014, R29). For the
  * roles in `color_scheme_roles` this makes it the only choice: the stored choice is read as the
  * EditorialOrbit scheme, and Profile shows "Set by your administrator" instead of the picker.
  */

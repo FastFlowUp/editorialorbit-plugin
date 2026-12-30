@@ -26,8 +26,8 @@ defined( 'ABSPATH' ) || exit;
  * there, whether or not module `sign_in` is on (R98), and is read-only while `EORB_AUTH_DISABLE`
  * is set. Rules that join two keys (a method needs its set-up, Create accounts needs domains,
  * Email and password off needs an emergency admin) read the whole PUT body over the saved values,
- * so one save can change both. `confirm_webmail` and `confirm` are one-time confirmations: they
- * are accepted in a PUT and never stored.
+ * so one save can change both. `confirm_webmail` is a one-time confirmation: it
+ * is accepted in a PUT and never stored.
  *
  * @phpstan-import-type FieldSpec from TabSchema
  */
@@ -39,7 +39,7 @@ final class AuthTab implements TabSchema {
 	public const KEY = 'auth';
 
 	/**
-	 * Methods only Pro can turn on.
+	 * Methods the Sign-in module can turn on.
 	 *
 	 * @var list<string>
 	 */
@@ -278,23 +278,11 @@ final class AuthTab implements TabSchema {
 				'validate'  => fn( $value ): bool => $this->confirmation( $value ),
 				'normalize' => static fn(): bool => false,
 			),
-			'confirm'                   => array(
-				'type'      => 'custom',
-				'default'   => false,
-				'validate'  => fn( $value ): bool => $this->confirmation( $value ),
-				'normalize' => static fn(): bool => false,
-			),
 			'create_accounts'           => array(
 				'type'      => 'custom',
 				'default'   => false,
 				'validate'  => fn( $value ): bool => $this->create_accounts( $value ),
 				'normalize' => static fn( $stored ): bool => true === $stored,
-			),
-			'default_role'              => array(
-				'type'      => 'custom',
-				'default'   => 'contributor',
-				'validate'  => fn( $value, $current = 'contributor' ): string => $this->default_role( $value, $current ),
-				'normalize' => static fn( $stored ): string => is_string( $stored ) && '' !== $stored && 'administrator' !== $stored ? $stored : 'contributor',
 			),
 			'link_blocked_roles'        => array(
 				'type'      => 'custom',
@@ -473,29 +461,6 @@ final class AuthTab implements TabSchema {
 		$message = __( 'Add at least one allowed email domain first.', 'editorialorbit' );
 
 		return new RestError( 'eorb_auth_domains_required', $message, 400, array( 'params' => array( 'create_accounts' => $message ) ) );
-	}
-
-	/**
-	 * Default role: an existing role, never Administrator; Editor needs `confirm: true`.
-	 *
-	 * @param mixed $value   Sent value.
-	 * @param mixed $current Saved value.
-	 * @throws InvalidArgumentException When it isn't allowed.
-	 */
-	private function default_role( $value, $current = 'contributor' ): string {
-		$this->guard();
-		$value = is_string( $value ) ? sanitize_key( $value ) : '';
-		if ( '' === $value || null === get_role( $value ) ) {
-			throw new InvalidArgumentException( __( 'Choose a role.', 'editorialorbit' ) );
-		}
-		if ( 'administrator' === $value ) {
-			throw new InvalidArgumentException( __( 'New accounts can\'t be Administrators. Choose another role.', 'editorialorbit' ) );
-		}
-		if ( 'editor' === $value && 'editor' !== $current && true !== self::merged( 'confirm' ) ) {
-			throw new InvalidArgumentException( __( 'Editors can publish and change anyone\'s posts. Confirm to give new accounts this role.', 'editorialorbit' ) );
-		}
-
-		return $value;
 	}
 
 	/**

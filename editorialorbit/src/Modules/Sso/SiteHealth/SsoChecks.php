@@ -13,8 +13,6 @@ use EditorialOrbit\Core\SiteHealth\SecurityChecks;
 use EditorialOrbit\Modules\Sso\Connections\Connection;
 use EditorialOrbit\Modules\Sso\Connections\ConnectionRepository;
 use EditorialOrbit\Modules\Sso\Connections\ConnectionResolver;
-use EditorialOrbit\Modules\Sso\Rest\ScimKeysController;
-use EditorialOrbit\Modules\Sso\Scim\ScimTokenRepository;
 use EditorialOrbit\Modules\Sso\SsoSettings;
 use EditorialOrbit\Plugin;
 
@@ -56,95 +54,7 @@ final class SsoChecks {
 				),
 			)
 		);
-		if ( null !== self::scim_connection() ) {
-			$tests['async'] = array_merge(
-				(array) ( $tests['async'] ?? array() ),
-				array(
-					'eorb_sec_scim_auth_header' => array(
-						'label'    => __( 'Automatic account updates can sign in', 'editorialorbit' ),
-						'test'     => 'eo-sec-scim-auth-header',
-						'has_rest' => false,
-					),
-				)
-			);
-		}
-
 		return $tests;
-	}
-
-	/**
-	 * The first connection that's on with automatic account updates on, or null.
-	 */
-	public static function scim_connection(): ?Connection {
-		$container = Plugin::instance()->container();
-		$repo      = $container->has( ConnectionRepository::class ) ? $container->get( ConnectionRepository::class ) : new ConnectionRepository();
-		foreach ( $repo->active() as $connection ) {
-			if ( 1 === $connection->int( 'scim_enabled' ) ) {
-				return $connection;
-			}
-		}
-
-		return null;
-	}
-
-	/**
-	 * `wp_ajax_health-check-eo-sec-scim-auth-header`.
-	 */
-	public static function ajax_scim_auth_header(): void {
-		check_ajax_referer( 'health-check-site-status' );
-		if ( ! current_user_can( 'view_site_health_checks' ) ) {
-			wp_send_json_error();
-		}
-		wp_send_json_success( self::scim_auth_header() );
-	}
-
-	/**
-	 * `eorb_sec_scim_auth_header`: a loopback SCIM call with a one-time key must get 200
-	 * (security-assurance.md §7). Critical when the server strips the `Authorization` header.
-	 *
-	 * @param int|null $status Loopback status (tests); null to call the site.
-	 * @return array<string, mixed>
-	 */
-	public static function scim_auth_header( ?int $status = null ): array {
-		$connection = self::scim_connection();
-		if ( null === $connection ) {
-			return SecurityChecks::result( 'eorb_sec_scim_auth_header', 'good', __( 'Automatic account updates are off', 'editorialorbit' ), __( 'Nothing to check: no sign-in provider sends automatic account updates.', 'editorialorbit' ) );
-		}
-		if ( null === $status ) {
-			$container = Plugin::instance()->container();
-			$tokens    = $container->has( ScimTokenRepository::class ) ? $container->get( ScimTokenRepository::class ) : new ScimTokenRepository();
-			$status    = ScimKeysController::loopback( $tokens, $connection->id(), get_current_user_id() );
-		}
-
-		if ( 200 === $status ) {
-			return SecurityChecks::result( 'eorb_sec_scim_auth_header', 'good', __( 'Automatic account updates can sign in', 'editorialorbit' ), __( 'Your server passes the sign-in header your provider sends with each update.', 'editorialorbit' ) );
-		}
-		if ( 401 === $status ) {
-			return SecurityChecks::result(
-				'eorb_sec_scim_auth_header',
-				'critical',
-				__( 'Your server removes the sign-in header automatic account updates need', 'editorialorbit' ),
-				__( 'Your provider\'s updates are refused because the Authorization header never reaches WordPress.', 'editorialorbit' ),
-				__( 'On Apache, add "CGIPassAuth On" to .htaccess (or SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1). Ask your host if you can\'t.', 'editorialorbit' )
-			);
-		}
-		if ( 403 === $status ) {
-			return SecurityChecks::result(
-				'eorb_sec_scim_auth_header',
-				'recommended',
-				__( 'Automatic account updates need HTTPS', 'editorialorbit' ),
-				__( 'Your provider can only send updates to the https:// address of this site.', 'editorialorbit' ),
-				__( 'Turn on HTTPS for this site and give your provider the https:// base address.', 'editorialorbit' )
-			);
-		}
-
-		return SecurityChecks::result(
-			'eorb_sec_scim_auth_header',
-			'recommended',
-			__( 'Automatic account updates couldn\'t be checked', 'editorialorbit' ),
-			__( 'This site couldn\'t reach its own address to try a provider update.', 'editorialorbit' ),
-			__( 'Check that the site can make requests to itself, then check again.', 'editorialorbit' )
-		);
 	}
 
 	/**

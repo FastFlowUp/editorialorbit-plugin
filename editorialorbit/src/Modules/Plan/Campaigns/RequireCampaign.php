@@ -2,7 +2,7 @@
 /**
  * "Require a campaign" on new tasks (EO-PLAN-030, M1-T108).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -54,8 +54,7 @@ class RequireCampaign {
 	) {}
 
 	/**
-	 * Whether "Require a campaign" is on (always off without Pro: SettingsRepository ignores
-	 * Pro-only fields then).
+	 * Whether "Require a campaign" is on (off by default).
 	 */
 	public function is_on(): bool {
 		return null !== $this->settings && true === $this->settings->get( 'general', 'require_campaign' );
@@ -131,7 +130,7 @@ class RequireCampaign {
 	}
 
 	/**
-	 * `load-post-new.php` (priority 0, before the free plugin's own Add New at 1): a gated
+	 * `load-post-new.php` (priority 0, before Core's own Add New at 1): a gated
 	 * type opens quick create on the Plan page instead.
 	 */
 	public function on_post_new(): void {

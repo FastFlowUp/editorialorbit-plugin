@@ -2,7 +2,7 @@
 /**
  * Campaign rules: create, change and complete (EO-PLAN-011, EO-PLAN-012, EO-PLAN-019).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- RestError messages go out as JSON; the screens escape them where they show them.
 
 /**
- * Validation follows rest-api.md §3 (Plan Pro): `400 rest_invalid_param` per field,
+ * Validation follows rest-api.md §3 (Campaigns): `400 rest_invalid_param` per field,
  * `400 eorb_dates_invalid` when the end is before the start, `400 eorb_campaign_depth` past
  * 5 levels. The parent is chosen only on create; moves are `POST /campaigns/{id}/move`
  * (Hierarchy), so PATCH ignores `parent_id` (TC-PLAN-012b). Deleting is Hierarchy::delete().

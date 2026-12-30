@@ -87,7 +87,7 @@ class CollectionService implements ExportType {
 			$campaign = $input['campaign_id'];
 			if ( null === $campaign || '' === $campaign || 0 === $campaign ) {
 				$fields['campaign_id'] = null;
-			} elseif ( is_numeric( $campaign ) && (int) $campaign > 0 ) {
+			} elseif ( is_numeric( $campaign ) && (int) $campaign > 0 && current_user_can( 'eorb_view_campaign', (int) $campaign ) ) {
 				$fields['campaign_id'] = (int) $campaign;
 			} else {
 				$errors['campaign_id'] = __( 'Choose a campaign.', 'editorialorbit' );
@@ -163,7 +163,16 @@ class CollectionService implements ExportType {
 	}
 
 	/**
-	 * Public shape.
+	 * Whether the current user may know about a linked campaign.
+	 *
+	 * @param int|null $campaign_id Campaign.
+	 */
+	public static function campaign_visible( ?int $campaign_id ): bool {
+		return null === $campaign_id || current_user_can( 'eorb_view_campaign', $campaign_id );
+	}
+
+	/**
+	 * Public shape. A campaign the current user can't see is left out, like one that isn't linked.
 	 *
 	 * @param array $row       Collection.
 	 * @param bool  $with_items Whether to add `items`.
@@ -175,7 +184,8 @@ class CollectionService implements ExportType {
 		$campaign  = null;
 		$campaigns = 'EditorialOrbit\\Modules\\Plan\\Campaigns\\CampaignRepository';
 		$container = Plugin::instance()->container();
-		if ( null !== $row['campaign_id'] && $container->has( $campaigns ) ) {
+		$visible   = self::campaign_visible( $row['campaign_id'] );
+		if ( null !== $row['campaign_id'] && $visible && $container->has( $campaigns ) ) {
 			$found    = $container->get( $campaigns )->get( $row['campaign_id'] );
 			$campaign = null === $found ? null : array(
 				'id'    => $found->id,
@@ -188,7 +198,7 @@ class CollectionService implements ExportType {
 			'name'        => $row['name'],
 			'description' => $row['description'],
 			'campaign'    => $campaign,
-			'campaign_id' => $row['campaign_id'],
+			'campaign_id' => $visible ? $row['campaign_id'] : null,
 			'owner'       => false === $owner ? null : array(
 				'id'   => $owner->ID,
 				'name' => $owner->display_name,
@@ -320,6 +330,9 @@ class CollectionService implements ExportType {
 			return null;
 		}
 
+		if ( ! function_exists( 'wp_tempnam' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
 		$temp = wp_tempnam( 'eorb-zip' );
 		try {
 			$provider->get( (string) $row['object_key'], $temp );

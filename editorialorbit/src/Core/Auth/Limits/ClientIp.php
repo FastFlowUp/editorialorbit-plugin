@@ -59,8 +59,15 @@ final class ClientIp {
 	public static function from_globals(): self {
 		$trusted = defined( 'EORB_TRUSTED_PROXIES' ) && is_string( EORB_TRUSTED_PROXIES ) ? EORB_TRUSTED_PROXIES : '';
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every value read is validated with filter_var() in get().
-		return new self( $_SERVER, $trusted );
+		// Only the two values get() reads, which also validates each address with filter_var().
+		$server = array();
+		foreach ( array( 'REMOTE_ADDR', 'HTTP_X_FORWARDED_FOR' ) as $key ) {
+			if ( isset( $_SERVER[ $key ] ) && is_string( $_SERVER[ $key ] ) ) {
+				$server[ $key ] = sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) );
+			}
+		}
+
+		return new self( $server, $trusted );
 	}
 
 	/**

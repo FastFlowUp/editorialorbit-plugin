@@ -33,7 +33,7 @@ defined( 'ABSPATH' ) || exit;
  *   refused), signs in through the normal `authenticate` chain and lands on Home.
  * - Wrong keys count against the IP address (`token_ip`, 10 in 15 minutes, then the IP lock).
  * - **Resend invite** makes a new link and revokes the old one; a first sign-in by any method
- *   revokes open invites. Ways to sign in from Pro (Google, Microsoft, SSO) add their buttons
+ *   revokes open invites. Ways to sign in from modules (Google, Microsoft, SSO) add their buttons
  *   through `eorb_auth_invite_form`.
  */
 final class InviteFlow {
@@ -215,7 +215,7 @@ final class InviteFlow {
 		$user_id = isset( $_REQUEST['u'] ) && is_numeric( $_REQUEST['u'] ) ? (int) $_REQUEST['u'] : 0;
 		// phpcs:enable WordPress.Security.NonceVerification
 
-		$method = isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_key( $_SERVER['REQUEST_METHOD'] ) ) : 'GET';
+		$method = isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : 'GET';
 
 		nocache_headers();
 		header( 'Referrer-Policy: no-referrer' );
@@ -576,7 +576,7 @@ final class InviteFlow {
 	}
 
 	/**
-	 * The form: email, other ways to sign in (Pro), password with the meter, Accept and sign in.
+	 * The form: email, other ways to sign in, password with the meter, Accept and sign in.
 	 *
 	 * @param string  $key        Key from the link.
 	 * @param WP_User $user       The invited person.
@@ -586,7 +586,7 @@ final class InviteFlow {
 		ob_start();
 		/**
 		 * Prints other ways to accept the invite above the password (Continue with Google or
-		 * Microsoft, Sign in with SSO; Pro and Enterprise, M5/M6). auth.md §14.
+		 * Microsoft, Sign in with SSO). auth.md §14.
 		 *
 		 * @param WP_User $user The invited person.
 		 * @param string  $key  The invite key (for the provider's `intent=invite` start link).

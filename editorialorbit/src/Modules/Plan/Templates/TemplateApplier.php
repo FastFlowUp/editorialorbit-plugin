@@ -2,7 +2,7 @@
 /**
  * "Start from template": create a campaign tree or a task from a template (EO-PLAN-029 AC2).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

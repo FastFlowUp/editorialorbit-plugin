@@ -2,7 +2,7 @@
 /**
  * Templates (`eorb_templates`, EO-PLAN-029).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

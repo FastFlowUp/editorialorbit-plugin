@@ -2,7 +2,7 @@
 /**
  * The answer of a rule for one task (EO-WF-037).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

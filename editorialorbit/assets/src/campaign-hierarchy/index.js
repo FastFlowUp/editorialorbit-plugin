@@ -1,6 +1,6 @@
 /**
  * Campaign hierarchy rows in the Plan List (M1-T103, EO-PLAN-026, SCR-PLAN-03). Loaded
- * on the Plan page by PlanPro/Admin/CampaignScreens.php; fills the free List's "Show campaign
+ * on the Plan page by Plan/Admin/CampaignScreens.php; fills the List's "Show campaign
  * hierarchy" slot (plan/views/list/hierarchy-slot.js), whether the Plan bundle has run yet
  * or not. The hierarchy drawer on the campaign page (HierarchyDrawer.js) is imported by the
  * `campaign-detail` bundle.

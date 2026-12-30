@@ -21,7 +21,6 @@ import {
 	serviceName,
 	sitesUsedLine,
 	updateSummary,
-	updatesLine,
 	relayMode,
 	usageLine,
 } from '../model';
@@ -152,15 +151,6 @@ describe( 'services', () => {
 } );
 
 describe( 'updates and notices', () => {
-	it( 'names the update policy', () => {
-		expect( updatesLine( { policy: 'hold' } ) ).toBe( 'On hold' );
-		expect( updatesLine( { policy: 'hold', held_at: '1.4.2' } ) ).toBe(
-			'Held at 1.4.2'
-		);
-		expect( updatesLine( 'auto' ) ).toBe( 'Automatic' );
-		expect( updatesLine( null ) ).toMatch( /WordPress decides/ );
-	} );
-
 	it( 'reports a failed health check after an update', () => {
 		const out = updateSummary( {
 			from: '1.4.2',

@@ -51,7 +51,9 @@ class AuthorizationServer {
 	}
 
 	/**
-	 * Whether a redirect URI may be registered: https, or http on a loopback host (RFC 8252).
+	 * Whether a redirect URI may be registered: https, or http on a loopback host (RFC 8252),
+	 * and already a clean URL. One that sanitising would change is refused rather than changed:
+	 * the address must equal the client's own, character for character (OAuth 2.1 §2.3).
 	 *
 	 * @param mixed $uri URI.
 	 */
@@ -60,13 +62,31 @@ class AuthorizationServer {
 			return false;
 		}
 		$parts = wp_parse_url( $uri );
-		if ( ! is_array( $parts ) || ! isset( $parts['scheme'], $parts['host'] ) ) {
+		if ( ! is_array( $parts ) || ! isset( $parts['scheme'], $parts['host'] ) || isset( $parts['user'] ) || esc_url_raw( $uri, array( 'http', 'https' ) ) !== $uri ) {
 			return false;
 		}
 		$scheme = strtolower( $parts['scheme'] );
 		$host   = strtolower( $parts['host'] );
 
 		return 'https' === $scheme || ( 'http' === $scheme && in_array( $host, array( '127.0.0.1', 'localhost', '[::1]' ), true ) );
+	}
+
+	/**
+	 * The redirect URIs of a registration or metadata document that may be kept, sanitised.
+	 *
+	 * @param array<mixed> $uris Addresses.
+	 * @return list<string>
+	 */
+	private static function clean_redirects( array $uris ): array {
+		$out = array();
+		foreach ( $uris as $uri ) {
+			$clean = is_string( $uri ) ? esc_url_raw( $uri, array( 'http', 'https' ) ) : '';
+			if ( $clean === $uri && self::valid_redirect( $clean ) ) {
+				$out[] = $clean;
+			}
+		}
+
+		return $out;
 	}
 
 	/**
@@ -80,10 +100,9 @@ class AuthorizationServer {
 		if ( ! is_array( $uris ) || array() === $uris || count( $uris ) > 5 ) {
 			return self::oauth_error( 'invalid_redirect_uri', 'Send one to five redirect_uris.', 400 );
 		}
-		foreach ( $uris as $uri ) {
-			if ( ! self::valid_redirect( $uri ) ) {
-				return self::oauth_error( 'invalid_redirect_uri', 'Redirect URIs must use https, or http on 127.0.0.1 or localhost.', 400 );
-			}
+		$clean = self::clean_redirects( $uris );
+		if ( count( $clean ) !== count( $uris ) ) {
+			return self::oauth_error( 'invalid_redirect_uri', 'Redirect URIs must use https, or http on 127.0.0.1 or localhost.', 400 );
 		}
 		$name = is_string( $input['client_name'] ?? null ) ? trim( sanitize_text_field( $input['client_name'] ) ) : '';
 		$name = '' === $name ? 'Agent' : mb_substr( $name, 0, 100 );
@@ -95,7 +114,7 @@ class AuthorizationServer {
 				'name'          => $name,
 				'auth_type'     => AgentClient::AUTH_OAUTH,
 				'client_id'     => $client_id,
-				'redirect_uris' => array_values( array_map( 'strval', $uris ) ),
+				'redirect_uris' => $clean,
 				'software_id'   => is_string( $input['software_id'] ?? null ) ? sanitize_text_field( $input['software_id'] ) : null,
 				'status'        => AgentClient::STATUS_PENDING,
 			)
@@ -107,7 +126,7 @@ class AuthorizationServer {
 				'client_id'                  => $client_id,
 				'client_id_issued_at'        => time(),
 				'client_name'                => $name,
-				'redirect_uris'              => array_values( array_map( 'strval', $uris ) ),
+				'redirect_uris'              => $clean,
 				'token_endpoint_auth_method' => 'none',
 				'grant_types'                => array( 'authorization_code', 'refresh_token' ),
 				'response_types'             => array( 'code' ),
@@ -146,7 +165,7 @@ class AuthorizationServer {
 	 */
 	private function metadata_document( string $url ): ?array {
 		$parts = wp_parse_url( $url );
-		if ( strlen( $url ) > 191 || ! is_array( $parts ) || empty( $parts['host'] ) || empty( $parts['path'] ) || '/' === $parts['path'] || isset( $parts['fragment'] ) || isset( $parts['user'] ) ) {
+		if ( strlen( $url ) > 191 || esc_url_raw( $url, array( 'https' ) ) !== $url || ! is_array( $parts ) || empty( $parts['host'] ) || empty( $parts['path'] ) || '/' === $parts['path'] || isset( $parts['fragment'] ) || isset( $parts['user'] ) ) {
 			return null;
 		}
 		$key    = 'eorb_agt_cimd_' . md5( $url );
@@ -185,7 +204,7 @@ class AuthorizationServer {
 		if ( ! is_array( $document ) || ( $document['client_id'] ?? null ) !== $url || ! is_array( $document['redirect_uris'] ?? null ) ) {
 			return null;
 		}
-		$uris = array_values( array_filter( array_map( 'strval', $document['redirect_uris'] ), array( self::class, 'valid_redirect' ) ) );
+		$uris = self::clean_redirects( $document['redirect_uris'] );
 		if ( array() === $uris || 'none' !== ( $document['token_endpoint_auth_method'] ?? 'none' ) ) {
 			return null;
 		}

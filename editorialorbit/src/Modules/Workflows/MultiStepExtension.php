@@ -1,8 +1,8 @@
 <?php
 /**
- * Pro extension of the Workflows module (overview.md §2.1).
+ * Extension of the Workflows module (overview.md §2.1).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -25,7 +25,7 @@ use EditorialOrbit\Modules\Workflows\Sla\SlaFeature;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Loaded by the free module loader with `workflows` when Pro is entitled. Swaps in the
+ * Loaded by the module loader with `workflows`. Swaps in the
  * MultiStepEngine (`eorb_workflow_engine`, EO-WF-008) and adds the site-wide Activity log
  * (EO-WF-017, M1-T46: ActivityLogFeature) and the vertical steps builder (EO-WF-008, EO-WF-021,
  * M1-T41: BuilderFeature), per-post-type sets and "Apply to in-flight tasks" (EO-WF-009,
@@ -149,7 +149,7 @@ final class MultiStepExtension implements ServiceProvider {
 	/**
 	 * `eorb_workflow_engine`: any number of steps in order (EO-WF-008).
 	 *
-	 * @param mixed $engine Free's engine.
+	 * @param mixed $engine Core's engine.
 	 * @return mixed
 	 */
 	public function workflow_engine( $engine ) {
@@ -159,12 +159,12 @@ final class MultiStepExtension implements ServiceProvider {
 	}
 
 	/**
-	 * Nothing to install: the tables come with the free plugin's schema.
+	 * Nothing to install: the tables come with Core's schema.
 	 */
 	public function activate(): void {}
 
 	/**
-	 * Workflows and activity entries stay when Pro is off.
+	 * Workflows and activity entries stay when the module is off.
 	 */
 	public function deactivate(): void {}
 }

@@ -2,7 +2,7 @@
 /**
  * When an approval step with several reviewers counts as approved (EO-WF-036, R54c).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

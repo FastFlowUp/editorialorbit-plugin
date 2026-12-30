@@ -159,8 +159,8 @@ describe( 'Orbit UI stylesheets', () => {
 	it( 'keeps the shield unlayered with (1,0,1) specificity (TC-DS-002c)', () => {
 		const root = postcss.parse( readFileSync( SHIELD, 'utf8' ) );
 		const rules = rulesOf( root );
-		expect( rules ).toHaveLength( 2 );
-		const [ rule, boxSizing ] = rules;
+		expect( rules ).toHaveLength( 3 );
+		const [ rule, boxSizing, drawn ] = rules;
 		expect( layerOf( rule ) ).toBeNull();
 		// The box-sizing rule (R267): unlayered, only box-sizing, at least (1,0,0) so a
 		// plugin's `* { box-sizing: content-box }` (0,0,0) can't reach our wrappers.
@@ -175,6 +175,16 @@ describe( 'Orbit UI stylesheets', () => {
 				compare( specificity( selector ), [ 1, 0, 0 ] )
 			).toBeGreaterThanOrEqual( 0 );
 		}
+		// What WordPress draws inside a checked input: its own tick and dot (TC-DS-012d).
+		expect( layerOf( drawn ) ).toBeNull();
+		expect( drawn.toString() ).toContain( 'all: revert-layer' );
+		expect( drawn.selector ).toMatch( / input::before$/ );
+		expect(
+			compare(
+				specificity( drawn.selector ),
+				specificity( 'input[type="radio"]:checked::before' )
+			)
+		).toBeGreaterThan( 0 );
 		expect( rule.toString() ).toContain( 'all: revert-layer' );
 		const shield = specificity( rule.selector );
 		expect( shield ).toEqual( [ 1, 0, 1 ] );

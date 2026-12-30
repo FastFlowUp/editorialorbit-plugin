@@ -43,7 +43,7 @@ import { FeaturesStep } from './steps/FeaturesStep';
 import { StatusesStep } from './steps/StatusesStep';
 import { WorkflowStep } from './steps/WorkflowStep';
 import { TeamStep } from './steps/TeamStep';
-import { ProKeysStep } from './steps/ProKeysStep';
+import { ServiceKeysStep } from './steps/ServiceKeysStep';
 import { FirstTaskStep } from './steps/FirstTaskStep';
 import { DoneStep } from './steps/DoneStep';
 
@@ -54,7 +54,7 @@ const PANELS = {
 	statuses_roles: StatusesStep,
 	workflow: WorkflowStep,
 	team: TeamStep,
-	pro_keys: ProKeysStep,
+	service_keys: ServiceKeysStep,
 	first_task: FirstTaskStep,
 	[ DONE ]: DoneStep,
 };
@@ -241,6 +241,7 @@ export function WelcomeApp( { boot, api } ) {
 				headingRef={ headingRef }
 				saveRef={ saveRef }
 				homeUrl={ homeUrl }
+				done={ Boolean( steps[ index ]?.done ) }
 			/>
 		);
 	}

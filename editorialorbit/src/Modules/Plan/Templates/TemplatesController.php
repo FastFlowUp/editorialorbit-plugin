@@ -1,8 +1,8 @@
 <?php
 /**
- * Template routes (EO-PLAN-029, rest-api.md "Plan Pro").
+ * Template routes (EO-PLAN-029, rest-api.md "Campaigns").
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -25,7 +25,7 @@ defined( 'ABSPATH' ) || exit;
  * `eorb_manage_campaigns` (capabilities.md, TC-PLAN-029d). Permission callbacks run before
  * any field is checked: fields carry no schema rules and are checked in the callbacks. A
  * template the person can't see ("Only me" of someone else, or deleted) answers
- * `404 eorb_not_found`. The routes exist only while `plan_pro` is loaded (Free: `404
+ * `404 eorb_not_found`. The routes exist only while `plan_pro` is loaded (otherwise `404
  * rest_no_route`).
  */
 final class TemplatesController extends RestController {

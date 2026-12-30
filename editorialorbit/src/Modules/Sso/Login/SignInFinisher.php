@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace EditorialOrbit\Modules\Sso\Login;
 
+use EditorialOrbit\Core\Admin\StandalonePage;
 use EditorialOrbit\Core\Auth\AuthEvents;
 use EditorialOrbit\Core\Notifications\Notifier;
 use EditorialOrbit\Core\Teams\TeamRepository;
@@ -174,7 +175,7 @@ class SignInFinisher {
 
 		$groups  = $this->deps['groups']->for_user( $connection, $decision['user_id'], $attributes );
 		$preview = $this->deps['mapper']->map( $connection, $groups );
-		$applied = $this->deps['resolver']->apply( $connection, $attributes, 'sso', $preview['role'] );
+		$applied = $this->deps['resolver']->apply( $connection, $attributes, $preview['role'] );
 		if ( 'refuse' === $applied['action'] ) {
 			$this->fail( $connection, $applied['reason'], $relay, array(), $attributes );
 			return;
@@ -461,7 +462,9 @@ class SignInFinisher {
 			? __( 'Test finished. You can close this window.', 'editorialorbit' )
 			: __( 'This test has expired. Start it again from Settings › Single sign-on.', 'editorialorbit' );
 
-		return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' . esc_html__( 'Test sign-in', 'editorialorbit' ) . '</title></head><body style="font:16px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;padding:48px;text-align:center"><p>' . esc_html( $text ) . '</p><script>window.opener&&window.opener.postMessage({eorbSsoTest:"done"},window.location.origin);</script></body></html>';
+		StandalonePage::inline_script( 'editorialorbit-sso-test', 'window.opener&&window.opener.postMessage({eorbSsoTest:"done"},window.location.origin);' );
+
+		return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' . esc_html__( 'Test sign-in', 'editorialorbit' ) . '</title></head><body style="font:16px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;padding:48px;text-align:center"><p>' . esc_html( $text ) . '</p>' . StandalonePage::scripts( 'editorialorbit-sso-test' ) . '</body></html>';
 	}
 
 	/**

@@ -285,7 +285,7 @@ final class SavedReportsController extends RestController {
 				}
 
 				$columns = $this->builder->check( (string) $state['entity'], array_map( 'strval', (array) $state['columns'] ), $user );
-				$filters = ReportFilters::from_params( is_array( $state['filters'] ) ? $state['filters'] : array(), 90, 'none' );
+				$filters = ReportFilters::from_params( is_array( $state['filters'] ) ? $state['filters'] : array(), 90, 'none' )->for_reader();
 				$saved   = $filters->to_array() + array(
 					'from' => $filters->from,
 					'to'   => $filters->to,

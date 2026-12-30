@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Pure graph logic over a ModuleRegistry (EO-CORE-003).
  *
- * A module is effective only when it is a candidate (switched on, entitled,
+ * A module is effective only when it is a candidate (switched on,
  * provider available) and every dependency is effective. Unknown dependencies
  * and cycles never load and never throw. Order is deterministic: dependencies
  * first, otherwise table order.

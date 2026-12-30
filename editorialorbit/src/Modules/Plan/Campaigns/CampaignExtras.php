@@ -3,7 +3,7 @@
  * Following a campaign, and the `watchers` and `attachments` includes of `GET /campaigns/{id}`
  * (EO-PLAN-028, EO-PLAN-036, M1-T105).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -18,7 +18,7 @@ use WP_User;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Campaign watchers live in the free plugin's `eorb_watchers` with `object_type = campaign`.
+ * Campaign watchers live in Core's `eorb_watchers` with `object_type = campaign`.
  * Stopping keeps an `off` row, as for tasks. Following a campaign is not logged in its
  * History (the task log records `task.watched`; the campaign list of actions has no such
  * entry). Fires `eorb_task_watched` with `object_type = campaign`, as documented there.
@@ -35,7 +35,7 @@ class CampaignExtras {
 	private WatcherRepository $watchers;
 
 	/**
-	 * Attachment rules (free plugin).
+	 * Attachment rules.
 	 *
 	 * @var AttachmentService
 	 */
@@ -169,7 +169,7 @@ class CampaignExtras {
 	 * @param string $source      `manual` or `off`.
 	 */
 	private static function announce( int $campaign_id, int $user_id, bool $watching, string $source ): void {
-		/** This action is documented in the free plugin's WatchService::announce(). */
+		/** This action is documented in WatchService::announce(). */
 		do_action( 'eorb_task_watched', self::OBJECT_TYPE, $campaign_id, $user_id, $watching, $source );
 	}
 }

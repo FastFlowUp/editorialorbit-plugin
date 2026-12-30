@@ -2,7 +2,7 @@
 /**
  * Template rules: save, rename, edit, duplicate, delete and list (EO-PLAN-029, SCR-PLAN-14/15).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

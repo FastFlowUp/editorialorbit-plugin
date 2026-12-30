@@ -2,7 +2,7 @@
 /**
  * Names of what rules point at, and whether it still exists (EO-WF-037).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

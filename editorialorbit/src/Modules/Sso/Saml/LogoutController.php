@@ -132,11 +132,11 @@ class LogoutController {
 			$this->finisher->responder()->redirect( $signed_out );
 		}
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- SAML Redirect binding; checked by its signature.
-		$sig_alg = isset( $_GET['SigAlg'] ) ? (string) wp_unslash( $_GET['SigAlg'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- compared only.
+		$sig_alg = isset( $_GET['SigAlg'] ) && is_string( $_GET['SigAlg'] ) ? sanitize_text_field( wp_unslash( $_GET['SigAlg'] ) ) : '';
 		$is_req  = isset( $_GET['SAMLRequest'] );
-		$encoded = $is_req ? (string) wp_unslash( $_GET['SAMLRequest'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- base64, validated by the SAML library.
+		$encoded = isset( $_GET['SAMLRequest'] ) && is_string( $_GET['SAMLRequest'] ) ? sanitize_text_field( wp_unslash( $_GET['SAMLRequest'] ) ) : '';
 		// phpcs:enable
-		if ( 1 === preg_match( '/sha1$/i', $sig_alg ) ) {
+		if ( 1 === preg_match( '/sha1$/i', $sig_alg ) || ( $is_req && 1 !== preg_match( '#^[A-Za-z0-9+/]+={0,2}$#D', $encoded ) ) ) {
 			$this->refuse( $is_req );
 			return;
 		}

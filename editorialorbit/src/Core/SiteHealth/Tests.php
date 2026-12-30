@@ -137,7 +137,7 @@ class Tests {
 		}
 
 		/**
-		 * Filters the EditorialOrbit tests added to Site Health (Pro adds its connection tests).
+		 * Filters the EditorialOrbit tests added to Site Health (a module adds its connection tests).
 		 *
 		 * @param array<string, array{label: string, test: callable}> $ours Direct tests by ID.
 		 */

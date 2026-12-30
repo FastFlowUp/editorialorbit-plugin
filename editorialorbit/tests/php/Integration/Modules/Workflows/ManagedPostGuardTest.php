@@ -111,25 +111,70 @@ final class ManagedPostGuardTest extends WorkflowsTestCase {
 		$this->assertFalse( $this->guard()->is_managed( $post_id ) );
 	}
 
-	public function test_post_php_shows_the_notice_instead_of_the_editor(): void {
+	/**
+	 * Run a callback with an address, and return where it left for.
+	 *
+	 * @param array<string, string> $get  Address arguments.
+	 * @param string                $what `load` (post.php) or `open` (the notice's page).
+	 */
+	private function leaves_for( array $get, string $what ): string {
+		$left   = '';
+		$notice = new ManagedPostNotice(
+			$this->guard(),
+			null,
+			static function ( string $url ) use ( &$left ): void {
+				$left = $url;
+			}
+		);
+		$_GET   = $get;
+		try {
+			$notice->$what();
+		} finally {
+			$_GET = array();
+		}
+
+		return $left;
+	}
+
+	/**
+	 * The notice's page, as WordPress prints it between its own header and footer.
+	 *
+	 * @param int $post_id Post.
+	 */
+	private function page_of( int $post_id ): string {
+		$_GET = array( 'post' => (string) $post_id );
+		ob_start();
+		try {
+			( new ManagedPostNotice( $this->guard(), null ) )->page();
+		} finally {
+			$_GET = array();
+			$html = (string) ob_get_clean();
+		}
+
+		return $html;
+	}
+
+	public function test_post_php_opens_the_notice_instead_of_the_editor(): void {
 		$post_id = $this->managed_post();
+		$plain   = self::factory()->post->create();
 		$this->sign_in( 'administrator' );
+
+		$edit = static fn( int $id ): array => array(
+			'action' => 'edit',
+			'post'   => (string) $id,
+		);
+		$this->assertSame( admin_url( 'admin.php?page=eorb-managed-post&post=' . $post_id ), $this->leaves_for( $edit( $post_id ), 'load' ) );
+		$this->assertSame( '', $this->leaves_for( $edit( $plain ), 'load' ), 'Other posts open their editor.' );
+		$this->assertSame( '', $this->leaves_for( array( 'post' => (string) $post_id ), 'load' ), 'Only the edit screen is replaced.' );
+		$this->assertStringContainsString( 'post.php?post=' . $plain . '&action=edit', $this->leaves_for( array( 'post' => (string) $plain ), 'open' ), 'A post moved to WordPress goes on to its editor.' );
 
 		$notice = new ManagedPostNotice( $this->guard(), null, static function (): void {} );
 		ob_start();
-		$asked = $notice->replace_editor( false, get_post( $post_id ) );
-		$this->assertTrue( $asked, 'WP_Screen learns the editor is replaced…' );
-		$this->assertSame( '', (string) ob_get_clean(), '…without the notice printing early.' );
+		$this->assertTrue( $notice->replace_editor( false, get_post( $post_id ) ), 'WP_Screen learns there is no editor.' );
+		$this->assertSame( '', (string) ob_get_clean() );
+		$this->assertFalse( $notice->replace_editor( false, get_post( $plain ) ), 'Other posts keep their editor.' );
 
-		$notice->ready();
-		ob_start();
-		$replaced = $notice->replace_editor( false, get_post( $post_id ) );
-		$html     = (string) ob_get_clean();
-		ob_start();
-		$notice->replace_editor( false, get_post( $post_id ) );
-		$this->assertSame( '', (string) ob_get_clean(), 'Printed once.' );
-
-		$this->assertTrue( $replaced, 'Neither the block editor nor the Classic Editor loads.' );
+		$html = $this->page_of( $post_id );
 		$this->assertStringContainsString( 'Managed in EditorialOrbit', $html );
 		$this->assertStringContainsString( 'This post is edited in EditorialOrbit', $html );
 		$this->assertStringContainsString( esc_url( Url::task( $this->task_id, 'write' ) ), $html );
@@ -140,32 +185,58 @@ final class ManagedPostGuardTest extends WorkflowsTestCase {
 		$data = $notice->data( get_post( $post_id ) );
 		$this->assertNotNull( $data['summary'] );
 		$this->assertSame( 'Q4 pricing explainer', $data['summary']['title'] );
-
-		$plain = self::factory()->post->create();
-		$this->assertFalse( $notice->replace_editor( false, get_post( $plain ) ), 'Other posts keep their editor.' );
 	}
 
-	/**
-	 * Yoast SEO's editor features stay off on the notice screen (its scripts threw there,
-	 * compatibility QA), and only for a managed post.
-	 */
-	public function test_post_php_turns_off_yoast_editor_features_for_managed_posts(): void {
+	public function test_the_notice_page_needs_edit_rights_on_the_post(): void {
 		$post_id = $this->managed_post();
-		$plain   = self::factory()->post->create();
+		$this->sign_in( 'subscriber' );
+		$this->assertSame(
+			'',
+			$this->leaves_for(
+				array(
+					'action' => 'edit',
+					'post'   => (string) $post_id,
+				),
+				'load'
+			)
+		);
+		$this->expectException( \WPDieException::class );
+		$this->page_of( $post_id );
+	}
+
+	public function test_the_notice_page_refuses_before_any_output(): void {
+		$post_id = $this->managed_post();
+		$this->sign_in( 'subscriber' );
+		foreach ( array( array( 'post' => (string) $post_id ), array() ) as $query ) {
+			$code   = 0;
+			$filter = static function () use ( &$code ): callable {
+				return static function ( $message, $title, $args ) use ( &$code ): void {
+					$code = (int) ( $args['response'] ?? 0 );
+					throw new \WPDieException( 'refused' );
+				};
+			};
+			add_filter( 'wp_die_handler', $filter, 99 );
+			try {
+				$this->leaves_for( $query, 'open' );
+			} catch ( \WPDieException $e ) {
+				$this->assertSame( 'refused', $e->getMessage() );
+			} finally {
+				remove_filter( 'wp_die_handler', $filter, 99 );
+				$_GET = array();
+			}
+			$this->assertSame( 403, $code, 'Refused on load-{page}, while the status can still be sent.' );
+		}
+	}
+
+	public function test_the_notice_page_is_registered_and_hidden(): void {
+		global $submenu;
 		$this->sign_in( 'administrator' );
-		$notice = new ManagedPostNotice( $this->guard(), null, static function (): void {} );
-
-		$_GET['action'] = 'edit';
-		$_GET['post']   = (string) $plain;
-		$notice->load();
-		$yoast = 'wpseo_enable_editor_features_post'; // Yoast SEO's filter, read as Yoast reads it.
-		$this->assertTrue( apply_filters( $yoast, true ), 'Other posts keep Yoast.' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Yoast SEO's filter.
-
-		$_GET['post'] = (string) $post_id;
-		$notice->load();
-		unset( $_GET['action'], $_GET['post'] );
-		$this->assertFalse( apply_filters( $yoast, true ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Yoast SEO's filter.
-		remove_filter( $yoast, '__return_false' );
+		$menu    = $submenu;
+		$submenu = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- restored below.
+		( new ManagedPostNotice( $this->guard(), null ) )->register();
+		$this->assertArrayNotHasKey( 'eorb-home', $submenu );
+		$this->assertNotFalse( has_action( 'load-admin_page_eorb-managed-post' ) );
+		$submenu = $menu; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- as it was.
 	}
 
 	public function test_editors_get_no_detach_link_and_outsiders_no_summary(): void {
@@ -194,11 +265,7 @@ final class ManagedPostGuardTest extends WorkflowsTestCase {
 		$wpdb->delete( $wpdb->prefix . 'eorb_tasks', array( 'id' => $this->task_id ) );
 		$this->sign_in( 'administrator' );
 
-		$notice = new ManagedPostNotice( $this->guard(), null, static function (): void {} );
-		$notice->ready();
-		ob_start();
-		$this->assertTrue( $notice->replace_editor( false, get_post( $post_id ) ) );
-		$html = (string) ob_get_clean();
+		$html = $this->page_of( $post_id );
 
 		$this->assertStringContainsString( 'task was deleted', $html );
 		$this->assertStringNotContainsString( 'Open in EditorialOrbit', $html );

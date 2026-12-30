@@ -1,8 +1,8 @@
 <?php
 /**
- * Pro's `POST /tasks/{id}/run/switch` ("Change steps", EO-WF-023, EO-WF-009, EO-WF-014).
+ * The module's `POST /tasks/{id}/run/switch` ("Change steps", EO-WF-023, EO-WF-009, EO-WF-014).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -25,7 +25,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Registered with `override` after the free RunController, which answers the route with
- * `403 eorb_requires_pro` without Pro. Permissions (rest-api.md §4): `eorb_view_plan`, the
+ * Permissions (rest-api.md §4): `eorb_view_plan`, the
  * task's `eorb_view_task` (else `404`) and `eorb_edit_task`; a Published task only for
  * administrators (`manage_options`). A Scheduled task answers `409 eorb_unschedule_first`.
  * The body needs `workflow_id` and `confirm: true` (`409 eorb_confirm_required`: the dialog
@@ -69,7 +69,7 @@ final class SwitchController extends RestController {
 	}
 
 	/**
-	 * Register the route, replacing the free plugin's Pro-required answer.
+	 * Register the route.
 	 */
 	public function register_routes(): void {
 		register_rest_route(

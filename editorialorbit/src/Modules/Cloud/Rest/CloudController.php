@@ -15,7 +15,7 @@ use EditorialOrbit\Modules\Cloud\Announcements;
 use EditorialOrbit\Modules\Cloud\CloudService;
 use EditorialOrbit\Modules\Cloud\CloudSettings;
 use EditorialOrbit\Modules\Cloud\HealthCheck;
-use EditorialOrbit\Modules\Cloud\ManagedUpdates;
+use EditorialOrbit\Modules\Cloud\UpdateHealth;
 use EditorialOrbit\Vendor\EditorialOrbit\ConnectorCore\Crypto\KeyPair;
 use EditorialOrbit\Vendor\EditorialOrbit\ConnectorCore\Signing\NonceStore;
 use EditorialOrbit\Vendor\EditorialOrbit\ConnectorCore\Signing\SignatureError;
@@ -40,7 +40,6 @@ defined( 'ABSPATH' ) || exit;
  * | `POST /cloud/disconnect` | `manage_options` | Disconnect (keys deleted even when unreachable) |
  * | `GET /cloud/announcements` | any EditorialOrbit user | What's new for the current user |
  * | `POST /cloud/announcements/{id}/dismiss` | any EditorialOrbit user | Dismiss for good |
- * | `POST /cloud/rollback` | `update_plugins` | Reinstall the previous wordpress.org version |
  * | `GET /cloud/health` | the cloud (signed with a pinned cloud key) | Health report, answer signed with the site key |
  * | `GET /cloud/challenge?key_id=` | the cloud (signed with the cloud key) | Proof this site answers at its address (R640): `{key_id, site_uuid}` signed with that site key |
  */
@@ -53,16 +52,16 @@ final class CloudController extends RestController {
 	/**
 	 * Build the controller.
 	 *
-	 * @param CloudService   $service       Service.
-	 * @param Announcements  $announcements What's new.
-	 * @param HealthCheck    $health        Health check.
-	 * @param ManagedUpdates $updates       Updates.
+	 * @param CloudService  $service       Service.
+	 * @param Announcements $announcements What's new.
+	 * @param HealthCheck   $health        Health check.
+	 * @param UpdateHealth  $updates       The check after an update.
 	 */
 	public function __construct(
 		private CloudService $service,
 		private Announcements $announcements,
 		private HealthCheck $health,
-		private ManagedUpdates $updates
+		private UpdateHealth $updates
 	) {
 		parent::__construct();
 	}
@@ -141,15 +140,6 @@ final class CloudController extends RestController {
 		);
 		register_rest_route(
 			self::NAMESPACE,
-			'/cloud/rollback',
-			array(
-				'methods'             => WP_REST_Server::CREATABLE,
-				'callback'            => array( $this, 'rollback' ),
-				'permission_callback' => fn() => $this->authorize( 'update_plugins' ),
-			)
-		);
-		register_rest_route(
-			self::NAMESPACE,
 			'/cloud/health',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -197,16 +187,12 @@ final class CloudController extends RestController {
 		if ( array() === $update ) {
 			return null;
 		}
-		$previous = is_string( $update['previous'] ?? null ) ? $update['previous'] : null;
 
 		return array(
-			'from'         => $update['from'] ?? null,
-			'to'           => $update['to'] ?? null,
-			'updated_at'   => $update['updated_at'] ?? null,
-			'health'       => $update['health'] ?? null,
-			'rolled_back'  => (bool) ( $update['rolled_back'] ?? false ),
-			'previous'     => $previous,
-			'can_rollback' => null !== $previous && current_user_can( 'update_plugins' ) && version_compare( $previous, (string) ( defined( 'EORB_VERSION' ) ? EORB_VERSION : '0' ), '<' ),
+			'from'       => $update['from'] ?? null,
+			'to'         => $update['to'] ?? null,
+			'updated_at' => $update['updated_at'] ?? null,
+			'health'     => $update['health'] ?? null,
 		);
 	}
 
@@ -314,20 +300,6 @@ final class CloudController extends RestController {
 		Announcements::dismiss( get_current_user_id(), (string) $request->get_param( 'id' ) );
 
 		return rest_ensure_response( $this->announcements_for_user() );
-	}
-
-	/**
-	 * `POST /cloud/rollback`.
-	 *
-	 * @return WP_REST_Response|WP_Error
-	 */
-	public function rollback() {
-		$result = $this->updates->roll_back();
-		if ( is_wp_error( $result ) ) {
-			return $result;
-		}
-
-		return rest_ensure_response( array( 'rolled_back' => true ) );
 	}
 
 	/**

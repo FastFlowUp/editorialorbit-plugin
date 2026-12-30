@@ -31,6 +31,8 @@ defined( 'ABSPATH' ) || exit;
  * their references, which defeats signature wrapping, signature over a known certificate,
  * InResponseTo, issuer, audience). On top of it, this class:
  * - refuses SHA-1 signatures and digests (php-saml 4 still accepts them);
+ * - refuses oversized keys before the library reads them (GHSA-c6f7-963g-57x7: the xmlseclibs
+ *   release that limits them needs PHP 8.3);
  * - compares Destination and the bearer Recipient with this connection's ACS address exactly;
  * - applies the connection's clock skew (default 120 s) to the assertion's time window;
  * - tells `certificate_expired` apart from `signature_invalid`;
@@ -48,6 +50,13 @@ class AssertionValidator {
 	private const NS_SAMLP = 'urn:oasis:names:tc:SAML:2.0:protocol';
 	private const NS_SAML  = 'urn:oasis:names:tc:SAML:2.0:assertion';
 	private const NS_DS    = 'http://www.w3.org/2000/09/xmldsig#';
+
+	/**
+	 * Longest base64 key number (16,384 bits) and certificate in a response, and how many of them.
+	 */
+	private const MAX_KEY_NUMBER  = 2800;
+	private const MAX_CERTIFICATE = 24000;
+	private const MAX_KEYS        = 20;
 
 	/**
 	 * Signature-related php-saml error codes.
@@ -90,6 +99,11 @@ class AssertionValidator {
 		if ( null === $dom ) {
 			$checks[] = SignInFinisher::check( 'answered', false, __( 'Provider answered', 'editorialorbit' ), __( 'The answer wasn\'t a SAML response.', 'editorialorbit' ), __( 'Check the sign-in address you copied into your provider.', 'editorialorbit' ) );
 			return self::result( false, 'idp_error', $checks );
+		}
+
+		if ( self::has_oversized_keys( $dom ) ) {
+			$checks[] = SignInFinisher::check( 'answered', false, __( 'Provider answered', 'editorialorbit' ), __( 'The answer holds a key that\'s too large to check.', 'editorialorbit' ), __( 'In your provider, sign with an RSA key of 2048 to 4096 bits.', 'editorialorbit' ) );
+			return self::result( false, 'signature_invalid', $checks );
 		}
 
 		$report = $this->report( $connection, $dom, $now, $skew );
@@ -159,6 +173,28 @@ class AssertionValidator {
 		}
 		foreach ( self::nodes( self::xpath( $dom ), '/samlp:Response/samlp:Status//samlp:StatusCode' ) as $code ) {
 			if ( $code instanceof DOMElement && 'urn:oasis:names:tc:SAML:2.0:status:NoPassive' === $code->getAttribute( 'Value' ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Whether a response carries keys or certificates no provider sends: reading them costs
+	 * seconds of CPU before any signature is checked.
+	 *
+	 * @param DOMDocument $dom Response.
+	 */
+	public static function has_oversized_keys( DOMDocument $dom ): bool {
+		$xpath = self::xpath( $dom );
+		$nodes = self::nodes( $xpath, "//*[local-name()='Modulus' or local-name()='Exponent' or local-name()='PublicKey' or local-name()='X509Certificate']" );
+		if ( count( $nodes ) > self::MAX_KEYS ) {
+			return true;
+		}
+		foreach ( $nodes as $node ) {
+			$length = strlen( (string) preg_replace( '/\s+/', '', (string) $node->textContent ) );
+			if ( $length > ( 'X509Certificate' === $node->localName ? self::MAX_CERTIFICATE : self::MAX_KEY_NUMBER ) ) {
 				return true;
 			}
 		}

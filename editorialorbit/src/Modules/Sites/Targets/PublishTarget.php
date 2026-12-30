@@ -2,7 +2,7 @@
 /**
  * One row of `eorb_publish_targets`: a task's copy on one site.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

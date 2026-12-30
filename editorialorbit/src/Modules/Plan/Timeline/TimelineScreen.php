@@ -1,9 +1,9 @@
 <?php
 /**
- * Plan › Timeline (M1-T51, SCR-PLAN-04, EO-PLAN-014): loads Pro's `plan-timeline` bundle on
- * the free Plan page.
+ * Plan › Timeline (M1-T51, SCR-PLAN-04, EO-PLAN-014): loads the module's `plan-timeline` bundle on
+ * the Plan page.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -11,11 +11,12 @@ declare(strict_types=1);
 namespace EditorialOrbit\Modules\Plan\Timeline;
 
 use EditorialOrbit\Core\Admin\AssetLoader;
+use EditorialOrbit\Core\Admin\ScreenQuery;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The free plugin owns the Plan page (`admin.php?page=eorb-plan`) and shows a Timeline tab
+ * Core owns the Plan page (`admin.php?page=eorb-plan`) and shows a Timeline tab
  * only once a `timeline` view is registered (`window.editorialOrbit.plan.registerView`,
  * plan/views/registry.js). This class enqueues the bundle that registers it, for people with
  * `eorb_view_timeline`, and makes the free Plan script depend on it so the view is there
@@ -55,8 +56,7 @@ final class TimelineScreen {
 	 * `admin_enqueue_scripts`: the bundle, its styles and those of the Orbit UI chunks it needs.
 	 */
 	public function enqueue(): void {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reading which screen to load.
-		if ( ! self::applies( wp_unslash( $_GET ) ) || ! current_user_can( 'eorb_view_timeline' ) || ! defined( 'EORB_PATH' ) || ! defined( 'EORB_FILE' ) ) {
+		if ( ! self::applies( ScreenQuery::current() ) || ! current_user_can( 'eorb_view_timeline' ) || ! defined( 'EORB_PATH' ) || ! defined( 'EORB_FILE' ) ) {
 			return;
 		}
 

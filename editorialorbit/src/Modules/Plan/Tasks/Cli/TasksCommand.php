@@ -268,9 +268,7 @@ final class TasksCommand extends Command {
 			if ( null !== $progress ) {
 				$progress( sprintf( 'Batch %1$d: %2$d tasks created, %3$d posts skipped.', $totals['batches'], $result['created'], $result['skipped'] ) );
 			}
-			if ( function_exists( 'wp_cache_flush_runtime' ) ) {
-				wp_cache_flush_runtime();
-			}
+			wp_cache_flush_runtime();
 		} while ( $result['posts'] >= $batch );
 
 		return $totals;

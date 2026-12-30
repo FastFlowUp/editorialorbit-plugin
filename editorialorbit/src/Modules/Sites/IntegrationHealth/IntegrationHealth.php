@@ -2,7 +2,7 @@
 /**
  * One queue of publishing and connection problems (EO-HUB-015, SCR-HUB-04).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

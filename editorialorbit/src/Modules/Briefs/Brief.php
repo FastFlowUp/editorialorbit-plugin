@@ -23,7 +23,7 @@ final class Brief {
 	 *
 	 * @param int                                     $id           Brief ID.
 	 * @param int|null                                $task_id      Task it belongs to (null for a campaign brief).
-	 * @param int|null                                $campaign_id  Campaign it belongs to (Pro, EO-BRF-008).
+	 * @param int|null                                $campaign_id  Campaign it belongs to (EO-BRF-008).
 	 * @param string                                  $kind         `structured` or `document`.
 	 * @param string                                  $template_key Template key.
 	 * @param array<string, string|int>               $sections     Section values by key.

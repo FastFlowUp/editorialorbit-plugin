@@ -324,6 +324,29 @@ final class CloudSignInBrokerTest extends SignInMethodsTestCase {
 	}
 
 	/**
+	 * The cloud can't open an account that manages the site, even one linked before, and an
+	 * administrator can't link Google through it.
+	 *
+	 * @covers TC-CLD-031b
+	 */
+	public function test_the_cloud_never_signs_in_an_administrator(): void {
+		$admin  = self::factory()->user->create( array( 'role' => 'administrator' ) );
+		$linker = $this->container()->get( \EditorialOrbit\Modules\SignIn\Social\IdentityLinker::class );
+		update_user_meta( $admin, $linker::META_KEYS['google'], 'g-admin' );
+
+		$flow = $this->start_broker( 'google' );
+		$to   = $this->back( $flow, $this->assertion( array( 'idp' => self::google_idp( 'g-admin', 'admin@lumen.com' ) ) ) );
+		$this->assertSame( 'admin_needs_own_app', self::message( $to ) );
+		$this->assertSame( 0, get_current_user_id() );
+
+		// The same person as an Editor signs in.
+		get_userdata( $admin )->set_role( 'editor' );
+		$flow = $this->start_broker( 'google' );
+		$this->back( $flow, $this->assertion( array( 'idp' => self::google_idp( 'g-admin', 'admin@lumen.com' ) ) ) );
+		$this->assertSame( $admin, get_current_user_id() );
+	}
+
+	/**
 	 * The site's own app always wins; without the cloud the methods need the site's own app, and
 	 * nothing is sent to the cloud for sign-in (EO-CLD-031, ADR-024).
 	 *

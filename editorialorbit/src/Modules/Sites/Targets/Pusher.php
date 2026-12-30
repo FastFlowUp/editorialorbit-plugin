@@ -2,7 +2,7 @@
 /**
  * Job `eorb_publish_target_push`: send one target to its site (M2-T40, EO-HUB-013).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -22,6 +22,7 @@ use EditorialOrbit\Modules\Sites\SitesClient;
 use EditorialOrbit\Modules\Sites\SiteService;
 use EditorialOrbit\Modules\Sites\SitesSettings;
 use EditorialOrbit\Modules\Sites\SyncEventRepository;
+use EditorialOrbit\Support\RemoteData;
 use EditorialOrbit\Vendor\EditorialOrbit\ConnectorCore\Master\MasterClient;
 use EditorialOrbit\Support\Dates;
 use RuntimeException;
@@ -203,8 +204,8 @@ class Pusher {
 		if ( array() !== $warnings ) {
 			$overrides['_warnings'] = array_map(
 				static fn( array $w ): array => array(
-					'code'  => (string) ( $w['code'] ?? '' ),
-					'field' => (string) ( $w['field'] ?? '' ),
+					'code'  => RemoteData::text( $w['code'] ?? '', 100 ),
+					'field' => RemoteData::text( $w['field'] ?? '', 100 ),
 				),
 				$warnings
 			);
@@ -393,7 +394,7 @@ class Pusher {
 		$overrides['_relay'] = array(
 			'id'           => $delivery['id'],
 			'action'       => $action,
-			'status'       => (string) ( $delivery['status'] ?? 'queued' ),
+			'status'       => sanitize_key( (string) ( $delivery['status'] ?? 'queued' ) ),
 			'attempts'     => (int) ( $delivery['attempts'] ?? 0 ),
 			'last_error'   => null,
 			'content_hash' => $hash,
@@ -432,7 +433,7 @@ class Pusher {
 		}
 
 		$action   = (string) ( $relay['action'] ?? 'upsert' );
-		$status   = (string) ( $delivery['status'] ?? '' );
+		$status   = sanitize_key( (string) ( $delivery['status'] ?? '' ) );
 		$attempts = max( 1, (int) ( $delivery['attempts'] ?? 1 ) );
 		$code     = (int) ( $delivery['last_status'] ?? 0 );
 
@@ -444,7 +445,7 @@ class Pusher {
 			return $this->landed( $target, $site, $task, is_array( $data ) ? $data : array(), (string) ( $relay['content_hash'] ?? '' ), is_string( $relay['schedule'] ?? null ) ? $relay['schedule'] : null );
 		}
 
-		$message = is_string( $delivery['last_error'] ?? null ) ? $delivery['last_error'] : '';
+		$message = RemoteData::text( $delivery['last_error'] ?? '', 1000 );
 		if ( 'failed' === $status ) {
 			$overrides = $target->overrides;
 			unset( $overrides['_relay'] );

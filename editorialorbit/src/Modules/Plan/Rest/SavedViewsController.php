@@ -1,8 +1,8 @@
 <?php
 /**
- * Saved view routes (EO-PLAN-015, rest-api.md "Plan Pro").
+ * Saved view routes (EO-PLAN-015, rest-api.md "Campaigns").
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

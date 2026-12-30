@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace EditorialOrbit\Modules\Workflows\Editor;
 
 use EditorialOrbit\Core\Activity\ActivityLogger;
+use EditorialOrbit\Modules\Plan\Tasks\PostLinker;
 use EditorialOrbit\Modules\Plan\Tasks\Task;
 use EditorialOrbit\Modules\Plan\Tasks\TaskRepository;
 use EditorialOrbit\Support\Url;
@@ -70,11 +71,14 @@ class ManagedPostGuard {
 	 * @param TaskRepository      $tasks    Tasks (the post's task).
 	 * @param ActivityLogger|null $activity Activity log for refusals.
 	 * @param ContentRepository   $contents Content (the refusal's object).
+	 * @param PostLinker          $linker   Which post types have review steps.
 	 */
-	public function __construct( private TaskRepository $tasks, private ?ActivityLogger $activity, private ContentRepository $contents ) {}
+	public function __construct( private TaskRepository $tasks, private ?ActivityLogger $activity, private ContentRepository $contents, private PostLinker $linker ) {}
 
 	/**
-	 * Whether a post is edited only in EditorialOrbit.
+	 * Whether a post is edited only in EditorialOrbit: written there, not moved back to
+	 * WordPress, and of a type an administrator gave review steps (R1002). Any other post keeps
+	 * WordPress's own editor and list.
 	 *
 	 * @param int $post_id Post ID.
 	 */
@@ -84,7 +88,8 @@ class ManagedPostGuard {
 		}
 
 		$managed = '1' === (string) get_post_meta( $post_id, ContentSync::MANAGED_META, true )
-			&& '' === (string) get_post_meta( $post_id, self::DETACHED_META, true );
+			&& '' === (string) get_post_meta( $post_id, self::DETACHED_META, true )
+			&& $this->linker->is_gated( (string) get_post_type( $post_id ) );
 
 		/**
 		 * Filters whether a post is managed by EditorialOrbit: its block editor, Classic Editor

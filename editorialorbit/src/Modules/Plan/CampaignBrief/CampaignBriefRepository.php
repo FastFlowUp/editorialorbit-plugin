@@ -2,7 +2,7 @@
 /**
  * Campaign briefs in `eorb_briefs` (`campaign_id` set, data-model.md §3.9, EO-BRF-008).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

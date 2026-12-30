@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace EditorialOrbit\Core\Instance;
 
 use EditorialOrbit\Core\Admin\AssetLoader;
+use EditorialOrbit\Core\Admin\OwnScreens;
 use WP_Admin_Bar;
 
 defined( 'ABSPATH' ) || exit;
@@ -59,10 +60,20 @@ final class InstancesMenu {
 	}
 
 	/**
-	 * Whether the group shows on this request.
+	 * Whether the group shows on this request: on EditorialOrbit screens, and on other wp-admin
+	 * screens only once there is a site to go to (an administrator's starting list, the person's
+	 * own, or the network; R1002).
 	 */
 	public function applies(): bool {
-		return is_admin() && is_user_logged_in() && InstanceList::can_see( wp_get_current_user() );
+		if ( ! is_admin() || ! is_user_logged_in() || ! InstanceList::can_see( wp_get_current_user() ) ) {
+			return false;
+		}
+		if ( OwnScreens::current() ) {
+			return true;
+		}
+		$data = $this->instances->for_user( get_current_user_id() );
+
+		return array() !== $data['network'] || array() !== $data['starting'] || array() !== $data['saved'];
 	}
 
 	/**
@@ -188,22 +199,6 @@ final class InstancesMenu {
 					),
 				)
 			);
-		}
-
-		// Log out comes last, below the Instances group (SCR-CORE-08 layout).
-		$logout = $admin_bar->get_node( 'logout' );
-		if ( null !== $logout ) {
-			$admin_bar->remove_node( 'logout' );
-			$admin_bar->add_group(
-				array(
-					'parent' => 'my-account',
-					'id'     => 'eorb-account-end',
-					'meta'   => array( 'class' => 'eo-account-end' ),
-				)
-			);
-			$args           = (array) $logout;
-			$args['parent'] = 'eorb-account-end';
-			$admin_bar->add_node( $args );
 		}
 	}
 

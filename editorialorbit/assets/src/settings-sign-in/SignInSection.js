@@ -8,12 +8,11 @@
  * `EORB_AUTH_DISABLE` the page is read-only. M5 (R500): Continue with Google and Microsoft
  * with the site's own app registrations (set-up at `&section=google|microsoft`), sign-in
  * links, who can sign in, two-step verification and the emergency admin. Single sign-on
- * keeps its tier label here and is set up on its own tab.
+ * is set up on its own tab.
  */
 import { useCallback, useEffect, useMemo, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import {
-	Badge,
 	Banner,
 	Button,
 	Card,
@@ -166,29 +165,23 @@ function MethodRow( {
 		);
 	}
 
-	let status;
-	if ( ! method.available ) {
-		status = __( 'Available on the Enterprise plan', 'editorialorbit' );
-	} else if ( method.tier === 'enterprise' ) {
-		status = __( 'Set up in Single sign-on.', 'editorialorbit' );
-	} else {
-		status = __( 'Set up arrives in a later update.', 'editorialorbit' );
+	let status = __( 'Set up arrives in a later update.', 'editorialorbit' );
+	if ( method.key === 'sso' ) {
+		status = method.available
+			? __( 'Set up in Single sign-on.', 'editorialorbit' )
+			: __(
+					'Off. Turn on Single sign-on in Settings › Modules.',
+					'editorialorbit'
+			  );
 	}
 
 	return (
 		<li
-			className="eo-sign-in__method eo-sign-in__method--tier"
+			className="eo-sign-in__method eo-sign-in__method--info"
 			data-method={ method.key }
 		>
 			<div className="eo-sign-in__method-text">
-				<span className="eo-sign-in__method-name">
-					{ method.name }
-					{ ! method.available && method.tier === 'enterprise' && (
-						<Badge tone="accent">
-							{ __( 'Enterprise', 'editorialorbit' ) }
-						</Badge>
-					) }
-				</span>
+				<span className="eo-sign-in__method-name">{ method.name }</span>
 				<span className="eo-sign-in__method-line">
 					{ method.description }
 				</span>

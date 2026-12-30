@@ -3,7 +3,7 @@
  * DOCX → read-only HTML for uploaded campaign briefs (EO-BRF-008 AC2), with the prefixed
  * `phpoffice/phpword` (R76).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -19,8 +19,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Returns the document body as HTML passed through `wp_kses_post()` (security.md: DOCX → HTML
  * is kses'd before it is stored), or '' when it can't be converted: PHPWord missing, GD not
- * loaded (PHPWord 1.4 declares `ext-gd`, R76), or a broken file. The original stays
- * downloadable either way, so '' only means "no inline preview".
+ * loaded (PHPWord 1.4 declares `ext-gd`, R76), zip not loaded (PHPWord reads the file with
+ * PHP's ZipArchive only, R1003), or a broken file. The original stays downloadable either way,
+ * so '' only means "no inline preview"; unavailable_message() says which extension is missing.
  */
 class DocxConverter {
 
@@ -28,7 +29,33 @@ class DocxConverter {
 	 * Whether this server can convert.
 	 */
 	public function available(): bool {
-		return extension_loaded( 'gd' ) && extension_loaded( 'zip' ) && class_exists( IOFactory::class );
+		return null === $this->unavailable_message() && class_exists( IOFactory::class );
+	}
+
+	/**
+	 * Why this server can't show Word documents, or null when it can.
+	 */
+	public function unavailable_message(): ?string {
+		foreach ( array( 'zip', 'gd' ) as $extension ) {
+			if ( ! $this->has_extension( $extension ) ) {
+				return sprintf(
+					/* translators: %s: name of a PHP extension, e.g. zip. */
+					__( 'Word documents can’t be shown here because this server doesn’t have the PHP extension “%s”. Download the file to read it, or upload a PDF. Your host can turn the extension on.', 'editorialorbit' ),
+					$extension
+				);
+			}
+		}
+
+		return null;
+	}
+
+	/**
+	 * Whether a PHP extension is loaded (tests replace it).
+	 *
+	 * @param string $name Extension.
+	 */
+	protected function has_extension( string $name ): bool {
+		return extension_loaded( $name );
 	}
 
 	/**

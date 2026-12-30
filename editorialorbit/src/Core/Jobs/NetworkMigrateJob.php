@@ -104,6 +104,8 @@ class NetworkMigrateJob {
 			return true;
 		}
 
+		// A pass for an older version may still have a batch queued: this one starts over.
+		$this->scheduler->unschedule_matching( self::HOOK, array() );
 		$this->save( $target, 'running', 0 );
 		$this->schedule( 0 );
 

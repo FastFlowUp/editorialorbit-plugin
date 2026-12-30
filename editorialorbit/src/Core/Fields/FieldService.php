@@ -2,7 +2,7 @@
 /**
  * Custom field definitions: add, change, turn off, delete (EO-SET-007, SCR-SET-11).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

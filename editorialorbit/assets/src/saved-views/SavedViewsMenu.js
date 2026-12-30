@@ -4,7 +4,7 @@
  * shows it (layout, filters, search, sort, zoom; the URL gets `&saved={id}`); a view whose
  * filters no longer all exist opens without them and says so.
  *
- * Fills the free Plan page's slot (plan/saved-views/slot.js) and gets its ViewsMenuProps.
+ * Fills the Plan page's slot (plan/saved-views/slot.js) and gets its ViewsMenuProps.
  */
 import {
 	useCallback,

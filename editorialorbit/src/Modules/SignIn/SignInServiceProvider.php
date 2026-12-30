@@ -1,6 +1,6 @@
 <?php
 /**
- * The Sign-in page module (key `sign_in`, Free, on by default; R67, ADR-023).
+ * The Sign-in page module (key `sign_in`, off until an administrator turns it on, R1002; R67, ADR-023).
  *
  * @package EditorialOrbit
  */

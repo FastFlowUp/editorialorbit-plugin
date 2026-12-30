@@ -205,11 +205,12 @@ final class NetworkDefaults {
 		if ( ! current_user_can( 'manage_network_options' ) || ! isset( $_POST['_eorb_network_nonce'], $_POST['eorb_network_defaults'] ) ) {
 			return;
 		}
-		if ( ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['_eorb_network_nonce'] ) ), self::NONCE ) ) {
+		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_eorb_network_nonce'] ) ), self::NONCE ) ) {
 			return;
 		}
 
-		$raw = wp_unslash( $_POST['eorb_network_defaults'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every field is validated in clean().
+		// Text areas keep their line breaks; clean() then validates every field.
+		$raw = map_deep( wp_unslash( $_POST['eorb_network_defaults'] ), 'sanitize_textarea_field' );
 		$raw = is_array( $raw ) ? $raw : array();
 
 		if ( isset( $raw['instances'] ) && is_string( $raw['instances'] ) ) {

@@ -184,7 +184,7 @@ final class FeedFiltersTest extends FeedsTestCase {
 
 		$ext = $this->json_feed()['feed']['items'][0]['_editorialorbit'];
 
-		$this->assertSame( 'https://editorialorbit.com/docs/json-feed-extension/v1', $ext['about'] );
+		$this->assertArrayNotHasKey( 'about', $ext, 'No link to us in a public feed (R1002).' );
 		$this->assertSame( array( 'region' => array( 'apac' ) ), $ext['labels'] );
 		$this->assertSame( 7, $ext['fields']['reading_time'] );
 		$this->assertSame( wp_get_attachment_url( $image ), $ext['fields']['hero'] );

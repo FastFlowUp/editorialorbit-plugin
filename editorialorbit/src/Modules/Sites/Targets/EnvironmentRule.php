@@ -2,7 +2,7 @@
 /**
  * Staging never publishes to production, main-site side (M2-T53, EO-HUB-019, R59a).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

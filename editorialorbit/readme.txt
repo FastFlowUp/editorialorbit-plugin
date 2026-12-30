@@ -1,7 +1,7 @@
 === EditorialOrbit ===
 Contributors: rhythmshahriar
 Tags: editorial calendar, workflow, approval, content planning, editorial
-Requires at least: 6.6
+Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 1.0.0
@@ -15,7 +15,7 @@ Plan, write, approve and publish your editorial work in one calm place inside Wo
 EditorialOrbit brings your editorial team's work into WordPress: plan, brief, write, review, approve, schedule and publish, with a full history of who did what.
 
 * **Plan**: every task on a calendar, a board or a list, with owners, due dates, labels and saved views.
-* **Approval before publishing**: nothing goes live until it is approved; an administrator can skip approval with a recorded reason.
+* **Approval before publishing**: choose which content needs it, and that content goes live only once it is approved. WordPress's own screens stay as they are for everything else. An administrator can skip approval with a recorded reason.
 * **Approvals your way**: any number of steps, several reviewers per step, rules, due dates and reminders.
 * **Briefs, comments and notifications**: the brief beside the draft, talk on the task, alerts in WordPress and by email.
 * **Campaigns and templates**: campaigns and sub-campaigns with a brief, health and a timeline; start new work from templates.
@@ -38,10 +38,6 @@ EditorialOrbit is made by Rhythm Shahriar · me@rhy.io · [rhy.io](https://rhy.i
 = Does EditorialOrbit send my data anywhere? =
 
 Not unless you choose to. EditorialOrbit keeps everything in your WordPress database and makes no requests to editorialorbit.com until an administrator connects the site to EditorialOrbit Cloud (Settings › EditorialOrbit Cloud), which is optional. It also talks to places you choose: an image you add "From a link" is downloaded from the address you typed, and sites you connect to each other exchange posts directly. See "External services" below.
-
-= I used EditorialOrbit Pro or EditorialOrbit Connector. What now? =
-
-EditorialOrbit now includes everything they did. When you update, EditorialOrbit turns them off and keeps all your data; you can then delete them. A site that ran only the Connector becomes a connected site.
 
 = What happens to my posts if I delete the plugin? =
 
@@ -66,11 +62,10 @@ EditorialOrbit loads no scripts, styles or fonts from other servers. Each item b
 * **AI with your own key** (api.anthropic.com, api.openai.com): only after an administrator turns on the AI module and saves an Anthropic or OpenAI key in Settings › AI (or sets `EORB_ANTHROPIC_KEY` / `EORB_OPENAI_KEY`); with WordPress's own AI (WordPress 7.0 and later) chosen instead, the same text goes through WordPress to the provider WordPress is set up with. When a person uses an AI feature, your site sends that provider only what the feature needs (the selected text, or the post's title, headings and text; an image only for image descriptions; 512-pixel copies of matching Library images for featured image ideas only when "Send image thumbnails" is on), the brand voice profile, your key and, in the user agent, your site's address. Settings › AI reads the provider's model list and runs a one-line test when you click Test. Nothing is sent from the browser, and no prompt or answer is stored. Anthropic terms: https://www.anthropic.com/legal/commercial-terms · Privacy: https://www.anthropic.com/legal/privacy. OpenAI terms: https://openai.com/policies/terms-of-use · Privacy: https://openai.com/policies/privacy-policy
 * **Analytics with your own Google account** (accounts.google.com, oauth2.googleapis.com, analyticsadmin.googleapis.com, analyticsdata.googleapis.com, www.googleapis.com/webmasters): only after an administrator turns on Analytics and connects your own Google Cloud OAuth client in Settings › Analytics connection. The access is stored encrypted; once a day your site asks your Google Analytics 4 property and Search Console site for per-page totals (views, users, engagement time, key events, search clicks, impressions, click-through rate, position), sending only the property, site and date range. Disconnecting revokes the access. Terms: https://policies.google.com/terms · Privacy: https://policies.google.com/privacy
 * **Storage & CDN with your own storage** (Amazon S3, Cloudflare R2, Wasabi, Backblaze B2, DigitalOcean Spaces or another S3-compatible service you name): only after an administrator saves the service and its keys in Settings › Storage & CDN. Test checks the connection (a small test file, and your CDN address if you set one). Once "Move new uploads to storage" is on, every new upload (all its sizes and image versions) is sent there, and the media you move in bulk; a file deleted or replaced here is deleted there, and files are downloaded back for Copy back and image edits. When the Analytics JSON archive is on, its files go to the same bucket. The files are then served from there or your CDN address. Requests are signed with your keys and use the user agent EditorialOrbit. Their own terms and privacy policies apply.
-* **Rolling back an update** (downloads.wordpress.org): only when an administrator uses Roll back (EditorialOrbit Cloud's managed updates). Your site downloads the previous EditorialOrbit version from wordpress.org, as WordPress does for any update; nothing about your site is sent.
 * **Continue with Google** (accounts.google.com, oauth2.googleapis.com, www.googleapis.com): only after an administrator switches it on in Settings › Sign-in with your own Google Cloud OAuth client. The person's browser goes to Google; your site reads Google's public sign-in settings and keys, and sends the one-time code with your client ID and secret to get their Google account ID, name and email. Check set-up reads the public settings only. Terms: https://policies.google.com/terms · Privacy: https://policies.google.com/privacy
 * **Continue with Microsoft** (login.microsoftonline.com): only after an administrator switches it on; the same steps as Google, with your own Microsoft Entra app registration, returning the Microsoft account ID, organisation ID, name and email. Terms: https://www.microsoft.com/servicesagreement · Privacy: https://privacy.microsoft.com/privacystatement
 
-**EditorialOrbit Cloud (api.editorialorbit.com)** is an optional paid service by the plugin's author. Nothing is sent until an administrator pastes a cloud code on Settings › EditorialOrbit Cloud and clicks Connect this site; Disconnect stops everything. Every request is signed with this site's own key over HTTPS. Plugin updates still come from wordpress.org; the cloud never sends code. Terms: https://editorialorbit.com/terms · Privacy: https://editorialorbit.com/privacy. Endpoints, what is sent, and when:
+**EditorialOrbit Cloud (api.editorialorbit.com)** is an optional paid service by the plugin's author. Nothing is sent until an administrator pastes a cloud code on Settings › EditorialOrbit Cloud and clicks Connect this site; Disconnect stops everything. Every request is signed with this site's own key over HTTPS. Plugin updates come from wordpress.org, when WordPress or an administrator updates: the plugin doesn't change that, and the cloud never sends code. Terms: https://editorialorbit.com/terms · Privacy: https://editorialorbit.com/privacy. Endpoints, what is sent, and when:
 
 * `GET /v1/health`: nothing (reads the cloud's public key). On Connect this site.
 * `POST /v1/sites/connect`: the cloud code, your site's address and name, a random site ID, its environment (production, staging, development or local), WordPress and EditorialOrbit versions, language and public key (plus a signature by the current key when reconnecting). On Connect this site; the cloud then calls `/wp-json/editorialorbit/v1/cloud/challenge` once and your site answers with its site ID and key ID, signed.
@@ -81,7 +76,7 @@ EditorialOrbit loads no scripts, styles or fonts from other servers. Each item b
 * `POST` and `GET /v1/relay/publications`: the post published to a connected site (title, content, excerpt, categories, tags, author name and email if shared, image addresses, SEO fields), signed for that site, and which site. Only while Publishing relay is on; kept at most 7 days. A connected site in collect mode calls `GET /v1/relay/inbox` and `POST /v1/relay/inbox/ack` every minute with only the request and its answer.
 * `POST /v1/notifications`: each notification email's recipient, subject and text, the site's name, reply-to address, task link, one-click unsubscribe link and a random recipient reference; a short version for your Slack or Teams channels. The cloud sends the email through Amazon SES (Amazon Web Services; privacy: https://aws.amazon.com/privacy/). Only while Notifications is on; otherwise WordPress sends the email.
 * `GET /v1/notifications/vapid-key`, `POST` and `DELETE /v1/notifications/push-subscriptions`: the browser's push address and keys and a random user reference (never name or email). When a user turns browser notifications on or off.
-* `POST /v1/monitoring/report`, plus the cloud's checks of your home page and `/wp-json/editorialorbit/v1/cloud/health`: whether wp-admin, the REST API and cron work, fatal errors in the last 10 minutes, and the EditorialOrbit version. Every 5 minutes and after an update, on production sites while Monitoring is on.
+* `POST /v1/monitoring/report`, plus the cloud's checks of your home page and `/wp-json/editorialorbit/v1/cloud/health`: whether wp-admin, the REST API and cron work, fatal errors in the last 10 minutes, and the EditorialOrbit version (after WordPress updated the plugin, also the version before). Every 5 minutes on production sites, and once after an update, while Monitoring is on.
 * `GET /v1/ai/credits`, `POST /v1/ai/run`: the text an AI feature works on and the action's name. Only when using Managed AI; the cloud keeps only credit counts, never the text, and has it processed by OpenAI through its API with storage turned off; OpenAI doesn't train on API data. OpenAI terms: https://openai.com/policies/terms-of-use · Privacy: https://openai.com/policies/privacy-policy
 * `GET /v1/reports/rows`: the day, which report (Google Analytics or Search Console and its breakdown) and your host names. Only when Analytics gets reports from the cloud instead of your own Google connection, once a day; the answer is per-page totals, never individual visitors.
 * `GET`, `PUT`, `DELETE /v1/reports/google`, `POST /v1/reports/google/connect`: the Google Analytics property and Search Console site you choose and your Settings address to return to. Only when an administrator connects Google for Reports through the cloud; the browser goes to EditorialOrbit Cloud and Google's consent page (Google terms: https://policies.google.com/terms · Privacy: https://policies.google.com/privacy). The cloud keeps the Google access, encrypted, until you disconnect.
@@ -109,7 +104,7 @@ Report security problems through https://editorialorbit.com/security/disclosure 
 
 EditorialOrbit bundles these libraries, each under a license compatible with the GPL version 3:
 
-* yoastseo (GPL-3.0), version 3.7.0: in-editor SEO and readability analysis, run in the browser (in a Web Worker, `build/seo-analysis/`); it sends nothing anywhere. https://github.com/Yoast/wordpress-seo/tree/trunk/packages/yoastseo
+* yoastseo (GPL-3.0), version 3.7.0: in-editor SEO and readability analysis, run in the browser (in a Web Worker, `build/seo-analysis/`) with the lodash that comes with WordPress; it sends nothing anywhere. https://github.com/Yoast/wordpress-seo/tree/trunk/packages/yoastseo
 * events (MIT) and buffer (MIT): browser versions of two Node.js modules the yoastseo analysis needs. https://github.com/browserify/events https://github.com/feross/buffer
 * Action Scheduler (GPL-3.0-or-later): background jobs. https://actionscheduler.org
 * Ariakit (MIT): accessible interface primitives. https://ariakit.org
@@ -119,7 +114,7 @@ EditorialOrbit bundles these libraries, each under a license compatible with the
 * d3-scale and d3-shape (ISC): charts. https://d3js.org
 * Tiptap and ProseMirror (MIT): the EditorialOrbit editor. https://tiptap.dev https://prosemirror.net
 * pdf.js (Apache-2.0): showing PDF campaign briefs. https://mozilla.github.io/pdf.js/
-* PHPWord (LGPL-3.0): reading Word campaign briefs, prefixed under EditorialOrbit\Vendor\. https://github.com/PHPOffice/PHPWord
+* PHPWord (LGPL-3.0): reading Word campaign briefs with PHP's own zip extension, prefixed under EditorialOrbit\Vendor\. https://github.com/PHPOffice/PHPWord
 * Opis JSON Schema (Apache-2.0): checking data the plugin receives, prefixed under EditorialOrbit\Vendor\. https://opis.io/json-schema
 * svg-sanitize by Daryll Doyle (GPL-2.0-or-later): making uploaded SVG files safe, prefixed under EditorialOrbit\Vendor\. https://github.com/darylldoyle/svg-sanitizer
 * PHPOffice Math (MIT): formulas in Word campaign briefs, prefixed under EditorialOrbit\Vendor\. https://github.com/PHPOffice/Math

@@ -34,3 +34,15 @@ export function removedParamsText( names ) {
 		names.join( ', ' )
 	);
 }
+
+/**
+ * The message after the server took code out of an HTML block (`removed_code`).
+ *
+ * @return {string} Message.
+ */
+export function removedCodeText() {
+	return __(
+		'Saved without its scripts. EditorialOrbit keeps only the HTML that WordPress allows in posts.',
+		'editorialorbit'
+	);
+}

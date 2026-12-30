@@ -3,7 +3,7 @@
  * Reads for the campaign Content tab (EO-PLAN-031, M1-T106): the editor content of tasks
  * (`eorb_contents`) and the files of tasks and campaigns (`eorb_attachments`).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

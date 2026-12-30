@@ -114,7 +114,6 @@ class AttachmentHooks {
 			'wasabi' => 'Wasabi',
 			'b2'     => 'Backblaze B2',
 			'spaces' => 'DigitalOcean Spaces',
-			'cloud'  => 'EditorialOrbit Cloud',
 		);
 		$choice = (string) $this->storage->setting( 'provider' );
 

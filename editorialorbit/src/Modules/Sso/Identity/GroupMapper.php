@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace EditorialOrbit\Modules\Sso\Identity;
 
+use EditorialOrbit\Core\Auth\ProviderRoles;
 use EditorialOrbit\Core\Teams\TeamRepository;
 use EditorialOrbit\Modules\Sso\Connections\Connection;
 use EditorialOrbit\Modules\Sso\SsoSettings;
@@ -22,7 +23,8 @@ defined( 'ABSPATH' ) || exit;
  * The first matching rule gives the role; every matching rule adds its teams. A rule's group
  * matches a group's display name or ID, case-insensitively. Teams the rules added are recorded
  * on the identity link (`attributes.sso_team_ids`) so later changes remove only those: teams
- * added by hand stay. The emergency admin is never changed (SSO rule 3).
+ * added by hand stay. The emergency admin is never changed (SSO rule 3), and rules never give,
+ * change or take away a role that can administer the site (ProviderRoles, R1004).
  */
 class GroupMapper {
 
@@ -89,7 +91,7 @@ class GroupMapper {
 				continue;
 			}
 			$matched[] = $rule['group'];
-			if ( null === $role && '' !== $rule['role'] ) {
+			if ( null === $role && '' !== $rule['role'] && ProviderRoles::allowed( $rule['role'] ) ) {
 				$role = $rule['role'];
 			}
 			foreach ( $rule['team_ids'] as $team_id ) {
@@ -119,8 +121,11 @@ class GroupMapper {
 			$filtered = apply_filters( 'eorb_sso_role_for_user', $role, $groups, $user );
 			$role     = is_string( $filtered ) ? $filtered : $role;
 		}
-		if ( '' !== $role && null === get_role( $role ) ) {
-			$role = $connection->default_role();
+		if ( ! ProviderRoles::allowed( $role ) ) {
+			$role = ProviderRoles::allowed( $connection->default_role() ) ? $connection->default_role() : '';
+		}
+		if ( null !== $user && ProviderRoles::is_site_admin( $user ) ) {
+			$role = (string) ( array_values( (array) $user->roles )[0] ?? '' );
 		}
 
 		return array(
@@ -157,7 +162,7 @@ class GroupMapper {
 		$link        = $this->links->find_user_by_local( $connection->link_id(), $user_id );
 		$attributes  = null === $link ? array() : $link['attributes'];
 		$managed     = array_map( 'intval', (array) ( $attributes['sso_team_ids'] ?? array() ) );
-		$role_change = ( $force_role || $connection->sync_roles() ) && ( '' === $result['role'] ? array() : array( $result['role'] ) ) !== $roles_now;
+		$role_change = ! ProviderRoles::is_site_admin( $user ) && ( $force_role || $connection->sync_roles() ) && ( '' === $result['role'] ? array() : array( $result['role'] ) ) !== $roles_now;
 
 		if ( $role_change ) {
 			$user->set_role( $result['role'] );

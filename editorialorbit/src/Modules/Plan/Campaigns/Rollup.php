@@ -2,7 +2,7 @@
 /**
  * Campaign roll-ups: figures across a campaign and all its sub-campaigns (EO-PLAN-020).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

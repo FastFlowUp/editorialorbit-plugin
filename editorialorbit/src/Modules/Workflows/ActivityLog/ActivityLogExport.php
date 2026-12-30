@@ -2,7 +2,7 @@
 /**
  * The `activity_log` CSV export (EO-WF-017).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

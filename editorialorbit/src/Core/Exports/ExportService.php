@@ -17,7 +17,7 @@ use EditorialOrbit\Support\Json;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Export types register here (the Activity log comes from Pro). A request creates a `queued`
+ * Export types register here (the Activity log comes from Workflows). A request creates a `queued`
  * row in `eorb_exports` and queues `eorb_export_csv`, which writes the file in batches
  * (jobs.md). Files live in `uploads/editorialorbit/exports/` with random names behind an
  * `index.php` and an `.htaccess` deny, and are streamed only through
@@ -63,7 +63,7 @@ class ExportService {
 	}
 
 	/**
-	 * A registered type, or null (its module or Pro may be off).
+	 * A registered type, or null (its module may be off).
 	 *
 	 * @param string $key Type key.
 	 */

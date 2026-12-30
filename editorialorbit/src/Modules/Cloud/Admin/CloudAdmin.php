@@ -1,7 +1,7 @@
 <?php
 /**
- * The Cloud screens in wp-admin: Settings › EditorialOrbit Cloud, What's new, the important
- * notice and the dashboard widget (M8-T06, M8-T07; SCR-CLD-06, SCR-CLD-07).
+ * The Cloud screens in wp-admin: Settings › EditorialOrbit Cloud, What's new and the
+ * important notice (M8-T06, M8-T07; SCR-CLD-06, SCR-CLD-07).
  *
  * @package EditorialOrbit
  */
@@ -28,7 +28,7 @@ defined( 'ABSPATH' ) || exit;
  *   opens the panel. Not connected, it lists this version's changelog (no request).
  * - Important announcements show as a notice at the top of EditorialOrbit screens only, above
  *   the folded "Notices from WordPress and other plugins" (marked as a page banner, R280).
- * - The dashboard widget "What's new in EditorialOrbit" lists the latest three.
+ * - Nothing shows on the Dashboard or on other plugins' screens (Guideline 11, R1002).
  *
  * Nothing here contacts the cloud: the feed comes from the cache the fetch job keeps.
  */
@@ -38,7 +38,6 @@ final class CloudAdmin {
 	public const NEWS_ENTRY     = 'cloud-news';
 	public const NODE_ID        = 'eo-whats-new';
 	public const MOUNT_ID       = 'eo-whats-new-panel';
-	public const WIDGET_ID      = 'eorb_whats_new';
 
 	/**
 	 * Build the admin parts.
@@ -61,7 +60,6 @@ final class CloudAdmin {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ), 20 );
 		add_action( 'admin_bar_menu', array( $this, 'admin_bar' ), 79 );
 		add_action( 'admin_notices', array( $this, 'notice' ), 5 );
-		add_action( 'wp_dashboard_setup', array( $this, 'dashboard_widget' ) );
 	}
 
 	/**
@@ -105,18 +103,15 @@ final class CloudAdmin {
 
 	/**
 	 * `admin_enqueue_scripts`.
-	 *
-	 * @param mixed $hook_suffix Screen hook.
 	 */
-	public function enqueue( $hook_suffix = '' ): void {
+	public function enqueue(): void {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reading the page slug only.
 		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
 		if ( 'eorb-settings' === $page && current_user_can( 'manage_options' ) ) {
 			$this->load_after( self::SETTINGS_ENTRY, 'editorialorbit-settings' );
 		}
 
-		$dashboard = 'index.php' === $hook_suffix;
-		if ( ( self::on_editorialorbit_screen() || $dashboard ) && self::news_user() ) {
+		if ( self::on_editorialorbit_screen() && self::news_user() ) {
 			$assets = ( $this->assets )();
 			if ( null !== $assets ) {
 				$assets->enqueue_screen( new Screen( self::MOUNT_ID, __( 'What’s new', 'editorialorbit' ), 'read', null, self::NEWS_ENTRY ) );
@@ -173,65 +168,6 @@ final class CloudAdmin {
 				esc_html__( 'Dismiss', 'editorialorbit' )
 			);
 		}
-	}
-
-	/**
-	 * `wp_dashboard_setup`: the widget for EditorialOrbit users.
-	 */
-	public function dashboard_widget(): void {
-		if ( ! self::news_user() ) {
-			return;
-		}
-		wp_add_dashboard_widget( self::WIDGET_ID, __( 'What’s new in EditorialOrbit', 'editorialorbit' ), array( $this, 'render_widget' ) );
-	}
-
-	/**
-	 * The widget: the latest three items, each with Dismiss.
-	 */
-	public function render_widget(): void {
-		$items = array_slice( ( $this->announcements )()->for_user( get_current_user_id() ), 0, 3 );
-		echo '<div class="eo-cloud-widget" data-eo-widget="1">';
-		if ( array() === $items ) {
-			echo '<p class="eo-cloud-widget__empty">' . esc_html__( 'Nothing new.', 'editorialorbit' ) . '</p></div>';
-			return;
-		}
-		echo '<ul class="eo-cloud-widget__list">';
-		foreach ( $items as $item ) {
-			printf(
-				'<li class="eo-cloud-widget__item" data-eo-announcement="%1$s"><p class="eo-cloud-widget__meta">%2$s</p><h3 class="eo-cloud-widget__title">%3$s</h3><div class="eo-cloud-widget__body">%4$s</div>%5$s<p><button type="button" class="button-link eo-cloud-widget__dismiss" data-eo-dismiss="%1$s">%6$s<span class="screen-reader-text"> %3$s</span></button></p></li>',
-				esc_attr( $item['id'] ),
-				esc_html( self::level_label( $item['level'] ) . ( '' !== $item['date'] ? ' · ' . self::date_label( $item['date'] ) : '' ) ),
-				esc_html( $item['title'] ),
-				Announcements::kses( $item['body_html'] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses with links and basic text only.
-				'' !== $item['url'] ? '<p><a href="' . esc_url( $item['url'] ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Read more', 'editorialorbit' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'editorialorbit' ) . '</span></a></p>' : '',
-				esc_html__( 'Dismiss', 'editorialorbit' )
-			);
-		}
-		echo '</ul></div>';
-	}
-
-	/**
-	 * Plain level label.
-	 *
-	 * @param string $level Level.
-	 */
-	public static function level_label( string $level ): string {
-		return match ( $level ) {
-			'update'    => __( 'Update', 'editorialorbit' ),
-			'important' => __( 'Important', 'editorialorbit' ),
-			default     => __( 'News', 'editorialorbit' ),
-		};
-	}
-
-	/**
-	 * A date in the site's format.
-	 *
-	 * @param string $iso ISO date.
-	 */
-	private static function date_label( string $iso ): string {
-		$time = strtotime( $iso );
-
-		return false === $time ? '' : (string) wp_date( (string) get_option( 'date_format' ), $time );
 	}
 
 	/**

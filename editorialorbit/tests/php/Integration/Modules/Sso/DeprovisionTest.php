@@ -144,7 +144,7 @@ final class DeprovisionTest extends SsoTestCase {
 	 * @return array{deactivated: bool, tasks_queued: int}
 	 */
 	private function turn_off( ?array $target = null ): array {
-		$result = $this->container()->get( UserDeactivator::class )->deactivate( $this->daniel, 'manual', 1, $target );
+		$result = $this->container()->get( UserDeactivator::class )->deactivate( $this->daniel, 1, $target );
 		$jobs   = $this->container()->get( JobScheduler::class );
 		foreach ( $jobs->pending( UserDeactivator::JOB, array( 'user_id' => $this->daniel ), 'sso' ) as $action ) {
 			$this->container()->get( ReassignWorkJob::class )->handle( $action['payload'] );
@@ -290,6 +290,23 @@ final class DeprovisionTest extends SsoTestCase {
 	}
 
 	/**
+	 * Someone who was an administrator gets that back from the administrator turning access on,
+	 * whatever the provider's rules say.
+	 *
+	 * @covers TC-SSO-013g
+	 */
+	public function test_reactivated_administrator(): void {
+		get_userdata( $this->daniel )->set_role( 'administrator' );
+		$this->turn_off();
+		$this->assertSame( array(), array_values( get_userdata( $this->daniel )->roles ) );
+
+		$this->container()->get( UserDeactivator::class )->reactivate( $this->daniel, 1 );
+
+		clean_user_cache( $this->daniel );
+		$this->assertSame( array( 'administrator' ), array_values( get_userdata( $this->daniel )->roles ) );
+	}
+
+	/**
 	 * The emergency admin can't be turned off; editors can't call the route.
 	 *
 	 * @covers TC-SSO-013f
@@ -318,7 +335,6 @@ final class DeprovisionTest extends SsoTestCase {
 		$people = $this->call( 'GET', '/sso/people', array( 'status' => 'off' ) )->get_data();
 
 		$this->assertSame( array( $this->daniel ), array_column( $people, 'user_id' ) );
-		$this->assertSame( 'manual', $people[0]['source'] );
 		$this->assertFalse( $people[0]['active'] );
 		$this->assertSame( array(), $this->call( 'GET', '/sso/people', array( 'status' => 'active' ) )->get_data() );
 	}

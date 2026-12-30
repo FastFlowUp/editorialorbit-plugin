@@ -180,4 +180,29 @@ final class LegacyRedirectsTest extends WP_UnitTestCase {
 		$this->assertSame( 'launch', $args['search'] );
 		$this->assertSame( array( 'status' => 'draft' ), $args['f'] );
 	}
+
+	/**
+	 * Only known argument and filter names travel on: a made-up one, at either level, is dropped.
+	 *
+	 * @covers TC-PLAN-001l
+	 */
+	public function test_unknown_names_are_dropped(): void {
+		$query = LegacyRedirects::query(
+			array(
+				'page'        => 'eorb-list',
+				'"><script>'  => 'x',
+				'redirect_to' => 'https://evil.example',
+				'f'           => array(
+					'status'              => 'draft',
+					'label:audience'      => 'smb',
+					'field:target_market' => 'EMEA',
+					'x"][onload'          => '1',
+					'label:"<b>'          => '1',
+				),
+			)
+		);
+
+		$this->assertSame( array( 'page', 'f' ), array_keys( $query ) );
+		$this->assertSame( array( 'status', 'label:audience', 'field:target_market' ), array_keys( $query['f'] ) );
+	}
 }

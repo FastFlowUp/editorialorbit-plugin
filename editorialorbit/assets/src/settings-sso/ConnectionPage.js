@@ -29,7 +29,6 @@ import {
 	daysUntil,
 	findPreset,
 	fingerprintText,
-	newAdminGroups,
 	normalizeConnection,
 	parseDomains,
 	providerName,
@@ -38,9 +37,8 @@ import {
 	turnOnBlocked,
 	viewUrl,
 } from './sso-utils';
-import { AccountsStep, confirmAdminMapping, OidcStep } from './SetupWizard';
+import { AccountsStep, OidcStep } from './SetupWizard';
 import { TestSignIn } from './TestSignIn';
-import { SetupCheck } from './SetupCheck';
 import { Monogram } from './ConnectionsOverview';
 
 /**
@@ -657,7 +655,6 @@ export function ConnectionPage( {
 	const [ draft, setDraftState ] = useState( null );
 	const [ saving, setSaving ] = useState( false );
 	const [ switching, setSwitching ] = useState( false );
-	const [ scimGroups, setScimGroups ] = useState( [] );
 
 	const reset = ( c ) =>
 		setDraftState( {
@@ -668,7 +665,6 @@ export function ConnectionPage( {
 			default_role: c.default_role,
 			domains: c.allowed_domains.join( ', ' ),
 			group_rules: c.group_rules,
-			saved_rules: c.group_rules,
 			sync_roles: c.sync_roles,
 			options: { ...c.options },
 			attribute_map: { ...c.attribute_map },
@@ -682,13 +678,6 @@ export function ConnectionPage( {
 			);
 			setConnection( c );
 			reset( c );
-			if ( c.scim_enabled ) {
-				api( `/sso/scim-groups?connection_id=${ c.id }` )
-					.then( ( rows ) =>
-						setScimGroups( Array.isArray( rows ) ? rows : [] )
-					)
-					.catch( () => setScimGroups( [] ) );
-			}
 		} catch ( failure ) {
 			setError( errorMessage( failure ) );
 		}
@@ -755,13 +744,6 @@ export function ConnectionPage( {
 		};
 		if ( connection.protocol !== 'oidc' ) {
 			data.idp = draft.idp;
-		}
-		const admins = newAdminGroups( rules, draft.saved_rules );
-		if ( admins.length ) {
-			if ( ! ( await confirmAdminMapping( confirm, admins ) ) ) {
-				return;
-			}
-			data.confirm_admin_mapping = true;
 		}
 		setSaving( true );
 		try {
@@ -920,16 +902,6 @@ export function ConnectionPage( {
 				/>
 			</Card>
 
-			{ connection.scim_enabled && (
-				<Card
-					as="section"
-					title={ __( 'Check set-up', 'editorialorbit' ) }
-					headingLevel={ 2 }
-				>
-					<SetupCheck api={ api } connection={ connection } />
-				</Card>
-			) }
-
 			<Card
 				as="section"
 				title={ __( 'Provider details', 'editorialorbit' ) }
@@ -1049,9 +1021,7 @@ export function ConnectionPage( {
 					context={ context }
 					draft={ draft }
 					setDraft={ setDraft }
-					preset={ preset }
 					readOnly={ readOnly }
-					scimGroups={ scimGroups }
 				/>
 			</Card>
 

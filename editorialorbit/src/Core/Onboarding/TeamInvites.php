@@ -84,8 +84,18 @@ final class TeamInvites {
 	 */
 	public function invite( array $rows, int $inviter_id ): array {
 		$results = array();
+		$roles   = self::roles();
 
 		foreach ( $rows as $row ) {
+			if ( ! isset( $roles[ $row['role'] ] ) ) {
+				$results[] = array(
+					'email'   => $row['email'],
+					'role'    => $row['role'],
+					'user_id' => 0,
+					'error'   => __( 'Choose a role.', 'editorialorbit' ),
+				);
+				continue; // Never a role the inviter can't give (Users › Add New has the same list).
+			}
 			$user_id = wp_insert_user(
 				array(
 					'user_login' => self::login_for( $row['email'] ),

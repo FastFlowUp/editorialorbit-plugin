@@ -753,9 +753,7 @@ export default function StorageSection() {
 						disabled={ isLocked( 'provider' ) }
 						invalid={ Boolean( errors.provider ) }
 						onChange={ ( next ) => {
-							if ( next !== 'cloud' ) {
-								setMany( prefillFor( next, values, locked ) );
-							}
+							setMany( prefillFor( next, values, locked ) );
 						} }
 					/>
 				</SettingsRow>

@@ -3,7 +3,7 @@
  * Scripts of the Sites module: Settings › Sites & feeds and the task page's "Where to publish"
  * cards (M2-T35, M2-T39), and the open-problems badge (EO-HUB-015).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -21,8 +21,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * `settings-sites` loads on the Settings screen after the Settings shell and registers the
  * `sites` section; `publishing-tab` loads on the task page after its script and registers the
- * connected-site cards through `editorialOrbit.taskPage.registerPublishCards` (Free never
- * imports Pro). Both get `window.eorbSites` (pause state, open problems). Settings in the
+ * connected-site cards through `editorialOrbit.taskPage.registerPublishCards` (the task page never
+ * imports this module). Both get `window.eorbSites` (pause state, open problems). Settings in the
  * EditorialOrbit menu shows the open-problems count to people who manage integrations.
  */
 final class SitesAssets {
@@ -51,7 +51,7 @@ final class SitesAssets {
 	}
 
 	/**
-	 * `eorb_settings_tabs`: Sites & feeds loads Pro's section script.
+	 * `eorb_settings_tabs`: Sites & feeds loads the module's section script.
 	 *
 	 * @param mixed $tabs Items.
 	 * @return mixed

@@ -44,7 +44,7 @@ export function vendorName( provider ) {
 		case 'wp_core':
 			return __( 'the AI service set up in WordPress', 'editorialorbit' );
 		case 'cloud':
-			return __( 'EditorialOrbit Cloud (Anthropic)', 'editorialorbit' );
+			return __( 'EditorialOrbit Cloud', 'editorialorbit' );
 		default:
 			return 'Anthropic';
 	}
@@ -92,7 +92,7 @@ export function providerOptions( { coreAi = false, cloud = false } = {} ) {
 			label: __( 'EditorialOrbit Cloud', 'editorialorbit' ),
 			description: cloud
 				? __(
-						'Managed AI paid in credits with your plan. No key to manage.',
+						'An optional paid service on our servers, used only once this site is connected to it. No key to manage.',
 						'editorialorbit'
 				  )
 				: __(

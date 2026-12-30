@@ -37,6 +37,7 @@ use EditorialOrbit\Modules\Workflows\Editor\FeaturedImage\FeaturedImageService;
 use EditorialOrbit\Modules\Workflows\Editor\FeaturedImage\FeaturedImageServiceProvider;
 use EditorialOrbit\Modules\Workflows\Editor\HoldRelease;
 use EditorialOrbit\Modules\Workflows\Editor\HtmlToDoc;
+use EditorialOrbit\Modules\Workflows\Editor\OutsideEdits;
 use EditorialOrbit\Modules\Workflows\Editor\SeoSync;
 use EditorialOrbit\Modules\Workflows\Editor\SuggestionDecisions;
 use EditorialOrbit\Modules\Workflows\Editor\VersionRepository;
@@ -215,6 +216,7 @@ final class WritingServiceProvider implements ServiceProvider {
 		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
 		add_filter( 'eorb_task_rest_response', array( $this, 'task_rest_response' ), 10, 3 );
 		add_action( 'eorb_content_synced', array( $this, 'content_synced' ), 10, 2 );
+		add_action( 'post_updated', array( OutsideEdits::class, 'on_post_updated' ), 10, 3 );
 		add_action( 'eorb_content_saved', array( $this, 'score_geo' ), 20, 3 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_media' ), 20 );
 		add_filter( 'pre_get_document_title', array( $this, 'document_title' ), 20 );

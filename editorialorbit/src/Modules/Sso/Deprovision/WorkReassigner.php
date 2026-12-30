@@ -71,10 +71,11 @@ class WorkReassigner {
 	 *
 	 * @param int        $user_id     Turned-off person.
 	 * @param array|null $reassign_to `{type: user|team, id}` from the request; the setting when null.
+	 * @param int        $actor       The administrator who turned access off.
 	 * @phpstan-param Target|null $reassign_to
 	 * @return array{reassigned: array<string, int>, unassigned: list<int>, campaigns: int}
 	 */
-	public function run( int $user_id, ?array $reassign_to = null ): array {
+	public function run( int $user_id, ?array $reassign_to = null, int $actor = 0 ): array {
 		$work    = $this->deps['work'];
 		$user    = get_userdata( $user_id );
 		$name    = false === $user ? (string) $user_id : (string) $user->display_name;
@@ -122,7 +123,7 @@ class WorkReassigner {
 				: null;
 
 			try {
-				$this->move_task( $task, $steps_by_task[ $task_id ] ?? array(), $target, $user_id, $name );
+				$this->move_task( $task, $steps_by_task[ $task_id ] ?? array(), $target, $user_id, $name, $actor );
 			} catch ( Throwable $error ) {
 				$target = null;
 			}
@@ -147,7 +148,7 @@ class WorkReassigner {
 			}
 		}
 
-		$this->notify( $by_target, $counts, $name );
+		$this->notify( $by_target, $counts, $name, $actor );
 		$this->notify_unassigned( $unassigned, $tasks, $name, $user_id );
 
 		$this->deps['log']->log(
@@ -158,10 +159,7 @@ class WorkReassigner {
 				'unassigned' => count( $unassigned ),
 				'campaigns'  => $campaigns,
 			),
-			array(
-				'actor_id'    => 0,
-				'actor_label' => SsoLog::ACTOR_SCIM,
-			)
+			array( 'actor_id' => $actor )
 		);
 
 		return array(
@@ -210,9 +208,10 @@ class WorkReassigner {
 	 * @param array|null                     $target  Target.
 	 * @param int                            $user_id Turned-off person.
 	 * @param string                         $name    Their name.
+	 * @param int                            $actor   Who turned access off.
 	 * @phpstan-param Target|null $target
 	 */
-	private function move_task( array $task, array $steps, ?array $target, int $user_id, string $name ): void {
+	private function move_task( array $task, array $steps, ?array $target, int $user_id, string $name, int $actor ): void {
 		$new_user = null !== $target && 'user' === $target['type'] ? $target['id'] : null;
 		$new_team = null !== $target && 'team' === $target['type'] ? $target['id'] : null;
 
@@ -234,14 +233,13 @@ class WorkReassigner {
 			'task',
 			(int) $task['id'],
 			array(
-				'actor_id'    => 0,
-				'actor_label' => SsoLog::ACTOR_SCIM,
-				'before'      => array( 'assignee_id' => $user_id ),
-				'after'       => array(
+				'actor_id' => $actor,
+				'before'   => array( 'assignee_id' => $user_id ),
+				'after'    => array(
 					'assignee_id'      => $new_user,
 					'assignee_team_id' => $new_team,
 				),
-				'meta'        => array(
+				'meta'     => array(
 					'reason'  => 'access_turned_off',
 					/* translators: %s: person's name. */
 					'summary' => sprintf( __( 'Reassigned from %s because their access was turned off', 'editorialorbit' ), $name ),
@@ -256,12 +254,15 @@ class WorkReassigner {
 	 * @param array<string, array{type: string, id: int}> $targets Targets.
 	 * @param array<string, int>                          $counts  Tasks per target.
 	 * @param string                                      $name    Turned-off person's name.
+	 * @param int                                         $actor   Who turned access off.
 	 */
-	private function notify( array $targets, array $counts, string $name ): void {
+	private function notify( array $targets, array $counts, string $name, int $actor ): void {
 		$notifier = $this->deps['notifier'];
 		if ( null === $notifier ) {
 			return;
 		}
+		$admin = $actor > 0 ? get_userdata( $actor ) : false;
+		$by    = false === $admin ? __( 'An administrator', 'editorialorbit' ) : (string) $admin->display_name;
 		foreach ( $targets as $key => $target ) {
 			$recipients = 'user' === $target['type'] ? array( $target['id'] ) : $this->deps['teams']->member_ids( $target['id'] );
 			if ( array() === $recipients ) {
@@ -277,7 +278,7 @@ class WorkReassigner {
 						/* translators: 1: number of tasks, 2: person's name. */
 						'task'  => sprintf( _n( '%1$d task from %2$s', '%1$d tasks from %2$s', $counts[ $key ], 'editorialorbit' ), $counts[ $key ], $name ),
 						'step'  => __( 'their access was turned off', 'editorialorbit' ),
-						'actor' => SsoLog::ACTOR_SCIM,
+						'actor' => $by,
 					),
 				)
 			);

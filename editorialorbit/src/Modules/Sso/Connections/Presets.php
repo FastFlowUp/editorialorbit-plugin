@@ -52,7 +52,6 @@ final class Presets {
 				'name'       => __( 'Okta', 'editorialorbit' ),
 				'protocols'  => array( 'saml', 'oidc' ),
 				'guide_url'  => 'https://editorialorbit.com/docs/sso/okta',
-				'scim'       => true,
 				'groups'     => 'names',
 				'saml'       => array(
 					'attribute_map' => $saml_names,
@@ -78,7 +77,6 @@ final class Presets {
 				'name'       => __( 'Microsoft Entra ID', 'editorialorbit' ),
 				'protocols'  => array( 'saml', 'oidc' ),
 				'guide_url'  => 'https://editorialorbit.com/docs/sso/entra',
-				'scim'       => true,
 				'groups'     => 'ids',
 				'saml'       => array(
 					'attribute_map' => array(
@@ -116,7 +114,6 @@ final class Presets {
 				'name'       => __( 'Google Workspace', 'editorialorbit' ),
 				'protocols'  => array( 'saml' ),
 				'guide_url'  => 'https://editorialorbit.com/docs/sso/google',
-				'scim'       => false,
 				'groups'     => 'names',
 				'saml'       => array(
 					'attribute_map' => $saml_names,
@@ -133,14 +130,13 @@ final class Presets {
 					'slo_url'   => __( 'Sign-out address', 'editorialorbit' ),
 				),
 				'groups_fix' => __( 'In Google Admin, add a Group membership mapping named groups.', 'editorialorbit' ),
-				'note'       => __( 'Google Workspace can\'t send automatic account updates to custom apps. People are created when they first sign in, and turned off when they\'re removed from the app.', 'editorialorbit' ),
+				'note'       => __( 'In Google Admin, turn the app on for the people who should sign in. Someone you remove from the app can\'t sign in with Google any more.', 'editorialorbit' ),
 			),
 			'generic_saml' => array(
 				'key'        => 'generic_saml',
 				'name'       => __( 'Other SAML provider', 'editorialorbit' ),
 				'protocols'  => array( 'saml' ),
 				'guide_url'  => 'https://editorialorbit.com/docs/sso/saml',
-				'scim'       => true,
 				'groups'     => 'names',
 				'saml'       => array(
 					'attribute_map' => array_merge( $saml_names, array( 'first_name' => 'firstName' ) ),
@@ -163,7 +159,6 @@ final class Presets {
 				'name'       => __( 'Other OpenID provider', 'editorialorbit' ),
 				'protocols'  => array( 'oidc' ),
 				'guide_url'  => 'https://editorialorbit.com/docs/sso/oidc',
-				'scim'       => true,
 				'groups'     => 'names',
 				'oidc'       => array( 'attribute_map' => $oidc_names ),
 				'labels'     => array(

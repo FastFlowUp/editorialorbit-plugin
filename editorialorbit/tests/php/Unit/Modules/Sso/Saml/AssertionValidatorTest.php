@@ -141,6 +141,30 @@ final class AssertionValidatorTest extends TestCase {
 	}
 
 	/**
+	 * Keys far larger than any provider uses are refused before the library reads them.
+	 *
+	 * @covers TC-SSO-001h
+	 */
+	public function test_oversized_keys_are_refused(): void {
+		$wrap = static fn( string $inner ): string => '<samlp:Response xmlns:samlp="urn:oasis:names:tc:SAML:2.0:protocol"><ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#"><ds:KeyInfo>' . $inner . '</ds:KeyInfo></ds:Signature></samlp:Response>';
+		$rsa  = static fn( int $size ): string => '<ds:KeyValue><ds:RSAKeyValue><ds:Modulus>' . str_repeat( 'A', $size ) . '</ds:Modulus><ds:Exponent>AQAB</ds:Exponent></ds:RSAKeyValue></ds:KeyValue>';
+
+		$result = ( new AssertionValidator() )->validate( $this->connection( array( $this->idp->cert ) ), base64_encode( $wrap( $rsa( 100000 ) ) ), '_req1' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- SAML binding.
+		$this->assertSame( 'signature_invalid', $result['reason'] );
+		$this->assertCount( 1, $result['checks'], 'Stopped before the signature was looked at.' );
+
+		foreach ( array(
+			array( $rsa( 684 ), false ),
+			array( str_repeat( $rsa( 684 ), 30 ), true ),
+			array( '<ds:X509Data><ds:X509Certificate>' . str_repeat( 'A', 30000 ) . '</ds:X509Certificate></ds:X509Data>', true ),
+		) as list( $inner, $refused ) ) {
+			$dom = new \DOMDocument();
+			$dom->loadXML( $wrap( $inner ) );
+			$this->assertSame( $refused, AssertionValidator::has_oversized_keys( $dom ) );
+		}
+	}
+
+	/**
 	 * Every forged or stale case gets its fixed reason.
 	 *
 	 * @covers TC-SSO-001d

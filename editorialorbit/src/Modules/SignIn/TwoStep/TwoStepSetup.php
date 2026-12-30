@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace EditorialOrbit\Modules\SignIn\TwoStep;
 
+use EditorialOrbit\Core\Admin\OwnScreens;
 use EditorialOrbit\Modules\SignIn\Login\LoginMessages;
 use EditorialOrbit\Modules\SignIn\Login\SessionStarter;
 use EditorialOrbit\Modules\SignIn\Mail\AuthEmail;
@@ -165,10 +166,11 @@ class TwoStepSetup {
 	}
 
 	/**
-	 * Banners in wp-admin: grace reminder, backup codes left, set-up for the emergency admin.
+	 * Notices for the person themselves, on the Dashboard, their profile and EditorialOrbit
+	 * screens only: grace reminder, backup codes left (once).
 	 */
 	public function notices(): void {
-		if ( ! is_user_logged_in() || ! $this->manager->active() ) {
+		if ( ! is_user_logged_in() || ! $this->manager->active() || ! OwnScreens::current_or( 'dashboard', 'profile' ) ) {
 			return;
 		}
 		$user    = wp_get_current_user();
@@ -191,6 +193,8 @@ class TwoStepSetup {
 
 		$left = get_user_meta( $user->ID, TwoStepManager::META_BACKUP_NOTICE, true );
 		if ( '' !== $left && is_numeric( $left ) && $this->manager->store()->is_enabled( $user->ID ) ) {
+			// Said once after a backup code was used.
+			delete_user_meta( $user->ID, TwoStepManager::META_BACKUP_NOTICE );
 			$left = (int) $left;
 			/* translators: %d: backup codes left. */
 			$text = sprintf( _n( 'You have %d backup code left. Make new ones in your profile.', 'You have %d backup codes left. Make new ones in your profile.', $left, 'editorialorbit' ), $left );
@@ -235,7 +239,7 @@ class TwoStepSetup {
 		if ( $required && $roles->is_emergency_admin( $user ) ) {
 			$required = false;
 		}
-		$method = isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_key( $_SERVER['REQUEST_METHOD'] ) ) : 'GET';
+		$method = isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : 'GET';
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- "Set up later" only redirects, and only during grace.
 		if ( 'GET' === $method && isset( $_GET['eorb_later'] ) && ( ! $required || ( $days > 0 && ! $roles->overdue( $user ) ) ) ) {

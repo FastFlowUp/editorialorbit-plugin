@@ -3,7 +3,7 @@
  * The template payload: its shape, its checks, date offsets and title placeholders
  * (EO-PLAN-029, data-model.md §3.34).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

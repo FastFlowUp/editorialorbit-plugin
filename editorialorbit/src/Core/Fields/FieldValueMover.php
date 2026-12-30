@@ -66,7 +66,10 @@ class FieldValueMover {
 			return;
 		}
 		if ( in_array( $status['state'], array( 'queued', 'running' ), true ) ) {
-			$jobs->enqueue_async( self::HOOK, array(), 'core' );
+			// The next batch has its own payload, so ask for the hook: never two chains at once.
+			if ( ! $jobs->has_pending( self::HOOK ) && ! $jobs->has_running( self::HOOK ) ) {
+				$jobs->enqueue_async( self::HOOK, array(), 'core' );
+			}
 			return;
 		}
 

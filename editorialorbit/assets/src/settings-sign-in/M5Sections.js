@@ -16,7 +16,6 @@ import {
 	IconBack,
 	Input,
 	RadioGroup,
-	Select,
 	SettingsRow,
 	Toggle,
 	useToast,
@@ -417,7 +416,7 @@ export function ProviderSetup( {
 }
 
 /**
- * **Who can sign in with Google or Microsoft**: domains, create accounts, default role.
+ * **Who can sign in with Google or Microsoft**: domains, and creating accounts (as Subscribers).
  *
  * @param {Object}  props
  * @param {Object}  props.form     From useSettingsForm().
@@ -432,13 +431,6 @@ export function DomainsCard( { form, context, readOnly } ) {
 		cleanDomains( saved.allowed_domains || [] ),
 		context.webmail
 	);
-	const roleOptions = context.roles
-		.filter( ( role ) => role.key !== 'administrator' )
-		.map( ( role ) => ( { value: role.key, label: role.name } ) );
-	const defaultRole = String( values.default_role || 'contributor' );
-	const roleName =
-		roleOptions.find( ( option ) => option.value === defaultRole )?.label ||
-		defaultRole;
 
 	return (
 		<Card
@@ -511,13 +503,9 @@ export function DomainsCard( { form, context, readOnly } ) {
 					) }
 					help={
 						domains.length
-							? sprintf(
-									/* translators: %s: role name. */
-									__(
-										'New people from these domains get an account as %s.',
-										'editorialorbit'
-									),
-									roleName
+							? __(
+									'New people from these domains get a Subscriber account, which can only read. Give them a role in Users, or invite them with one first.',
+									'editorialorbit'
 							  )
 							: __(
 									'Add at least one allowed email domain first.',
@@ -536,42 +524,6 @@ export function DomainsCard( { form, context, readOnly } ) {
 						}
 						onChange={ ( on ) => setValue( 'create_accounts', on ) }
 					/>
-				</SettingsRow>
-				<SettingsRow
-					label={ __( 'Default role', 'editorialorbit' ) }
-					help={ __(
-						'For accounts made on first sign-in. Never Administrator.',
-						'editorialorbit'
-					) }
-					error={ errors.default_role }
-				>
-					<div className="eo-sign-in__stack">
-						<Select
-							value={ defaultRole }
-							options={ roleOptions }
-							onChange={ ( role ) =>
-								setValue( 'default_role', role )
-							}
-							disabled={ readOnly }
-							aria-label={ __(
-								'Default role',
-								'editorialorbit'
-							) }
-						/>
-						{ defaultRole === 'editor' &&
-							saved.default_role !== 'editor' && (
-								<Checkbox
-									checked={ values.confirm === true }
-									onChange={ ( on ) =>
-										setValue( 'confirm', on )
-									}
-									label={ __(
-										'Yes, new accounts can publish and change anyone’s posts',
-										'editorialorbit'
-									) }
-								/>
-							) }
-					</div>
 				</SettingsRow>
 			</div>
 		</Card>
@@ -885,7 +837,8 @@ export function LinkRolesRow( { form, context, readOnly } ) {
 }
 
 /**
- * The cloud row: Google and Microsoft through EditorialOrbit Cloud (no app registration).
+ * The cloud row: Google and Microsoft through EditorialOrbit Cloud (no app registration), once an
+ * administrator connected this site to it; nothing before.
  *
  * @param {Object} props
  * @param {Object} props.context Screen context.
@@ -894,7 +847,7 @@ export function CloudBrokerRow( { context } ) {
 	if ( context.cloudBroker?.available ) {
 		return (
 			<li
-				className="eo-sign-in__method eo-sign-in__method--tier"
+				className="eo-sign-in__method eo-sign-in__method--info"
 				data-method="cloud"
 			>
 				<div className="eo-sign-in__method-text">
@@ -917,28 +870,5 @@ export function CloudBrokerRow( { context } ) {
 			</li>
 		);
 	}
-	return (
-		<li
-			className="eo-sign-in__method eo-sign-in__method--tier"
-			data-method="cloud"
-		>
-			<div className="eo-sign-in__method-text">
-				<span className="eo-sign-in__method-name">
-					{ __(
-						'Google and Microsoft through EditorialOrbit Cloud',
-						'editorialorbit'
-					) }
-					<Badge tone="accent">
-						{ __( 'Paid plans', 'editorialorbit' ) }
-					</Badge>
-				</span>
-				<span className="eo-sign-in__method-line">
-					{ __(
-						'Sign in with Google and Microsoft without registering your own app. Connect this site to EditorialOrbit Cloud with a plan in Settings › EditorialOrbit Cloud.',
-						'editorialorbit'
-					) }
-				</span>
-			</div>
-		</li>
-	);
+	return null;
 }

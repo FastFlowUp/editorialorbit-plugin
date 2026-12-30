@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Checks, in order: gated post type (else not applicable); already published before this save
  * (WF rule 8, not applicable); a run whose gate state passed with every approval step approved,
- * or a valid one-time override; `eorb_gate_check` (Pro checklist, Sites); `eorb_publish` for
+ * or a valid one-time override; `eorb_gate_check` (checklist, Sites); `eorb_publish` for
  * the user (cron: the user who scheduled it). Core still checks `publish_posts` itself.
  * There is no public bypass filter.
  */
@@ -175,7 +175,7 @@ class PublishGate {
 		$result = new GateResult( $reasons, true, $token, $run?->id );
 
 		/**
-		 * Filters the gate result: Pro adds checklist reasons, Sites adds `publishing_paused`.
+		 * Filters the gate result: a module adds checklist reasons, Sites adds `publishing_paused`.
 		 * Use GateResult::with_reason(); reasons can't be removed.
 		 *
 		 * @param GateResult $result  The result so far.

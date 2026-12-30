@@ -2,7 +2,7 @@
 /**
  * The stored shape of an "Only when…" rule on a step or a reviewer row (EO-WF-037).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

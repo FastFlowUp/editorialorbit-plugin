@@ -323,9 +323,18 @@ final class PublicationsTest extends IntegrationTestCase {
 		$this->assertSame( 404, $this->signed( 'DELETE', '/connector/publications/pt_zz', array( 'mode' => 'trash' ) )->get_status() );
 	}
 
-	public function test_scripts_are_filtered_when_the_acts_as_user_lacks_unfiltered_html(): void {
-		get_userdata( $this->bot )->add_cap( 'unfiltered_html', false );
-		$this->add( 'map_meta_cap', fn( $caps, $cap, $user_id ) => 'unfiltered_html' === $cap && $user_id === $this->bot ? array( 'do_not_allow' ) : $caps );
+	/**
+	 * Another site brings no script in, whether or not the acts-as user has `unfiltered_html` (R998).
+	 *
+	 * @dataProvider with_and_without_unfiltered_html
+	 *
+	 * @param bool $unfiltered Whether the acts-as user has it.
+	 */
+	public function test_scripts_are_filtered_whoever_the_request_acts_as( bool $unfiltered ): void {
+		$this->add( 'map_meta_cap', fn( $caps, $cap, $user_id ) => 'unfiltered_html' === $cap && $user_id === $this->bot ? array( $unfiltered ? 'exist' : 'do_not_allow' ) : $caps );
+		if ( $unfiltered ) {
+			kses_remove_filters();
+		}
 
 		$post_id = $this->signed(
 			'PUT',
@@ -343,6 +352,18 @@ final class PublicationsTest extends IntegrationTestCase {
 		$this->assertStringNotContainsString( '<script', $content );
 		$this->assertStringNotContainsString( 'onerror', $content );
 		$this->assertStringContainsString( '<p>Hi</p>', $content );
+	}
+
+	/**
+	 * Both kinds of acts-as user.
+	 *
+	 * @return array<string, array{0: bool}>
+	 */
+	public static function with_and_without_unfiltered_html(): array {
+		return array(
+			'with'    => array( true ),
+			'without' => array( false ),
+		);
 	}
 
 	public function test_invalid_payloads_write_nothing_and_unknown_fields_are_ignored(): void {

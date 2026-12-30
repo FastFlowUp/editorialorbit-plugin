@@ -1,8 +1,8 @@
 <?php
 /**
- * The site's own pairing routes when Pro is the destination (rest-api.md §13, M2-T46, M2-T54).
+ * The site's own pairing routes when this plugin is the destination (rest-api.md §13, M2-T46, M2-T54).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -20,7 +20,7 @@ use WP_REST_Server;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The Connector plugin's routes, served by Pro's copy of connector-core (R312, R334), with
+ * The Connector plugin's routes, served by the bundled connector-core (R312, R334), with
  * `eorb_manage_integrations` instead of `manage_options` (TC-HUB-001i, TC-HUB-020o). Also
  * `GET /pairing/inspect?code=` → who a code is from and who can be the acts-as user, so the
  * connect link names the main site before anything pairs (TC-HUB-001b). Below, the Connector's

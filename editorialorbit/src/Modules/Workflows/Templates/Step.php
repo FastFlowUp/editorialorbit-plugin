@@ -38,11 +38,11 @@ final class Step {
 	 * @param string                          $due_mode             `after_start` or `before_planned`.
 	 * @param bool                            $require_skip_comment Whether skipping needs a comment.
 	 * @param list<array<string, mixed>>      $escalate_to          Escalation assignees.
-	 * @param list<array<string, mixed>>|null $reviewers            Reviewer rows (Pro), null = single assignee.
+	 * @param list<array<string, mixed>>|null $reviewers            Reviewer rows, null = single assignee.
 	 * @param int                             $escalation_delay_days Days overdue before the escalation people hear (EO-WF-013).
 	 * @param string                          $review_mode          `all` ("Everyone listed") or `any` ("Any one of them"), EO-WF-036.
 	 * @param int                             $min_distinct_approvers 1, or 2 for "Two different people must approve" (EO-WF-036).
-	 * @param array<string, mixed>|null       $condition            The step's "Only when…" rule (Pro, EO-WF-037; `run_condition`), null = always runs.
+	 * @param array<string, mixed>|null       $condition            The step's "Only when…" rule (EO-WF-037; `run_condition`), null = always runs.
 	 */
 	public function __construct(
 		public readonly int $id,
@@ -135,7 +135,7 @@ final class Step {
 	}
 
 	/**
-	 * Whether this approval step has several reviewers (EO-WF-036, Pro): its reviewer rows
+	 * Whether this approval step has several reviewers (EO-WF-036): its reviewer rows
 	 * decide, through `eorb_step_reviews`, when it counts as approved.
 	 */
 	public function has_reviewers(): bool {

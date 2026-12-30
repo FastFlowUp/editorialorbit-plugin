@@ -222,7 +222,7 @@ describe( 'unavailableMessage', () => {
 } );
 
 describe( 'back to the list after a delete', () => {
-	// wp_removable_query_args() (WordPress 6.6+): the admin header removes these from the
+	// wp_removable_query_args(): the admin header removes these from the
 	// address with history.replaceState before any screen script runs.
 	const REMOVED_BY_WORDPRESS = [
 		'activate',

@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
  * (`[]` or null clears it); types left out keep theirs. Checked on `rest_dispatch_request`
  * (after the route's permission check, so a bad label refuses the whole request with
  * `400 rest_invalid_param` and `data.params["labels.<type>"]`) and written on
- * `rest_request_after_callbacks` once the task change succeeded, like Pro's `fields`.
+ * `rest_request_after_callbacks` once the task change succeeded, like the module's `fields`.
  */
 final class TaskLabelWrites {
 

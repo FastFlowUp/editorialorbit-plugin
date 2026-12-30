@@ -13,6 +13,7 @@ use EditorialOrbit\Core\Activity\ActivityLogger;
 use EditorialOrbit\Core\Database\Schema;
 use EditorialOrbit\Modules\Cloud\Backups\BackupCipher;
 use EditorialOrbit\Modules\Cloud\Backups\BackupRepository;
+use EditorialOrbit\Support\RemoteData;
 use Throwable;
 use WP_Error;
 
@@ -129,7 +130,7 @@ class CloudBackups {
 		if ( ! $result->ok() ) {
 			return $this->failed( $trigger, '' !== $result->message ? $result->message : __( 'Couldn’t reach EditorialOrbit Cloud.', 'editorialorbit' ), $result->to_wp_error() );
 		}
-		$backup = is_array( $result->body()['backup'] ?? null ) ? $result->body()['backup'] : array();
+		$backup = is_array( $result->body()['backup'] ?? null ) ? (array) RemoteData::clean( $result->body()['backup'] ) : array();
 		$this->remember(
 			array(
 				'last'     => array(
@@ -169,7 +170,7 @@ class CloudBackups {
 			return $result->to_wp_error() ?? $this->unreachable();
 		}
 		$body     = $result->body();
-		$requests = array_values( array_filter( (array) ( $body['restore_requests'] ?? array() ), 'is_array' ) );
+		$requests = RemoteData::records( $body['restore_requests'] ?? null );
 		$this->remember(
 			array(
 				'requests'   => $requests,
@@ -178,7 +179,7 @@ class CloudBackups {
 		);
 
 		return array(
-			'backups'          => array_values( array_filter( (array) ( $body['backups'] ?? array() ), 'is_array' ) ),
+			'backups'          => RemoteData::records( $body['backups'] ?? null ),
 			'restore_requests' => $requests,
 			'retention_days'   => (int) ( $body['retention_days'] ?? 30 ),
 			'key_fingerprint'  => $this->fingerprint(),
@@ -398,7 +399,7 @@ class CloudBackups {
 		}
 		$body   = $result->body();
 		$blob   = is_string( $body['data'] ?? null ) ? base64_decode( $body['data'], true ) : false; // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- the encrypted backup in JSON.
-		$backup = is_array( $body['backup'] ?? null ) ? $body['backup'] : array();
+		$backup = is_array( $body['backup'] ?? null ) ? (array) RemoteData::clean( $body['backup'] ) : array();
 		if ( false === $blob || ! hash_equals( (string) ( $backup['sha256'] ?? '' ), hash( 'sha256', $blob ) ) ) {
 			return new WP_Error( 'eorb_backup_damaged', __( 'The backup didn’t arrive whole. Try again.', 'editorialorbit' ), array( 'status' => 502 ) );
 		}
@@ -465,7 +466,7 @@ class CloudBackups {
 					'ok'      => false,
 					'at'      => gmdate( 'c' ),
 					'trigger' => $trigger,
-					'error'   => $message,
+					'error'   => RemoteData::text( $message, 500 ),
 				),
 				'failures' => $failures,
 			)

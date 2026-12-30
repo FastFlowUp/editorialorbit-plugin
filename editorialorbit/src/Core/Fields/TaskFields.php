@@ -1,9 +1,9 @@
 <?php
 /**
- * Custom fields on tasks and campaigns through the free plugin's filters (EO-SET-007,
+ * Custom fields on tasks and campaigns through Core's filters (EO-SET-007,
  * EO-PLAN-005, EO-PLAN-007, EO-WF-020).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -21,7 +21,7 @@ use WP_REST_Request;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Free never imports Pro, so everything plugs in through hooks:
+ * Core never imports it, so everything plugs in through hooks:
  *
  * - `eorb_task_rest_response`: the Task shape gains `fields` (`{key: value|null}`, the task's
  *   active fields).
@@ -362,7 +362,7 @@ class TaskFields {
 		$this->tasks?->forget( $task->id );
 		$updated = $this->tasks?->get( $task->id ) ?? $task;
 
-		/** This action is documented in the free plugin's TaskService::update(). */
+		/** This action is documented in TaskService::update(). */
 		do_action(
 			'eorb_task_updated',
 			$updated,

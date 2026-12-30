@@ -12,6 +12,7 @@ namespace EditorialOrbit\Tests\Integration\Modules\Plan;
 use EditorialOrbit\Modules\Briefs\BriefTemplates;
 use EditorialOrbit\Modules\Plan\Tasks\TaskRepository;
 use EditorialOrbit\Modules\Plan\CampaignBrief\CampaignBriefRepository;
+use EditorialOrbit\Modules\Plan\CampaignBrief\DocxConverter;
 use EditorialOrbit\Modules\Plan\Templates\TemplatesController;
 use EditorialOrbit\Modules\Plan\Templates\TemplatesServiceProvider;
 use EditorialOrbit\Vendor\PhpOffice\PhpWord\IOFactory;
@@ -200,6 +201,34 @@ final class CampaignBriefTest extends CampaignsTestCase {
 
 		// The replaced PDF stays in the Media Library (TC-BRF-008f).
 		$this->assertInstanceOf( \WP_Post::class, get_post( $pdf ) );
+	}
+
+	/**
+	 * PHPWord reads Word documents with PHP's ZipArchive only (WordPress already ships PclZip, so
+	 * the bundled copy is removed at build time), and a server without the extension says so.
+	 *
+	 * @covers TC-BRF-008c
+	 */
+	public function test_docx_needs_the_zip_extension_and_says_so(): void {
+		$bundled = EORB_PATH . 'vendor-prefixed/phpoffice/phpword/src/PhpWord/';
+		$this->assertDirectoryDoesNotExist( $bundled . 'Shared/PCLZip' );
+		$this->assertStringNotContainsStringIgnoringCase( 'pclzip', (string) file_get_contents( EORB_PATH . 'vendor-prefixed/autoload-classmap.php' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$this->assertTrue( is_subclass_of( \EditorialOrbit\Vendor\PhpOffice\PhpWord\Shared\ZipArchive::class, \ZipArchive::class ) );
+
+		$this->assertNull( ( new DocxConverter() )->unavailable_message() );
+		$without = new class() extends DocxConverter {
+			/**
+			 * No zip extension.
+			 *
+			 * @param string $name Extension.
+			 */
+			protected function has_extension( string $name ): bool {
+				return 'zip' !== $name;
+			}
+		};
+		$this->assertFalse( $without->available() );
+		$this->assertStringContainsString( '“zip”', (string) $without->unavailable_message() );
+		$this->assertSame( '', $without->to_html( __FILE__ ) );
 	}
 
 	/**

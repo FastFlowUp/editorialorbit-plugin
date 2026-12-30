@@ -2,7 +2,7 @@
 /**
  * Loads the templates bundle (M1-T110; SCR-PLAN-14, SCR-PLAN-15, "+ New › Start from template").
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -14,9 +14,9 @@ use EditorialOrbit\Core\Admin\AssetLoader;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The free plugin prints "+ New" on every EditorialOrbit screen (Core/Admin/NewButtonItem,
+ * Core prints "+ New" on every EditorialOrbit screen (Core/Admin/NewButtonItem,
  * script `editorialorbit-new-button`). Wherever that script is enqueued, and the person can
- * use templates, this loads Pro's `templates` bundle after it (and after the Settings and
+ * use templates, this loads the module's `templates` bundle after it (and after the Settings and
  * task page scripts when those are on the page), so the bundle can fill their seams:
  * "+ New › Start from template…", Settings › Templates and the task page's More menu. The
  * campaign page asks the bundle to open Save as template.
@@ -32,7 +32,7 @@ final class TemplatesAssets {
 	public const HANDLE = 'editorialorbit-templates';
 
 	/**
-	 * Free scripts the bundle runs after, when they're on the page.
+	 * Core scripts the bundle runs after, when they're on the page.
 	 *
 	 * @var list<string>
 	 */
@@ -52,7 +52,7 @@ final class TemplatesAssets {
 	}
 
 	/**
-	 * Whether to load: "+ New" is on the page, Pro is active, and the person can see Plan and
+	 * Whether to load: "+ New" is on the page, the module is on, and the person can see Plan and
 	 * create a task or campaign.
 	 *
 	 * @param array{manage_campaigns: bool, create_tasks: bool, manage_settings: bool} $can What the person may do.

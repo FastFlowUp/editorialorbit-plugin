@@ -241,7 +241,7 @@ class ReportsData extends ReportsRepository {
 		)[ $by ] ?? 'd.value';
 
 		[ $scope, $args ] = $this->scope_sql( $filters );
-		[ $read, $rargs ] = $this->readable_sql( $user_id );
+		[ $read, $rargs ] = PostAccess::sql( $user_id );
 
 		$sql  = 'SELECT d.value AS v, d.post_id AS pid, d.metric_date AS day,'
 			. ' SUM(d.pageviews) AS pageviews, SUM(d.users) AS users, SUM(d.engagement_seconds) AS engagement_seconds, SUM(d.key_events) AS key_events,'
@@ -317,7 +317,7 @@ class ReportsData extends ReportsRepository {
 	 */
 	private function select( string $columns, ReportFilters $filters, int $user_id, string $tail = '', ?int $post_id = null, bool $posts_only = false, array $only = array(), string $join = '', array $join_args = array() ): array {
 		[ $scope, $args ] = $this->scope_sql( $filters );
-		[ $read, $rargs ] = $this->readable_sql( $user_id );
+		[ $read, $rargs ] = PostAccess::sql( $user_id );
 
 		$sql = 'SELECT ' . $columns . ' FROM %i m LEFT JOIN %i p ON p.ID = m.post_id LEFT JOIN %i t ON t.post_id = m.post_id' . $join
 			. ' WHERE m.metric_date BETWEEN %s AND %s AND ' . $read;
@@ -341,21 +341,6 @@ class ReportsData extends ReportsRepository {
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- conditions built with placeholders.
 		return array_values( (array) $this->db->get_results( $this->db->prepare( $sql . $tail, $all ), ARRAY_A ) ); // @phpstan-ignore argument.type
-	}
-
-	/**
-	 * Posts the reader may see (ANA rule 6): the unmatched total, public statuses, and private
-	 * posts only with `read_private_posts` or as their author.
-	 *
-	 * @param int $user_id Reader.
-	 * @return array{0: string, 1: list<int>}
-	 */
-	private function readable_sql( int $user_id ): array {
-		if ( user_can( $user_id, 'read_private_posts' ) ) {
-			return array( '1=1', array() );
-		}
-
-		return array( "(p.ID IS NULL OR p.post_status <> 'private' OR p.post_author = %d)", array( $user_id ) );
 	}
 
 	/**

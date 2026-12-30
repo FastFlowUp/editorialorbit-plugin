@@ -78,13 +78,46 @@ class JwksCache {
 		}
 		$keys = array();
 		foreach ( $doc['keys'] as $jwk ) {
-			if ( is_array( $jwk ) && isset( $jwk['kty'] ) && 'enc' !== ( $jwk['use'] ?? 'sig' ) ) {
-				$keys[] = $jwk;
+			$clean = is_array( $jwk ) && 'enc' !== ( $jwk['use'] ?? 'sig' ) ? self::clean( $jwk ) : null;
+			if ( null !== $clean ) {
+				$keys[] = $clean;
 			}
 		}
 		$this->save( self::cache_key( $jwks_uri ), $keys, self::TTL );
 
 		return $keys;
+	}
+
+	/**
+	 * The public-key fields of a JWK, each checked against its own alphabet, or null when one is
+	 * wrong. Key material is base64url (RFC 7518), so a pattern checks it without changing it.
+	 *
+	 * @param array<mixed> $jwk Key from the provider.
+	 * @return array<string, string>|null
+	 */
+	private static function clean( array $jwk ): ?array {
+		$out = array();
+		foreach ( array(
+			'kty' => '/^[A-Za-z]{2,8}$/D',
+			'use' => '/^[a-z]{1,8}$/D',
+			'alg' => '/^[A-Za-z0-9+-]{2,20}$/D',
+			'crv' => '/^[A-Za-z0-9-]{2,20}$/D',
+			'kid' => '/^[\x21-\x7E]{1,255}$/D',
+			'n'   => '/^[A-Za-z0-9_=-]{1,2048}$/D',
+			'e'   => '/^[A-Za-z0-9_=-]{1,64}$/D',
+			'x'   => '/^[A-Za-z0-9_=-]{1,256}$/D',
+			'y'   => '/^[A-Za-z0-9_=-]{1,256}$/D',
+		) as $field => $pattern ) {
+			if ( ! isset( $jwk[ $field ] ) ) {
+				continue;
+			}
+			if ( ! is_string( $jwk[ $field ] ) || 1 !== preg_match( $pattern, $jwk[ $field ] ) ) {
+				return null;
+			}
+			$out[ $field ] = $jwk[ $field ];
+		}
+
+		return isset( $out['kty'] ) ? $out : null;
 	}
 
 	/**

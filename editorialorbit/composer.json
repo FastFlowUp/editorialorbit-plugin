@@ -27,7 +27,7 @@
     "onelogin/php-saml": "^4.2",
     "opis/json-schema": "^2.3",
     "phpoffice/phpword": "^1.4",
-    "woocommerce/action-scheduler": "^3.8"
+    "woocommerce/action-scheduler": "^4.2"
   },
   "require-dev": {
     "brain/monkey": "^2.6",

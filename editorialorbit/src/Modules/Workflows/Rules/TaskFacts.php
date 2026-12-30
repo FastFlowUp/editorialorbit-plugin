@@ -2,7 +2,7 @@
 /**
  * What a rule can test about a task, read at one moment (EO-WF-037).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Plain values, so ConditionEvaluator stays pure. A null list means the source isn't
- * available here (campaigns without Plan Pro, custom fields without Fields, sites before the
+ * available here (campaigns with Campaigns off, custom fields without Fields, sites before the
  * Sites module, M2): conditions on it can't be checked and apply (fail closed).
  */
 final class TaskFacts {

@@ -76,6 +76,7 @@ class ImportService {
 		if ( $run_as <= 0 || false === get_userdata( $run_as ) ) {
 			throw new RestError( 'eorb_user_required', __( 'Choose the user that owns this import', 'editorialorbit' ), 400 );
 		}
+		self::check_run_as( $created_by, $run_as );
 
 		$size   = isset( $input['size'] ) && is_numeric( $input['size'] ) ? (int) $input['size'] : 0;
 		$sha256 = isset( $input['sha256'] ) && is_string( $input['sha256'] ) ? strtolower( $input['sha256'] ) : '';
@@ -117,6 +118,19 @@ class ImportService {
 		);
 
 		return $this->require_run( $id );
+	}
+
+	/**
+	 * Refuse an import in the name of someone the person can't act for.
+	 *
+	 * @param int $actor_id Who starts it.
+	 * @param int $run_as   Who it would run as.
+	 * @throws RestError `403 eorb_import_user_forbidden`.
+	 */
+	private static function check_run_as( int $actor_id, int $run_as ): void {
+		if ( ! RunAs::allowed( $actor_id, $run_as ) ) {
+			throw new RestError( 'eorb_import_user_forbidden', __( 'You can start an import as yourself, or as someone you manage who can do no more than you can.', 'editorialorbit' ), 403 );
+		}
 	}
 
 	/**
@@ -289,6 +303,8 @@ class ImportService {
 		if ( ! $dry_run->dry_run || ImportRun::DONE !== $dry_run->status || null === $dry_run->bundle_path || ! is_file( $dry_run->bundle_path ) ) {
 			throw new RestError( 'eorb_bundle_gone', __( 'This test run\'s bundle is no longer on the site. Run the importer again.', 'editorialorbit' ), 409 );
 		}
+
+		self::check_run_as( $user_id, $dry_run->run_as_user_id );
 
 		$dir    = $this->storage->create_run_dir();
 		$target = $dir . '/bundle.zip';

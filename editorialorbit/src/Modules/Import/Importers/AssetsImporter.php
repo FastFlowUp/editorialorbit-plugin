@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace EditorialOrbit\Modules\Import\Importers;
 
+use EditorialOrbit\Core\Media\MediaFolder;
 use EditorialOrbit\Modules\Import\AssetMetaRepository;
 use EditorialOrbit\Modules\Import\ImportContext;
 use WP_Post;
@@ -125,7 +126,7 @@ final class AssetsImporter extends AbstractImporter {
 	}
 
 	/**
-	 * Copy the file into uploads and create the attachment.
+	 * Copy the file into `uploads/editorialorbit/media/` and create the attachment.
 	 *
 	 * @param array<string, mixed> $record  Asset record.
 	 * @param ImportContext        $context Run.
@@ -145,11 +146,11 @@ final class AssetsImporter extends AbstractImporter {
 			throw new ImportFailure( 'eorb_asset_type', __( 'This type of file isn\'t allowed on this site.', 'editorialorbit' ) );
 		}
 
-		$uploads = wp_upload_dir( self::utc( $record['created_at'] ?? null ) ? gmdate( 'Y/m', (int) strtotime( (string) $record['created_at'] ) ) : null );
-		if ( ! empty( $uploads['error'] ) ) {
-			throw new ImportFailure( 'eorb_asset_copy', (string) $uploads['error'] );
+		$folder = MediaFolder::open( self::utc( $record['created_at'] ?? null ) ? (int) strtotime( (string) $record['created_at'] ) : null );
+		if ( null === $folder ) {
+			throw new ImportFailure( 'eorb_asset_copy', __( 'The file couldn\'t be copied into the Media Library.', 'editorialorbit' ) );
 		}
-		$target = trailingslashit( (string) $uploads['path'] ) . wp_unique_filename( (string) $uploads['path'], $name );
+		$target = $folder['path'] . '/' . wp_unique_filename( $folder['path'], $name );
 		if ( ! copy( $source, $target ) ) {
 			throw new ImportFailure( 'eorb_asset_copy', __( 'The file couldn\'t be copied into the Media Library.', 'editorialorbit' ) );
 		}
@@ -168,7 +169,7 @@ final class AssetsImporter extends AbstractImporter {
 				'post_title'     => sanitize_text_field( (string) ( $record['title'] ?? '' ) ),
 				'post_status'    => 'inherit',
 				'post_author'    => $context->run_as(),
-				'guid'           => trailingslashit( (string) $uploads['url'] ) . basename( $target ),
+				'guid'           => $folder['url'] . '/' . basename( $target ),
 			),
 			$target,
 			0,

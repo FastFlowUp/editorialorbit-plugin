@@ -2,7 +2,7 @@
 /**
  * `/integration-errors`: Connection problems (rest-api.md §13, M2-T42, EO-HUB-015).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

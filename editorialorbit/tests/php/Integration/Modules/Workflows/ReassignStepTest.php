@@ -9,9 +9,9 @@ declare(strict_types=1);
 
 namespace EditorialOrbit\Tests\Integration\Modules\Workflows;
 
-use EditorialOrbit\Modules\Workflows\Templates\DefaultWorkflowInstaller;
 use EditorialOrbit\Modules\Workflows\Templates\WorkflowRepository;
 use EditorialOrbit\Plugin;
+use EditorialOrbit\Tests\Support\ReviewSteps;
 use WP_REST_Response;
 
 /**
@@ -20,7 +20,7 @@ use WP_REST_Response;
 final class ReassignStepTest extends WorkflowsTestCase {
 
 	public function tear_down(): void {
-		delete_option( DefaultWorkflowInstaller::SETTINGS_OPTION );
+		ReviewSteps::reset_to( 'post' );
 		parent::tear_down();
 	}
 

@@ -1,10 +1,10 @@
 /**
- * The managed-post notice on `post.php` (M1-T89, SCR-WF-08): mounts ManagedPostNotice over the
+ * The managed-post notice `post.php` opens (M1-T89, SCR-WF-08): mounts ManagedPostNotice over the
  * server-rendered notice `Workflows/Editor/ManagedPostNotice` prints in `#eo-managed-post`
  * (data in `data-eo-managed`). Without JavaScript the server's version stays and works.
  *
  * **Edit in WordPress instead…** opens SCR-WF-07 in place (M1-T90); once the post is moved,
- * the page reloads and WordPress opens its editor.
+ * WordPress opens its editor (`editorUrl`).
  */
 import { useState } from '@wordpress/element';
 import { mount } from '@editorialorbit/ui/wp';
@@ -22,7 +22,7 @@ import './managed-post-notice.scss';
  * @param {Object}   props
  * @param {Object}   props.data   Notice data from the server.
  * @param {Object}   props.calls  moveCalls().
- * @param {Function} props.reload Reloads the page (the editor loads).
+ * @param {Function} props.reload Opens WordPress's editor.
  * @return {Element} Notice.
  */
 export function ManagedPostScreen( { data, calls, reload } ) {
@@ -65,7 +65,7 @@ if ( node ) {
 			<ManagedPostScreen
 				data={ data }
 				calls={ moveCalls( createApi() ) }
-				reload={ () => window.location.reload() }
+				reload={ () => window.location.assign( data.editorUrl ) }
 			/>
 		);
 	}

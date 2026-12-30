@@ -178,6 +178,14 @@ export function returnMessage( message ) {
 					'editorialorbit'
 				),
 			};
+		case 'admin_needs_own_app':
+			return {
+				kind: 'error',
+				text: __(
+					'Administrators can’t add this until the site has its own Google or Microsoft app.',
+					'editorialorbit'
+				),
+			};
 		case 'email_not_verified':
 			return {
 				kind: 'error',

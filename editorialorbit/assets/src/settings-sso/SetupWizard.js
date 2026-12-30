@@ -21,7 +21,6 @@ import {
 	Stepper,
 	Textarea,
 	Toggle,
-	useConfirm,
 	useToast,
 } from '@editorialorbit/ui';
 import { errorMessage } from '../settings/api';
@@ -29,11 +28,11 @@ import {
 	cleanRules,
 	copyRows,
 	findPreset,
-	newAdminGroups,
 	normalizeConnection,
 	parseDomains,
 	protocolsFor,
 	providerName,
+	providerRoles,
 	shortDate,
 } from './sso-utils';
 import { GroupRules } from './GroupRules';
@@ -62,37 +61,12 @@ export function wizardSteps() {
  */
 export function defaultRoleOptions( roles ) {
 	return [
-		...roles
-			.filter( ( role ) => role.key !== 'administrator' )
-			.map( ( role ) => ( { value: role.key, label: role.name } ) ),
+		...providerRoles( roles ),
 		{
 			value: '',
 			label: __( 'No access until a group matches', 'editorialorbit' ),
 		},
 	];
-}
-
-/**
- * Ask before a rule maps a group to Administrator (EO-SSO-006).
- *
- * @param {Function} confirm useConfirm().
- * @param {string[]} groups  Groups newly mapped to Administrator.
- * @return {Promise<boolean>} Confirmed.
- */
-export function confirmAdminMapping( confirm, groups ) {
-	return confirm( {
-		title: __( 'Map to Administrator?', 'editorialorbit' ),
-		description: sprintf(
-			/* translators: %s: group name(s). */
-			__(
-				'Everyone in %s will be able to change every setting, including single sign-on.',
-				'editorialorbit'
-			),
-			groups.join( ', ' )
-		),
-		confirmLabel: __( 'Map to Administrator', 'editorialorbit' ),
-		tone: 'danger',
-	} );
 }
 
 /**
@@ -666,21 +640,12 @@ export function OidcStep( { api, connection, onSaved, readOnly } ) {
  * Step 4: accounts, domains and group rules.
  *
  * @param {Object}   props
- * @param {Object}   props.context      Context.
- * @param {Object}   props.draft        `{jit_enabled, default_role, domains, group_rules}`.
- * @param {Function} props.setDraft     Change the draft.
- * @param {Object}   props.preset       Preset.
- * @param {boolean}  props.readOnly     Read-only.
- * @param {Array}    [props.scimGroups] Groups from automatic account updates.
+ * @param {Object}   props.context  Context.
+ * @param {Object}   props.draft    `{jit_enabled, default_role, domains, group_rules}`.
+ * @param {Function} props.setDraft Change the draft.
+ * @param {boolean}  props.readOnly Read-only.
  */
-export function AccountsStep( {
-	context,
-	draft,
-	setDraft,
-	preset,
-	readOnly,
-	scimGroups = [],
-} ) {
+export function AccountsStep( { context, draft, setDraft, readOnly } ) {
 	return (
 		<div className="eo-sso-wizard__step">
 			<Toggle
@@ -732,8 +697,6 @@ export function AccountsStep( {
 				rules={ draft.group_rules }
 				onChange={ ( rules ) => setDraft( { group_rules: rules } ) }
 				context={ context }
-				scimGroups={ scimGroups }
-				provider={ providerName( preset ) }
 				readOnly={ readOnly }
 			/>
 		</div>
@@ -760,7 +723,6 @@ export function SetupWizard( {
 	readOnly,
 } ) {
 	const toast = useToast();
-	const confirm = useConfirm();
 	const [ connection, setConnection ] = useState( null );
 	const [ loadError, setLoadError ] = useState( '' );
 	const [ busy, setBusy ] = useState( false );
@@ -789,7 +751,6 @@ export function SetupWizard( {
 				default_role: response.default_role,
 				domains: response.allowed_domains.join( ', ' ),
 				group_rules: response.group_rules,
-				saved_rules: response.group_rules,
 			} );
 		} catch ( failure ) {
 			setLoadError( errorMessage( failure ) );
@@ -829,19 +790,12 @@ export function SetupWizard( {
 
 	const saveAccounts = async () => {
 		const rules = cleanRules( draft.group_rules );
-		const admins = newAdminGroups( rules, draft.saved_rules );
 		const data = {
 			jit_enabled: draft.jit_enabled,
 			default_role: draft.default_role,
 			allowed_domains: parseDomains( draft.domains ),
 			group_rules: rules,
 		};
-		if ( admins.length ) {
-			if ( ! ( await confirmAdminMapping( confirm, admins ) ) ) {
-				return;
-			}
-			data.confirm_admin_mapping = true;
-		}
 		setBusy( true );
 		setError( '' );
 		try {
@@ -852,10 +806,6 @@ export function SetupWizard( {
 				} )
 			);
 			setConnection( response );
-			setDraftState( ( current ) => ( {
-				...current,
-				saved_rules: rules,
-			} ) );
 			go( 5 );
 		} catch ( failure ) {
 			setError( errorMessage( failure ) );
@@ -978,7 +928,6 @@ export function SetupWizard( {
 							...patch,
 						} ) )
 					}
-					preset={ preset }
 					readOnly={ readOnly }
 				/>
 			) }
@@ -1000,14 +949,6 @@ export function SetupWizard( {
 							}
 						} }
 					/>
-					{ preset?.scim && (
-						<p className="eo-sso__muted">
-							{ __(
-								'Next, you can let your provider add and turn off accounts by itself under Automatic account updates.',
-								'editorialorbit'
-							) }
-						</p>
-					) }
 					{ preset?.note && (
 						<Banner kind="info">{ preset.note }</Banner>
 					) }

@@ -12,7 +12,7 @@ namespace EditorialOrbit\Core\Activity;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Action => label, filtered through `eorb_activity_labels` so modules and Pro add their own.
+ * Action => label, filtered through `eorb_activity_labels` so modules add their own.
  */
 final class ActivityLabels {
 
@@ -185,7 +185,6 @@ final class ActivityLabels {
 			'roles.changed'                 => __( 'Changed what people can do', 'editorialorbit' ),
 			'import.started'                => __( 'Started an import', 'editorialorbit' ),
 			'import.finished'               => __( 'Finished an import', 'editorialorbit' ),
-			'license.changed'               => __( 'License changed', 'editorialorbit' ),
 			'db.migrated'                   => __( 'Database updated', 'editorialorbit' ),
 			'instance.safe_mode_on'         => __( 'Paused publishing: this site\'s address changed', 'editorialorbit' ),
 			'instance.safe_mode_off'        => __( 'Publishing is on again', 'editorialorbit' ),

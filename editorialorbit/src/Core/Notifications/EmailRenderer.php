@@ -60,14 +60,12 @@ class EmailRenderer {
 		'sso_work_unassigned'      => 'warning',
 		'sso_off_plan_changed'     => 'warning',
 		'agent_rate_limited'       => 'warning',
-		'license_changed'          => 'warning',
 		'instance_changed'         => 'warning',
 		'publish_blocked'          => 'danger',
 		'gate_overridden'          => 'danger',
 		'publish_target_failed'    => 'danger',
 		'storage_paused'           => 'danger',
 		'sso_emergency_login'      => 'danger',
-		'scim_errors'              => 'danger',
 	);
 
 	/**
@@ -288,7 +286,7 @@ class EmailRenderer {
 
 		$reason = $admin
 			/* translators: %s: site name. */
-			? sprintf( __( 'You get this email because you look after EditorialOrbit on %s.', 'editorialorbit' ), $site )
+			? sprintf( __( 'You get this email because you look after the editorial settings on %s.', 'editorialorbit' ), $site )
 			/* translators: %s: site name. */
 			: sprintf( __( 'You get this email because of your notification choices on %s.', 'editorialorbit' ), $site );
 

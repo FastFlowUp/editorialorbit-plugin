@@ -55,7 +55,6 @@ final class AtomRenderer extends Renderer {
 		$xml .= '<link rel="self" type="application/atom+xml" href="' . self::x( $feed->url( 'atom' ) ) . '" />' . "\n";
 		$xml .= '<link rel="alternate" type="text/html" href="' . self::x( home_url( '/' ) ) . '" />' . "\n";
 		$xml .= '<author><name>' . self::x( self::site_name() ) . "</name></author>\n";
-		$xml .= '<generator>EditorialOrbit</generator>' . "\n";
 
 		foreach ( $items as $item ) {
 			$data = $item['data'];

@@ -108,7 +108,7 @@ final class EditorServiceProvider implements ServiceProvider {
 		);
 		$container->singleton(
 			ManagedPostGuard::class,
-			static fn( Container $c ): ManagedPostGuard => new ManagedPostGuard( $c->get( TaskRepository::class ), $c->get( ActivityLogger::class ), $c->get( ContentRepository::class ) )
+			static fn( Container $c ): ManagedPostGuard => new ManagedPostGuard( $c->get( TaskRepository::class ), $c->get( ActivityLogger::class ), $c->get( ContentRepository::class ), $c->get( PostLinker::class ) )
 		);
 		$container->singleton(
 			ManagedPostNotice::class,
@@ -212,6 +212,7 @@ final class EditorServiceProvider implements ServiceProvider {
 		add_filter( 'pre_get_document_title', array( $this, 'document_title' ), 20 );
 		add_action( 'wp_head', array( $this, 'seo_tags' ), 1 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_media' ), 20 );
+		add_action( 'post_updated', array( OutsideEdits::class, 'on_post_updated' ), 10, 3 );
 		$this->boot_managed_posts();
 
 		if ( defined( 'WP_CLI' ) && WP_CLI && class_exists( WP_CLI::class ) ) {
@@ -227,7 +228,7 @@ final class EditorServiceProvider implements ServiceProvider {
 		add_filter( 'get_edit_post_link', array( $this, 'managed_edit_link' ), 10, 3 );
 		add_action( 'admin_bar_menu', array( $this, 'managed_admin_bar' ), 90 );
 		add_action( 'load-post.php', array( $this, 'managed_load_post' ), 1 );
-		add_action( 'load-post.php', array( $this, 'managed_post_ready' ), PHP_INT_MAX );
+		add_action( 'admin_menu', array( $this, 'managed_post_page' ) );
 		add_filter( 'replace_editor', array( $this, 'managed_replace_editor' ), 1, 2 );
 		add_filter( 'post_row_actions', array( $this, 'managed_row_actions' ), 10, 2 );
 		add_filter( 'page_row_actions', array( $this, 'managed_row_actions' ), 10, 2 );
@@ -325,10 +326,10 @@ final class EditorServiceProvider implements ServiceProvider {
 	}
 
 	/**
-	 * `load-post.php` (last): post.php picks its editor next.
+	 * `admin_menu`: the managed-post notice's hidden page.
 	 */
-	public function managed_post_ready(): void {
-		$this->container()->get( ManagedPostNotice::class )->ready();
+	public function managed_post_page(): void {
+		$this->container()->get( ManagedPostNotice::class )->register();
 	}
 
 	/**
@@ -598,7 +599,7 @@ final class EditorServiceProvider implements ServiceProvider {
 	}
 
 	/**
-	 * `eorb_step_sent_back` (Pro): keep a version.
+	 * `eorb_step_sent_back`: keep a version.
 	 *
 	 * @param mixed $from Step run sent back from.
 	 * @param mixed $to   Step run sent back to.

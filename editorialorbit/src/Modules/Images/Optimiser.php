@@ -204,6 +204,9 @@ final class Optimiser {
 			}
 		}
 
+		if ( ! function_exists( 'wp_generate_attachment_metadata' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/image.php';
+		}
 		update_attached_file( $attachment_id, $source );
 
 		$this->pipeline->begin( $by, $raw );

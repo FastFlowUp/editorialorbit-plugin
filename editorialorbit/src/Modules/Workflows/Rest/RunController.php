@@ -318,6 +318,7 @@ final class RunController extends RestController {
 			$request,
 			function ( Task $task ) {
 				$this->workflows->finalize_due( $task );
+				$this->workflows->start_missing( $task );
 
 				return $this->prepare_run( $this->fresh( $task ) );
 			}
@@ -753,7 +754,7 @@ final class RunController extends RestController {
 			? $this->workflows->step_missing( $current, $task )
 			: array();
 
-		// A task whose type now has its own set of steps is offered to switch (EO-WF-014, Pro).
+		// A task whose type now has its own set of steps is offered to switch (EO-WF-014).
 		$suggested = null;
 		if ( StatusRegistry::PUBLISHED !== $task->status && in_array( 'switch_workflow', $actions, true ) ) {
 			$for = $this->templates->find( $this->workflows->workflow_for_task( $task ) );
@@ -802,7 +803,7 @@ final class RunController extends RestController {
 		);
 
 		/**
-		 * Filters the Run shape. Pro adds `reviews` for steps with several reviewers
+		 * Filters the Run shape. A module adds `reviews` for steps with several reviewers
 		 * (EO-WF-036): on each such step and, for the current step, at the top level.
 		 *
 		 * @param array<string, mixed> $shape The Run shape.
@@ -875,7 +876,7 @@ final class RunController extends RestController {
 	}
 
 	/**
-	 * `{task, run}` (Pro's step actions answer with it too).
+	 * `{task, run}` (the module's step actions answer with it too).
 	 *
 	 * @param Task            $task    Task.
 	 * @param WP_REST_Request $request Request.

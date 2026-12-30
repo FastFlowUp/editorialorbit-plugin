@@ -212,14 +212,15 @@ class ContentService {
 	/**
 	 * The content of a task, created when it has none yet. Content that was never saved and is
 	 * still blank while its linked post has text takes the post's text first (R229), so the
-	 * first save can't write an empty doc over the post.
+	 * first save can't write an empty doc over the post. Text changed in WordPress since is
+	 * taken the same way (OutsideEdits, R1002).
 	 *
 	 * @param Task $task Task.
 	 */
 	public function for_task( Task $task ): Content {
 		$content = $this->contents->find_by_task( $task->id );
 
-		return null === $content ? $this->create( $task ) : $this->import_into_blank( $task, $content );
+		return null === $content ? $this->create( $task ) : $this->take_outside_edit( $task, $this->import_into_blank( $task, $content ) );
 	}
 
 	/**
@@ -276,7 +277,7 @@ class ContentService {
 	 *
 	 * @param Task                 $task  Task.
 	 * @param array<string, mixed> $input `doc`, `expected_version` (required), `title?`, `excerpt?`, `seo?`, `analysis?`.
-	 * @return array{content: Content, sync: SyncResult, version: ContentVersion|null, removed_canonical_params: list<string>}
+	 * @return array{content: Content, sync: SyncResult, version: ContentVersion|null, removed_code: bool, removed_canonical_params: list<string>}
 	 * @throws RestError `400 rest_invalid_param`, `400 eorb_invalid_doc`, `409 eorb_conflict`, `409 eorb_detached`.
 	 */
 	public function save( Task $task, array $input ): array {
@@ -328,7 +329,7 @@ class ContentService {
 			);
 		}
 
-		return $this->apply( $task, $content, $doc, $title, $seo, $analysis, null ) + array( 'removed_canonical_params' => $removed );
+		return $this->apply( $task, $content, $doc, $title, $seo, $analysis, null, DocSchema::markup_of( $content->doc ) ) + array( 'removed_canonical_params' => $removed );
 	}
 
 	/**
@@ -375,7 +376,7 @@ class ContentService {
 		$this->keep_version( $content, $task->title, 'before_restore:' . $version, null, null );
 
 		$title  = '' === trim( $old->title ) ? null : $old->title;
-		$result = $this->apply( $task, $content, $old->doc, $title, $content->seo, false, 'restored:' . $version );
+		$result = $this->apply( $task, $content, $old->doc, $title, $content->seo, false, 'restored:' . $version, array_replace_recursive( DocSchema::markup_of( $content->doc ), DocSchema::markup_of( $old->doc ) ) );
 
 		$this->activity->log(
 			'content.restored',
@@ -411,6 +412,7 @@ class ContentService {
 		$doc     = $this->schema->validate( $doc );
 
 		$this->keep_version( $content, $task->title, 'before_reattach', null, null );
+		OutsideEdits::taken( (int) $task->post_id );
 
 		$seo            = $content->seo;
 		$seo['excerpt'] = trim( sanitize_textarea_field( mb_substr( $excerpt, 0, self::EXCERPT_MAX ) ) );
@@ -426,6 +428,7 @@ class ContentService {
 			$seo,
 			false,
 			'reattached',
+			DocSchema::markup_of( $doc ), // The post's own blocks, saved in WordPress.
 			array(
 				'detached_at'   => null,
 				'detached_by'   => null,
@@ -534,22 +537,24 @@ class ContentService {
 	/**
 	 * Write new content, keep versions, sync and apply R18.
 	 *
-	 * @param Task                            $task     Task.
-	 * @param Content                         $content  Content as loaded.
-	 * @param array<string, mixed>            $doc      Valid doc.
-	 * @param string|null                     $title    New title, or null to keep it.
-	 * @param array<string, mixed>            $seo      SEO fields (+ excerpt).
-	 * @param array<string, mixed>|null|false $analysis New analysis, null to clear, false to keep.
-	 * @param string|null                     $restored Label of the version always kept (`restored:{v}`, `reattached`), else null.
-	 * @param array<string, null>             $extra    More columns to write with the save (re-attach clears `detached_*`).
-	 * @return array{content: Content, sync: SyncResult, version: ContentVersion|null}
+	 * @param Task                               $task     Task.
+	 * @param Content                            $content  Content as loaded.
+	 * @param array<string, mixed>               $doc      Valid doc.
+	 * @param string|null                        $title    New title, or null to keep it.
+	 * @param array<string, mixed>               $seo      SEO fields (+ excerpt).
+	 * @param array<string, mixed>|null|false    $analysis New analysis, null to clear, false to keep.
+	 * @param string|null                        $restored Label of the version always kept (`restored:{v}`, `reattached`), else null.
+	 * @param array<string, array<string, true>> $keep   Markup that is stored already (DocSchema::markup_of()).
+	 * @param array<string, null>                $extra    More columns to write with the save (re-attach clears `detached_*`).
+	 * @return array{content: Content, sync: SyncResult, version: ContentVersion|null, removed_code: bool}
 	 * @throws RestError `409 eorb_conflict`.
 	 */
-	private function apply( Task $task, Content $content, array $doc, ?string $title, array $seo, $analysis, ?string $restored, array $extra = array() ): array {
+	private function apply( Task $task, Content $content, array $doc, ?string $title, array $seo, $analysis, ?string $restored, array $keep, array $extra = array() ): array {
 		$user_id = get_current_user_id();
-		if ( ! current_user_can( 'unfiltered_html' ) ) {
-			$doc = DocSchema::filter_markup( $doc );
-		}
+		// Always filtered. Blocks that are stored already stay as they are for people WordPress
+		// lets keep such markup; WordPress filters everyone else's whole post, and so does this.
+		$sent      = $doc;
+		$doc       = DocSchema::filter_markup( $doc, current_user_can( 'unfiltered_html' ) ? $keep : array() );
 		$new_title = $title ?? $task->title;
 		$excerpt   = is_string( $seo['excerpt'] ?? null ) ? $seo['excerpt'] : '';
 		$hash      = self::hash( $doc, $new_title, $excerpt );
@@ -613,9 +618,10 @@ class ContentService {
 		$this->reset_approval( $task, $content, $saved, $sync );
 
 		return array(
-			'content' => $this->contents->find( $content->id ) ?? $saved,
-			'sync'    => $sync,
-			'version' => $version,
+			'content'      => $this->contents->find( $content->id ) ?? $saved,
+			'sync'         => $sync,
+			'version'      => $version,
+			'removed_code' => DocSchema::lost_markup( $sent, $doc ),
 		);
 	}
 
@@ -756,6 +762,53 @@ class ContentService {
 
 		$saved = $this->contents->find( $content->id ) ?? $content;
 		$this->keep_version( $saved, self::imported_title( $task, $post ), self::IMPORTED_LABEL, null, null );
+
+		return $saved;
+	}
+
+	/**
+	 * The linked post was changed in WordPress (its type has no review steps, or Workflows is
+	 * off): the editor text is kept as a version, then the post's text, excerpt and title become
+	 * the content as a save, so an editor with the old text gets `409 eorb_conflict`. Nothing is
+	 * written to the post.
+	 *
+	 * @param Task    $task    Task.
+	 * @param Content $content Its content.
+	 */
+	private function take_outside_edit( Task $task, Content $content ): Content {
+		$post = null === $task->post_id || null === $this->html || $content->is_detached() || ! OutsideEdits::pending( $task->post_id ) ? null : get_post( $task->post_id );
+		if ( ! $post instanceof WP_Post ) {
+			return $content;
+		}
+
+		$imported = $this->import_post( $post );
+		$doc      = $imported['doc'];
+		$seo      = $imported['seo'] + array_diff_key( $content->seo, array( 'excerpt' => true ) );
+		$excerpt  = is_string( $seo['excerpt'] ?? null ) ? $seo['excerpt'] : '';
+		$title    = mb_substr( trim( sanitize_text_field( $post->post_title ) ), 0, 200 );
+		$title    = '' === $title ? $task->title : $title;
+		$changes  = array(
+			'doc'              => DocSchema::canonical( $doc ),
+			'schema_version'   => DocSchema::VERSION,
+			'content_hash'     => self::hash( $doc, $title, $excerpt ),
+			'seo'              => self::seo_json( $seo ),
+			'word_count'       => DocSchema::word_count( $doc ),
+			'open_suggestions' => DocSchema::open_suggestions( $doc ),
+			'updated_at'       => $this->now(),
+		) + $imported['detached'];
+
+		$this->keep_version( $content, $task->title, 'before_reattach', null, null );
+		if ( ! $this->contents->save( $content->id, $content->version, $changes ) ) {
+			return $this->contents->find( $content->id ) ?? $content;
+		}
+		OutsideEdits::taken( $post->ID );
+		if ( $title !== $task->title ) {
+			$this->tasks->update( $task->id, array( 'title' => $title ) );
+			$this->tasks->forget( $task->id );
+		}
+
+		$saved = $this->contents->find( $content->id ) ?? $content;
+		$this->keep_version( $saved, $title, 'reattached', null, null );
 
 		return $saved;
 	}

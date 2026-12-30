@@ -220,7 +220,7 @@ final class ModulesController extends RestController {
 			case 'plan':
 				return self::pair( __( 'Plan', 'editorialorbit' ), __( 'Calendar, board, list and the task page.', 'editorialorbit' ) );
 			case 'workflows':
-				return self::pair( __( 'Steps', 'editorialorbit' ), __( 'Review steps and approval before anything is published.', 'editorialorbit' ) );
+				return self::pair( __( 'Steps', 'editorialorbit' ), __( 'Review steps and approval before publishing, for the content you choose.', 'editorialorbit' ) );
 			case 'briefs':
 				return self::pair( __( 'Briefs', 'editorialorbit' ), __( 'A brief beside every draft.', 'editorialorbit' ) );
 			case 'plan_pro':
@@ -240,15 +240,13 @@ final class ModulesController extends RestController {
 			case 'sites':
 				return self::pair( __( 'Sites & feeds', 'editorialorbit' ), __( 'Publish to your other WordPress sites and to feeds.', 'editorialorbit' ) );
 			case 'sso':
-				// The wiki has no row description yet (open question in the M1-T12 report).
-				return self::pair( __( 'Single sign-on', 'editorialorbit' ), '' );
+				return self::pair( __( 'Single sign-on', 'editorialorbit' ), __( 'Let people sign in with your company’s own provider.', 'editorialorbit' ) );
 			case 'agents':
 				return self::pair( __( 'Agent access', 'editorialorbit' ), __( 'Let AI assistants such as Claude and ChatGPT find tasks, write drafts and run checks for the people who connect them.', 'editorialorbit' ) );
 			case 'images':
 				return self::pair( __( 'Image optimisation', 'editorialorbit' ), __( 'Make uploaded images smaller and faster, on this server.', 'editorialorbit' ) );
 			case 'sign_in':
-				// The wiki has no row description yet (open question in the M1-T12 report).
-				return self::pair( __( 'Sign-in page', 'editorialorbit' ), '' );
+				return self::pair( __( 'Sign-in page', 'editorialorbit' ), __( 'A calmer login page with two-step verification, sign-in links and Google or Microsoft. Off: the WordPress login page stays as it is.', 'editorialorbit' ) );
 			default:
 				return self::pair( $key, '' );
 		}

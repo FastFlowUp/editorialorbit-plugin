@@ -15,9 +15,10 @@ use WP_User;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Registers the scheme for every user's profile and makes it the default for
- * EditorialOrbit roles that never chose one, while `eorb_settings_general.color_scheme_default`
- * is on (settings-schema.md §2). Administrators keep their own choice.
+ * Registers the scheme for every user's profile. Only when an administrator turns on
+ * `eorb_settings_general.color_scheme_default` (off by default, R1002; settings-schema.md §2)
+ * does it become the default for EditorialOrbit roles that never chose one. Administrators keep
+ * their own choice.
  *
  * The stylesheet is build/admin-scheme.css, compiled from core's `_admin.scss` with the
  * variables generated from tokens.json (assets/src/admin-scheme/). The profile swatches and
@@ -181,13 +182,13 @@ final class ColorScheme {
 	}
 
 	/**
-	 * `eorb_settings_general.color_scheme_default`, default `true` (settings-schema.md §2).
+	 * `eorb_settings_general.color_scheme_default`, default `false` (settings-schema.md §2).
 	 */
 	public static function default_enabled(): bool {
 		$settings = get_option( self::SETTINGS_OPTION, array() );
 
 		if ( ! is_array( $settings ) || ! array_key_exists( self::SETTING_KEY, $settings ) ) {
-			return true;
+			return false;
 		}
 
 		return (bool) $settings[ self::SETTING_KEY ];

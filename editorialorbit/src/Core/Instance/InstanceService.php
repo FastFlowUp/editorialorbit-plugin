@@ -388,8 +388,8 @@ class InstanceService {
 		);
 
 		/**
-		 * Fires after "This is a copy" or "This is the new home" (instances.md §9). Pro removes
-		 * this copy's pairings, keys and license activation on `copy`, and asks connected sites
+		 * Fires after "This is a copy" or "This is the new home" (instances.md §9). Sites
+		 * removes this copy's pairings and keys on `copy`, and asks connected sites
 		 * to approve the new address on `moved`.
 		 *
 		 * @param string $role `copy` or `moved`.
@@ -455,8 +455,8 @@ class InstanceService {
 
 	/**
 	 * "This is the new home" (EO-CORE-019): the recorded address and environment move here,
-	 * the install ID stays, safe mode ends and held work runs; Pro asks connected sites to
-	 * approve the new address and moves the license (`eorb_instance_marked`).
+	 * the install ID stays, safe mode ends and held work runs; Sites asks connected sites to
+	 * approve the new address (`eorb_instance_marked`).
 	 *
 	 * @param string $source `rest` or `cli`.
 	 * @return array{instance: Instance, sites_notified: int}
@@ -501,7 +501,7 @@ class InstanceService {
 		ReleaseJob::queue();
 
 		/**
-		 * Filters how many connected sites were asked to approve the new address (Pro, EO-HUB-020).
+		 * Filters how many connected sites were asked to approve the new address (EO-HUB-020).
 		 *
 		 * @param int   $count Sites asked.
 		 * @param array $old   The identity before.

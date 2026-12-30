@@ -1,6 +1,6 @@
 <?php
 /**
- * The three single sign-on tables (data-model.md "SSO tables", M6-T02).
+ * The two single sign-on tables (data-model.md "SSO tables", M6-T02).
  *
  * @package EditorialOrbit
  */
@@ -58,11 +58,10 @@ final class SsoSchema extends Repository {
   attribute_map longtext NULL,
   group_rules longtext NULL,
   jit_enabled tinyint(1) unsigned NOT NULL DEFAULT 1,
-  default_role varchar(60) NOT NULL DEFAULT 'contributor',
+  default_role varchar(60) NOT NULL DEFAULT 'subscriber',
   allowed_domains longtext NULL,
   email_domains longtext NULL,
   sync_roles tinyint(1) unsigned NOT NULL DEFAULT 1,
-  scim_enabled tinyint(1) unsigned NOT NULL DEFAULT 0,
   last_test_at datetime NULL DEFAULT NULL,
   last_test_result varchar(10) NULL,
   last_login_at datetime NULL DEFAULT NULL,
@@ -75,35 +74,14 @@ final class SsoSchema extends Repository {
   KEY status (status,deleted_at)
 SQL
 			,
-			'eorb_scim_tokens'     => <<<'SQL'
-  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  connection_id bigint(20) unsigned NOT NULL,
-  name varchar(100) NULL,
-  token_hash char(64) NOT NULL,
-  last4 char(4) NOT NULL,
-  created_by bigint(20) unsigned NOT NULL DEFAULT 0,
-  created_at datetime NOT NULL,
-  last_used_at datetime NULL DEFAULT NULL,
-  last_used_ip varchar(45) NULL,
-  revoked_at datetime NULL DEFAULT NULL,
-  revoked_by bigint(20) unsigned NOT NULL DEFAULT 0,
-  PRIMARY KEY  (id),
-  UNIQUE KEY token_hash (token_hash),
-  KEY connection_id (connection_id,revoked_at)
-SQL
-			,
 			'eorb_identity_links'  => <<<'SQL'
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   connection_id bigint(20) unsigned NOT NULL,
   object_type varchar(10) NOT NULL,
   external_id varchar(191) NOT NULL,
-  scim_id char(36) NULL,
-  scim_external_id varchar(191) NULL,
-  user_name varchar(191) NULL,
   local_id bigint(20) unsigned NOT NULL DEFAULT 0,
   display_name varchar(191) NULL,
   email varchar(191) NULL,
-  source varchar(10) NOT NULL,
   active tinyint(1) unsigned NOT NULL DEFAULT 1,
   attributes longtext NULL,
   last_login_at datetime NULL DEFAULT NULL,
@@ -113,9 +91,7 @@ SQL
   updated_at datetime NOT NULL,
   PRIMARY KEY  (id),
   UNIQUE KEY link (connection_id,object_type,external_id,local_id),
-  KEY local (object_type,local_id),
-  KEY scim_id (scim_id),
-  KEY user_name (connection_id,user_name)
+  KEY local (object_type,local_id)
 SQL
 			,
 		);

@@ -14,7 +14,7 @@ use EditorialOrbit\Modules\Sso\Deprovision\WorkReassigner;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Payload `{user_id, reassign_to: {type, id}|null}`.
+ * Payload `{user_id, actor_id, reassign_to: {type, id}|null}`.
  */
 class ReassignWorkJob {
 
@@ -50,6 +50,6 @@ class ReassignWorkJob {
 				'id'   => (int) $target['id'],
 			)
 			: null;
-		$this->reassigner->run( (int) $payload['user_id'], $target );
+		$this->reassigner->run( (int) $payload['user_id'], $target, (int) ( $payload['actor_id'] ?? 0 ) );
 	}
 }

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace EditorialOrbit\Tests\Integration\Core\Notifications;
 
 use EditorialOrbit\Core\Notifications\AdminBarItem;
+use EditorialOrbit\Core\Notifications\ToolbarPreference;
 use EditorialOrbit\Core\Notifications\NotificationRepository;
 use EditorialOrbit\Core\Notifications\NotificationsServiceProvider;
 use EditorialOrbit\Core\Notifications\ProfileSection;
@@ -272,6 +273,7 @@ final class NotificationsControllerTest extends RestTestCase {
 		Plugin::instance()->container()->get( AdminBarItem::class )->add_node( $bar );
 
 		$node = $bar->get_node( AdminBarItem::NODE_ID );
+		$this->assert_bell_is_optional();
 		$this->assertNotNull( $node );
 		$this->assertStringContainsString( 'Notifications, 2 unread', $node->title );
 		$this->assertStringContainsString( 'data-unread="2"', $node->title );
@@ -391,5 +393,27 @@ final class NotificationsControllerTest extends RestTestCase {
 
 	private function repository(): NotificationRepository {
 		return Plugin::instance()->container()->get( NotificationRepository::class );
+	}
+
+	/**
+	 * Turned off in the profile, the bell shows on EditorialOrbit screens only (R1002).
+	 */
+	private function assert_bell_is_optional(): void {
+		$shown  = static function (): bool {
+			$bar = new WP_Admin_Bar();
+			Plugin::instance()->container()->get( AdminBarItem::class )->add_node( $bar );
+
+			return null !== $bar->get_node( AdminBarItem::NODE_ID );
+		};
+		$screen = $GLOBALS['current_screen'] ?? null;
+		set_current_screen( 'dashboard' );
+		update_user_meta( get_current_user_id(), ToolbarPreference::META, ToolbarPreference::OFF );
+		$this->assertFalse( $shown() );
+		$_GET['page'] = 'eorb-plan';
+		$this->assertTrue( $shown() );
+		unset( $_GET['page'] );
+		delete_user_meta( get_current_user_id(), ToolbarPreference::META );
+		$this->assertTrue( $shown() );
+		$GLOBALS['current_screen'] = $screen; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- put back.
 	}
 }

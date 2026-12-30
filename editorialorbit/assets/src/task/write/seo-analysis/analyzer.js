@@ -7,8 +7,10 @@
  *
  * The worker is build/seo-analysis/worker.js next to this bundle. If the browser refuses a
  * worker from that address (plugin files on another host), it is started from a small
- * same-origin script that loads it with `importScripts`.
+ * same-origin script that loads it with `importScripts`. Its address names WordPress's own
+ * lodash, which the worker loads (core-lodash.js).
  */
+import { readBoot } from '../../../common/boot';
 
 /**
  * The worker's address.
@@ -25,9 +27,16 @@ export function workerUrl() {
 	const version =
 		typeof __webpack_hash__ === 'string' ? __webpack_hash__ : '';
 	/* eslint-enable camelcase */
-	return `${ base }seo-analysis/worker.js${
-		version ? `?ver=${ version.slice( 0, 12 ) }` : ''
-	}`;
+	const query = new URLSearchParams();
+	if ( version ) {
+		query.set( 'ver', version.slice( 0, 12 ) );
+	}
+	const lodash = readBoot()?.task?.lodash;
+	if ( lodash ) {
+		query.set( 'lodash', lodash );
+	}
+	const args = query.toString();
+	return `${ base }seo-analysis/worker.js${ args ? `?${ args }` : '' }`;
 }
 
 /**
@@ -41,11 +50,13 @@ function startWorker( url ) {
 		return new window.Worker( url );
 	} catch ( error ) {
 		const absolute = new URL( url, window.location.href ).href;
-		const base = absolute.replace( /[^/]*$/, '' );
+		const base = absolute.replace( /\?.*$/, '' ).replace( /[^/]*$/, '' );
 		const blob = new window.Blob(
 			[
 				`self.eorbSeoAnalysisBase = ${ JSON.stringify(
 					base
+				) }; self.eorbSeoAnalysisUrl = ${ JSON.stringify(
+					absolute
 				) }; importScripts(${ JSON.stringify( absolute ) });`,
 			],
 			{ type: 'text/javascript' }

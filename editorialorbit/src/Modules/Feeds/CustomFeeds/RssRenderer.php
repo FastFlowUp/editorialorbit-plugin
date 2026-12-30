@@ -58,7 +58,6 @@ final class RssRenderer extends Renderer {
 			$xml .= '<language>' . self::x( $lang ) . "</language>\n";
 		}
 		$xml .= '<lastBuildDate>' . self::x( self::rfc822( $newest ) ) . "</lastBuildDate>\n";
-		$xml .= "<generator>EditorialOrbit</generator>\n";
 
 		foreach ( $items as $item ) {
 			$data = $item['data'];

@@ -43,7 +43,6 @@ final class CloudConnectionTest extends CloudTestCase {
 		);
 		ob_start();
 		$admin->notice();
-		$admin->render_widget();
 		ob_end_clean();
 
 		do_action( Announcements::JOB ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- eorb_cloud_announcements_fetch.

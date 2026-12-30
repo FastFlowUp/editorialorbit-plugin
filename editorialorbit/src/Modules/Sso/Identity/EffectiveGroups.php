@@ -1,6 +1,6 @@
 <?php
 /**
- * A person's groups: from SCIM when the connection has SCIM groups, else from the last sign-in.
+ * A person's groups: from this sign-in, else as their last sign-in sent them.
  *
  * @package EditorialOrbit
  */
@@ -43,9 +43,6 @@ class EffectiveGroups {
 	 * @return list<string>
 	 */
 	public function for_user( Connection $connection, int $user_id, ?Attributes $attributes = null ): array {
-		if ( $this->links->has_groups( $connection->link_id() ) ) {
-			return $user_id > 0 ? $this->links->group_names_for_user( $connection->link_id(), $user_id ) : array();
-		}
 		if ( null !== $attributes ) {
 			return $attributes->groups;
 		}

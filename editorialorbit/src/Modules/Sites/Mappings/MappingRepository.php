@@ -2,7 +2,7 @@
 /**
  * SQL for `eorb_site_term_maps` and `eorb_site_author_maps` (EO-HUB-009).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

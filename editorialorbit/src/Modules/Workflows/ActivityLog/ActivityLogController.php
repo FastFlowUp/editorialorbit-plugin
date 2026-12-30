@@ -2,7 +2,7 @@
 /**
  * `GET /activity-log`, `GET /activity-log/filters` and `POST /activity-log/export` (EO-WF-017).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -21,8 +21,8 @@ use WP_REST_Server;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Site-wide Activity log for administrators (`eorb_manage_settings` + Pro). Read-only: there
- * is no route that edits or deletes an entry (EO-CORE-007, TC-WF-017f). Without Pro the
+ * Site-wide Activity log for administrators (`eorb_manage_settings`). Read-only: there
+ * is no route that edits or deletes an entry (EO-CORE-007, TC-WF-017f). With Workflows off the
  * routes don't exist (`404 rest_no_route`, TC-WF-017e).
  */
 final class ActivityLogController extends RestController {
@@ -97,7 +97,7 @@ final class ActivityLogController extends RestController {
 	}
 
 	/**
-	 * Signed in (401), then `eorb_manage_settings` (403), then Pro (`403 eorb_requires_pro`).
+	 * Signed in (401), then `eorb_manage_settings` (403).
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @phpstan-param WP_REST_Request<array<string, mixed>> $request

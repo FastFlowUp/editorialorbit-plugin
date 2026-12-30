@@ -50,17 +50,17 @@ final class ColorSchemeTest extends TestCase {
 	}
 
 	/**
-	 * The switch defaults to on (settings-schema.md §2) and follows the stored value.
+	 * The switch defaults to off (settings-schema.md §2) and follows the stored value.
 	 *
 	 * @covers TC-CORE-014c
 	 */
 	public function test_default_enabled_reads_the_general_settings(): void {
 		Functions\expect( 'get_option' )->with( 'eorb_settings_general', array() )->andReturn( array(), array( 'color_scheme_default' => false ), array( 'color_scheme_default' => true ), 'junk' );
 
-		$this->assertTrue( ColorScheme::default_enabled() );
+		$this->assertFalse( ColorScheme::default_enabled() );
 		$this->assertFalse( ColorScheme::default_enabled() );
 		$this->assertTrue( ColorScheme::default_enabled() );
-		$this->assertTrue( ColorScheme::default_enabled() );
+		$this->assertFalse( ColorScheme::default_enabled() );
 	}
 
 	/**

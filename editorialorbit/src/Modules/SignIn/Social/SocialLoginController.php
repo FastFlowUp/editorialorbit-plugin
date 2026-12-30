@@ -11,6 +11,7 @@ namespace EditorialOrbit\Modules\SignIn\Social;
 
 use EditorialOrbit\Core\Auth\AuthEvents;
 use EditorialOrbit\Core\Auth\AuthSettings;
+use EditorialOrbit\Core\Auth\ProviderRoles;
 use EditorialOrbit\Modules\SignIn\Invite\InviteFlow;
 use EditorialOrbit\Modules\SignIn\Login\SessionStarter;
 use EditorialOrbit\Modules\SignIn\Oidc\OidcClient;
@@ -418,7 +419,8 @@ class SocialLoginController {
 					throw new SignInFailure( 'provider_error', 'provider_error', array(), 'sub' );
 				}
 				return $claims;
-			}
+			},
+			true
 		);
 	}
 
@@ -477,9 +479,10 @@ class SocialLoginController {
 	 * @param Provider             $provider  Provider.
 	 * @param array<string, mixed> $stored    The state taken.
 	 * @param callable             $claims_of Returns the claims or throws SignInFailure.
+	 * @param bool                 $via_cloud Whether EditorialOrbit Cloud vouches for the claims.
 	 * @throws SignInFailure Never outside: every failure is caught and shown.
 	 */
-	private function complete( Provider $provider, array $stored, callable $claims_of ): void {
+	private function complete( Provider $provider, array $stored, callable $claims_of, bool $via_cloud = false ): void {
 		$intent = $stored['intent'];
 		try {
 			$claims = (array) $claims_of();
@@ -497,7 +500,14 @@ class SocialLoginController {
 				}
 			}
 
-			$user = $this->linker->resolve( $provider, $claims, $intent, $target instanceof WP_User ? $target : null );
+			$target = $target instanceof WP_User ? $target : null;
+			if ( $via_cloud ) {
+				self::refuse_site_admin( $target ?? $this->linker->find( $provider->key(), $provider->stable_id( $claims ) ) );
+			}
+			$user = $this->linker->resolve( $provider, $claims, $intent, $target );
+			if ( $via_cloud ) {
+				self::refuse_site_admin( $user );
+			}
 		} catch ( SignInFailure $failure ) {
 			$this->fail( $provider, $failure, $intent );
 			return;
@@ -519,6 +529,19 @@ class SocialLoginController {
 
 		do_action( 'eorb_auth_provider_sign_in', $user, $provider->key() );
 		$this->challenge->complete( $user, $provider->key(), false, $stored['redirect_to'] );
+	}
+
+	/**
+	 * No service of ours can open an account that manages the site (R1004): administrators sign in
+	 * with a password, a sign-in link or the site's own Google or Microsoft app.
+	 *
+	 * @param WP_User|null $user The person, when known.
+	 * @throws SignInFailure For someone who manages the site.
+	 */
+	private static function refuse_site_admin( ?WP_User $user ): void {
+		if ( null !== $user && ProviderRoles::is_site_admin( $user ) ) {
+			throw new SignInFailure( 'admin_needs_own_app', 'provider_error', array(), 'broker: administrator' );
+		}
 	}
 
 	/**

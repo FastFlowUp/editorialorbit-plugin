@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace EditorialOrbit\Core\Database;
 
 use EditorialOrbit\Bootstrap\Uninstaller;
+use EditorialOrbit\Core\Admin\OwnScreens;
 use EditorialOrbit\Core\Cli\DbCommand;
 use EditorialOrbit\Core\Container;
 use EditorialOrbit\Core\Database\Migrations\Migration0001Initial;
@@ -147,12 +148,12 @@ final class DatabaseServiceProvider implements ServiceProvider {
 	}
 
 	/**
-	 * After a downgrade the plugin keeps running (changes are additive) and says so once per screen.
+	 * After a downgrade the plugin keeps running (changes are additive) and says so on EditorialOrbit screens and Plugins.
 	 */
 	public function newer_schema_notice(): void {
 		$migrator = $this->migrator();
 
-		if ( ! current_user_can( 'manage_options' ) || $migrator->stored_version() <= $migrator->target_version() ) {
+		if ( ! OwnScreens::current_or( 'plugins' ) || ! current_user_can( 'manage_options' ) || $migrator->stored_version() <= $migrator->target_version() ) {
 			return;
 		}
 

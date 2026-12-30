@@ -3,7 +3,7 @@
  * The vertical steps builder (SCR-WF-01; EO-WF-008, EO-WF-021; M1-T41): the body check for
  * `POST /workflows` and `PUT /workflows/{id}` and the builder script on Settings › Steps.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

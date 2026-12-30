@@ -2,7 +2,7 @@
 /**
  * Custom field values on tasks and campaigns (`eorb_field_values`).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

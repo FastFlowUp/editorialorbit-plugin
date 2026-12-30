@@ -39,7 +39,8 @@ final class ColorSchemeTest extends WP_UnitTestCase {
 		ActivityControllerTest::boot_providers( array( ColorSchemeServiceProvider::class ) );
 		$this->scheme = Plugin::instance()->container()->get( ColorScheme::class );
 
-		delete_option( ColorScheme::SETTINGS_OPTION );
+		// Off until an administrator turns it on (R1002).
+		update_option( ColorScheme::SETTINGS_OPTION, array( ColorScheme::SETTING_KEY => true ) );
 	}
 
 	public function tear_down(): void {
@@ -158,7 +159,7 @@ final class ColorSchemeTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Switched off: new editorial users keep the WordPress default; users who picked it keep it.
+	 * Switched off (the default): new editorial users keep the WordPress default; users who picked it keep it.
 	 *
 	 * @covers TC-CORE-014c
 	 */
@@ -166,7 +167,8 @@ final class ColorSchemeTest extends WP_UnitTestCase {
 		$writer1 = self::factory()->user->create( array( 'role' => 'author' ) );
 		update_user_meta( $writer1, 'admin_color', 'editorialorbit' );
 
-		update_option( ColorScheme::SETTINGS_OPTION, array( ColorScheme::SETTING_KEY => false ) );
+		delete_option( ColorScheme::SETTINGS_OPTION );
+		$this->assertFalse( ColorScheme::default_enabled(), 'Off on a new site.' );
 
 		$writer3 = self::factory()->user->create( array( 'role' => 'author' ) );
 		$user    = get_userdata( $writer3 );

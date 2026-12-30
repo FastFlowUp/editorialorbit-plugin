@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace EditorialOrbit\Modules\Sso\Login;
 
+use EditorialOrbit\Core\Admin\OwnScreens;
 use EditorialOrbit\Core\Auth\Limits\RateLimiter;
 use EditorialOrbit\Core\Notifications\EmailLayout;
 use EditorialOrbit\Core\Notifications\Notifier;
@@ -297,10 +298,11 @@ class EmergencyAdmin {
 	}
 
 	/**
-	 * `admin_notices`: "Choose a new emergency admin" while Require SSO is on without a valid one.
+	 * `admin_notices`: "Choose a new emergency admin" while Require SSO is on without a valid one,
+	 * on EditorialOrbit screens and Users (where the account was changed).
 	 */
 	public function choose_new_notice(): void {
-		if ( ! $this->settings->require_sso() || $this->settings->emergency_admin_valid() || ! current_user_can( 'eorb_manage_sso' ) ) {
+		if ( ! $this->settings->require_sso() || $this->settings->emergency_admin_valid() || ! current_user_can( 'eorb_manage_sso' ) || ! OwnScreens::current_or( 'users', 'user-edit' ) ) {
 			return;
 		}
 		printf(

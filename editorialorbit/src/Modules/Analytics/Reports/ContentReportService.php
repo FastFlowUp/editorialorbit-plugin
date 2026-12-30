@@ -11,6 +11,7 @@ declare(strict_types=1);
 namespace EditorialOrbit\Modules\Analytics\Reports;
 
 use EditorialOrbit\Core\Labels\LabelTypeRepository;
+use EditorialOrbit\Core\Refs;
 use EditorialOrbit\Core\Rest\RestError;
 use EditorialOrbit\Modules\Plan\Reports\ReportFilters;
 use EditorialOrbit\Modules\Plan\Tasks\TaskRepository;
@@ -121,7 +122,7 @@ class ContentReportService extends ReportService {
 				}
 			}
 			foreach ( $groups as $row ) {
-				$rows[] = $this->row( $row['group_id'], $this->group_label( $options['group_by'], $row['group_id'], $taxonomy ), $row['sums'], null === $compare ? null : ( $old[ $row['group_id'] ] ?? Compare::figures( ReportsData::zero() ) ), array() );
+				$rows[] = $this->row( $row['group_id'], $this->group_label( $options['group_by'], $row['group_id'], $taxonomy, $user_id ), $row['sums'], null === $compare ? null : ( $old[ $row['group_id'] ] ?? Compare::figures( ReportsData::zero() ) ), array() );
 			}
 			$rows  = self::sort_rows( $rows, $options['orderby'], $options['order'] );
 			$total = count( $rows );
@@ -245,13 +246,14 @@ class ContentReportService extends ReportService {
 	}
 
 	/**
-	 * A group's name.
+	 * A group's name. A campaign the reader can't view shows its reference, not its title.
 	 *
 	 * @param string $group_by Grouping.
 	 * @param int    $id       Group ID.
 	 * @param string $taxonomy Label taxonomy.
+	 * @param int    $user_id  Reader.
 	 */
-	private function group_label( string $group_by, int $id, string $taxonomy ): string {
+	private function group_label( string $group_by, int $id, string $taxonomy, int $user_id ): string {
 		if ( 0 === $id ) {
 			return array(
 				'campaign' => __( 'No campaign', 'editorialorbit' ),
@@ -266,6 +268,8 @@ class ContentReportService extends ReportService {
 			case 'label':
 				$term = get_term_by( 'term_taxonomy_id', $id, $taxonomy );
 				return $term instanceof \WP_Term ? $term->name : '';
+			case 'campaign':
+				return user_can( $user_id, 'eorb_view_campaign', $id ) ? $this->data->name_of( $group_by, $id ) : Refs::campaign( $id );
 			default:
 				return $this->data->name_of( $group_by, $id );
 		}

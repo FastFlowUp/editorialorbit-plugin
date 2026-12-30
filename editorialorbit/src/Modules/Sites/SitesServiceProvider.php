@@ -3,7 +3,7 @@
  * The Sites module (key `sites`): this site as the main site for connected WordPress sites
  * (M2-T33…T46, R36, ADR-007).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -61,7 +61,7 @@ use Throwable;
 use WP_Post;
 
 /**
- * Loaded by the free module loader when `sites` is on and Pro is entitled (depends on
+ * Loaded by the module loader when `sites` is on (depends on
  * Workflows). Turning the module off stops pushes, polls and webhooks (its routes and jobs
  * aren't registered) and keeps pairings and targets (HUB rule 7, TC-HUB-SIG-07).
  */

@@ -47,7 +47,7 @@ class SingleStepEngine implements WorkflowEngine {
 	 *
 	 * @param array<int, Step> $steps   Steps in order.
 	 * @param Step             $current Current step.
-	 * @param Task|null        $task    The task (Free has no rules on steps).
+	 * @param Task|null        $task    The task (Core has no rules on steps).
 	 */
 	public function next_step( array $steps, Step $current, ?Task $task = null ): ?Step {
 		foreach ( $steps as $step ) {

@@ -78,9 +78,7 @@ export function libraryCaps( boot ) {
  */
 export const isForbidden = ( error ) =>
 	[ 401, 403, 404 ].includes( Number( error?.data?.status ) ) ||
-	[ 'rest_forbidden', 'rest_no_route', 'eorb_requires_pro' ].includes(
-		error?.code
-	);
+	[ 'rest_forbidden', 'rest_no_route' ].includes( error?.code );
 
 const number = ( value ) =>
 	new Intl.NumberFormat().format( Math.max( 0, Number( value ) || 0 ) );

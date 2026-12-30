@@ -2,7 +2,7 @@
 /**
  * One row of `eorb_sites`.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

@@ -277,7 +277,7 @@ class WorkflowRepository extends Repository {
 					'reviewers'              => isset( $step['reviewers'] ) && is_array( $step['reviewers'] ) && array() !== $step['reviewers'] ? Json::encode( $step['reviewers'] ) : null,
 					'review_mode'            => 'any' === ( $step['review_mode'] ?? 'all' ) ? 'any' : 'all',
 					'min_distinct_approvers' => 2 === (int) ( $step['min_distinct_approvers'] ?? 1 ) ? 2 : 1,
-					// The step's "Only when…" rule (Pro, EO-WF-037); `condition` in the API.
+					// The step's "Only when…" rule (EO-WF-037); `condition` in the API.
 					'run_condition'          => isset( $step['condition'] ) && is_array( $step['condition'] ) && array() !== $step['condition'] ? Json::encode( $step['condition'] ) : null,
 				)
 			);

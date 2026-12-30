@@ -125,6 +125,7 @@ final class NetworkMigrateJobTest extends TestCase {
 		$migrator = Mockery::mock( Migrator::class );
 		$migrator->shouldReceive( 'target_version' )->andReturn( 4 );
 		$scheduler = Mockery::mock( JobScheduler::class );
+		$scheduler->shouldReceive( 'unschedule_matching' )->once()->with( 'eorb_network_migrate', array() );
 		$scheduler->shouldReceive( 'enqueue_async' )->once()->with( 'eorb_network_migrate', array( 'offset' => 0 ), 'core' );
 		$job = new NetworkMigrateJob( $migrator, $scheduler );
 

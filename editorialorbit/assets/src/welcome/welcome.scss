@@ -311,6 +311,12 @@ body.wp-admin #screen-meta-links {
 		border: 0;
 	}
 
+	.eo-root .eo-welcome__types-help {
+		margin: 0;
+		color: var(--eo-color-ink-2);
+		font-size: var(--eo-font-size-sm);
+	}
+
 	// Your keys.
 	// One list with hairline dividers, not a box per row (R276).
 	.eo-root .eo-welcome__keys {

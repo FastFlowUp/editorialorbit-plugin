@@ -303,10 +303,17 @@ final class PublicationReceiver {
 			$warnings[] = $author_warning;
 		}
 
+		// Another site never brings a script in, whoever this request acts as: its text goes through
+		// WordPress's list for posts, except text this post holds already.
+		$stored  = $post_id > 0 ? get_post( $post_id ) : null;
+		$current = null === $stored ? '' : $stored->post_content;
+		$content = (string) $payload['content_html'];
+		$content = '' !== $content && $content === $current ? $content : wp_kses_post( $content );
+
 		$postarr = array(
 			'post_type'    => $type,
 			'post_title'   => (string) $payload['title'],
-			'post_content' => (string) $payload['content_html'],
+			'post_content' => $content,
 			'post_excerpt' => is_string( $payload['excerpt'] ?? null ) ? $payload['excerpt'] : '',
 			'post_author'  => $author,
 		);

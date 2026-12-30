@@ -75,14 +75,13 @@ class PreviewExclusion {
 			return $this->signed;
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the signature is the check (security.md §4).
-		$source = $args ?? $_GET;
+		$source = $args ?? self::link_args();
 		if ( ! isset( $source[ PreviewLink::ARG_POST ] ) && ! isset( $source[ PreviewLink::ARG_SIG ] ) ) {
 			$signed = array( 'none', 0 );
 		} else {
-			$post  = is_string( $source[ PreviewLink::ARG_POST ] ?? null ) ? sanitize_text_field( wp_unslash( $source[ PreviewLink::ARG_POST ] ) ) : null;
-			$exp   = is_string( $source[ PreviewLink::ARG_EXP ] ?? null ) ? sanitize_text_field( wp_unslash( $source[ PreviewLink::ARG_EXP ] ) ) : null;
-			$sig   = is_string( $source[ PreviewLink::ARG_SIG ] ?? null ) ? sanitize_text_field( wp_unslash( $source[ PreviewLink::ARG_SIG ] ) ) : null;
+			$post  = is_string( $source[ PreviewLink::ARG_POST ] ?? null ) ? sanitize_text_field( $source[ PreviewLink::ARG_POST ] ) : null;
+			$exp   = is_string( $source[ PreviewLink::ARG_EXP ] ?? null ) ? sanitize_text_field( $source[ PreviewLink::ARG_EXP ] ) : null;
+			$sig   = is_string( $source[ PreviewLink::ARG_SIG ] ?? null ) ? sanitize_text_field( $source[ PreviewLink::ARG_SIG ] ) : null;
 			$state = $this->links->verify( $post, $exp, $sig );
 			if ( PreviewLink::VALID === $state && ! PreviewCopies::is_copy( get_post( (int) $post ) ) ) {
 				$state = PreviewLink::EXPIRED; // Cleaned up already: the link no longer works.
@@ -94,6 +93,24 @@ class PreviewExclusion {
 		$this->routed = false;
 
 		return $signed;
+	}
+
+	/**
+	 * The link's three arguments from the address, sanitised.
+	 *
+	 * @return array<string, string>
+	 */
+	private static function link_args(): array {
+		$out = array();
+		foreach ( array( PreviewLink::ARG_POST, PreviewLink::ARG_EXP, PreviewLink::ARG_SIG ) as $key ) {
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended -- the signature is the check (security.md §4).
+			if ( isset( $_GET[ $key ] ) && is_string( $_GET[ $key ] ) ) {
+				$out[ $key ] = sanitize_text_field( wp_unslash( $_GET[ $key ] ) );
+			}
+			// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		}
+
+		return $out;
 	}
 
 	/**

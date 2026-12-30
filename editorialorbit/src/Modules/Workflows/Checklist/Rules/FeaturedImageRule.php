@@ -2,7 +2,7 @@
 /**
  * Checklist rule "Featured image set" (EO-WF-015, R66).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

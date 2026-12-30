@@ -2,6 +2,7 @@
  * @covers TC-WF-033 (unit part) the analysis runs in a Web Worker.
  */
 import { createAnalyzer, workerUrl } from '../analyzer';
+import { coreLodash } from '../core-lodash';
 
 function fakeWorker() {
 	const worker = {
@@ -51,7 +52,32 @@ describe( 'analyzer', () => {
 		analyzer.stop();
 	} );
 
-	it( 'builds the worker address', () => {
+	it( 'builds the worker address, with where WordPress keeps lodash', () => {
 		expect( workerUrl() ).toMatch( /seo-analysis\/worker\.js/ );
+
+		const src =
+			'https://lumen.test/wp-includes/js/dist/vendor/lodash.min.js?ver=4.17.21';
+		const node = document.createElement( 'div' );
+		node.id = 'eo-app';
+		node.dataset.eoBoot = JSON.stringify( { task: { lodash: src } } );
+		document.body.append( node );
+		const url = `https://lumen.test/build/${ workerUrl() }`;
+		node.remove();
+		expect( coreLodash( url ) ).toBe( src );
+	} );
+
+	it( 'loads nothing but a lodash file into the worker', () => {
+		const at = ( src ) =>
+			coreLodash(
+				`https://lumen.test/worker.js?lodash=${ encodeURIComponent(
+					src
+				) }`
+			);
+		expect( at( '/wp-includes/js/dist/vendor/lodash.js' ) ).toBe(
+			'https://lumen.test/wp-includes/js/dist/vendor/lodash.js'
+		);
+		expect( at( 'https://evil.test/x.js' ) ).toBe( '' );
+		expect( at( 'data:text/javascript,1/lodash.js' ) ).toBe( '' );
+		expect( coreLodash( 'https://lumen.test/worker.js' ) ).toBe( '' );
 	} );
 } );

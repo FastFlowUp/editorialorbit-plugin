@@ -2,7 +2,7 @@
 /**
  * Custom field routes: list, add, change, delete (EO-SET-007, SCR-SET-03, SCR-SET-11).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

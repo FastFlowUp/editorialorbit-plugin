@@ -95,7 +95,7 @@ final class RedirectMatcher {
 			return;
 		}
 
-		$uri    = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only compared after normalising; never printed.
+		$uri    = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 		$result = '' === $uri ? null : $this->match( $uri );
 		if ( null === $result ) {
 			return;
@@ -128,7 +128,7 @@ final class RedirectMatcher {
 		$fallback = static fn(): string => home_url( '/' );
 		add_filter( 'allowed_redirect_hosts', $allow );
 		add_filter( 'wp_safe_redirect_fallback', $fallback );
-		$sent = wp_safe_redirect( $location, $status, 'EditorialOrbit' );
+		$sent = wp_safe_redirect( $location, $status );
 		remove_filter( 'allowed_redirect_hosts', $allow );
 		remove_filter( 'wp_safe_redirect_fallback', $fallback );
 

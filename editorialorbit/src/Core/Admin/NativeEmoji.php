@@ -5,7 +5,7 @@
  * WordPress's emoji script swaps emoji characters for `<img class="emoji">` in every node
  * added to the page. Inside the task editor those nodes belong to the editor: the swapped
  * image isn't part of its content, so the emoji vanished from the text and the next
- * autosave stored the post without it. Every browser WordPress 6.6 supports draws emoji
+ * autosave stored the post without it. Every browser WordPress supports draws emoji
  * itself, so our screens leave them as text.
  *
  * @package EditorialOrbit

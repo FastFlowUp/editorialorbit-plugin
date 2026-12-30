@@ -1,7 +1,7 @@
 <?php
 /**
  * `eorb_due_check`: every hour, task due dates (jobs.md; EO-SET-004, EO-PLAN-010) and then
- * `eorb_due_check_run` for Pro's step SLAs (EO-WF-013).
+ * `eorb_due_check_run` for the module's step SLAs (EO-WF-013).
  *
  * @package EditorialOrbit
  */
@@ -24,9 +24,9 @@ defined( 'ABSPATH' ) || exit;
  * 1. `eorb_tasks.is_overdue` follows each task's own due date (passed and not Published).
  * 2. "Due soon" once per due date for tasks due in the next 24 hours.
  * 3. "Overdue" for tasks past their due date, at most once a day.
- * 4. `eorb_due_check_run` with the same "now": Pro's SlaCheckJob adds step due dates.
+ * 4. `eorb_due_check_run` with the same "now": the module's SlaCheckJob adds step due dates.
  *
- * Free has no step SLA logic (TC-WF-013d). Every warning is claimed in the database before it
+ * Core has no step SLA logic (TC-WF-013d). Every warning is claimed in the database before it
  * is sent, so a run that overlaps another sends nothing twice.
  */
 class DueCheckJob {
@@ -88,7 +88,7 @@ class DueCheckJob {
 		}
 
 		/**
-		 * Fires after the hourly due check of task due dates (Pro hooks its step SLAs here).
+		 * Fires after the hourly due check of task due dates (a module hooks its step SLAs here).
 		 *
 		 * @param DateTimeImmutable $now The check's "now", UTC.
 		 */

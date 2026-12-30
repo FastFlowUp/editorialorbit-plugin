@@ -3,7 +3,7 @@
  * A campaign brief: the `eorb_briefs` row with `campaign_id` set (data-model.md §3.9,
  * EO-BRF-008).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

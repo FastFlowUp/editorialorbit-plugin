@@ -1,8 +1,8 @@
 <?php
 /**
- * The Pro engine: any number of steps in order, at least one of them an approval step.
+ * The multi-step engine: any number of steps in order, at least one of them an approval step.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

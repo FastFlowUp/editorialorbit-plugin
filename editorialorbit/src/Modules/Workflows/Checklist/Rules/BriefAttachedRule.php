@@ -2,7 +2,7 @@
 /**
  * Checklist rule "Brief attached" (EO-WF-015, EO-BRF).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

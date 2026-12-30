@@ -80,6 +80,6 @@ final class HelpLinksTest extends WP_UnitTestCase {
 		$this->assertIsArray( $tab );
 		$this->assertStringContainsString( 'docs/go/eorb-home', $tab['content'] );
 		$this->assertStringContainsString( 'wordpress.org forum', get_current_screen()->get_help_sidebar() );
-		$this->assertNotFalse( has_action( 'admin_print_footer_scripts', array( HelpLinks::class, 'print_script' ) ) );
+		$this->assertNotFalse( has_action( 'admin_enqueue_scripts', array( HelpLinks::class, 'enqueue' ) ) );
 	}
 }

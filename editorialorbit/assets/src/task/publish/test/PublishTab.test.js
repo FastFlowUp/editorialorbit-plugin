@@ -171,6 +171,28 @@ describe( 'PublishTab', () => {
 		).toBeTruthy();
 	} );
 
+	it( 'says nothing about approval when the type has no review steps (R1002)', () => {
+		render(
+			<PublishTab
+				task={ task( {
+					status: 'draft',
+					post_status: 'draft',
+					planned_at: null,
+					run: null,
+				} ) }
+				boot={ boot }
+				api={ jest.fn() }
+				publish={ publishStub() }
+				onPreview={ jest.fn() }
+				onError={ jest.fn() }
+			/>
+		);
+		expect(
+			screen.getByText( 'Publish it now, or set a time to schedule it.' )
+		).toBeTruthy();
+		expect( screen.queryByText( /Approved\./ ) ).toBeNull();
+	} );
+
 	it( 'offers Update on site for a refresh task’s held edits', async () => {
 		const api = jest.fn().mockResolvedValue( { released: true } );
 		const onChanged = jest.fn();

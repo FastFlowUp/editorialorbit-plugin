@@ -63,8 +63,7 @@ class ImportStorage {
 		if ( ! is_dir( $this->base ) && ! wp_mkdir_p( $this->base ) ) {
 			throw new RuntimeException( 'The import folder could not be created.' );
 		}
-		self::protect( $this->base );
-		self::protect( dirname( $this->base ) );
+		self::protect( $this->base ); // Only this folder: its parent also holds public Media Library files (MediaFolder).
 
 		return $this->base;
 	}

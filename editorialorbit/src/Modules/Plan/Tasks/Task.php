@@ -27,7 +27,7 @@ final class Task {
 	 * @param string      $post_type          Post type.
 	 * @param string      $title              Title.
 	 * @param string      $status             Status slug (never `needs-changes`).
-	 * @param int|null    $campaign_id        Primary campaign (Pro).
+	 * @param int|null    $campaign_id        Primary campaign.
 	 * @param int|null    $assignee_id        Assignee.
 	 * @param int         $created_by         Creator, the task author.
 	 * @param string|null $planned_at         Planned date.
@@ -38,7 +38,7 @@ final class Task {
 	 * @param bool        $is_sent_back       Whether it was sent back (Needs changes).
 	 * @param bool        $is_overdue         Whether it is overdue.
 	 * @param string      $origin             Where it was created.
-	 * @param int|null    $template_id        Template it came from (Pro).
+	 * @param int|null    $template_id        Template it came from.
 	 * @param string|null $published_at       When the post was published.
 	 * @param string|null $completed_at       When the run completed.
 	 * @param string|null $reopened_at        When the run was last reopened.

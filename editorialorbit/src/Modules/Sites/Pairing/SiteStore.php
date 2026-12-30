@@ -2,7 +2,7 @@
 /**
  * MasterStore (connector-core) over the Sites tables (M2-T33, M2-T34).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -16,6 +16,7 @@ use EditorialOrbit\Modules\Sites\Site;
 use EditorialOrbit\Modules\Sites\SiteRepository;
 use EditorialOrbit\Modules\Sites\SitesSettings;
 use EditorialOrbit\Modules\Sites\Jobs\SiteJobs;
+use EditorialOrbit\Support\RemoteData;
 use EditorialOrbit\Vendor\EditorialOrbit\ConnectorCore\Crypto\Base64Url;
 use EditorialOrbit\Vendor\EditorialOrbit\ConnectorCore\Crypto\KeyPair;
 use EditorialOrbit\Vendor\EditorialOrbit\ConnectorCore\Master\MasterStore;
@@ -123,6 +124,7 @@ class SiteStore implements MasterStore {
 	 * @return string|int `hub_id`.
 	 */
 	public function complete_site( mixed $site_id, array $site, string $public_key ): string|int {
+		$site     = (array) RemoteData::clean( $site ); // The other site's own words: cleaned before any of them is kept.
 		$id       = is_numeric( $site_id ) ? (int) $site_id : 0;
 		$existing = $this->sites->find( $id );
 		$repaired = null !== $existing && null !== $existing->paired_at;
@@ -226,7 +228,7 @@ class SiteStore implements MasterStore {
 				'meta'   => array(
 					'site_name' => $site->label(),
 					'by'        => 'site',
-					'reason'    => mb_substr( $reason, 0, 200 ),
+					'reason'    => RemoteData::text( $reason, 200 ),
 				),
 			)
 		);

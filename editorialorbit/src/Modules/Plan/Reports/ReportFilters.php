@@ -175,6 +175,22 @@ final class ReportFilters {
 	}
 
 	/**
+	 * These filters, after checking that the current user may view each chosen campaign: the
+	 * figures of a hidden campaign are as private as its title.
+	 *
+	 * @throws RestError `404 eorb_not_found` for a campaign the reader can't see.
+	 */
+	public function for_reader(): self {
+		foreach ( $this->campaigns as $campaign_id ) {
+			if ( ! current_user_can( 'eorb_view_campaign', $campaign_id ) ) {
+				throw new RestError( 'eorb_not_found', __( 'We couldn\'t find that.', 'editorialorbit' ), 404 ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a JSON error, not HTML.
+			}
+		}
+
+		return $this;
+	}
+
+	/**
 	 * `yes` / `no` (or a boolean) as a filter value; anything else means either.
 	 *
 	 * @param mixed $value Parameter.

@@ -78,12 +78,10 @@ final class EventTypes {
 		'sso_emergency_login',
 		'sso_sign_in_failures',
 		'sso_work_unassigned',
-		'scim_errors',
 		'sso_off_plan_changed',
 		'agent_connected',
 		'agent_rate_limited',
 		'agent_access_changed',
-		'license_changed',
 		'import_finished',
 		'instance_changed',
 	);
@@ -96,7 +94,7 @@ final class EventTypes {
 	public const EMAIL_LOCKED = array( 'gate_overridden' );
 
 	/**
-	 * Events that follow another event's preference (R94): the Pro "send back to a step" is the
+	 * Events that follow another event's preference (R94): the "send back to a step" is the
 	 * same thing to people as "Ask for changes", so `sent_back` has no row of its own and reads
 	 * and writes the `changes_requested` switches in Settings, Profile and `/me/preferences`.
 	 *
@@ -145,7 +143,7 @@ final class EventTypes {
 		}
 
 		/**
-		 * Filters the notification event types. Pro and add-ons add their own here.
+		 * Filters the notification event types. Modules and add-ons add their own here.
 		 *
 		 * @param array<string, array> $types key => {label, default_in_app, default_email, group: user|admin, email_locked, preference_key, in_app, subject, body, button}.
 		 */
@@ -534,12 +532,6 @@ final class EventTypes {
 				__( '{n} tasks need a new owner', 'editorialorbit' ),
 				__( '{details}', 'editorialorbit' ),
 			),
-			'scim_errors'              => array(
-				__( 'Automatic account updates are failing', 'editorialorbit' ),
-				__( 'Automatic account updates from {provider} are failing', 'editorialorbit' ),
-				__( 'Automatic account updates are failing', 'editorialorbit' ),
-				__( '{details}', 'editorialorbit' ),
-			),
 			'sso_off_plan_changed'     => array(
 				__( 'Single sign-on is off', 'editorialorbit' ),
 				__( 'Single sign-on is off because your plan changed', 'editorialorbit' ),
@@ -566,13 +558,6 @@ final class EventTypes {
 				__( 'Agent access changed', 'editorialorbit' ),
 				__( '{actor} {change}.', 'editorialorbit' ),
 				__( 'Open Agents', 'editorialorbit' ),
-			),
-			'license_changed'          => array(
-				__( 'Your license changed', 'editorialorbit' ),
-				__( 'Your license changed: {modules} turned off', 'editorialorbit' ),
-				__( 'Your EditorialOrbit Pro license changed', 'editorialorbit' ),
-				__( '{modules} turned off. Your data is kept.', 'editorialorbit' ),
-				__( 'Open License', 'editorialorbit' ),
 			),
 			'import_finished'          => array(
 				__( 'Import finished', 'editorialorbit' ),

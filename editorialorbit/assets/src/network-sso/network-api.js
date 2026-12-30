@@ -6,7 +6,7 @@
  * - `/sso/connections[/{id}]` → `/network/sso/connections[/{id}]`;
  * - `/sso/connections/{id}/{test|metadata|certificates…|sp-certificate}` → the same path with
  *   `scope=network`;
- * - `/sso/scim-*`, `/sso/people` → nothing (automatic account updates stay per site).
+ * - `/sso/people` → nothing (people stay per site).
  * Everything else (`/sso/presets`, `/sso/tests/{id}`) is unchanged.
  */
 
@@ -31,7 +31,7 @@ function withScope( path ) {
  */
 export function networkPath( path ) {
 	const [ bare ] = String( path ).split( '?' );
-	if ( /^\/sso\/(scim-|people)/.test( bare ) ) {
+	if ( /^\/sso\/people/.test( bare ) ) {
 		return null;
 	}
 	if ( /^\/sso\/connections\/\d+\/.+/.test( bare ) ) {

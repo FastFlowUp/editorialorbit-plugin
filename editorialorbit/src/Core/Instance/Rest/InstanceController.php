@@ -23,7 +23,7 @@ use WP_REST_Server;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Core (Free), registered always, also in safe mode:
+ * Core, registered always, also in safe mode:
  *
  * - `GET /instance`: the full identity for `eorb_manage_settings`, `{safe_mode:{on}, role}`
  *   for other EditorialOrbit users;

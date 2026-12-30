@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace EditorialOrbit\Modules\Sso\Rest;
 
-use EditorialOrbit\Core\Activity\ActivityRepository;
+use EditorialOrbit\Core\Auth\ProviderRoles;
 use EditorialOrbit\Core\Rest\RestController;
 use EditorialOrbit\Core\Rest\RestError;
 use EditorialOrbit\Core\Teams\TeamRepository;
@@ -22,7 +22,6 @@ use EditorialOrbit\Modules\Sso\Connections\SpCertificate;
 use EditorialOrbit\Modules\Sso\Identity\IdentityLinkRepository;
 use EditorialOrbit\Modules\Sso\Network\NetworkEvents;
 use EditorialOrbit\Modules\Sso\Oidc\Discovery;
-use EditorialOrbit\Modules\Sso\Scim\ScimIdCheck;
 use EditorialOrbit\Modules\Sso\SsoSettings;
 use EditorialOrbit\Modules\Sso\Support\Keys;
 use EditorialOrbit\Modules\Sso\Support\SsoLog;
@@ -153,15 +152,6 @@ final class ConnectionsController extends RestController {
 		);
 		register_rest_route(
 			$ns,
-			'/sso/connections/(?P<id>\d+)/check',
-			array(
-				'methods'             => WP_REST_Server::READABLE,
-				'callback'            => array( $this, 'check' ),
-				'permission_callback' => $perm,
-			)
-		);
-		register_rest_route(
-			$ns,
 			'/sso/tests/(?P<test_id>[0-9a-f-]{36})',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -201,7 +191,6 @@ final class ConnectionsController extends RestController {
 				'defaults'   => Presets::defaults( $key, $protocol ),
 				'labels'     => $preset['labels'],
 				'guide_url'  => $preset['guide_url'],
-				'scim'       => $preset['scim'],
 				'note'       => $preset['note'],
 				'groups_fix' => $preset['groups_fix'],
 			);
@@ -233,27 +222,6 @@ final class ConnectionsController extends RestController {
 		$connection = $this->find( $request );
 
 		return null === $connection ? $this->not_found() : rest_ensure_response( $this->detail( $connection ) );
-	}
-
-	/**
-	 * `GET /sso/connections/{id}/check`: Check set-up (R751). Read-only.
-	 *
-	 * @param WP_REST_Request $request Request.
-	 * @phpstan-param WP_REST_Request<array<string, mixed>> $request
-	 * @return WP_REST_Response|WP_Error
-	 */
-	public function check( $request ) {
-		$connection = $this->find( $request );
-		if ( null === $connection ) {
-			return $this->not_found();
-		}
-		$container = Plugin::instance()->container();
-		$check     = new ScimIdCheck(
-			$container->has( IdentityLinkRepository::class ) ? $container->get( IdentityLinkRepository::class ) : new IdentityLinkRepository(),
-			$container->has( ActivityRepository::class ) ? $container->get( ActivityRepository::class ) : null
-		);
-
-		return rest_ensure_response( array( 'checks' => $check->run( $connection ) ) );
 	}
 
 	/**
@@ -303,6 +271,7 @@ final class ConnectionsController extends RestController {
 				'attribute_map' => $defaults['attribute_map'],
 				'options'       => $defaults['options'],
 				'group_rules'   => array(),
+				'default_role'  => Connection::DEFAULT_ROLE,
 				'created_by'    => get_current_user_id(),
 			)
 		);
@@ -587,16 +556,16 @@ final class ConnectionsController extends RestController {
 			$data['attribute_map'] = $map;
 		}
 		if ( array_key_exists( 'group_rules', $params ) ) {
-			$data['group_rules'] = $this->group_rules( $params['group_rules'], ! empty( $params['confirm_admin_mapping'] ), $connection );
+			$data['group_rules'] = $this->group_rules( $params['group_rules'] );
 		}
-		foreach ( array( 'jit_enabled', 'sync_roles', 'scim_enabled' ) as $flag ) {
+		foreach ( array( 'jit_enabled', 'sync_roles' ) as $flag ) {
 			if ( array_key_exists( $flag, $params ) ) {
 				$data[ $flag ] = (bool) $params[ $flag ] ? 1 : 0;
 			}
 		}
 		if ( array_key_exists( 'default_role', $params ) ) {
 			$role = (string) $params['default_role'];
-			if ( '' !== $role && ( null === get_role( $role ) || 'administrator' === $role ) ) {
+			if ( ! ProviderRoles::allowed( $role ) ) {
 				$errors['default_role'] = __( 'Choose a role other than Administrator.', 'editorialorbit' );
 			} else {
 				$data['default_role'] = $role;
@@ -651,39 +620,33 @@ final class ConnectionsController extends RestController {
 	}
 
 	/**
-	 * Clean group rules; mapping to Administrator needs `confirm_admin_mapping`.
+	 * Clean group rules. A rule never gives a role that can administer the site (R1004).
 	 *
-	 * @param mixed      $value      Submitted rules.
-	 * @param bool       $confirmed  Whether Administrator mapping was confirmed.
-	 * @param Connection $connection Connection.
+	 * @param mixed $value Submitted rules.
 	 * @return list<array{group: string, role: string, team_ids: list<int>}>
-	 * @throws RestError When invalid or unconfirmed.
+	 * @throws RestError When invalid, or for an administrator's role.
 	 */
-	private function group_rules( $value, bool $confirmed, Connection $connection ): array {
+	private function group_rules( $value ): array {
 		if ( ! is_array( $value ) || count( $value ) > 100 ) {
 			throw new RestError( 'rest_invalid_param', esc_html__( 'Send a list of rules.', 'editorialorbit' ), 400, array( 'params' => array( 'group_rules' => esc_html__( 'Send a list of rules.', 'editorialorbit' ) ) ) );
 		}
-		$rules     = array();
-		$had_admin = in_array( 'administrator', array_column( $connection->group_rules(), 'role' ), true );
-		$new_admin = false;
+		$rules = array();
 		foreach ( $value as $rule ) {
 			$group = is_array( $rule ) ? trim( sanitize_text_field( (string) ( $rule['group'] ?? '' ) ) ) : '';
 			$role  = is_array( $rule ) ? (string) ( $rule['role'] ?? '' ) : '';
 			if ( '' === $group || ( '' !== $role && null === get_role( $role ) ) ) {
 				throw new RestError( 'rest_invalid_param', esc_html__( 'Each rule needs a group and an existing role.', 'editorialorbit' ), 400, array( 'params' => array( 'group_rules' => esc_html__( 'Each rule needs a group and an existing role.', 'editorialorbit' ) ) ) );
 			}
-			$team_ids = array_values( array_unique( array_filter( array_map( 'intval', (array) ( $rule['team_ids'] ?? array() ) ) ) ) );
-			if ( 'administrator' === $role ) {
-				$new_admin = true;
+			if ( ! ProviderRoles::allowed( $role ) ) {
+				$message = __( 'Choose a role that can\'t manage the site. Make someone an administrator in Users.', 'editorialorbit' );
+				throw new RestError( 'eorb_sso_admin_role', esc_html( $message ), 400, array( 'params' => array( 'group_rules' => esc_html( $message ) ) ) );
 			}
-			$rules[] = array(
+			$team_ids = array_values( array_unique( array_filter( array_map( 'intval', (array) ( $rule['team_ids'] ?? array() ) ) ) ) );
+			$rules[]  = array(
 				'group'    => $group,
 				'role'     => $role,
 				'team_ids' => $team_ids,
 			);
-		}
-		if ( $new_admin && ! $had_admin && ! $confirmed ) {
-			throw new RestError( 'eorb_sso_admin_mapping_unconfirmed', esc_html__( 'Everyone in this group will be able to change every setting, including single sign-on. Confirm Map to Administrator.', 'editorialorbit' ), 400 );
 		}
 
 		return $rules;
@@ -829,7 +792,6 @@ final class ConnectionsController extends RestController {
 			'last_test_result' => $connection->str( 'last_test_result' ),
 			'last_login_at'    => self::iso( $connection->str( 'last_login_at' ) ),
 			'cert_expires_at'  => $expires,
-			'scim_enabled'     => 1 === $connection->int( 'scim_enabled' ),
 			'people'           => $people,
 		);
 	}

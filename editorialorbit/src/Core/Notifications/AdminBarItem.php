@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
  * link with the count; the drawer script (`assets/src/notifications/`) mounts into
  * `#eo-notifications-drawer` and opens the drawer instead. There is no Notifications page:
  * the link goes to Home with `notifications=open` (or the profile section for people without
- * Plan access).
+ * Plan access). Each person can keep it to EditorialOrbit screens (ToolbarPreference).
  */
 class AdminBarItem {
 
@@ -75,7 +75,7 @@ class AdminBarItem {
 	 */
 	public function add_node( WP_Admin_Bar $admin_bar ): void {
 		$user = wp_get_current_user();
-		if ( ! self::is_editorial_user( $user ) ) {
+		if ( ! self::is_editorial_user( $user ) || ! ToolbarPreference::shows( (int) $user->ID ) ) {
 			return;
 		}
 

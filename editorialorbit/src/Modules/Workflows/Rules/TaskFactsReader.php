@@ -2,7 +2,7 @@
 /**
  * Reads what a rule can test about a task (EO-WF-037).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
  * - labels: the task's labels (on its post, or on the task while it has none);
  * - categories: the linked post's WordPress categories (none without a post);
  * - campaigns: the primary and linked campaigns, each with every campaign above it, so a rule
- *   on a campaign also matches its sub-campaigns (Plan Pro; null without it);
+ *   on a campaign also matches its sub-campaigns (Campaigns; null with it off);
  * - fields: custom field values (Fields; null without it);
  * - sites: `eorb_rule_task_sites` (the Sites module, M2; null until then).
  */
@@ -77,7 +77,7 @@ class TaskFactsReader {
 	}
 
 	/**
-	 * The task's campaigns and every campaign above them; null without Plan Pro.
+	 * The task's campaigns and every campaign above them; null with Campaigns off.
 	 *
 	 * @param Task $task Task.
 	 * @return list<int>|null

@@ -263,7 +263,7 @@ class TwoStepChallenge {
 			return;
 		}
 
-		$method = isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_key( $_SERVER['REQUEST_METHOD'] ) ) : 'GET';
+		$method = isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : 'GET';
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display switch only.
 		$backup = isset( $_REQUEST['eorb_backup'] ) && '1' === $_REQUEST['eorb_backup'];
 

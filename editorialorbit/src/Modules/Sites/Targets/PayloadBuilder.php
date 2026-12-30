@@ -2,7 +2,7 @@
 /**
  * The publication payload for one site (connector-protocol.md §6, M2-T38, M2-T57).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

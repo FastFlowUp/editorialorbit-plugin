@@ -1,8 +1,8 @@
 /**
  * Groups and roles (EO-SSO-006): ordered rules "group → role, teams". The first rule that matches
  * sets the role; teams of every matching rule are added. Rows move by dragging the handle or with
- * Move up / Move down (keyboard). A rule naming a deleted team says so; a group the provider
- * removed through automatic account updates says so too.
+ * Move up / Move down (keyboard). A rule naming a deleted team says so. A rule can't
+ * give a role that manages the site: an administrator does that in Users (R1004).
  */
 import { useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
@@ -20,47 +20,28 @@ import {
 	Select,
 	useAnnounce,
 } from '@editorialorbit/ui';
-import { moveItem } from './sso-utils';
+import { moveItem, providerRoles } from './sso-utils';
 
 /**
  * The rule list.
  *
  * @param {Object}   props
- * @param {Array}    props.rules        Rules `{group, role, team_ids[]}`.
- * @param {Function} props.onChange     New rules.
- * @param {Object}   props.context      Context (roles, teams).
- * @param {Array}    [props.scimGroups] Groups from automatic account updates.
- * @param {string}   [props.provider]   Provider name for "Group removed by …".
- * @param {boolean}  [props.readOnly]   Read-only.
+ * @param {Array}    props.rules      Rules `{group, role, team_ids[]}`.
+ * @param {Function} props.onChange   New rules.
+ * @param {Object}   props.context    Context (roles, teams).
+ * @param {boolean}  [props.readOnly] Read-only.
  */
-export function GroupRules( {
-	rules,
-	onChange,
-	context,
-	scimGroups = [],
-	provider = '',
-	readOnly = false,
-} ) {
+export function GroupRules( { rules, onChange, context, readOnly = false } ) {
 	const announce = useAnnounce();
 	const [ dragging, setDragging ] = useState( -1 );
 	const [ over, setOver ] = useState( -1 );
 	const keys = useRef( [] );
-	const roleOptions = context.roles.map( ( role ) => ( {
-		value: role.key,
-		label: role.name,
-	} ) );
+	const roleOptions = providerRoles( context.roles );
 	const teamOptions = context.teams.map( ( team ) => ( {
 		value: String( team.id ),
 		label: team.name,
 	} ) );
 	const teamIds = new Set( context.teams.map( ( team ) => team.id ) );
-	const scimNames = new Set(
-		scimGroups.flatMap( ( group ) => [
-			String( group.display_name || '' ).toLowerCase(),
-			String( group.external_id || '' ).toLowerCase(),
-		] )
-	);
-
 	// Stable keys for rows while they move.
 	while ( keys.current.length < rules.length ) {
 		keys.current.push(
@@ -105,7 +86,7 @@ export function GroupRules( {
 	const add = () =>
 		onChange( [
 			...rules,
-			{ group: '', role: 'contributor', team_ids: [] },
+			{ group: '', role: 'subscriber', team_ids: [] },
 		] );
 
 	return (
@@ -122,12 +103,6 @@ export function GroupRules( {
 						const deleted = ( rule.team_ids || [] ).filter(
 							( id ) => ! teamIds.has( Number( id ) )
 						);
-						const removedGroup =
-							scimNames.size > 0 &&
-							rule.group &&
-							! scimNames.has(
-								String( rule.group ).toLowerCase()
-							);
 						const label =
 							rule.group || __( 'new rule', 'editorialorbit' );
 						return (
@@ -256,33 +231,14 @@ export function GroupRules( {
 											} )
 										}
 									/>
-									{ ( deleted.length > 0 ||
-										removedGroup ) && (
+									{ deleted.length > 0 && (
 										<span className="eo-sso-rules__flags">
-											{ deleted.length > 0 && (
-												<Badge tone="warn">
-													{ __(
-														'Team deleted',
-														'editorialorbit'
-													) }
-												</Badge>
-											) }
-											{ removedGroup && (
-												<Badge tone="warn">
-													{ sprintf(
-														/* translators: %s: provider name. */
-														__(
-															'Group removed by %s',
-															'editorialorbit'
-														),
-														provider ||
-															__(
-																'your provider',
-																'editorialorbit'
-															)
-													) }
-												</Badge>
-											) }
+											<Badge tone="warn">
+												{ __(
+													'Team deleted',
+													'editorialorbit'
+												) }
+											</Badge>
 										</span>
 									) }
 								</div>

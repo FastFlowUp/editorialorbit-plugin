@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 	PHP_CodeSniffer rules for editorialorbit/connector-core: the same rules as the plugins that
-	bundle it (WordPress-Extra, WordPress-Docs, PHP 8.1+, WordPress 6.6+).
+	bundle it (WordPress-Extra, WordPress-Docs, PHP 8.1+, WordPress 6.9+).
 	Its strings use the plugin's only text domain, `editorialorbit` (R371, R742).
 -->
 <ruleset name="EditorialOrbit Connector Core">
@@ -19,7 +19,7 @@
 	<rule ref="WordPress-Docs"/>
 	<rule ref="PHPCompatibilityWP"/>
 	<config name="testVersion" value="8.1-"/>
-	<config name="minimum_wp_version" value="6.6"/>
+	<config name="minimum_wp_version" value="6.9"/>
 
 	<rule ref="WordPress.Files.FileName">
 		<exclude-pattern>/src/*</exclude-pattern>

@@ -96,7 +96,13 @@ class MetadataReader {
 			throw $invalid;
 		}
 		$entity = $entities->item( 0 );
-		if ( ! $entity instanceof DOMElement || '' === $entity->getAttribute( 'entityID' ) ) {
+		if ( ! $entity instanceof DOMElement ) {
+			throw $invalid;
+		}
+		// The entity ID is compared exactly with each response, so one that isn't plain text is
+		// refused instead of being changed.
+		$entity_id = sanitize_text_field( $entity->getAttribute( 'entityID' ) );
+		if ( '' === $entity_id || $entity_id !== $entity->getAttribute( 'entityID' ) ) {
 			throw $invalid;
 		}
 		$idp = $xpath->query( 'md:IDPSSODescriptor', $entity );
@@ -126,11 +132,11 @@ class MetadataReader {
 		$formats = array();
 		$nodes   = $xpath->query( 'md:NameIDFormat', $role );
 		foreach ( false === $nodes ? array() : $nodes as $node ) {
-			$formats[] = trim( (string) $node->textContent );
+			$formats[] = sanitize_text_field( (string) $node->textContent );
 		}
 
 		return array(
-			'entity_id'       => $entity->getAttribute( 'entityID' ),
+			'entity_id'       => $entity_id,
 			'sso_url'         => $sso_url,
 			'slo_url'         => $this->service( $xpath, $role, 'md:SingleLogoutService' ),
 			'certificates'    => array_slice( array_values( $certs ), 0, CertificateStore::LIMIT ),
@@ -150,7 +156,7 @@ class MetadataReader {
 		foreach ( array( self::REDIRECT, self::POST ) as $binding ) {
 			$nodes = $xpath->query( $name . '[@Binding="' . $binding . '"]', $role );
 			if ( false !== $nodes && $nodes->length > 0 && $nodes->item( 0 ) instanceof DOMElement ) {
-				$location = trim( $nodes->item( 0 )->getAttribute( 'Location' ) );
+				$location = esc_url_raw( trim( $nodes->item( 0 )->getAttribute( 'Location' ) ), array( 'http', 'https' ) );
 				if ( 1 === preg_match( '#^https?://#i', $location ) ) {
 					return $location;
 				}

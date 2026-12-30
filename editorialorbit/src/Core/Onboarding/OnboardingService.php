@@ -42,7 +42,7 @@ final class OnboardingService {
 	 * Wizard steps in order (rest-api.md `GET /onboarding`). `team` is "Invite your team"
 	 * (R258), after Review steps.
 	 */
-	public const STEPS = array( 'site_mode', 'modules', 'statuses_roles', 'workflow', 'team', 'pro_keys', 'first_task' );
+	public const STEPS = array( 'site_mode', 'modules', 'statuses_roles', 'workflow', 'team', 'service_keys', 'first_task' );
 
 	/**
 	 * User meta naming who invited a person. The same key the sign-in invite flow writes
@@ -115,7 +115,7 @@ final class OnboardingService {
 				return (bool) ( $this->is_effective )( 'workflows' );
 			case 'team':
 				return (bool) ( $this->can_invite )();
-			case 'pro_keys':
+			case 'service_keys':
 				foreach ( array( 'storage', 'ai', 'analytics' ) as $module ) {
 					if ( ( $this->is_effective )( $module ) ) {
 						return true;
@@ -323,13 +323,16 @@ final class OnboardingService {
 	}
 
 	/**
-	 * Remember a first activation so the next admin page opens the wizard once. Only on a
-	 * single-site activation (never network-wide) and only while setup was never finished.
+	 * Remember a first activation so the next admin page opens the wizard once. Only when an
+	 * administrator activates this plugin alone in wp-admin: never network-wide, in bulk or from
+	 * WP-CLI, and never again once the wizard was offered or setup was finished (Guideline 11).
 	 *
 	 * @param bool $network_wide Whether the plugin is being network-activated.
 	 */
 	public static function remember_activation( bool $network_wide ): void {
-		if ( $network_wide || false !== get_option( self::OPTION ) ) {
+		// phpcs:ignore WordPress.Security.NonceVerification -- only whether the Plugins screen activates several; WordPress checked the request.
+		$bulk = isset( $_POST['checked'] ) || isset( $_GET['activate-multi'] );
+		if ( $network_wide || $bulk || ( defined( 'WP_CLI' ) && WP_CLI ) || false !== get_option( self::OPTION ) ) {
 			return;
 		}
 
@@ -380,13 +383,18 @@ final class OnboardingService {
 		}
 
 		delete_transient( self::REDIRECT_TRANSIENT );
+		if ( false === get_option( self::OPTION ) ) {
+			$this->save( $this->stored() ); // Offered: activating again doesn't redirect again.
+		}
 
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only redirect of a GET URL.
-		$query = array_map(
-			static fn( $value ) => is_string( $value ) ? sanitize_text_field( wp_unslash( $value ) ) : '',
-			$_GET
-		);
-		// phpcs:enable
+		$query = array();
+		foreach ( array( 'activate-multi', 'page' ) as $key ) {
+			if ( isset( $_GET[ $key ] ) && is_string( $_GET[ $key ] ) ) {
+				$query[ $key ] = sanitize_text_field( wp_unslash( $_GET[ $key ] ) );
+			}
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 		$target = self::redirect_target( $pending, $can, $this->is_completed(), $query, $special );
 		if ( null !== $target ) {

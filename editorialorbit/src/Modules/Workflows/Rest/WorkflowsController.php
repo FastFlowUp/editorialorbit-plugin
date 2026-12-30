@@ -656,7 +656,7 @@ final class WorkflowsController extends RestController {
 	}
 
 	/**
-	 * Pro: step definitions from a request body. Pro's builder validator (M1-T41) has already
+	 * Step definitions from a request body. The module's builder validator (M1-T41) has already
 	 * checked the body and answered with per-step errors; the engine checks the set again when
 	 * the version is published.
 	 *
@@ -703,7 +703,7 @@ final class WorkflowsController extends RestController {
 				'reviewers'              => $is_approval ? $this->clean_reviewers( $step['reviewers'] ?? null ) : null,
 				'review_mode'            => 'any' === ( $step['review_mode'] ?? '' ) ? 'any' : 'all',
 				'min_distinct_approvers' => 2 === (int) ( $step['min_distinct_approvers'] ?? 1 ) ? 2 : 1,
-				// Pro's builder validator has normalised the rule (EO-WF-037); stored as `run_condition`.
+				// The module's builder validator has normalised the rule (EO-WF-037); stored as `run_condition`.
 				'condition'              => is_array( $step['condition'] ?? null ) && array() !== $step['condition'] ? $step['condition'] : null,
 			);
 		}
@@ -712,7 +712,7 @@ final class WorkflowsController extends RestController {
 	}
 
 	/**
-	 * An approval step's reviewer rows (EO-WF-036, Pro), as Pro's builder validator normalised
+	 * An approval step's reviewer rows (EO-WF-036), as the module's builder validator normalised
 	 * them: `{key, name, assignee, condition}`, each assignee one that can approve. Null or an
 	 * empty list keeps the single `assignees` entry.
 	 *
@@ -878,9 +878,9 @@ final class WorkflowsController extends RestController {
 	}
 
 	/**
-	 * Pro: a version's settings from a body. `reset_approval_on_edit` ("Re-approve after edits",
+	 * A version's settings from a body. `reset_approval_on_edit` ("Re-approve after edits",
 	 * R18), `business_days` and the `checklist` rules (EO-WF-015, checked by ChecklistRegistry)
-	 * may change; a body without `checklist` keeps the current rules. Free keeps every setting as
+	 * may change; a body without `checklist` keeps the current rules. Core keeps every setting as
 	 * it is (R18: Free always resets).
 	 *
 	 * @param mixed                $sent    Submitted `settings`, or null.
@@ -943,7 +943,7 @@ final class WorkflowsController extends RestController {
 	}
 
 	/**
-	 * Gated post types grouped by the set of steps a new task of that type gets: the Pro
+	 * Gated post types grouped by the set of steps a new task of that type gets: the
 	 * per-type choice (`post_type_workflows`) or the default.
 	 *
 	 * @return array<int, list<string>>

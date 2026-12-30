@@ -127,7 +127,7 @@ class ProfileSection {
 			return;
 		}
 
-		$posted  = map_deep( wp_unslash( $_POST[ self::FIELD ] ), 'sanitize_text_field' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized by map_deep.
+		$posted  = map_deep( wp_unslash( $_POST[ self::FIELD ] ), 'sanitize_text_field' );
 		$changes = $this->changes( $user_id, is_array( $posted ) ? $posted : array() );
 
 		if ( array() !== $changes ) {

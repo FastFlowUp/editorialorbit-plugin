@@ -5,7 +5,7 @@
  */
 import apiFetch from '@wordpress/api-fetch';
 import { __ } from '@wordpress/i18n';
-import { keyBytes, pushSupported } from './push';
+import { keyBytes, needsRenewal, pushSupported } from './push';
 
 const PATH = '/editorialorbit/v1/cloud/push';
 
@@ -42,8 +42,17 @@ function setup( root ) {
 			apiFetch( { path: PATH } ),
 			current(),
 		] );
-		const subscribed =
+		let subscribed =
 			!! sub && ( state.endpoints || [] ).includes( sub.endpoint );
+		if ( needsRenewal( state, sub ) ) {
+			// Signed up under an older reference: sign the same browser up again, silently.
+			await apiFetch( {
+				path: PATH,
+				method: 'POST',
+				data: { subscription: sub.toJSON() },
+			} );
+			subscribed = true;
+		}
 		show( subscribed );
 		if ( subscribed ) {
 			say( __( 'On in this browser.', 'editorialorbit' ) );

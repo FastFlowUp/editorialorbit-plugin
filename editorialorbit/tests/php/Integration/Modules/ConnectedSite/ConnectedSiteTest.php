@@ -16,7 +16,6 @@ use EditorialOrbit\Core\Modules\DependencyResolver;
 use EditorialOrbit\Core\Modules\ModuleLoader;
 use EditorialOrbit\Core\Modules\ModuleRegistry;
 use EditorialOrbit\Modules\ConnectedSite\ConnectedSiteServiceProvider;
-use EditorialOrbit\Modules\ConnectedSite\LegacyPlugins;
 use EditorialOrbit\Modules\ConnectedSite\MainSiteScreen;
 use EditorialOrbit\Modules\ConnectedSite\SiteMode;
 
@@ -25,14 +24,12 @@ use EditorialOrbit\Modules\ConnectedSite\SiteMode;
  * plugins are turned off with their data kept.
  *
  * @covers \EditorialOrbit\Modules\ConnectedSite\ConnectedSiteServiceProvider
- * @covers \EditorialOrbit\Modules\ConnectedSite\LegacyPlugins
  * @covers \EditorialOrbit\Modules\ConnectedSite\SiteMode
  */
 final class ConnectedSiteTest extends IntegrationTestCase {
 
 	public function tear_down(): void {
 		delete_option( SiteMode::OPTION );
-		delete_option( LegacyPlugins::NOTICE_OPTION );
 		update_option( 'active_plugins', array() );
 		parent::tear_down();
 	}
@@ -164,62 +161,22 @@ final class ConnectedSiteTest extends IntegrationTestCase {
 	}
 
 	/**
-	 * The old plugins are turned off with one notice each; a Connector-only site is connected.
+	 * EditorialOrbit never turns another plugin on or off, not even its own retired ones (R1000).
 	 *
 	 * @covers TC-HUB-007j
 	 */
-	public function test_old_plugins_are_turned_off_and_the_data_kept(): void {
-		delete_option( SiteMode::OPTION );
-		update_option( 'active_plugins', array( 'editorialorbit/editorialorbit.php', LegacyPlugins::CONNECTOR ) );
-		update_option( 'eorb_settings_sites', array( 'kept' => true ) );
-
-		$done = LegacyPlugins::migrate();
-
-		$this->assertSame( array( LegacyPlugins::CONNECTOR ), array_keys( $done ) );
-		$this->assertSame( array( 'editorialorbit/editorialorbit.php' ), array_values( (array) get_option( 'active_plugins' ) ) );
-		$this->assertSame( SiteMode::CONNECTED, SiteMode::get() );
-		$this->assertSame( array( 'kept' => true ), get_option( 'eorb_settings_sites' ) );
-		$this->assertSame( array( 'EditorialOrbit Connector' ), get_option( LegacyPlugins::NOTICE_OPTION ) );
-
+	public function test_other_plugins_are_never_turned_off(): void {
+		$active = array( 'akismet/akismet.php', 'editorialorbit-connector/editorialorbit-connector.php', 'editorialorbit-pro/editorialorbit-pro.php' );
+		update_option( 'active_plugins', $active );
 		if ( is_multisite() ) {
-			grant_super_admin( $this->admin ); // Only super admins manage plugins on a network.
+			grant_super_admin( $this->admin );
 		}
 		wp_set_current_user( $this->admin );
-		ob_start();
-		LegacyPlugins::notice();
-		$this->assertStringContainsString( 'EditorialOrbit now includes everything; you can delete EditorialOrbit Connector.', (string) ob_get_clean() );
 
-		$this->assertSame( array(), LegacyPlugins::migrate(), 'A second run has nothing to do.' );
-	}
+		\EditorialOrbit\Bootstrap\Activator::activate();
+		do_action( 'pre_uninstall_plugin', 'akismet/akismet.php', array() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own hook.
 
-	/**
-	 * A site that ran Pro stays the main site; a mode already chosen isn't changed.
-	 *
-	 * @covers TC-HUB-007j
-	 */
-	public function test_a_pro_site_stays_the_main_site(): void {
-		delete_option( SiteMode::OPTION );
-		update_option( 'active_plugins', array( 'editorialorbit/editorialorbit.php', LegacyPlugins::PRO, LegacyPlugins::CONNECTOR ) );
-
-		$done = LegacyPlugins::migrate();
-
-		$this->assertSame( array( LegacyPlugins::PRO, LegacyPlugins::CONNECTOR ), array_keys( $done ) );
-		$this->assertSame( SiteMode::MAIN, SiteMode::get() );
-		$this->assertTrue( SiteMode::chosen() );
-	}
-
-	/**
-	 * Deleting the old Connector afterwards keeps the pairing: its uninstaller sees Pro active.
-	 *
-	 * @covers TC-HUB-007k
-	 */
-	public function test_deleting_the_old_connector_keeps_the_connection(): void {
-		update_option( 'active_plugins', array( 'editorialorbit/editorialorbit.php' ) );
-
-		LegacyPlugins::guard_uninstall( 'akismet/akismet.php' );
-		$this->assertNotContains( LegacyPlugins::PRO, (array) get_option( 'active_plugins' ) );
-
-		LegacyPlugins::guard_uninstall( LegacyPlugins::CONNECTOR );
-		$this->assertContains( LegacyPlugins::PRO, (array) get_option( 'active_plugins' ) );
+		$this->assertSame( $active, array_values( (array) get_option( 'active_plugins' ) ) );
+		$this->assertFileDoesNotExist( EORB_PATH . 'src/Modules/ConnectedSite/LegacyPlugins.php' );
 	}
 }

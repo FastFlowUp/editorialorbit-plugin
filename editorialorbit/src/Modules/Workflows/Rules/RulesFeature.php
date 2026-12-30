@@ -2,7 +2,7 @@
 /**
  * Rules on steps and reviewers: the evaluator and what it does to runs (EO-WF-037, M1-T116).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

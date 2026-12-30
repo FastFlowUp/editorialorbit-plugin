@@ -412,7 +412,7 @@ export function FeaturedImageSection( {
 					{ Previews && <Previews task={ task } image={ image } /> }
 					{ ! Previews && boot?.can?.manage_settings && (
 						// Image optimisation off: one line for the people who can turn it
-						// on (SCR-WF-09, TC-WF-040e; R381 drops "(Pro)").
+						// on (SCR-WF-09, TC-WF-040e; R381).
 						<p className="eo-featured__more">
 							{ __(
 								'Focal point and crop previews come with Image optimisation.',

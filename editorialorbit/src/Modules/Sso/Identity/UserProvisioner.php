@@ -1,6 +1,6 @@
 <?php
 /**
- * Creates WordPress accounts on first sign-in or from SCIM, and keeps profiles up to date.
+ * Creates WordPress accounts on first sign-in, and keeps profiles up to date.
  *
  * @package EditorialOrbit
  */

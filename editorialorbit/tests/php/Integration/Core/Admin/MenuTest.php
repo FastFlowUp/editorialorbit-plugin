@@ -70,7 +70,7 @@ final class MenuTest extends WP_UnitTestCase {
 	 */
 	private function menu_items( Menu $menu ): array {
 		// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- a fresh admin menu.
-		$GLOBALS['menu']    = array();
+		$GLOBALS['menu']    = array( 80 => array( 'Settings', 'manage_options', 'options-general.php' ) );
 		$GLOBALS['submenu'] = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- as above.
 		$menu->add_pages();
 
@@ -101,7 +101,8 @@ final class MenuTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Every M1 module on, administrator: the R48 order with Settings last, at position 3.
+	 * Every M1 module on, administrator: the R48 order with Settings last, below WordPress's own
+	 * menu items (R1002).
 	 *
 	 * @covers TC-CORE-006
 	 */
@@ -111,7 +112,8 @@ final class MenuTest extends WP_UnitTestCase {
 
 		$items = $this->menu_items( $menu );
 		$this->assertSame( array( 'eorb-home', 'eorb-plan', 'eorb-campaigns', 'eorb-library', 'eorb-reports', 'eorb-settings', 'eorb-task', 'eorb-welcome' ), array_keys( $items ) );
-		$this->assertSame( array( 'eorb-home' => Menu::POSITION ), self::top_level() );
+		$this->assertSame( array( 'eorb-home' ), array_keys( self::top_level() ) );
+		$this->assertGreaterThan( 80, (float) self::top_level()['eorb-home'], 'Below WordPress\'s own items (Settings is 80).' );
 	}
 
 	/**
@@ -155,7 +157,7 @@ final class MenuTest extends WP_UnitTestCase {
 
 		$items = $this->menu_items( $menu );
 		$this->assertSame( array( 'eorb-settings', 'eorb-welcome' ), array_keys( $items ) );
-		$this->assertSame( array( 'eorb-settings' => Menu::POSITION ), self::top_level() );
+		$this->assertSame( array( 'eorb-settings' ), array_keys( self::top_level() ) );
 		foreach ( array_keys( $items ) as $slug ) {
 			$this->assertNotNull( $screens->get( $slug ), $slug );
 			$this->assertContains( $slug, array_map( static fn( $screen ): string => $screen->slug, $screens->available() ), $slug );

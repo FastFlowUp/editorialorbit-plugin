@@ -409,7 +409,7 @@ class DuplicateService {
 	 * @param int $attachment_id Attachment.
 	 */
 	public static function original_path( int $attachment_id ): ?string {
-		$path = function_exists( 'wp_get_original_image_path' ) ? wp_get_original_image_path( $attachment_id ) : false;
+		$path = wp_get_original_image_path( $attachment_id );
 		if ( ! is_string( $path ) || ! is_file( $path ) ) {
 			$path = get_attached_file( $attachment_id, true );
 		}

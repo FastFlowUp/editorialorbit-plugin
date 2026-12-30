@@ -266,10 +266,6 @@ final class Capabilities {
 	 * @return array{0: string|null, 1: string|null}
 	 */
 	public static function chosen_editor(): array {
-		if ( ! function_exists( '_wp_image_editor_choose' ) ) {
-			require_once ABSPATH . 'wp-includes/media.php';
-		}
-
 		$class = _wp_image_editor_choose( array( 'methods' => array( 'resize', 'save' ) ) );
 
 		if ( false === $class ) {

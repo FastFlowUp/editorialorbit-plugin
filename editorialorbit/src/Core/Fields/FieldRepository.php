@@ -2,7 +2,7 @@
 /**
  * Custom field definitions (`eorb_fields`).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

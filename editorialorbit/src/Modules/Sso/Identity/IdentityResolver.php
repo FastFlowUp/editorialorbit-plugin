@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace EditorialOrbit\Modules\Sso\Identity;
 
+use EditorialOrbit\Core\Auth\ProviderRoles;
 use EditorialOrbit\Modules\Sso\Connections\Connection;
 use EditorialOrbit\Modules\Sso\Support\SsoLog;
 use Throwable;
@@ -119,13 +120,11 @@ class IdentityResolver {
 	 *
 	 * @param Connection $connection Connection.
 	 * @param Attributes $attributes Attributes.
-	 * @param string     $source     `sso` or `scim`.
 	 * @param string     $role       Role for a new account.
 	 * @return Decision With `user_id` set (or `refuse`).
 	 */
-	public function apply( Connection $connection, Attributes $attributes, string $source = 'sso', string $role = '' ): array {
+	public function apply( Connection $connection, Attributes $attributes, string $role = '' ): array {
 		$decision = $this->decide( $connection, $attributes );
-		$actor    = 'scim' === $source ? SsoLog::ACTOR_SCIM : SsoLog::ACTOR_PROVIDER;
 
 		if ( 'refuse' === $decision['action'] ) {
 			return $decision;
@@ -137,63 +136,67 @@ class IdentityResolver {
 			} catch ( Throwable $error ) {
 				return self::decision( 'refuse', 0, 'no_account' );
 			}
-			$link_id = $this->insert_link( $connection, $attributes, $user_id, $source );
+			$link_id = $this->insert_link( $connection, $attributes, $user_id );
 			$this->log->log(
-				'scim' === $source ? 'scim.user_created' : 'sso.user_created',
+				'sso.user_created',
 				$user_id,
 				array( 'connection' => $connection->slug() ),
 				array(
-					'object_type' => 'scim' === $source ? 'scim' : 'sso',
 					'actor_id'    => 0,
-					'actor_label' => $actor,
+					'actor_label' => SsoLog::ACTOR_PROVIDER,
 				)
 			);
 			$user = get_userdata( $user_id );
 			if ( false !== $user ) {
 				/**
-				 * Fires after an account is created by single sign-on or SCIM.
+				 * Fires after an account is created by a first sign-in.
 				 *
-				 * @param \WP_User $user   User.
-				 * @param string   $source `sso` or `scim`.
+				 * @param \WP_User $user User.
 				 */
-				do_action( 'eorb_sso_user_provisioned', $user, $source );
+				do_action( 'eorb_sso_user_provisioned', $user );
 			}
 
 			return self::decision( 'create', $user_id, '', $link_id );
 		}
 
 		if ( 'link' === $decision['action'] ) {
-			$link_id = $this->insert_link( $connection, $attributes, $decision['user_id'], $source );
+			$link_id = $this->insert_link( $connection, $attributes, $decision['user_id'] );
 			$this->log->log(
 				'sso.user_linked',
 				$decision['user_id'],
 				array( 'connection' => $connection->slug() ),
 				array(
 					'actor_id'    => 0,
-					'actor_label' => $actor,
+					'actor_label' => SsoLog::ACTOR_PROVIDER,
 				)
 			);
-			$this->refresh( $connection, $attributes, $decision['user_id'], $link_id, $source );
+			$this->refresh( $connection, $attributes, $decision['user_id'], $link_id );
 
 			return self::decision( 'link', $decision['user_id'], '', $link_id );
 		}
 
-		$this->refresh( $connection, $attributes, $decision['user_id'], $decision['link_id'], $source );
+		$this->refresh( $connection, $attributes, $decision['user_id'], $decision['link_id'] );
 
 		return $decision;
 	}
 
 	/**
-	 * Update the profile and the link's stored attributes.
+	 * Update the profile and the link's stored attributes. The profile of someone who manages the
+	 * site is theirs to change, not the provider's: a new email address could reset their password.
 	 *
 	 * @param Connection $connection Connection.
 	 * @param Attributes $attributes Attributes.
 	 * @param int        $user_id    User.
 	 * @param int        $link_id    Link.
-	 * @param string     $source     `sso` or `scim`.
 	 */
-	public function refresh( Connection $connection, Attributes $attributes, int $user_id, int $link_id, string $source = 'sso' ): void {
-		$result = $this->provisioner->update_profile( $user_id, $attributes );
+	public function refresh( Connection $connection, Attributes $attributes, int $user_id, int $link_id ): void {
+		$user   = get_userdata( $user_id );
+		$result = false !== $user && ProviderRoles::is_site_admin( $user )
+			? array(
+				'changed' => array(),
+				'clash'   => false,
+			)
+			: $this->provisioner->update_profile( $user_id, $attributes );
 		$link   = $this->links->find( $link_id );
 		if ( null !== $link ) {
 			$this->links->update(
@@ -207,7 +210,7 @@ class IdentityResolver {
 		}
 		if ( array() !== $result['changed'] || $result['clash'] ) {
 			$this->log->log(
-				'scim' === $source ? 'scim.user_updated' : 'sso.user_updated',
+				'sso.user_updated',
 				$user_id,
 				array(
 					'connection'  => $connection->slug(),
@@ -215,9 +218,8 @@ class IdentityResolver {
 					'email_clash' => $result['clash'],
 				),
 				array(
-					'object_type' => 'scim' === $source ? 'scim' : 'sso',
 					'actor_id'    => 0,
-					'actor_label' => 'scim' === $source ? SsoLog::ACTOR_SCIM : SsoLog::ACTOR_PROVIDER,
+					'actor_label' => SsoLog::ACTOR_PROVIDER,
 				)
 			);
 		}
@@ -229,9 +231,8 @@ class IdentityResolver {
 	 * @param Connection $connection Connection.
 	 * @param Attributes $attributes Attributes.
 	 * @param int        $user_id    User.
-	 * @param string     $source     Source.
 	 */
-	private function insert_link( Connection $connection, Attributes $attributes, int $user_id, string $source ): int {
+	private function insert_link( Connection $connection, Attributes $attributes, int $user_id ): int {
 		return $this->links->insert(
 			array(
 				'connection_id'  => $connection->link_id(),
@@ -240,7 +241,6 @@ class IdentityResolver {
 				'local_id'       => $user_id,
 				'email'          => $attributes->email,
 				'display_name'   => $attributes->name(),
-				'source'         => $source,
 				'active'         => 1,
 				'attributes'     => $attributes->to_link_attributes(),
 				'provisioned_at' => gmdate( 'Y-m-d H:i:s' ),

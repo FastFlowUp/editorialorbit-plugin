@@ -50,7 +50,7 @@ final class InstancesMenuTest extends InstanceTestCase {
 
 	public function tear_down(): void {
 		remove_all_filters( 'eorb_instance_link' );
-		unset( $_COOKIE[ LOGGED_IN_COOKIE ] );
+		unset( $_COOKIE[ LOGGED_IN_COOKIE ], $_GET['page'] );
 		$this->settings()->save( GeneralTab::KEY, array( 'instances' => array() ), 0 );
 		$GLOBALS['current_screen'] = null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- reset between tests.
 		parent::tear_down();
@@ -182,7 +182,7 @@ final class InstancesMenuTest extends InstanceTestCase {
 
 	/**
 	 * The group in the account menu: this site first (not a link), "Your list" in order, then
-	 * the two actions; Log out stays; names are escaped.
+	 * the two actions; WordPress's items stay untouched; names are escaped.
 	 *
 	 * @covers TC-CORE-020
 	 * @covers TC-CORE-020f
@@ -212,7 +212,7 @@ final class InstancesMenuTest extends InstanceTestCase {
 		$this->assertStringContainsString( 'eo-instances__pill--staging">Staging<', $html );
 		$this->assertStringContainsString( 'eo-instances__pill--development">Development<', $html );
 
-		$order = array( 'eorb-instances-heading', 'eorb-instance-current', 'eorb-instances-saved', 'eorb-instance-1', 'eorb-instance-2', 'eorb-instance-3', 'eorb-instances-add', 'eorb-instances-edit', 'logout' );
+		$order = array( 'eorb-instances-heading', 'eorb-instance-current', 'eorb-instances-saved', 'eorb-instance-1', 'eorb-instance-2', 'eorb-instance-3', 'eorb-instances-add', 'eorb-instances-edit' );
 		$at    = array_map( static fn( string $id ): int => (int) strpos( $html, "id='wp-admin-bar-" . $id . "'" ), $order );
 		$this->assertNotContains( 0, $at, 'Every item is there.' );
 		$sorted = $at;
@@ -220,6 +220,7 @@ final class InstancesMenuTest extends InstanceTestCase {
 		$this->assertSame( $sorted, $at, 'In the SCR-CORE-08 order.' );
 		$this->assertStringContainsString( "href='https://staging.lumen.com/wp-admin/admin.php?page=eorb-home'", $html );
 		$this->assertStringContainsString( 'Edit Profile', $html );
+		$this->assertMatchesRegularExpression( '#id=.wp-admin-bar-user-actions.[\s\S]*id=.wp-admin-bar-logout.[\s\S]*eorb-instances#', $html, 'WordPress\'s own items stay as they are, above ours (R1002).' );
 	}
 
 	/**
@@ -229,6 +230,7 @@ final class InstancesMenuTest extends InstanceTestCase {
 	 */
 	public function test_this_site_pill_reads_recorded_environment(): void {
 		$this->environment = 'staging';
+		$_GET['page']      = 'eorb-home';
 		wp_set_current_user( $this->editor );
 		$this->assertStringContainsString( 'eo-instances__pill--staging">Staging<', $this->render_bar() );
 	}
@@ -240,7 +242,11 @@ final class InstancesMenuTest extends InstanceTestCase {
 	 */
 	public function test_empty_state(): void {
 		wp_set_current_user( $this->editor );
-		$html = $this->render_bar();
+		if ( ! is_multisite() ) {
+			$this->assertStringNotContainsString( 'eorb-instances', $this->render_bar(), 'Nothing to go to: not on WordPress\'s own screens (R1002).' );
+		}
+		$_GET['page'] = 'eorb-home';
+		$html         = $this->render_bar();
 
 		$this->assertStringContainsString( 'Add other EditorialOrbit sites you work on.', $html );
 		$this->assertStringContainsString( "id='wp-admin-bar-eorb-instances-add'", $html );

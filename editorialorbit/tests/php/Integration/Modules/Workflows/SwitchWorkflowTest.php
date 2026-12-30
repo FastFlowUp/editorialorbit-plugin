@@ -20,6 +20,7 @@ use EditorialOrbit\Modules\Workflows\Runs\RunRepository;
 use EditorialOrbit\Modules\Workflows\Runs\WorkflowService;
 use EditorialOrbit\Modules\Workflows\Templates\DefaultWorkflowInstaller;
 use EditorialOrbit\Plugin;
+use EditorialOrbit\Tests\Support\ReviewSteps;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_UnitTestCase;
@@ -78,7 +79,7 @@ final class SwitchWorkflowTest extends WP_UnitTestCase {
 
 	public function tear_down(): void {
 		if ( null === $this->settings ) {
-			delete_option( DefaultWorkflowInstaller::SETTINGS_OPTION );
+			ReviewSteps::reset_to( 'post' );
 		} else {
 			update_option( DefaultWorkflowInstaller::SETTINGS_OPTION, $this->settings );
 		}

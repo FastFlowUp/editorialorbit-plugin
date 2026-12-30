@@ -2,7 +2,7 @@
 /**
  * The Sites tables on the main site (data-model.md "Sites tables", M2-T33).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Five tables, created by dbDelta the first time the Sites module is switched on, with their own
  * version option `eorb_sites_db_version`. `eorb_integration_errors` and `eorb_preview_copies` are
- * the free plugin's (Migration0001). `eorb_sites.api_url` (the site's REST root, sent at pairing)
+ * Core's (Migration0001). `eorb_sites.api_url` (the site's REST root, sent at pairing)
  * is a column the data model didn't list (R330).
  */
 final class Schema extends Repository {

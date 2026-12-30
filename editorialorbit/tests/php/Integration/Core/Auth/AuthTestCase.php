@@ -17,7 +17,7 @@ use EditorialOrbit\Plugin;
 use WP_UnitTestCase;
 
 /**
- * Uses Core\Auth (and module `sign_in`, on by default) as the plugin booted them, so the real
+ * Uses Core\Auth (and module `sign_in`, which the bootstrap turns on) as the plugin booted them, so the real
  * wp-login hooks run. Each test starts from a clean client address and request state.
  */
 abstract class AuthTestCase extends WP_UnitTestCase {

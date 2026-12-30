@@ -35,7 +35,7 @@ defined( 'ABSPATH' ) || exit;
  * connected the only work is registering hooks; no request leaves the site (TC-CLD-007).
  *
  * No local feature reads anything from here (ADR-024): the cloud services (What's new, the
- * notification hand-off, the health route, managed updates, the relay) ask CloudSettings
+ * notification hand-off, the health route, the check after an update, the relay) ask CloudSettings
  * themselves and fall back to local behaviour.
  */
 final class CloudServiceProvider implements ServiceProvider {
@@ -102,14 +102,14 @@ final class CloudServiceProvider implements ServiceProvider {
 		);
 		$container->singleton( BackupsController::class, static fn( Container $c ): BackupsController => new BackupsController( $c->get( CloudBackups::class ) ) );
 		$container->singleton( CloudSignIn::class, static fn( Container $c ): CloudSignIn => new CloudSignIn( $c->get( CloudClient::class ), new AssertionStore() ) );
-		$container->singleton( ManagedUpdates::class, static fn( Container $c ): ManagedUpdates => new ManagedUpdates( $c->get( CloudClient::class ), $c->get( HealthCheck::class ) ) );
+		$container->singleton( UpdateHealth::class, static fn( Container $c ): UpdateHealth => new UpdateHealth( $c->get( CloudClient::class ), $c->get( HealthCheck::class ) ) );
 		$container->singleton(
 			CloudController::class,
 			static fn( Container $c ): CloudController => new CloudController(
 				$c->get( CloudService::class ),
 				$c->get( Announcements::class ),
 				$c->get( HealthCheck::class ),
-				$c->get( ManagedUpdates::class )
+				$c->get( UpdateHealth::class )
 			)
 		);
 	}
@@ -149,9 +149,8 @@ final class CloudServiceProvider implements ServiceProvider {
 		add_filter( 'eorb_auth_cloud_broker_available', array( $this, 'broker_available' ) );
 		add_filter( 'eorb_auth_cloud_broker_start', array( $this, 'broker_start' ), 10, 5 );
 		add_filter( 'eorb_auth_cloud_broker_verify', array( $this, 'broker_verify' ), 10, 4 );
-		add_filter( 'auto_update_plugin', array( $this, 'auto_update' ), 20, 2 );
 		add_action( 'upgrader_process_complete', array( $this, 'updated' ), 10, 2 );
-		add_action( ManagedUpdates::JOB, array( $this, 'job_update_check' ) );
+		add_action( UpdateHealth::JOB, array( $this, 'job_update_check' ) );
 		add_action( Announcements::JOB, array( $this, 'job_announcements' ) );
 		add_action( 'eorb_cloud_connected', array( $this, 'connected' ) );
 		add_action( 'eorb_cloud_disconnected', array( $this, 'disconnected' ) );
@@ -377,35 +376,20 @@ final class CloudServiceProvider implements ServiceProvider {
 	}
 
 	/**
-	 * `auto_update_plugin`.
-	 *
-	 * @param mixed $update Update.
-	 * @param mixed $item   Offer.
-	 * @return mixed
-	 */
-	public function auto_update( $update, $item ) {
-		if ( ! is_object( $item ) || ( $item->plugin ?? '' ) !== ManagedUpdates::basename() ) {
-			return $update;
-		}
-
-		return $this->container()->get( ManagedUpdates::class )->auto_update( $update, $item );
-	}
-
-	/**
 	 * `upgrader_process_complete`.
 	 *
 	 * @param mixed $upgrader   Upgrader.
 	 * @param mixed $hook_extra Details.
 	 */
 	public function updated( $upgrader, $hook_extra = array() ): void {
-		$this->container()->get( ManagedUpdates::class )->updated( $upgrader, $hook_extra );
+		$this->container()->get( UpdateHealth::class )->updated( $upgrader, $hook_extra );
 	}
 
 	/**
 	 * Job `eorb_cloud_update_check`.
 	 */
 	public function job_update_check(): void {
-		$this->container()->get( ManagedUpdates::class )->check();
+		$this->container()->get( UpdateHealth::class )->check();
 	}
 
 	/**
@@ -438,7 +422,7 @@ final class CloudServiceProvider implements ServiceProvider {
 		delete_option( Announcements::OPTION );
 		delete_option( CloudReports::OPTION );
 		// Push sign-ups belonged to that connection: browsers sign up again after a new one.
-		delete_metadata( 'user', 0, CloudPush::META, '', true );
+		CloudPush::forget_all();
 		delete_transient( CloudPush::KEY_TRANSIENT );
 	}
 
@@ -464,7 +448,7 @@ final class CloudServiceProvider implements ServiceProvider {
 	 */
 	public static function clear_jobs(): void {
 		wp_clear_scheduled_hook( Announcements::JOB );
-		wp_clear_scheduled_hook( ManagedUpdates::JOB );
+		wp_clear_scheduled_hook( UpdateHealth::JOB );
 		wp_clear_scheduled_hook( CloudRelay::COLLECT_JOB );
 		wp_clear_scheduled_hook( CloudIntake::COLLECT_JOB );
 		wp_clear_scheduled_hook( CloudBackups::JOB );
@@ -475,11 +459,11 @@ final class CloudServiceProvider implements ServiceProvider {
 	 */
 	public static function uninstall(): void {
 		self::clear_jobs();
-		foreach ( array( CloudSettings::OPTION, CloudSettings::DEV_API_OPTION, Announcements::OPTION, ManagedUpdates::OPTION, HealthCheck::FATALS_OPTION, CloudRelay::PENDING_OPTION, CloudReports::OPTION, CloudBackups::OPTION ) as $option ) {
+		foreach ( array( CloudSettings::OPTION, CloudSettings::DEV_API_OPTION, Announcements::OPTION, UpdateHealth::OPTION, HealthCheck::FATALS_OPTION, CloudRelay::PENDING_OPTION, CloudReports::OPTION, CloudBackups::OPTION ) as $option ) {
 			delete_option( $option );
 		}
 		delete_metadata( 'user', 0, Announcements::DISMISS_META, '', true );
-		delete_metadata( 'user', 0, CloudPush::META, '', true );
+		CloudPush::forget_all();
 		delete_transient( CloudPush::KEY_TRANSIENT );
 	}
 }

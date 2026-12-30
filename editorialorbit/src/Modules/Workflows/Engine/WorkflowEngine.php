@@ -35,7 +35,7 @@ interface WorkflowEngine {
 	public function validate( array $steps ): ?string;
 
 	/**
-	 * The step that follows one, or null after the last. With the task, Pro passes over steps
+	 * The step that follows one, or null after the last. With the task, a module passes over steps
 	 * whose "Only when…" rule doesn't match it (EO-WF-037); the caller's listeners have already
 	 * recorded them as skipped.
 	 *

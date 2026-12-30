@@ -1,6 +1,6 @@
 <?php
 /**
- * Writes `sso.*` and `scim.*` Activity log rows with a reference code (sso.md §9, EO-SSO-014).
+ * Writes `sso.*` Activity log rows with a reference code (sso.md §9, EO-SSO-014).
  *
  * @package EditorialOrbit
  */
@@ -21,7 +21,6 @@ defined( 'ABSPATH' ) || exit;
 class SsoLog {
 
 	public const ACTOR_PROVIDER = 'Sign-in provider';
-	public const ACTOR_SCIM     = 'Automatic account updates';
 
 	/**
 	 * Meta keys that are never stored.
@@ -70,7 +69,7 @@ class SsoLog {
 	/**
 	 * Write a row and return its reference code.
 	 *
-	 * @param string               $action    `sso.*` or `scim.*`.
+	 * @param string               $action    `sso.*`.
 	 * @param int                  $object_id Connection or user ID.
 	 * @param array<string, mixed> $meta      Meta (no credentials).
 	 * @param array<string, mixed> $args      `actor_id`, `actor_label`, `before`, `after`, `ref`, `object_type`, `source`.
@@ -90,7 +89,7 @@ class SsoLog {
 			return $ref;
 		}
 
-		$object_type = isset( $args['object_type'] ) && is_string( $args['object_type'] ) ? $args['object_type'] : ( str_starts_with( $action, 'scim.' ) ? 'scim' : 'sso' );
+		$object_type = isset( $args['object_type'] ) && is_string( $args['object_type'] ) ? $args['object_type'] : 'sso';
 		$log_args    = array( 'meta' => $meta );
 		if ( isset( $args['actor_id'] ) ) {
 			$log_args['actor_id'] = (int) $args['actor_id'];
@@ -146,7 +145,6 @@ class SsoLog {
 		}
 		$looks_secret = ( str_contains( $value, '<' ) && str_contains( $value, '>' ) )
 			|| 1 === preg_match( '/^eyJ[\w-]+\.[\w-]+\./', $value )
-			|| str_starts_with( $value, 'eorb_scim_' )
 			|| str_contains( $value, 'PRIVATE KEY' );
 
 		return $looks_secret ? '(redacted)' : $value;

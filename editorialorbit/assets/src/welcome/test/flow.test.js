@@ -19,6 +19,7 @@ import {
 	startKey,
 	stepperSteps,
 	toggleGated,
+	offeredTypes,
 	urlForStep,
 } from '../flow';
 
@@ -31,7 +32,7 @@ const state = ( overrides = {}, extra = {} ) => ( {
 		{ key: 'statuses_roles', done: false, skipped: false, available: true },
 		{ key: 'workflow', done: false, skipped: false, available: true },
 		{ key: 'team', done: false, skipped: false, available: true },
-		{ key: 'pro_keys', done: false, skipped: false, available: false },
+		{ key: 'service_keys', done: false, skipped: false, available: false },
 		{ key: 'first_task', done: false, skipped: false, available: true },
 	].map( ( step ) => ( { ...step, ...( overrides[ step.key ] || {} ) } ) ),
 	...extra,
@@ -59,8 +60,10 @@ describe( 'screenSteps', () => {
 	} );
 
 	it( 'shows Your keys when it is available', () => {
-		const steps = screenSteps( state( { pro_keys: { available: true } } ) );
-		expect( steps.map( ( step ) => step.key ) ).toContain( 'pro_keys' );
+		const steps = screenSteps(
+			state( { service_keys: { available: true } } )
+		);
+		expect( steps.map( ( step ) => step.key ) ).toContain( 'service_keys' );
 	} );
 
 	it( 'keeps an unavailable module step in the list', () => {
@@ -154,7 +157,7 @@ describe( 'startKey', () => {
 		expect( startKey( screenSteps( fresh ), fresh, 'workflow' ) ).toBe(
 			'workflow'
 		);
-		expect( startKey( screenSteps( fresh ), fresh, 'pro_keys' ) ).toBe(
+		expect( startKey( screenSteps( fresh ), fresh, 'service_keys' ) ).toBe(
 			WELCOME
 		);
 		expect( startKey( screenSteps( fresh ), fresh, 'nope' ) ).toBe(
@@ -194,5 +197,11 @@ describe( 'helpers', () => {
 		] );
 		expect( sameSet( [ 'a', 'b' ], [ 'b', 'a' ] ) ).toBe( true );
 		expect( sameSet( [ 'a' ], [ 'a', 'b' ] ) ).toBe( false );
+	} );
+
+	it( 'offers Posts until the step was saved, then keeps what was saved (R1002)', () => {
+		expect( offeredTypes( [], false ) ).toEqual( [ 'post' ] );
+		expect( offeredTypes( [], true ) ).toEqual( [] );
+		expect( offeredTypes( [ 'page' ], false ) ).toEqual( [ 'page' ] );
 	} );
 } );

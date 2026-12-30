@@ -2,7 +2,7 @@
 /**
  * The Activity log's event types: which actions each one covers.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -45,7 +45,7 @@ final class ActivityLogTypes {
 			'actions'  => array(),
 		),
 		'settings'   => array(
-			'prefixes' => array( 'settings', 'module', 'roles', 'team', 'import', 'license', 'db' ),
+			'prefixes' => array( 'settings', 'module', 'roles', 'team', 'import', 'db' ),
 			'actions'  => array(),
 		),
 		'sign_in'    => array(

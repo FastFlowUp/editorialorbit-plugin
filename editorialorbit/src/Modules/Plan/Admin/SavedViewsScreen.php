@@ -1,8 +1,8 @@
 <?php
 /**
- * Loads the Views menu (SCR-PLAN-09) into the free Plan page.
+ * Loads the Views menu (SCR-PLAN-09) into the Plan page.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -10,13 +10,14 @@ declare(strict_types=1);
 namespace EditorialOrbit\Modules\Plan\Admin;
 
 use EditorialOrbit\Core\Admin\AssetLoader;
+use EditorialOrbit\Core\Admin\ScreenQuery;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The free plugin owns the Plan page (`admin.php?page=eorb-plan`) and leaves a slot for the
+ * Core owns the Plan page (`admin.php?page=eorb-plan`) and leaves a slot for the
  * Views menu (`window.editorialOrbit.plan.registerViewsMenu`, plan/saved-views/slot.js). On
- * that page this loads Pro's `saved-views` bundle, which fills the slot. Without Pro or with
+ * that page this loads the `saved-views` bundle, which fills the slot. With
  * `plan_pro` off, nothing loads and the menu isn't shown (SCR-PLAN-09 "Module off").
  *
  * The bundle also gets `window.editorialOrbitSavedViews.roles`: the roles that can open Plan,
@@ -69,8 +70,7 @@ final class SavedViewsScreen {
 	 * @return mixed
 	 */
 	public function keep_saved_param( $args ) {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reading which screen this is.
-		if ( ! is_array( $args ) || ! self::applies( wp_unslash( $_GET ) ) ) {
+		if ( ! is_array( $args ) || ! self::applies( ScreenQuery::current() ) ) {
 			return $args;
 		}
 
@@ -81,8 +81,7 @@ final class SavedViewsScreen {
 	 * `admin_enqueue_scripts`: the bundle and its styles.
 	 */
 	public function enqueue(): void {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reading which screen to load.
-		if ( ! self::applies( wp_unslash( $_GET ) ) || ! current_user_can( 'eorb_view_plan' ) || ! defined( 'EORB_PATH' ) || ! defined( 'EORB_FILE' ) ) {
+		if ( ! self::applies( ScreenQuery::current() ) || ! current_user_can( 'eorb_view_plan' ) || ! defined( 'EORB_PATH' ) || ! defined( 'EORB_FILE' ) ) {
 			return;
 		}
 

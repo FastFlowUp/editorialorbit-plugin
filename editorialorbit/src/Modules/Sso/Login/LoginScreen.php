@@ -158,7 +158,7 @@ class LoginScreen {
 		echo '<div class="eorb-sso" data-eorb-sso>';
 		foreach ( $active as $connection ) {
 			printf(
-				'<a class="button button-primary button-large eorb-sso__button" href="%1$s" data-loading="%3$s"><span class="eorb-sso__icon" aria-hidden="true">◎</span> %2$s</a>',
+				'<a class="button button-primary button-large eorb-sso__button" href="%1$s" data-loading="%3$s"><svg class="eorb-sso__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="13" r="3.5"/><path d="M9.5 10.5 16.5 3.5M13.5 6.5l2 2"/></svg> %2$s</a>',
 				esc_url( SignInFinisher::start_url( $connection, $target ) ),
 				esc_html( $connection->button_label() ),
 				/* translators: %s: sign-in provider name. */
@@ -169,7 +169,6 @@ class LoginScreen {
 			echo '<p class="eorb-sso__divider"><span>' . esc_html__( 'or use your password', 'editorialorbit' ) . '</span></p>';
 		}
 		echo '</div>';
-		echo '<script>document.querySelectorAll("[data-eorb-sso] a").forEach(function(a){a.addEventListener("click",function(){if(a.getAttribute("aria-busy")){return;}a.setAttribute("aria-busy","true");a.classList.add("is-busy");a.textContent=a.getAttribute("data-loading");});});</script>';
 	}
 
 	/**
@@ -223,13 +222,18 @@ class LoginScreen {
 		if ( array() === $this->connections->active() ) {
 			return;
 		}
-		$css = '.eorb-sso{margin:0 0 16px}.eorb-sso__button{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 8px!important;text-align:center;float:none!important}.eorb-sso__button.is-busy{opacity:.7;pointer-events:none}.eorb-sso__divider{display:flex;align-items:center;gap:8px;margin:12px 0;color:#50575e;font-size:13px}.eorb-sso__divider:before,.eorb-sso__divider:after{content:"";flex:1;border-top:1px solid #dcdcde}.eorb-sso__ref{margin-top:8px;font-size:12px}.eorb-sso-on #wp-submit{background:#f6f7f7!important;color:#2271b1!important;border-color:#2271b1!important}';
+		$css = '.eorb-sso{margin:0 0 16px}.eorb-sso__button{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 8px!important;text-align:center;float:none!important}.eorb-sso__icon{flex:none}.eorb-sso__button.is-busy{opacity:.7;pointer-events:none}.eorb-sso__divider{display:flex;align-items:center;gap:8px;margin:12px 0;color:#50575e;font-size:13px}.eorb-sso__divider:before,.eorb-sso__divider:after{content:"";flex:1;border-top:1px solid #dcdcde}.eorb-sso__ref{margin-top:8px;font-size:12px}.eorb-sso-on #wp-submit{background:#f6f7f7!important;color:#2271b1!important;border-color:#2271b1!important}';
 		if ( $this->password_hidden() ) {
 			$css .= '.eorb-sso-required #loginform>p,.eorb-sso-required #loginform .user-pass-wrap,.eorb-sso-required #loginform .forgetmenot,.eorb-sso-required #loginform .submit,.eorb-sso-required #nav{display:none!important}';
 		}
 		wp_register_style( 'editorialorbit-sso-login', false, array(), EORB_VERSION );
 		wp_enqueue_style( 'editorialorbit-sso-login' );
 		wp_add_inline_style( 'editorialorbit-sso-login', $css );
+
+		// "Opening {provider}…" while the browser leaves for the provider.
+		wp_register_script( 'editorialorbit-sso-login', false, array(), EORB_VERSION, array( 'in_footer' => true ) );
+		wp_enqueue_script( 'editorialorbit-sso-login' );
+		wp_add_inline_script( 'editorialorbit-sso-login', 'document.querySelectorAll("[data-eorb-sso] a").forEach(function(a){a.addEventListener("click",function(){if(a.getAttribute("aria-busy")){return;}a.setAttribute("aria-busy","true");a.classList.add("is-busy");a.textContent=a.getAttribute("data-loading");});});' );
 	}
 
 	/**

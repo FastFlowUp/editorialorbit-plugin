@@ -293,7 +293,7 @@ final class LoginMessages {
 		}
 
 		/**
-		 * Filters the ways to sign in shown on the card (auth.md §14). Free shows `password` only.
+		 * Filters the ways to sign in shown on the card (auth.md §14). Core shows `password` only.
 		 *
 		 * @param array<int, string> $methods Method keys in display order.
 		 */
@@ -428,7 +428,7 @@ final class LoginMessages {
 				break;
 			case 'consent_required':
 				/* translators: %s: site name. */
-				$text = sprintf( __( 'Your organisation needs to approve EditorialOrbit for %s. Send this to your IT team.', 'editorialorbit' ), LoginScreen::site_name() );
+				$text = sprintf( __( 'Your organisation needs to approve sign-in to %s. Send this to your IT team.', 'editorialorbit' ), LoginScreen::site_name() );
 				$html = self::banner( $text, $reference );
 				if ( '' !== $details['consent_url'] ) {
 					$html .= sprintf( '<span class="eo-login__consent"><a href="%1$s" rel="noopener">%2$s</a></span>', esc_url( $details['consent_url'] ), esc_html__( 'Approval link for your IT team', 'editorialorbit' ) );
@@ -440,6 +440,10 @@ final class LoginMessages {
 				);
 			case 'not_in_org':
 				$text = __( 'Your account isn\'t in the allowed organisation.', 'editorialorbit' );
+				break;
+			case 'admin_needs_own_app':
+				/* translators: %s: Google or Microsoft. */
+				$text = sprintf( __( 'Administrators can\'t sign in with %s until this site has its own app for it. Use your password.', 'editorialorbit' ), '' === $name ? 'Google' : $name );
 				break;
 			case 'linked_elsewhere':
 				if ( '' === $name ) {

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace EditorialOrbit\Core\Redirects;
 
 use EditorialOrbit\Core\Jobs\JobScheduler;
+use EditorialOrbit\Core\Redirects\Rest\RedirectsController;
 use EditorialOrbit\Core\Rest\RestError;
 use Throwable;
 
@@ -196,6 +197,14 @@ class RedirectImportJob {
 		$previous = get_current_user_id();
 		try {
 			wp_set_current_user( $state['user_id'] );
+			if ( ! current_user_can( RedirectsController::CAPABILITY ) ) { // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- eorb_manage_redirects.
+				$state['state']       = 'failed';
+				$state['message']     = __( 'The import stopped: the person who started it can no longer manage redirects.', 'editorialorbit' );
+				$state['finished_at'] = gmdate( 'Y-m-d H:i:s' );
+				$state['csv']         = '';
+				self::save( $state );
+				return;
+			}
 			$this->batch( $state );
 		} finally {
 			wp_set_current_user( $previous );

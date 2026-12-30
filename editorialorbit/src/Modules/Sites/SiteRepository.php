@@ -2,7 +2,7 @@
 /**
  * SQL for `eorb_sites` and the cached structure of each site.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

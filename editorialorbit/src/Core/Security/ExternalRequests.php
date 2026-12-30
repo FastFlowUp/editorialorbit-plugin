@@ -17,8 +17,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Every EditorialOrbit request sends a user agent that starts with `EditorialOrbit`
- * (security.md: `EditorialOrbit` or `EditorialOrbit/{version}; {home_url}`; Pro's license
- * client `EditorialOrbit-Pro/…`). With the constant set, `pre_http_request` refuses those
+ * (security.md: `EditorialOrbit` or `EditorialOrbit/{version}; {home_url}`; the
+ * connector's client). With the constant set, `pre_http_request` refuses those
  * requests before they leave the site, whichever code path made them (instances.md uses
  * the same rule for safe mode). Callers can also ask disabled() first to explain it in the UI.
  */
@@ -30,7 +30,7 @@ final class ExternalRequests {
 	public const CONSTANT = 'EORB_DISABLE_EXTERNAL_REQUESTS';
 
 	/**
-	 * The user agent of every free-plugin request; Pro and the connector start with it too.
+	 * The user agent of every request; the connector starts with it too.
 	 */
 	public const USER_AGENT = 'EditorialOrbit';
 

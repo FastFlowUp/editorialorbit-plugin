@@ -44,7 +44,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Loaded by the module loader when `library` is on. Every Library feature is part of this one
- * module (ADR-024: no Pro split, R450). When the module is off nothing is hooked: the media
+ * module (ADR-024: no split, R450). When the module is off nothing is hooked: the media
  * screens are WordPress's own, the routes are gone, and folders, collections, rights, hashes
  * and usage stay in the database (LIB rule 3).
  */

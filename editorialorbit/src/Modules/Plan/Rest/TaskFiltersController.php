@@ -22,7 +22,7 @@ use WP_User;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Needs `eorb_view_plan`. Free fills statuses, post types, users and categories; label types,
+ * Needs `eorb_view_plan`. Core fills statuses, post types, users and categories; label types,
  * workflows, sites and campaigns are added by the modules that own them through
  * `eorb_task_filters` (an empty list until then). Users are `{id, name, avatar}`, never emails.
  */
@@ -101,7 +101,7 @@ final class TaskFiltersController extends RestController {
 		);
 
 		$post_types = array();
-		foreach ( $this->linker->gated_post_types() as $type ) {
+		foreach ( $this->linker->task_post_types() as $type ) {
 			$object       = get_post_type_object( $type );
 			$post_types[] = array(
 				'slug'  => $type,
@@ -152,7 +152,7 @@ final class TaskFiltersController extends RestController {
 		);
 
 		/**
-		 * Filters what the Plan filter bar offers (label types, workflows, sites, campaigns, Pro fields).
+		 * Filters what the Plan filter bar offers (label types, workflows, sites, campaigns, custom fields).
 		 *
 		 * @param array $filters Filters.
 		 */

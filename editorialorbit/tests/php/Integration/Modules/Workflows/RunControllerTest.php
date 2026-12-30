@@ -14,6 +14,7 @@ use EditorialOrbit\Modules\Workflows\Runs\Run;
 use EditorialOrbit\Modules\Workflows\Runs\StepRunRepository;
 use EditorialOrbit\Modules\Workflows\Templates\DefaultWorkflowInstaller;
 use EditorialOrbit\Plugin;
+use EditorialOrbit\Tests\Support\ReviewSteps;
 use WP_REST_Response;
 
 /**
@@ -30,7 +31,7 @@ final class RunControllerTest extends WorkflowsTestCase {
 	}
 
 	public function tear_down(): void {
-		delete_option( DefaultWorkflowInstaller::SETTINGS_OPTION );
+		ReviewSteps::reset_to( 'post' );
 		parent::tear_down();
 	}
 

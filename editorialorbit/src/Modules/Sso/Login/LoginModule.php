@@ -82,7 +82,6 @@ final class LoginModule {
 			\WP_CLI::add_command( 'editorialorbit sso', new SsoCommand( static fn(): Container => $c ) );
 		}
 		add_filter( 'eorb_security_health_tests', array( SsoChecks::class, 'register' ) );
-		add_action( 'wp_ajax_health-check-eo-sec-scim-auth-header', array( SsoChecks::class, 'ajax_scim_auth_header' ) );
 		add_filter( 'eorb_activity_labels', array( SsoActivityLabels::class, 'filter' ) );
 
 		if ( ! $c->get( SsoSchema::class )->is_current() ) {

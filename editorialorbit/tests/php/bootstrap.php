@@ -38,6 +38,13 @@ if ( false !== $editorialorbit_tests_dir && is_file( $editorialorbit_tests_dir .
 	tests_add_filter(
 		'muplugins_loaded',
 		static function (): void {
+			// No type has review steps on a new site (R1002). Most tests are about posts that do;
+			// UngatedPostsTest covers the default.
+			EditorialOrbit\Tests\Support\ReviewSteps::on_for( 'post' );
+
+			// The Sign-in page module is off on a new site (R1002); its tests need it loaded.
+			update_option( 'eorb_modules', array_merge( (array) get_option( 'eorb_modules', array() ), array( 'sign_in' => true ) ) );
+
 			require dirname( __DIR__, 2 ) . '/editorialorbit.php';
 		}
 	);

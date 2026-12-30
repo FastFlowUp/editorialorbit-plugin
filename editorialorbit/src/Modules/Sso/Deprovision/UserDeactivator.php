@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace EditorialOrbit\Modules\Sso\Deprovision;
 
+use EditorialOrbit\Core\Auth\ProviderRoles;
 use EditorialOrbit\Core\Jobs\JobScheduler;
 use EditorialOrbit\Core\Rest\RestError;
 use EditorialOrbit\Modules\Sso\Connections\ConnectionResolver;
@@ -70,14 +71,13 @@ class UserDeactivator {
 	 * Turn access off.
 	 *
 	 * @param int        $user_id     User.
-	 * @param string     $source      `scim` or `manual`.
-	 * @param int        $actor       Who (0 for the provider).
+	 * @param int        $actor       The administrator who does it.
 	 * @param array|null $reassign_to `{type, id}` for this hand-over; the setting when null.
 	 * @phpstan-param array{type: string, id: int}|null $reassign_to
 	 * @return array{deactivated: bool, tasks_queued: int}
 	 * @throws RestError `403 eorb_sso_emergency_admin`; `404 eorb_not_found`.
 	 */
-	public function deactivate( int $user_id, string $source, int $actor = 0, ?array $reassign_to = null ): array {
+	public function deactivate( int $user_id, int $actor, ?array $reassign_to = null ): array {
 		if ( $this->deps['settings']->is_emergency_admin( $user_id ) ) {
 			throw new RestError( 'eorb_sso_emergency_admin', esc_html__( 'The emergency admin can\'t be turned off.', 'editorialorbit' ), 403 );
 		}
@@ -99,7 +99,6 @@ class UserDeactivator {
 			array(
 				'at'           => $now,
 				'by'           => $actor,
-				'source'       => $source,
 				'roles_before' => array_values( (array) $user->roles ),
 			)
 		);
@@ -123,29 +122,24 @@ class UserDeactivator {
 			'sso.user_deactivated',
 			$user_id,
 			array(
-				'source' => $source,
-				'by'     => 'scim' === $source ? SsoLog::ACTOR_SCIM : $actor,
-				'name'   => (string) $user->display_name,
+				'by'   => $actor,
+				'name' => (string) $user->display_name,
 			),
-			'scim' === $source
-				? array(
-					'actor_id'    => 0,
-					'actor_label' => SsoLog::ACTOR_SCIM,
-				)
-				: array( 'actor_id' => $actor )
+			array( 'actor_id' => $actor )
 		);
 
 		/**
 		 * Fires after a person's access is turned off.
 		 *
-		 * @param int    $user_id User.
-		 * @param string $source  `scim` or `manual`.
+		 * @param int $user_id User.
+		 * @param int $actor   The administrator who did it.
 		 */
-		do_action( 'eorb_sso_user_deactivated', $user_id, $source );
+		do_action( 'eorb_sso_user_deactivated', $user_id, $actor );
 
 		if ( $queued > 0 ) {
 			$payload = array(
 				'user_id'     => $user_id,
+				'actor_id'    => $actor,
 				'reassign_to' => $reassign_to,
 			);
 			$jobs    = $this->deps['jobs'];
@@ -165,13 +159,12 @@ class UserDeactivator {
 	/**
 	 * Turn access back on.
 	 *
-	 * @param int    $user_id User.
-	 * @param string $source  `scim` or `manual`.
-	 * @param int    $actor   Who.
+	 * @param int $user_id User.
+	 * @param int $actor   The administrator who does it.
 	 * @return array{reactivated: bool, role: string}
 	 * @throws RestError `404 eorb_not_found`.
 	 */
-	public function reactivate( int $user_id, string $source, int $actor = 0 ): array {
+	public function reactivate( int $user_id, int $actor ): array {
 		$user = get_userdata( $user_id );
 		if ( false === $user ) {
 			throw new RestError( 'eorb_not_found', esc_html__( 'This person doesn\'t exist.', 'editorialorbit' ), 404 );
@@ -185,6 +178,9 @@ class UserDeactivator {
 		}
 		delete_user_meta( $user_id, self::META );
 
+		// Someone who administered the site gets that back from the administrator doing this, not from the provider's rules.
+		$before  = array_map( 'strval', (array) ( $meta['roles_before'] ?? array() ) );
+		$restore = array() !== array_filter( $before, static fn( string $role ): bool => null !== get_role( $role ) && ! ProviderRoles::allowed( $role ) );
 		$applied = false;
 		foreach ( $this->deps['links']->user_links_for( $user_id ) as $link ) {
 			$this->deps['links']->update(
@@ -195,7 +191,7 @@ class UserDeactivator {
 				)
 			);
 			$connection = $this->deps['connections']->by_link_id( $link['connection_id'] );
-			if ( null === $connection || $applied ) {
+			if ( null === $connection || $applied || $restore ) {
 				continue;
 			}
 			$groups = $this->deps['groups']->for_user( $connection, $user_id );
@@ -205,11 +201,11 @@ class UserDeactivator {
 		clean_user_cache( $user_id );
 		$user = get_userdata( $user_id );
 		if ( false !== $user && ! $applied ) {
-			foreach ( (array) ( $meta['roles_before'] ?? array() ) as $index => $role ) {
+			foreach ( array_values( $before ) as $index => $role ) {
 				if ( 0 === $index ) {
-					$user->set_role( (string) $role );
+					$user->set_role( $role );
 				} else {
-					$user->add_role( (string) $role );
+					$user->add_role( $role );
 				}
 			}
 		}
@@ -219,16 +215,8 @@ class UserDeactivator {
 		$this->deps['log']->log(
 			'sso.user_reactivated',
 			$user_id,
-			array(
-				'source' => $source,
-				'role'   => $role,
-			),
-			'scim' === $source
-				? array(
-					'actor_id'    => 0,
-					'actor_label' => SsoLog::ACTOR_SCIM,
-				)
-				: array( 'actor_id' => $actor )
+			array( 'role' => $role ),
+			array( 'actor_id' => $actor )
 		);
 
 		return array(

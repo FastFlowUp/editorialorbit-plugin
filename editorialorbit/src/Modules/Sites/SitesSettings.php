@@ -2,7 +2,7 @@
 /**
  * The main site's part of `eorb_settings_sites` (settings-schema.md §12).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

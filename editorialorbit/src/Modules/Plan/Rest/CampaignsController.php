@@ -3,7 +3,7 @@
  * Campaign routes: list, create, read, change, move and delete (EO-PLAN-011, EO-PLAN-012,
  * EO-PLAN-013, EO-PLAN-020…023).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -38,7 +38,7 @@ defined( 'ABSPATH' ) || exit;
  * Permissions (rest-api.md §3, capabilities.md): reads `eorb_view_plan`, rows and single
  * campaigns limited by `eorb_view_campaign` (a campaign the user can't see answers
  * `404 eorb_not_found`); writes `eorb_manage_campaigns`. The routes exist only while
- * `plan_pro` is loaded, so with Pro off or the module switched off they answer
+ * `plan_pro` is loaded, so with the module switched off they answer
  * `404 rest_no_route` (TC-PLAN-011g, TC-PLAN-011h).
  *
  * Every campaign carries `own` (its direct tasks) and `rollup` (its tasks and those of every

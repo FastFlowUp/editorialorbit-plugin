@@ -54,7 +54,7 @@ final class JobGateTest extends InstanceTestCase {
 			array( 'eorb_publish_target_push', 'sites', array( 'target_id' => 3 ) ),
 			array( 'eorb_analytics_sync', 'analytics', array() ),
 			array( 'eorb_storage_offload', 'storage', array( 'attachment_id' => 5 ) ),
-			array( 'eorb_license_check', 'license', array() ),
+			array( 'eorb_analytics_check', 'analytics', array() ),
 		);
 		$ids  = array();
 		foreach ( $jobs as list( $hook, $module, $payload ) ) {

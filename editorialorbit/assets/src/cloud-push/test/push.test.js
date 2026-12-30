@@ -3,7 +3,7 @@
  *
  * @covers TC-CLD-011b
  */
-import { keyBytes, pushSupported } from '../push';
+import { keyBytes, needsRenewal, pushSupported } from '../push';
 
 describe( 'browser notifications', () => {
 	it( 'turns a base64url VAPID key into its 65 bytes', () => {
@@ -22,5 +22,24 @@ describe( 'browser notifications', () => {
 				Notification() {},
 			} )
 		).toBe( true );
+	} );
+
+	it( 'signs a browser up again only when the site asks for it', () => {
+		const sub = { endpoint: 'https://push.example/1' };
+		const state = {
+			available: true,
+			endpoints: [],
+			renew: [ sub.endpoint ],
+		};
+		expect( needsRenewal( state, sub ) ).toBe( true );
+		expect( needsRenewal( state, null ) ).toBe( false );
+		expect( needsRenewal( { ...state, available: false }, sub ) ).toBe(
+			false
+		);
+		expect( needsRenewal( { ...state, renew: [] }, sub ) ).toBe( false );
+		expect(
+			needsRenewal( { ...state, endpoints: [ sub.endpoint ] }, sub )
+		).toBe( false );
+		expect( needsRenewal( {}, sub ) ).toBe( false );
 	} );
 } );

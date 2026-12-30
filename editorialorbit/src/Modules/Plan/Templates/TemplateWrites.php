@@ -2,7 +2,7 @@
 /**
  * `template_id` on `POST /tasks` and `POST /campaigns` (EO-PLAN-029 AC2, rest-api.md).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

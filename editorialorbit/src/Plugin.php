@@ -170,7 +170,7 @@ final class Plugin {
 		$this->booted = true;
 
 		/**
-		 * Fires once EditorialOrbit has booted. Pro and add-ons hook in here.
+		 * Fires once EditorialOrbit has booted. Modules and add-ons hook in here.
 		 *
 		 * @param Plugin $plugin The plugin.
 		 */

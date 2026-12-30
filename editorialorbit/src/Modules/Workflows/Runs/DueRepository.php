@@ -1,7 +1,7 @@
 <?php
 /**
  * Due dates on tasks and step runs: the SQL behind the hourly due check (`eorb_due_check`,
- * EO-SET-004, EO-PLAN-010) and Pro's step SLAs (`eorb_sla_check`, EO-WF-013).
+ * EO-SET-004, EO-PLAN-010) and the module's step SLAs (`eorb_sla_check`, EO-WF-013).
  *
  * @package EditorialOrbit
  */
@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  * than a day before it) counts as unsent: moving a due date later lets the warning go again.
  *
  * `eorb_tasks.is_overdue` is the one flag Home, the Board, the List and the filters read:
- * Free sets it from the task's own due date; Pro adds tasks whose current step is overdue.
+ * Core sets it from the task's own due date; a module adds tasks whose current step is overdue.
  */
 class DueRepository extends Repository {
 
@@ -65,7 +65,7 @@ class DueRepository extends Repository {
 	}
 
 	/**
-	 * Pro: flag tasks whose current step is past its due date (EO-WF-013: the task shows Overdue).
+	 * Flag tasks whose current step is past its due date (EO-WF-013: the task shows Overdue).
 	 *
 	 * @param string   $now     Now, UTC.
 	 * @param int|null $task_id One task, or every task.
@@ -180,7 +180,7 @@ class DueRepository extends Repository {
 	}
 
 	/**
-	 * Pro: open step runs of active runs due by `$until` that still owe a warning: "due soon"
+	 * Open step runs of active runs due by `$until` that still owe a warning: "due soon"
 	 * (not yet due), "overdue", or an escalation whose calendar delay has passed (business days
 	 * only make it later; the caller checks the exact time). Oldest due first.
 	 *
@@ -238,7 +238,7 @@ class DueRepository extends Repository {
 	}
 
 	/**
-	 * Pro: claim one of a step run's warnings (`due_soon_notified_at`, `overdue_notified_at` or
+	 * Claim one of a step run's warnings (`due_soon_notified_at`, `overdue_notified_at` or
 	 * `escalated_at`): true when this call stamped it.
 	 *
 	 * @param int    $step_run_id Step run.

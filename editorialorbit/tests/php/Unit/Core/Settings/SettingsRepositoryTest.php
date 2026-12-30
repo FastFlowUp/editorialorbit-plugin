@@ -81,7 +81,7 @@ final class SettingsRepositoryTest extends TestCase {
 		$this->assertSame( 'Lumen', $values['email_sender_name'] );
 		$this->assertSame( 5, $values['email_grouping_minutes'] );
 		$this->assertSame( 10, $values['editor_version_interval_minutes'] );
-		$this->assertTrue( $values['color_scheme_default'] );
+		$this->assertFalse( $values['color_scheme_default'] );
 		$this->assertCount( 24, $values['notifications'] ); // `sent_back` shares the `changes_requested` row (R94).
 		$this->assertTrue( $values['notifications']['gate_overridden']['email'] );
 	}

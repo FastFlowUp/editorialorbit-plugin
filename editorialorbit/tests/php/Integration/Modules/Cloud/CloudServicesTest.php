@@ -1,6 +1,6 @@
 <?php
 /**
- * What's new, the signed health route and managed updates (M8-T07, M8-T08, M8-T11).
+ * What's new, the signed health route and the check after an update (M8-T07, M8-T08, M8-T11).
  *
  * @package EditorialOrbit\Tests
  */
@@ -11,7 +11,7 @@ namespace EditorialOrbit\Tests\Integration\Modules\Cloud;
 
 use EditorialOrbit\Modules\Cloud\Admin\CloudAdmin;
 use EditorialOrbit\Modules\Cloud\Announcements;
-use EditorialOrbit\Modules\Cloud\ManagedUpdates;
+use EditorialOrbit\Modules\Cloud\UpdateHealth;
 use EditorialOrbit\Modules\Cloud\Rest\CloudController;
 use EditorialOrbit\Vendor\EditorialOrbit\ConnectorCore\Crypto\KeyPair;
 use EditorialOrbit\Vendor\EditorialOrbit\ConnectorCore\Signing\NonceStore;
@@ -101,11 +101,8 @@ final class CloudServicesTest extends CloudTestCase {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		$this->assertCount( 2, $feed->for_user( get_current_user_id() ) );
 
-		// The dashboard widget lists the latest items.
-		ob_start();
-		$admin->render_widget();
-		$widget = (string) ob_get_clean();
-		$this->assertStringContainsString( 'EditorialOrbit 1.5 is out', $widget );
+		// Nothing on the WordPress Dashboard (Guideline 11).
+		$this->assertFalse( has_action( 'wp_dashboard_setup', array( $admin, 'dashboard_widget' ) ) );
 	}
 
 	/**
@@ -170,104 +167,108 @@ final class CloudServicesTest extends CloudTestCase {
 	}
 
 	/**
-	 * After an update: the health check runs, the report is sent signed when Monitoring is on,
-	 * and Roll back reinstalls the previous version from wordpress.org.
+	 * After WordPress updated the plugin, with Monitoring on: the health check runs and the report
+	 * is sent signed. Nothing else about the update is touched.
 	 *
 	 * @covers TC-CLD-009
-	 * @covers TC-CLD-009b
 	 */
-	public function test_post_update_check_report_and_roll_back(): void {
+	public function test_check_after_an_update_reports_when_monitoring_is_on(): void {
 		$this->connect();
-		$updates = $this->container()->get( ManagedUpdates::class );
+		$updates = $this->container()->get( UpdateHealth::class );
+		$updates->updated( null, self::update_of( UpdateHealth::basename() ) );
+		$this->assertNotFalse( wp_next_scheduled( UpdateHealth::JOB ) );
+		$this->assertSame( EORB_VERSION, $updates->state()['from'] );
 
-		update_option(
-			ManagedUpdates::OPTION,
-			array(
-				'from'       => '0.0.1',
-				'to'         => null,
-				'updated_at' => gmdate( 'c' ),
-				'health'     => null,
-			),
-			false
-		);
 		add_filter( 'pre_http_request', array( self::class, 'loopback_ok' ), 5, 3 );
 		$updates->check();
+		$updates->check(); // Once per update.
 		remove_filter( 'pre_http_request', array( self::class, 'loopback_ok' ), 5 );
 
 		$state = $updates->state();
 		$this->assertIsArray( $state['health'] );
-		$this->assertSame( '0.0.1', $state['previous'] );
+		$this->assertTrue( $state['reported'] );
 		$reports = $this->cloud->requests_to( '/v1/monitoring/report' );
 		$this->assertCount( 1, $reports );
 		$this->assertTrue( $reports[0]['verified'] );
 		$this->assertSame( 'update', $reports[0]['body']['health']['trigger'] );
 		$this->assertArrayHasKey( 'checks', $reports[0]['body']['health'] );
 
-		$this->assertSame( 'https://downloads.wordpress.org/plugin/editorialorbit.0.0.1.zip', ManagedUpdates::package_url( '0.0.1' ) );
-		$asked = array();
-		$stop  = static function ( $reply, $package ) use ( &$asked ) {
-			$asked[] = $package;
-			return new \WP_Error( 'eorb_test_stop', 'Stopped in the test.' );
-		};
-		add_filter( 'upgrader_pre_download', $stop, 10, 2 );
-		if ( is_multisite() ) {
-			grant_super_admin( get_current_user_id() ); // On a network only super admins update plugins.
-		}
-		$response = $this->rest( 'POST', '/cloud/rollback' );
-		remove_filter( 'upgrader_pre_download', $stop, 10 );
-		$this->assertSame( array( 'https://downloads.wordpress.org/plugin/editorialorbit.0.0.1.zip' ), $asked, 'Only wordpress.org; nothing from the cloud.' );
-		$this->assertSame( 502, $response->get_status() );
-		foreach ( $this->cloud->requests as $request ) {
-			$this->assertNotSame( '/v1/updates/package', $request['path'] );
+		$shown = $this->rest( 'GET', '/cloud' )->get_data()['update'];
+		$this->assertSame( array( 'from', 'to', 'updated_at', 'health' ), array_keys( $shown ) );
+	}
+
+	/**
+	 * No check, option, job or request without Monitoring, or for another plugin's update.
+	 *
+	 * @covers TC-CLD-009
+	 */
+	public function test_no_check_after_an_update_without_monitoring(): void {
+		$updates = $this->container()->get( UpdateHealth::class );
+		$ours    = self::update_of( UpdateHealth::basename() );
+		$this->assertNotFalse( has_action( 'upgrader_process_complete' ) );
+		$updates->updated( null, $ours );
+		$this->assertFalse( get_option( UpdateHealth::OPTION ), 'Not connected.' );
+
+		$this->connect();
+		$updates->updated( null, self::update_of( 'akismet/akismet.php' ) );
+		$this->assertFalse( get_option( UpdateHealth::OPTION ), 'Another plugin.' );
+
+		$this->rest( 'PATCH', '/cloud/services', array( 'services' => array( 'monitoring' => false ) ) );
+		$this->settings()->flush();
+		$updates->updated( null, $ours );
+		$this->assertFalse( get_option( UpdateHealth::OPTION ), 'Monitoring off.' );
+		$this->assertFalse( wp_next_scheduled( UpdateHealth::JOB ) );
+		$this->assertSame( array(), $this->cloud->requests_to( '/v1/monitoring/report' ) );
+	}
+
+	/**
+	 * WordPress alone decides about updates (Guideline 8): the plugin has no callback on the
+	 * updater's hooks, no roll-back route, and ignores the update policy an older cloud still sends.
+	 *
+	 * @covers TC-CLD-009b
+	 */
+	public function test_never_touches_wordpress_updates(): void {
+		$this->cloud->extra = array(
+			'updates' => array(
+				'policy'          => 'hold',
+				'allowed_version' => '1.0.0',
+			),
+		);
+		$this->connect();
+		$this->container()->get( \EditorialOrbit\Modules\Cloud\CloudService::class )->refresh( true );
+		$this->settings()->flush();
+		$this->assertArrayNotHasKey( 'updates', $this->settings()->summary() );
+		$this->assertArrayNotHasKey( 'updates', $this->rest( 'GET', '/cloud' )->get_data() );
+
+		$item = (object) array(
+			'plugin'      => UpdateHealth::basename(),
+			'new_version' => '1.5.0',
+		);
+		$this->assertSame( 'wp', apply_filters( 'auto_update_plugin', 'wp', $item ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core hook.
+		$this->assertSame( 404, $this->rest( 'POST', '/cloud/rollback' )->get_status() );
+
+		foreach ( array( 'auto_update_plugin', 'pre_set_site_transient_update_plugins', 'site_transient_update_plugins', 'plugins_api', 'upgrader_pre_download', 'upgrader_package_options' ) as $hook ) {
+			foreach ( $GLOBALS['wp_filter'][ $hook ]->callbacks ?? array() as $callbacks ) {
+				foreach ( $callbacks as $entry ) {
+					$file = \EditorialOrbit\Modules\FocusedAdmin\NoticeFilter::file_of( $entry['function'] );
+					$this->assertStringNotContainsString( '/editorialorbit/src/', (string) $file, $hook );
+				}
+			}
 		}
 	}
 
 	/**
-	 * The update policy from the cloud decides automatic updates of this plugin only; without
-	 * one WordPress decides.
+	 * What WordPress passes after updating one plugin.
 	 *
-	 * @covers TC-CLD-009
+	 * @param string $plugin Plugin file.
+	 * @return array{type: string, action: string, plugins: list<string>}
 	 */
-	public function test_update_policy_controls_auto_updates(): void {
-		$item = (object) array(
-			'plugin'      => ManagedUpdates::basename(),
-			'new_version' => '1.5.0',
+	private static function update_of( string $plugin ): array {
+		return array(
+			'type'    => 'plugin',
+			'action'  => 'update',
+			'plugins' => array( $plugin ),
 		);
-		$this->assertSame( 'wp', apply_filters( 'auto_update_plugin', 'wp', $item ), 'Not connected: unchanged.' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core hook.
-
-		$this->connect();
-		$this->assertSame( 'wp', apply_filters( 'auto_update_plugin', 'wp', $item ), 'No policy: unchanged.' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core hook.
-
-		foreach ( array(
-			array( array( 'policy' => 'hold' ), false ),
-			array( array( 'policy' => 'auto' ), true ),
-			array(
-				array(
-					'policy'          => 'staged',
-					'allowed_version' => '1.4.9',
-				),
-				false,
-			),
-			array(
-				array(
-					'policy'          => 'staged',
-					'allowed_version' => '1.5.0',
-				),
-				true,
-			),
-		) as [ $updates, $expected ] ) {
-			$this->cloud->extra = array( 'updates' => $updates );
-			$this->rest( 'GET', '/cloud' );
-			$this->container()->get( \EditorialOrbit\Modules\Cloud\CloudService::class )->refresh( true );
-			$this->settings()->flush();
-			$this->assertSame( $expected, apply_filters( 'auto_update_plugin', 'wp', $item ), wp_json_encode( $updates ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core hook.
-		}
-
-		$other = (object) array(
-			'plugin'      => 'akismet/akismet.php',
-			'new_version' => '9.0',
-		);
-		$this->assertSame( 'wp', apply_filters( 'auto_update_plugin', 'wp', $other ), 'Other plugins are never touched.' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core hook.
 	}
 
 	/**

@@ -1,23 +1,19 @@
 /*
- * Settings › Single sign-on components (SCR-SSO-01, SCR-SSO-02).
+ * Settings › Single sign-on components (SCR-SSO-01).
  *
  * @covers TC-SSO-004  (unit part) Okta's words on step 2 of the wizard.
- * @covers TC-SSO-004b (unit part) Google Workspace: protocol locked to SAML and the note about
- *         automatic account updates.
- * @covers TC-SSO-016  (unit part) the new key shows once; the dialog closes only after Copy or
- *         "I've copied it".
+ * @covers TC-SSO-004b (unit part) Google Workspace: protocol locked to SAML and the note.
  * @covers TC-SSO-008e (unit part) the wp-config notice.
  */
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { fireEvent, render, screen } from '@testing-library/react';
-import { KeyDialog } from '../provisioning/KeyDialog';
 import { CopyStep, ProviderStep } from '../SetupWizard';
 import { ConstantNotice } from '../SsoSection';
 
 jest.mock( '@wordpress/api-fetch', () => jest.fn(), { virtual: true } );
 jest.mock( '../ConnectionsOverview', () => ( {} ) );
 jest.mock( '../ConnectionPage', () => ( {} ) );
-jest.mock( '../provisioning/ProvisioningPage', () => ( {} ) );
+jest.mock( '../people/PeoplePage', () => ( {} ) );
 jest.mock( '../../settings/context', () => ( { useSettings: () => ( {} ) } ) );
 jest.mock(
 	'@editorialorbit/ui',
@@ -132,7 +128,7 @@ const presets = [
 		name: 'Google Workspace',
 		protocols: [ 'saml' ],
 		labels: {},
-		note: 'Google Workspace can’t send automatic account updates to custom apps. People are created when they first sign in, and turned off when they’re removed from the app.',
+		note: 'In Google Admin, turn the app on for the people who should sign in. Someone you remove from the app can’t sign in with Google any more.',
 	},
 ];
 
@@ -171,7 +167,7 @@ describe( 'wizard', () => {
 		).toBeTruthy();
 	} );
 
-	it( 'Google Workspace locks SAML and explains automatic account updates', () => {
+	it( 'Google Workspace locks SAML and shows its note', () => {
 		const onCreate = jest.fn();
 		render(
 			<ProviderStep
@@ -186,7 +182,7 @@ describe( 'wizard', () => {
 		expect( protocol.dataset.value ).toBe( 'saml' );
 		expect( protocol.dataset.disabled ).toBe( 'true' );
 		expect(
-			screen.getByText( /can’t send automatic account updates/ )
+			screen.getByText( /can’t sign in with Google any more/ )
 		).toBeTruthy();
 		fireEvent.click( screen.getByText( 'Continue' ) );
 		expect( onCreate ).toHaveBeenCalledWith( {
@@ -194,33 +190,6 @@ describe( 'wizard', () => {
 			protocol: 'saml',
 			preset: 'google',
 		} );
-	} );
-} );
-
-describe( 'KeyDialog', () => {
-	it( 'stays open until the key is copied or acknowledged', () => {
-		const onClose = jest.fn();
-		render(
-			<KeyDialog
-				created={ {
-					key: 'eorb_scim_abc123',
-					last4: 'c123',
-					base_url: 'https://lumen.com/scim',
-				} }
-				provider="Okta"
-				onClose={ onClose }
-			/>
-		);
-		expect( screen.getByDisplayValue( 'eorb_scim_abc123' ) ).toBeTruthy();
-		expect(
-			screen.getByText(
-				'You won’t see this key again. Paste it into Okta now.'
-			)
-		).toBeTruthy();
-		fireEvent.click( screen.getByText( 'Close' ) );
-		expect( onClose ).not.toHaveBeenCalled();
-		fireEvent.click( screen.getByText( 'I’ve copied it' ) );
-		expect( onClose ).toHaveBeenCalledTimes( 1 );
 	} );
 } );
 

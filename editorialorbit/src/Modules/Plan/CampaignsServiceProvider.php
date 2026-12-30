@@ -1,9 +1,9 @@
 <?php
 /**
- * The Plan Pro module (key `plan_pro`): campaigns, nesting, progress and health (M1-T50,
+ * The Campaigns module (key `plan_pro`): campaigns, nesting, progress and health (M1-T50,
  * M1-T100, M1-T101, M1-T104).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -53,11 +53,11 @@ use EditorialOrbit\Modules\Plan\Templates\TemplatesServiceProvider;
 use EditorialOrbit\Modules\Plan\Timeline\TimelineScreen;
 
 /**
- * Module provider, loaded by the free module loader when `plan_pro` is on and Pro is
- * entitled (overview.md §2.1). Needs the free `plan` module (tasks) and the core Labels,
+ * Module provider, loaded by the module loader when `plan_pro` is on
+ * (overview.md §2.1). Needs the `plan` module (tasks) and the core Labels,
  * Statuses, Activity and Capabilities providers.
  *
- * Binds the real CampaignLookup (replacing Free's fail-closed stand-in) and rebuilds MetaCaps
+ * Binds the real CampaignLookup (replacing the fail-closed stand-in) and rebuilds MetaCaps
  * so `eorb_view_campaign` reads it. Hook callbacks resolve services when they run.
  */
 final class CampaignsServiceProvider implements ServiceProvider {
@@ -554,7 +554,7 @@ final class CampaignsServiceProvider implements ServiceProvider {
 	}
 
 	/**
-	 * Nothing to install: the tables come with the free plugin's schema.
+	 * Nothing to install: the tables come with Core's schema.
 	 */
 	public function activate(): void {}
 

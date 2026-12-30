@@ -2,7 +2,7 @@
 /**
  * Task counts and progress of a campaign (EO-PLAN-013).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

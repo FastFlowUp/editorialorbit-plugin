@@ -3,7 +3,7 @@
  * Checklist gates (EO-WF-015, M1-T45): the built-in rules, the "before publish" part of the
  * publish gate and advisory logging on publish.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -34,7 +34,7 @@ use WP_Post;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Part of MultiStepExtension. The free plugin owns the contract (ChecklistRule,
+ * Part of MultiStepExtension. Core owns the contract (ChecklistRule,
  * ChecklistRegistry, ChecklistService) and refuses an approval while a blocking "before
  * approval" rule fails; this feature supplies the rules and closes the publish gate while a
  * blocking "before publish" rule fails (`checklist:<rule>`, TC-WF-015c). A valid override

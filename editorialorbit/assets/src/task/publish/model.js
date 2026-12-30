@@ -247,7 +247,7 @@ function approverNames( task ) {
 /**
  * The Approval check rows (SCR-WF-03) for this task, problems first: approval, the
  * workflow's "before publish" checklist rules (EO-WF-015), then the permission to
- * publish. Free has no checklist rules (SCR-WF-03 States › Empty).
+ * publish. Without the checklist there are no rules (SCR-WF-03 States › Empty).
  *
  * @param {Object} task Task.
  * @return {{id: string, label: string, description?: string, status: string}[]} Checklist items.

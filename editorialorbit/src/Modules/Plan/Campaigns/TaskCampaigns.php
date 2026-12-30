@@ -3,7 +3,7 @@
  * Campaigns on tasks: the `GET /tasks` campaign filter, the task shape and the task writes
  * (EO-PLAN-007, EO-PLAN-012, EO-PLAN-013, EO-PLAN-025).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -22,7 +22,7 @@ use WP_REST_Request;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Plugs into the free Plan module through its filters only (Free never imports Pro):
+ * Plugs into the Plan module through its filters only:
  *
  * - `eorb_task_query_args`: `campaign[]` (+ `include_sub_campaigns`, default true) becomes
  *   `campaign_ids`, with every live descendant added (EO-PLAN-012, EO-PLAN-025).
@@ -386,7 +386,7 @@ class TaskCampaigns {
 
 		$this->log_on_campaigns( $updated, array_merge( null === $old_primary ? array() : array( $old_primary ), $old_linked ), array_merge( null === $new_primary ? array() : array( $new_primary ), $new_linked ) );
 
-		/** This action is documented in the free plugin's TaskService::update(). */
+		/** This action is documented in TaskService::update(). */
 		do_action( 'eorb_task_updated', $updated, $changes, ActivityLogger::detect_source() );
 
 		return array(

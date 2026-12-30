@@ -300,8 +300,8 @@ function ThisSiteCard( {
 } ) {
 	const { state, at } = cardState( task );
 	const host = siteLabel( boot );
-	// Workflows off: no approval to mention (R815).
-	const approval = boot?.task?.workflows !== false;
+	// Workflows off, or no review steps for this type: no approval to mention (R815, R1002).
+	const approval = boot?.task?.workflows !== false && task?.run !== null;
 	const time = publish.when( at );
 	const reason = lockReason( task );
 	const passed = gatePassed( task );

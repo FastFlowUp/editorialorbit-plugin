@@ -1,6 +1,6 @@
 <?php
 /**
- * Temporary files for link previews: `uploads/eorb-tmp/` (security.md §5b, jobs.md).
+ * Temporary files for link previews: `uploads/editorialorbit/tmp/` (security.md §5b, jobs.md).
  *
  * @package EditorialOrbit
  */
@@ -12,7 +12,7 @@ namespace EditorialOrbit\Core\Media;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Downloads land in `uploads/eorb-tmp/{token}.part` and become `{token}.{ext}` once their type
+ * Downloads land in `uploads/editorialorbit/tmp/{token}.part` and become `{token}.{ext}` once their type
  * is known. The folder holds a deny-all `.htaccess` and an empty `index.php`; tokens are 32
  * random letters and digits. What the preview found is kept in the transient
  * `eorb_remote_{token}` for 15 minutes; `eorb_remote_media_cleanup` deletes both, and the daily
@@ -23,7 +23,7 @@ final class RemoteMediaStore {
 	/**
 	 * Folder name under uploads.
 	 */
-	public const FOLDER = 'eorb-tmp';
+	public const FOLDER = 'editorialorbit/tmp';
 
 	/**
 	 * Transient prefix.
@@ -74,7 +74,7 @@ final class RemoteMediaStore {
 		}
 
 		$deny = array(
-			'.htaccess' => "Require all denied\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n",
+			'.htaccess' => "<IfModule mod_authz_core.c>\n\tRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n\tDeny from all\n</IfModule>\n",
 			'index.php' => "<?php\n// Silence is golden.\n",
 		);
 		foreach ( $deny as $name => $body ) {

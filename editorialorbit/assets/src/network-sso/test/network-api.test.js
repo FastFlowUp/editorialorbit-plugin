@@ -31,11 +31,11 @@ describe( 'network paths', () => {
 	it( 'keeps presets and test results; drops per-site calls', async () => {
 		expect( networkPath( '/sso/presets' ) ).toBe( '/sso/presets' );
 		expect( networkPath( '/sso/tests/abc' ) ).toBe( '/sso/tests/abc' );
-		expect( networkPath( '/sso/scim-groups?connection_id=4' ) ).toBeNull();
+		expect( networkPath( '/sso/people?status=all' ) ).toBeNull();
 
 		const api = jest.fn( () => Promise.resolve( 'ok' ) );
 		const network = createNetworkApi( api );
-		await expect( network( '/sso/scim-groups' ) ).resolves.toEqual( [] );
+		await expect( network( '/sso/people' ) ).resolves.toEqual( [] );
 		expect( api ).not.toHaveBeenCalled();
 		await network( '/sso/connections', { method: 'POST' } );
 		expect( api ).toHaveBeenCalledWith( '/network/sso/connections', {

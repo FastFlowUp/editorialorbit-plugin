@@ -161,11 +161,11 @@ final class TasksImporter extends AbstractImporter {
 	 *
 	 * @param array<string, mixed> $record  Record.
 	 * @param ImportContext        $context Run.
-	 * @throws ImportFailure When the post type isn't gated.
+	 * @throws ImportFailure When tasks can't be for the post type.
 	 */
 	private function create( array $record, ImportContext $context ): int {
 		$post_type = self::str( $record['post_type'] ?? null ) ?? 'post';
-		if ( ! $this->linker->is_gated( $post_type ) ) {
+		if ( ! $this->linker->takes_tasks( $post_type ) ) {
 			/* translators: %s: post type. */
 			throw new ImportFailure( 'eorb_post_type_not_gated', sprintf( __( 'Post type \'%s\' isn\'t gated', 'editorialorbit' ), $post_type ) );
 		}
@@ -403,7 +403,7 @@ final class TasksImporter extends AbstractImporter {
 		$html   = AssetsImporter::replace_urls( $html, $this->urls( $context ) );
 
 		$converted = $context->get( HtmlToDoc::class )->convert( $html, 'import' );
-		$doc       = $this->valid_doc( $converted['doc'], $html, $context );
+		$doc       = DocSchema::filter_markup( $this->valid_doc( $converted['doc'], $html, $context ) ); // A bundle never brings a script in.
 		$kept      = array();
 		foreach ( $converted['warnings'] as $warning ) {
 			$kept[] = $warning['node'];

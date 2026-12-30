@@ -297,13 +297,13 @@ final class ProvidersTest extends AiTestCase {
 	}
 
 	/**
-	 * WordPress AI is offered from WordPress 7.0 with its AI client only; on 6.6 Settings › AI
+	 * WordPress AI is offered from WordPress 7.0 with its AI client only; on 6.9 Settings › AI
 	 * shows it disabled with "Requires WordPress 7.0+" (the screen half is a Jest case).
 	 *
 	 * @covers TC-SET-010b
 	 */
 	public function test_wordpress_ai_needs_seven_point_oh(): void {
-		$this->assertFalse( WpCoreAiProvider::supported( '6.6.2' ) );
+		$this->assertFalse( WpCoreAiProvider::supported( '6.9.12' ) );
 		$this->assertFalse( WpCoreAiProvider::supported( '6.9' ) );
 		$this->assertSame( function_exists( WpCoreAiProvider::FUNCTION ), WpCoreAiProvider::supported( '7.0' ) );
 	}

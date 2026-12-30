@@ -2,7 +2,7 @@
 /**
  * `/sites…` on the main site (rest-api.md §13, M2-T34…T37, T43).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

@@ -2,7 +2,7 @@
 /**
  * Site-wide reads of `eorb_activity` for the Activity log (EO-WF-017).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

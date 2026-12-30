@@ -225,37 +225,19 @@ final class RedirectsCommand extends Command {
 	}
 
 	/**
-	 * Export every redirect as CSV, to a file or the screen.
-	 *
-	 * ## OPTIONS
-	 *
-	 * [<file>]
-	 * : Where to write it. Leave out to print it.
+	 * Print every redirect as CSV.
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp editorialorbit redirects export redirects.csv
+	 *     wp editorialorbit redirects export > redirects.csv
 	 *
-	 * @param array<int, string>   $args       File.
+	 * @param array<int, string>   $args       None.
 	 * @param array<string, mixed> $assoc_args Flags (none).
 	 */
 	public function export( array $args, array $assoc_args ): void {
-		unset( $assoc_args );
+		unset( $args, $assoc_args );
 		$service = ( $this->service )();
 		$service->schema_ready();
-		$csv = RedirectsCsv::export( $service );
-
-		$file = $args[0] ?? '';
-		if ( '' === $file ) {
-			echo $csv; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSV on the command line.
-			return;
-		}
-		if ( false === file_put_contents( $file, $csv ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- a local file named on the command line.
-			/* translators: %s: file path. */
-			$this->fail( sprintf( __( 'Can’t write %s.', 'editorialorbit' ), $file ) );
-			return;
-		}
-		/* translators: %s: file path. */
-		$this->success( sprintf( __( 'Saved %s.', 'editorialorbit' ), $file ) );
+		echo RedirectsCsv::export( $service ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSV on the command line.
 	}
 }

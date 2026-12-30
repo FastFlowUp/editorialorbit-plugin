@@ -2,7 +2,7 @@
 /**
  * Checklist rule "Focus keyword set" (EO-WF-015; compatibility.md Yoast SEO, Rank Math).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

@@ -48,7 +48,6 @@ final class GovernanceTest extends AgentsTestCase {
 		$state = $this->call( 'GET', '/agents/abilities' )->get_data();
 		$this->assertCount( 10, $state['abilities'] );
 		$this->assertCount( 9, $state['rows'] );
-		$this->assertSame( WpAbilitiesBridge::available(), $state['wp_abilities_api'] );
 	}
 
 	/**
@@ -85,9 +84,6 @@ final class GovernanceTest extends AgentsTestCase {
 	 * @covers TC-AGT-002b
 	 */
 	public function test_wordpress_abilities(): void {
-		if ( ! WpAbilitiesBridge::available() ) {
-			$this->markTestSkipped( 'Needs WordPress 7.0+.' );
-		}
 		$this->settings( array( 'abilities' => array( 'draft-content' => false ) ) );
 		$this->reinit_abilities();
 		$names = array();
@@ -113,9 +109,6 @@ final class GovernanceTest extends AgentsTestCase {
 	 * @covers TC-AGT-002d
 	 */
 	public function test_wordpress_ability_execution(): void {
-		if ( ! WpAbilitiesBridge::available() ) {
-			$this->markTestSkipped( 'Needs WordPress 7.0+.' );
-		}
 		$this->reinit_abilities();
 		$ability = wp_get_ability( 'editorialorbit/create-task' );
 		$this->assertNotNull( $ability );

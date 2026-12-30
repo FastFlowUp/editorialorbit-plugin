@@ -157,6 +157,9 @@ final class CollectionsController extends RestController {
 	public function get_items( $request ) {
 		$campaign = $request->get_param( 'campaign_id' );
 		$per_page = (int) $request->get_param( 'per_page' );
+		if ( null !== $campaign && ! CollectionService::campaign_visible( (int) $campaign ) ) {
+			return $this->with_pagination( rest_ensure_response( array() ), 0, $per_page );
+		}
 		$found    = $this->collections->search( null === $campaign ? null : (int) $campaign, (string) $request->get_param( 'search' ), (int) $request->get_param( 'page' ), $per_page );
 		$response = rest_ensure_response( array_map( fn( array $row ): array => $this->service->shape( $row ), $found['rows'] ) );
 
@@ -200,14 +203,18 @@ final class CollectionsController extends RestController {
 	 * @return WP_REST_Response|\WP_Error
 	 */
 	public function update_item( $request ) {
-		$id = (int) $request->get_param( 'id' );
-		if ( null === $this->collections->find( $id ) ) {
+		$id  = (int) $request->get_param( 'id' );
+		$row = $this->collections->find( $id );
+		if ( null === $row ) {
 			return $this->not_found();
 		}
 
 		return $this->respond(
-			function () use ( $id, $request ): array {
+			function () use ( $id, $row, $request ): array {
 				$fields = $this->service->clean( $this->input( $request ), false );
+				if ( array_key_exists( 'campaign_id', $fields ) && null === $fields['campaign_id'] && ! CollectionService::campaign_visible( $row['campaign_id'] ) ) {
+					unset( $fields['campaign_id'] ); // The person was shown "no campaign"; saving must not unlink the hidden one.
+				}
 				$this->collections->update( $id, $fields );
 
 				return $this->service->shape( $this->service->row( $id ), true );

@@ -48,6 +48,21 @@ final class LegacyRedirects {
 	);
 
 	/**
+	 * Address arguments a redirect may carry; every other name is dropped.
+	 *
+	 * @var list<string>
+	 */
+	private const ARGS = array( 'page', 'tab', 'section', 'view', 'search', 'saved', 'id', 'task', 'post', 'workflow', 'site', 'connection' );
+
+	/**
+	 * Plan filter names (`f[status]`, assets/src/common/plan-filters.js). Labels and custom
+	 * fields are named by type: `f[label:audience]`, `f[field:target_market]`.
+	 *
+	 * @var list<string>
+	 */
+	private const FILTERS = array( 'status', 'post_type', 'assignee', 'author', 'mine', 'created_by_me', 'watched', 'assignee_current_step_only', 'category', 'workflow', 'step', 'site', 'campaign', 'include_sub_campaigns', 'no_campaign', 'dates', 'overdue', 'no_post', 'waiting', 'ai_assisted' );
+
+	/**
 	 * Hook into wp-admin. WordPress refuses an unknown page slug while it builds the menu,
 	 * before admin_init, so the redirect also runs just before that refusal: on
 	 * `wp_admin_page_not_found` (WordPress 7.2+, which answers `404` for a slug nobody
@@ -63,8 +78,18 @@ final class LegacyRedirects {
 	 * Redirect the current request when it uses a legacy slug or tab.
 	 */
 	public function maybe_redirect(): void {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only redirect of a GET URL.
-		$target = self::target( self::query( wp_unslash( $_GET ) ) );
+		$get = array();
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only redirect of a GET URL.
+		foreach ( self::ARGS as $name ) {
+			if ( isset( $_GET[ $name ] ) && is_string( $_GET[ $name ] ) ) {
+				$get[ $name ] = sanitize_text_field( wp_unslash( $_GET[ $name ] ) );
+			}
+		}
+		if ( isset( $_GET['f'] ) && is_array( $_GET['f'] ) ) {
+			$get['f'] = map_deep( wp_unslash( $_GET['f'] ), 'sanitize_text_field' );
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		$target = self::target( self::query( $get ) );
 
 		if ( null !== $target ) {
 			wp_safe_redirect( $target, 302 );
@@ -73,26 +98,39 @@ final class LegacyRedirects {
 	}
 
 	/**
-	 * The query arguments a redirect carries, sanitised. Plan filters are nested
-	 * (`f[status]=draft`, R43), so the string values under `f` are kept too; any other
-	 * array, and anything deeper, is dropped.
+	 * The query arguments a redirect carries: known names only, with sanitised values. Plan
+	 * filters are nested (`f[status]=draft`, R43), so the string values of known filters under
+	 * `f` are kept too; any other name or array, and anything deeper, is dropped.
 	 *
 	 * @param array<mixed> $get Unslashed `$_GET`.
 	 * @return array<string, string|array<array-key, string>>
 	 */
 	public static function query( array $get ): array {
 		$query = array();
-		foreach ( $get as $key => $value ) {
-			if ( is_string( $value ) ) {
-				$query[ (string) $key ] = sanitize_text_field( $value );
-			} elseif ( 'f' === $key && is_array( $value ) ) {
-				$query[ (string) $key ] = array_map(
-					'sanitize_text_field',
-					array_filter( $value, 'is_string' )
-				);
+		foreach ( self::ARGS as $name ) {
+			if ( is_string( $get[ $name ] ?? null ) ) {
+				$query[ $name ] = sanitize_text_field( $get[ $name ] );
 			}
 		}
+		$filters = array();
+		foreach ( is_array( $get['f'] ?? null ) ? $get['f'] : array() as $name => $value ) {
+			if ( is_string( $value ) && self::is_filter( (string) $name ) ) {
+				$filters[ (string) $name ] = sanitize_text_field( $value );
+			}
+		}
+		if ( array() !== $filters ) {
+			$query['f'] = $filters;
+		}
 		return $query;
+	}
+
+	/**
+	 * Whether a name is a Plan filter.
+	 *
+	 * @param string $name Name under `f`.
+	 */
+	private static function is_filter( string $name ): bool {
+		return in_array( $name, self::FILTERS, true ) || 1 === preg_match( '/^(label|field):[a-z0-9_-]{1,64}$/D', $name );
 	}
 
 	/**

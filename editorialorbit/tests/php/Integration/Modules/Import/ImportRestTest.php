@@ -11,6 +11,7 @@ declare(strict_types=1);
 namespace EditorialOrbit\Tests\Integration\Modules\Import;
 
 use EditorialOrbit\Modules\Import\ImportRun;
+use EditorialOrbit\Modules\Import\RunAs;
 use WP_REST_Request;
 use WP_REST_Response;
 
@@ -333,5 +334,59 @@ final class ImportRestTest extends ImportTestCase {
 		$this->assertFileDoesNotExist( dirname( (string) $this->runs()->find( $plain )?->report_path ) . '/bundle.zip' );
 		$this->assertFileExists( (string) $this->runs()->find( $kept )?->bundle_path );
 		$this->assertFileExists( (string) $this->runs()->find( $plain )?->report_path, 'The report stays.' );
+	}
+
+	/**
+	 * An import runs as the person who starts it, or as someone they manage who can do no more
+	 * than they can: never as a more powerful account, and the right is checked again at work.
+	 *
+	 * @covers TC-IMP-005k
+	 */
+	public function test_an_import_never_runs_as_a_more_powerful_account(): void {
+		$body     = array(
+			'filename'   => 'b.zip',
+			'size'       => 10,
+			'sha256'     => str_repeat( 'a', 64 ),
+			'chunk_size' => 4096,
+		);
+		$delegate = self::factory()->user->create( array( 'role' => 'editor' ) );
+		get_userdata( $delegate )->add_cap( 'eorb_manage_settings' );
+		$author = self::factory()->user->create( array( 'role' => 'author' ) );
+
+		wp_set_current_user( $delegate );
+		$refused = $this->send( 'POST', '/import', $body + array( 'run_as_user_id' => $this->admin ) );
+		$this->assertSame( 403, $refused->get_status() );
+		$this->assertSame( 'eorb_import_user_forbidden', $refused->as_error()->get_error_code() );
+		$this->assertSame( 403, $this->send( 'POST', '/import', $body + array( 'run_as_user_id' => $author ) )->get_status(), 'Not without the right to edit that person.' );
+		$this->assertSame( 201, $this->send( 'POST', '/import', $body + array( 'run_as_user_id' => $delegate ) )->get_status(), 'As themselves.' );
+
+		// Even with edit_users and promote_users, an administrator can do more than they can.
+		get_userdata( $delegate )->add_cap( 'edit_users' );
+		get_userdata( $delegate )->add_cap( 'promote_users' );
+		$this->assertFalse( RunAs::allowed( $delegate, $this->admin ) );
+		if ( ! is_multisite() ) {
+			$this->assertTrue( RunAs::allowed( $delegate, $author ) );
+			$this->assertTrue( RunAs::allowed( $this->admin, $author ) );
+		}
+	}
+
+	/**
+	 * A run whose starter lost the right stops before its next batch, and the current user is
+	 * put back.
+	 *
+	 * @covers TC-IMP-005k
+	 */
+	public function test_a_run_stops_when_its_starter_loses_the_right(): void {
+		$delegate = self::factory()->user->create( array( 'role' => 'administrator' ) );
+		wp_set_current_user( $delegate );
+		$id = $this->upload( self::fixture( 'valid.zip' ), array( 'run_as_user_id' => $delegate ) );
+		( new \WP_User( $delegate ) )->set_role( 'subscriber' );
+		wp_set_current_user( 0 );
+		$this->work( $id );
+
+		$run = $this->runs()->find( $id );
+		$this->assertSame( 'failed', $run->status );
+		$this->assertStringContainsString( 'can no longer import', (string) $run->error );
+		$this->assertSame( 0, get_current_user_id() );
 	}
 }

@@ -13,9 +13,9 @@ use EditorialOrbit\Core\Settings\SettingsRegistry;
 use EditorialOrbit\Core\Teams\TeamService;
 use EditorialOrbit\Modules\Workflows\Rest\WorkflowsController;
 use EditorialOrbit\Modules\Workflows\Settings\WorkflowsTab;
-use EditorialOrbit\Modules\Workflows\Templates\DefaultWorkflowInstaller;
 use EditorialOrbit\Modules\Workflows\Templates\WorkflowRepository;
 use EditorialOrbit\Plugin;
+use EditorialOrbit\Tests\Support\ReviewSteps;
 
 /**
  * EO-SET-005, EO-WF-001.
@@ -31,7 +31,7 @@ final class SettingsStepsTest extends WorkflowsTestCase {
 
 	public function set_up(): void {
 		parent::set_up();
-		delete_option( DefaultWorkflowInstaller::SETTINGS_OPTION );
+		ReviewSteps::reset_to( 'post' );
 
 		$container = Plugin::instance()->container();
 		$container->get( SettingsRegistry::class )->add_schema( new WorkflowsTab( static fn(): WorkflowRepository => $container->get( WorkflowRepository::class ) ) );

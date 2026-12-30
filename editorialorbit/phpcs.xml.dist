@@ -2,7 +2,7 @@
 <!--
 	PHP_CodeSniffer rules for EditorialOrbit (free).
 	The same rules the wordpress.org reviewers read for: WordPress-Extra,
-	WordPress-Docs, PHP 8.1+ compatibility and WordPress 6.6+ APIs.
+	WordPress-Docs, PHP 8.1+ compatibility and WordPress 6.9+ APIs.
 	@see docs/03-architecture/codebase.md §4
 -->
 <ruleset name="EditorialOrbit">
@@ -24,7 +24,7 @@
 	<rule ref="WordPress-Docs"/>
 	<rule ref="PHPCompatibilityWP"/>
 	<config name="testVersion" value="8.1-"/>
-	<config name="minimum_wp_version" value="6.6"/>
+	<config name="minimum_wp_version" value="6.9"/>
 
 	<!-- PSR-4 class files: PascalCase file names, one class per file. -->
 	<rule ref="WordPress.Files.FileName">

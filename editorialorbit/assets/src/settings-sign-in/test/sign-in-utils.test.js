@@ -17,7 +17,7 @@ describe( 'readContext', () => {
 		expect( readContext( undefined ) ).toMatchObject( {
 			moduleOn: true,
 			disabledByConstant: false,
-			isEnterprise: false,
+			ssoOn: false,
 			notices: {},
 			lockoutHandledBy: null,
 			siteName: '',
@@ -40,8 +40,8 @@ describe( 'readContext', () => {
 } );
 
 describe( 'methodRows', () => {
-	it( 'shows Email and password, three more ways and one Enterprise row', () => {
-		const rows = methodRows( { isEnterprise: false } );
+	it( 'shows Email and password, three more ways and single sign-on', () => {
+		const rows = methodRows( { ssoOn: false } );
 		expect( rows.map( ( row ) => row.key ) ).toEqual( [
 			'password',
 			'google',
@@ -49,12 +49,11 @@ describe( 'methodRows', () => {
 			'sign_in_link',
 			'sso',
 		] );
+		expect( rows.filter( ( row ) => row.available ) ).toHaveLength( 4 );
+		expect( rows.every( ( row ) => ! ( 'tier' in row ) ) ).toBe( true );
 		expect(
-			rows.filter( ( row ) => row.tier === 'free' && row.available )
-		).toHaveLength( 4 );
-		const sso = rows.find( ( row ) => row.key === 'sso' );
-		expect( sso.tier ).toBe( 'enterprise' );
-		expect( sso.available ).toBe( false );
+			methodRows( { ssoOn: true } ).every( ( row ) => row.available )
+		).toBe( true );
 	} );
 } );
 

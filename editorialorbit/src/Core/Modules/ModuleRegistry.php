@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Holds module definitions and extensions. Passed to `eorb_register_modules`.
  *
- * Free seeds it with the whole Module switches table (overview.md §2.1,
+ * Core seeds it with the whole Module switches table (overview.md §2.1,
  * settings-schema.md `eorb_modules`). Modules built in a later milestone are
  * listed without a provider and stay off until their code ships (ADR-024: no
  * tiers, every local module is part of the one plugin).
@@ -46,7 +46,7 @@ final class ModuleRegistry {
 		'sso'           => array( 'EditorialOrbit\\Modules\\Sso\\SsoServiceProvider', array(), false ),
 		'agents'        => array( 'EditorialOrbit\\Modules\\Agents\\AgentsServiceProvider', array( 'plan', 'workflows' ), false ),
 		'images'        => array( 'EditorialOrbit\\Modules\\Images\\ImagesServiceProvider', array(), false ),
-		'sign_in'       => array( 'EditorialOrbit\\Modules\\SignIn\\SignInServiceProvider', array(), true ),
+		'sign_in'       => array( 'EditorialOrbit\\Modules\\SignIn\\SignInServiceProvider', array(), false ),
 	);
 
 	/**

@@ -2,7 +2,7 @@
 /**
  * The campaign brief (EO-BRF-008, M1-T107): `GET|PUT /campaigns/{id}/brief`.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -21,11 +21,11 @@ use WP_REST_Server;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Permissions (rest-api.md Plan Pro, R198): both routes first need `eorb_view_plan` and
+ * Permissions (rest-api.md Campaigns, R198): both routes first need `eorb_view_plan` and
  * `eorb_view_campaign`; a hidden or deleted campaign answers `404 eorb_not_found`. `PUT` then
  * needs `eorb_manage_campaigns`, else `403 rest_forbidden` (TC-BRF-008g). The body is checked
- * in the callback, after the permission check. The routes exist only while Pro's `plan_pro`
- * and the free Briefs module are on, so Free answers `404 rest_no_route`.
+ * in the callback, after the permission check. The routes exist only while `plan_pro`
+ * and the Briefs module are on; otherwise the answer is `404 rest_no_route`.
  *
  * `GET` answers the brief, or `404 eorb_no_brief` with `data.templates` (the templates a brief
  * can start from) and `data.can_edit`, so the Brief tab can offer "Add brief" in one call.

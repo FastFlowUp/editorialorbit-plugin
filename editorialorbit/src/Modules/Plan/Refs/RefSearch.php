@@ -9,13 +9,14 @@ declare(strict_types=1);
 
 namespace EditorialOrbit\Modules\Plan\Refs;
 
+use EditorialOrbit\Core\Admin\OwnScreens;
 use EditorialOrbit\Core\Refs;
 use WP_Admin_Bar;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Typing `TSK-41` (or `CPN-3` with Pro) and pressing Enter opens it:
+ * Typing `TSK-41` (or `CPN-3`) and pressing Enter opens it:
  *
  * - In wp-admin, node `eo-ref-search` holds a small GET form to `admin-post.php?action=eorb_open_ref`,
  *   which redirects to the task or campaign page, or shows "No task or campaign TSK-999".
@@ -49,12 +50,12 @@ final class RefSearch {
 	}
 
 	/**
-	 * `admin_bar_menu` (82, left of "+ New" and the bell): the form, in wp-admin only.
+	 * `admin_bar_menu` (82, left of "+ New" and the bell): the form, on EditorialOrbit screens only.
 	 *
 	 * @param WP_Admin_Bar $admin_bar The admin bar.
 	 */
 	public function add_node( WP_Admin_Bar $admin_bar ): void {
-		if ( ! is_admin() || ! current_user_can( 'eorb_view_plan' ) ) {
+		if ( ! OwnScreens::current() || ! current_user_can( 'eorb_view_plan' ) ) {
 			return;
 		}
 
@@ -82,7 +83,7 @@ final class RefSearch {
 	 * `admin_enqueue_scripts`: the form's few styles, on the admin bar's own stylesheet.
 	 */
 	public function enqueue_styles(): void {
-		if ( ! is_admin_bar_showing() || ! current_user_can( 'eorb_view_plan' ) ) {
+		if ( ! OwnScreens::current() || ! is_admin_bar_showing() || ! current_user_can( 'eorb_view_plan' ) ) {
 			return;
 		}
 

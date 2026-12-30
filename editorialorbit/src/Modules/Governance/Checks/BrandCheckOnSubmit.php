@@ -167,10 +167,6 @@ final class BrandCheckOnSubmit {
 			return;
 		}
 
-		$before = get_current_user_id();
-		if ( $user_id > 0 ) {
-			wp_set_current_user( $user_id );
-		}
 		try {
 			$text   = null !== $content ? DocText::of( $content->doc ) : '';
 			$result = $ai[0]->run( wpautop( $task->title . "\n\n" . $text ), 'full', $task->post_id, $task->id, $user_id );
@@ -207,8 +203,6 @@ final class BrandCheckOnSubmit {
 			);
 		} catch ( Throwable $error ) {
 			$this->checks->record( $task->id, 'brand_voice', $trigger, 'failed', 0, array( 'error' => 'internal' ), $version, $hash, $user_id );
-		} finally {
-			wp_set_current_user( $before );
 		}
 	}
 }

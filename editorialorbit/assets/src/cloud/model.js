@@ -129,7 +129,7 @@ export function serviceHelp( service ) {
 			);
 		case 'monitoring':
 			return __(
-				'The cloud checks this site every 5 minutes and alerts you when it’s down.',
+				'The cloud checks this site every 5 minutes and alerts you when it’s down, or when its health check fails after a plugin update.',
 				'editorialorbit'
 			);
 		case 'managed_ai':
@@ -350,36 +350,6 @@ export function relayMode( state ) {
 }
 
 /**
- * The managed updates line.
- *
- * @param {Object|null} updates `updates` from `GET /cloud`.
- * @return {string} Policy in words.
- */
-export function updatesLine( updates ) {
-	const policy =
-		updates && typeof updates === 'object' ? updates.policy : updates;
-	switch ( policy ) {
-		case 'auto':
-			return __( 'Automatic', 'editorialorbit' );
-		case 'staged':
-			return __( 'Staged: staging sites first', 'editorialorbit' );
-		case 'hold':
-			return updates?.held_at
-				? sprintf(
-						/* translators: %s: plugin version, e.g. 1.4.2. */
-						__( 'Held at %s', 'editorialorbit' ),
-						updates.held_at
-				  )
-				: __( 'On hold', 'editorialorbit' );
-		default:
-			return __(
-				'WordPress decides (your Plugins screen)',
-				'editorialorbit'
-			);
-	}
-}
-
-/**
  * The sentence for a connection that ended on the cloud's side.
  *
  * @param {string|null} notice `notice` from `GET /cloud`.
@@ -410,16 +380,6 @@ export function noticeMessage( notice ) {
 export function updateSummary( update ) {
 	if ( ! update || ! update.to ) {
 		return null;
-	}
-	if ( update.rolled_back ) {
-		return {
-			text: sprintf(
-				/* translators: %s: version. */
-				__( 'Rolled back to %s.', 'editorialorbit' ),
-				update.to
-			),
-			failed: false,
-		};
 	}
 	const failed = update.health && update.health.ok === false;
 	const what = sprintf(

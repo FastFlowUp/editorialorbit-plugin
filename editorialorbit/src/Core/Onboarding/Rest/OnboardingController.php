@@ -143,7 +143,7 @@ final class OnboardingController extends RestController {
 			return $allowed;
 		}
 
-		return current_user_can( 'create_users' ) ? true : $this->forbidden();
+		return current_user_can( 'create_users' ) && current_user_can( 'promote_users' ) ? true : $this->forbidden();
 	}
 
 	/**

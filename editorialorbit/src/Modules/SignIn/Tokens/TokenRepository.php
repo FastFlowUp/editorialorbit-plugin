@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- this repository is the only place that reads and writes eorb_auth_tokens; rows are single-use secrets, never cached.
 
 /**
- * Invites (Free) and sign-in links (Pro). Only the key's hash is stored. A token is used by one
+ * Invites and sign-in links. Only the key's hash is stored. A token is used by one
  * conditional `UPDATE` that changes exactly one row, so two requests can't both use it.
  *
  * @phpstan-type TokenRow array{id: int, user_id: int, purpose: string, token_hash: string, created_by: int|null, created_at: string, expires_at: string, used_at: string|null, revoked_at: string|null}
@@ -29,7 +29,7 @@ class TokenRepository extends Repository {
 	public const PURPOSE_INVITE = 'invite';
 
 	/**
-	 * Purpose of an emailed sign-in link (Pro).
+	 * Purpose of an emailed sign-in link.
 	 */
 	public const PURPOSE_SIGN_IN_LINK = 'sign_in_link';
 

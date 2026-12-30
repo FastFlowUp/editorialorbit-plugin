@@ -12,8 +12,8 @@ namespace EditorialOrbit\Core\Capabilities;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Every Stage 1 capability, installed by the free plugin whether or not its module
- * is on, so the role grid stays stable when Pro is added or removed
+ * Every Stage 1 capability, installed whether or not its module
+ * is on, so the role grid stays stable when modules are switched
  * (docs/03-architecture/capabilities.md §1 and §2, EO-CORE-005).
  *
  * @phpstan-type CapDefinition array{label: string, module: string, defaults: list<string>}
@@ -225,7 +225,7 @@ final class Capabilities {
 	}
 
 	/**
-	 * Forget the built registry, so filters are read again. Tests and Pro use this.
+	 * Forget the built registry, so filters are read again. Tests use this.
 	 */
 	public function flush(): void {
 		$this->definitions = null;

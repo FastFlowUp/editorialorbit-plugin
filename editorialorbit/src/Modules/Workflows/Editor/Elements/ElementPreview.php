@@ -177,7 +177,7 @@ class ElementPreview {
 			}
 		}
 
-		$css = function_exists( 'wp_get_global_stylesheet' ) ? (string) wp_get_global_stylesheet() : '';
+		$css = (string) wp_get_global_stylesheet();
 
 		return array(
 			'html'   => $printed . $html,

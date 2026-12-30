@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * DDL rules (data-model.md §1): dbDelta format, one column per line, `PRIMARY KEY  (col)` with two
  * spaces, KEY / UNIQUE KEY only, no foreign keys, no backticks. The 46 tables numbered 1–48 (R74);
- * 24 and 25 (intake) are parked (R41). The Pro Sites, SSO and Agents tables have their own migrations.
+ * 24 and 25 (intake) are parked (R41). The Sites, SSO and Agents tables have their own migrations.
  */
 final class Schema {
 

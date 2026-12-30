@@ -183,7 +183,7 @@ function followCrop( state ) {
 
 /**
  * Choose a ratio: the box takes it, centred on the current box or a given point (the focal
- * point, EO-WF-046); Free keeps the box.
+ * point, EO-WF-046); Core keeps the box.
  *
  * @param {Object}  state    State.
  * @param {string}  key      Ratio key.

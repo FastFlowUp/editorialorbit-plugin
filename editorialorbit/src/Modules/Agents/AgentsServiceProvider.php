@@ -216,10 +216,8 @@ final class AgentsServiceProvider implements ServiceProvider {
 		add_action( 'show_user_profile', array( $this, 'profile_section' ), 30 );
 		add_action( 'edit_user_profile', array( $this, 'profile_section' ), 30 );
 		add_action( 'admin_post_' . ProfileAgents::ACTION, array( $this, 'profile_disconnect' ) );
-		if ( WpAbilitiesBridge::available() ) {
-			add_action( 'wp_abilities_api_categories_init', array( $this, 'abilities_category' ) );
-			add_action( 'wp_abilities_api_init', array( $this, 'abilities_register' ) );
-		}
+		add_action( 'wp_abilities_api_categories_init', array( $this, 'abilities_category' ) );
+		add_action( 'wp_abilities_api_init', array( $this, 'abilities_register' ) );
 
 		if ( $c->has( SettingsRegistry::class ) ) {
 			$c->get( SettingsRegistry::class )->add_schema( new AgentsTab() );

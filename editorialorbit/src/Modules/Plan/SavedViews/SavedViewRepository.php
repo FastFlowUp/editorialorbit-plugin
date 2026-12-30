@@ -2,7 +2,7 @@
 /**
  * Saved views (`eorb_saved_views`).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

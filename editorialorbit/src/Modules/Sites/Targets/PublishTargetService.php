@@ -2,7 +2,7 @@
 /**
  * "Where to publish": a task's copies on other sites (M2-T38…T41, T45, T58).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

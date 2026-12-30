@@ -2,7 +2,7 @@
 /**
  * What rules on steps and reviewers do to a running task (EO-WF-037, M1-T116).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

@@ -48,14 +48,13 @@ final class AltTextBatchJob {
 	public function run( $payload ): void {
 		$ids     = is_array( $payload ) && is_array( $payload['ids'] ?? null ) ? array_map( 'intval', $payload['ids'] ) : array();
 		$user_id = is_array( $payload ) ? (int) ( $payload['user_id'] ?? 0 ) : 0;
-		$before  = get_current_user_id();
-		if ( $user_id > 0 ) {
-			wp_set_current_user( $user_id );
-		}
 
 		try {
+			if ( $user_id > 0 && ! user_can( $user_id, 'eorb_use_ai' ) ) {
+				return; // They may no longer use AI: the rest stays untouched.
+			}
 			foreach ( $ids as $id ) {
-				if ( ! $this->wanted( $id ) ) {
+				if ( ! $this->wanted( $id ) || ( $user_id > 0 && ! user_can( $user_id, 'edit_post', $id ) ) ) {
 					continue;
 				}
 				$parent = (int) wp_get_post_parent_id( $id );
@@ -77,7 +76,6 @@ final class AltTextBatchJob {
 				}
 			}
 		} finally {
-			wp_set_current_user( $before );
 			// Every image of the batch is handled (or left after the cap ran out), so the job's
 			// count always reaches its total.
 			self::advance( $user_id, count( $ids ) );

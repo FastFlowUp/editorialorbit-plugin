@@ -2,7 +2,7 @@
 /**
  * Health, structure and mappings of connected sites (M2-T36, M2-T37).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -12,6 +12,7 @@ namespace EditorialOrbit\Modules\Sites;
 use EditorialOrbit\Core\Activity\ActivityLogger;
 use EditorialOrbit\Modules\Sites\IntegrationHealth\IntegrationHealth;
 use EditorialOrbit\Modules\Sites\Mappings\MappingRepository;
+use EditorialOrbit\Support\RemoteData;
 use EditorialOrbit\Vendor\EditorialOrbit\ConnectorCore\Identity;
 use EditorialOrbit\Vendor\EditorialOrbit\ConnectorCore\Master\MasterClient;
 use EditorialOrbit\Support\Dates;
@@ -81,7 +82,7 @@ class SiteService {
 			return $outcome;
 		}
 
-		$health   = is_array( $outcome['data'] ) ? $outcome['data'] : array();
+		$health   = is_array( $outcome['data'] ) ? (array) RemoteData::clean( $outcome['data'] ) : array();
 		$core     = (string) ( $health['connector_core_version'] ?? '' );
 		$outdated = true === ( $health['outdated'] ?? false ) || ( '' !== $core && version_compare( $core, $this->settings->min_connector_core(), '<' ) );
 		$changes  = array(
@@ -159,9 +160,9 @@ class SiteService {
 					continue;
 				}
 				if ( 'post_types' === $part ) {
-					$structure['post_types'] = 1 === $page ? $data['post_types'] : $structure['post_types'];
+					$structure['post_types'] = 1 === $page ? (array) RemoteData::clean( $data['post_types'] ) : $structure['post_types'];
 				} else {
-					$structure[ $part ] = array_merge( $structure[ $part ], array_values( $data[ $part ] ) );
+					$structure[ $part ] = array_merge( $structure[ $part ], RemoteData::records( $data[ $part ] ) );
 				}
 			}
 			$totals = is_array( $data['total_pages'] ?? null ) ? array_map( 'intval', $data['total_pages'] ) : array();

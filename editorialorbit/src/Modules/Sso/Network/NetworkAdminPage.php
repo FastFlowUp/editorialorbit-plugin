@@ -73,8 +73,7 @@ final class NetworkAdminPage {
 			self::CAPABILITY,
 			self::SLUG,
 			array( self::class, 'render' ),
-			'dashicons-admin-network',
-			30
+			'dashicons-admin-network'
 		);
 		add_submenu_page(
 			self::SLUG,

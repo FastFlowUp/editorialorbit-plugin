@@ -1,6 +1,6 @@
 /**
  * Plan › Timeline (M1-T51, SCR-PLAN-04, EO-PLAN-014). Loaded on the Plan page by
- * PlanPro/Timeline/TimelineScreen.php for people with `eorb_view_timeline`, before the free
+ * Plan/Timeline/TimelineScreen.php for people with `eorb_view_timeline`, before the core
  * Plan bundle, and registers the `timeline` view (plan/views/registry.js):
  *
  *   window.editorialOrbit.plan.registerView( 'timeline', { component } );

@@ -237,8 +237,13 @@ class ImportRunner {
 
 		$previous_user = get_current_user_id();
 		$report        = ImportReport::load( self::state_path( $run ) );
-		$context       = new ImportContext( $run, new Bundle( self::bundle_dir( $run ) ), $this->map, $report, $this->container );
-		$finished      = false;
+		if ( ! RunAs::still_allowed( $run, 'eorb_manage_settings' ) ) {
+			$this->unlock( $run->id );
+			return $this->fail( $run, $report, __( 'The import stopped: the person who started it can no longer import as this user.', 'editorialorbit' ) );
+		}
+		$context  = new ImportContext( $run, new Bundle( self::bundle_dir( $run ) ), $this->map, $report, $this->container );
+		$finished = false;
+		$stopped  = null;
 
 		try {
 			wp_set_current_user( $run->run_as_user_id );
@@ -248,13 +253,15 @@ class ImportRunner {
 				}
 			);
 		} catch ( Throwable $error ) {
-			$this->unlock( $run->id );
+			$stopped = $error->getMessage();
+		} finally {
 			wp_set_current_user( $previous_user );
-			/* translators: %s: error message. */
-			return $this->fail( $run, $report, sprintf( __( 'The import stopped: %s', 'editorialorbit' ), $error->getMessage() ) );
+			$this->unlock( $run->id );
 		}
-		wp_set_current_user( $previous_user );
-		$this->unlock( $run->id );
+		if ( null !== $stopped ) {
+			/* translators: %s: error message. */
+			return $this->fail( $run, $report, sprintf( __( 'The import stopped: %s', 'editorialorbit' ), $stopped ) );
+		}
 
 		$fresh = $this->runs->find( $run->id ) ?? $run;
 		if ( ! empty( $finished ) && ! $fresh->is_finished() ) {

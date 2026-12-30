@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace EditorialOrbit\Modules\Plan\Reports;
 
+use EditorialOrbit\Core\Refs;
 use EditorialOrbit\Core\Rest\RestError;
 
 defined( 'ABSPATH' ) || exit;
@@ -269,7 +270,7 @@ class OpsChartTemplates {
 				continue;
 			}
 			$out[] = array(
-				'x' => $campaign['title'],
+				'x' => current_user_can( 'eorb_view_campaign', $campaign['id'] ) ? $campaign['title'] : Refs::campaign( $campaign['id'] ),
 				'y' => max( 0, ReportFilters::span( $start, $done ) - 1 ),
 			);
 		}

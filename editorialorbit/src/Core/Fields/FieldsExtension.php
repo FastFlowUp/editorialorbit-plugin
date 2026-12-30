@@ -1,8 +1,8 @@
 <?php
 /**
- * Pro custom fields (R12, EO-SET-007, M1-T21): a Core extension (overview.md §2.1).
+ * Custom fields (R12, EO-SET-007, M1-T21): a Core extension (overview.md §2.1).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -20,10 +20,10 @@ use EditorialOrbit\Core\Fields\Rest\FieldsController;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Loaded by the free module loader with Core when Pro is entitled. Adds the `/fields` routes,
+ * Loaded by the module loader with Core. Adds the `/fields` routes,
  * the Settings › Fields & labels script and the task, campaign, Plan filter and step bridges
  * (TaskFields). boot() only adds hooks; services (and the database) are resolved when the
- * hooks run. The tables come with the free plugin's schema.
+ * hooks run. The tables come with Core's schema.
  */
 final class FieldsExtension implements ServiceProvider {
 
@@ -280,12 +280,12 @@ final class FieldsExtension implements ServiceProvider {
 	}
 
 	/**
-	 * Nothing to install: the tables come with the free plugin's schema.
+	 * Nothing to install: the tables come with Core's schema.
 	 */
 	public function activate(): void {}
 
 	/**
-	 * Definitions and values stay when Pro is off (overview.md rule 1).
+	 * Definitions and values stay when the module is off (overview.md rule 1).
 	 */
 	public function deactivate(): void {}
 

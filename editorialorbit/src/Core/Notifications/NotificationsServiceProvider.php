@@ -93,6 +93,7 @@ final class NotificationsServiceProvider implements ServiceProvider {
 		add_action( 'action_scheduler_init', array( $this, 'ensure_recurring' ) );
 		add_action( 'admin_bar_menu', array( $this, 'admin_bar' ), 80 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_drawer' ) );
+		( new ToolbarPreference() )->register();
 		add_action( 'show_user_profile', array( $this, 'render_profile' ) );
 		add_action( 'edit_user_profile', array( $this, 'render_profile' ) );
 		add_action( 'personal_options_update', array( $this, 'save_profile' ) );
@@ -173,7 +174,7 @@ final class NotificationsServiceProvider implements ServiceProvider {
 	 * wp-admin page that shows the bell. It loads like a screen bundle, on top of Orbit UI.
 	 */
 	public function enqueue_drawer(): void {
-		if ( ! is_admin_bar_showing() || ! AdminBarItem::is_editorial_user( wp_get_current_user() ) ) {
+		if ( ! is_admin_bar_showing() || ! AdminBarItem::is_editorial_user( wp_get_current_user() ) || ! ToolbarPreference::shows( get_current_user_id() ) ) {
 			return;
 		}
 

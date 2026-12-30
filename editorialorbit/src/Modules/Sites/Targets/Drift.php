@@ -2,7 +2,7 @@
 /**
  * "Changed on the site": webhooks and pulled events from sites (M2-T41, EO-HUB-014).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -19,6 +19,7 @@ use EditorialOrbit\Modules\Sites\Site;
 use EditorialOrbit\Modules\Sites\SiteRepository;
 use EditorialOrbit\Modules\Sites\SyncEventRepository;
 use EditorialOrbit\Support\Dates;
+use EditorialOrbit\Support\RemoteData;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -65,6 +66,7 @@ class Drift {
 	 * @return bool Whether it was new.
 	 */
 	public function receive( Site $site, array $envelope ): bool {
+		$envelope = (array) RemoteData::clean( $envelope );
 		$event_id = (string) ( $envelope['event_id'] ?? '' );
 		$event    = (string) ( $envelope['event'] ?? '' );
 		if ( '' === $event_id || '' === $event ) {
@@ -131,7 +133,8 @@ class Drift {
 				if ( 'deactivated' === ( $health['status'] ?? '' ) ) {
 					$this->sites->update( $site->id, array( 'status' => Site::STATUS_OFFLINE ) );
 				} elseif ( null !== $this->jobs ) {
-					$this->jobs->enqueue_async( SiteJobs::HEALTH_POLL, array(), SiteJobs::MODULE );
+					// Its own payload: the hourly check with an empty one is always queued already.
+					$this->jobs->enqueue_async( SiteJobs::HEALTH_POLL, array( 'trigger' => 'site' ), SiteJobs::MODULE );
 				}
 				$this->events->finish( $sync_event_id, 'done' );
 				break;

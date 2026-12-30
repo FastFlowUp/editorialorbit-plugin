@@ -619,4 +619,92 @@ final class ReportsTest extends AnalyticsTestCase {
 		$widget->add();
 		$this->assertTrue( isset( $wp_meta_boxes['dashboard']['normal']['core'][ \EditorialOrbit\Core\Admin\DashboardWidget::ID ] ) );
 	}
+
+	/**
+	 * `read_private_posts` is for posts: a private page or custom post needs its own type's
+	 * capability, in the post report, in lists and in totals.
+	 *
+	 * @covers TC-ANA-012c
+	 */
+	public function test_private_posts_need_their_own_types_capability(): void {
+		register_post_type(
+			'eorb_case',
+			array(
+				'public'          => true,
+				'capability_type' => array( 'eorb_case', 'eorb_cases' ),
+				'map_meta_cap'    => true,
+			)
+		);
+		$owner = self::factory()->user->create( array( 'role' => 'administrator' ) );
+		$ids   = array();
+		foreach ( array( 'post', 'page', 'eorb_case' ) as $type ) {
+			$ids[ $type ] = $this->post(
+				'private-' . $type,
+				array(
+					'post_type'   => $type,
+					'post_status' => 'private',
+					'post_author' => $owner,
+				)
+			);
+			$this->metrics( $ids[ $type ], '2026-10-20', array( 'pageviews' => 10 ) );
+		}
+
+		$reader = $this->sign_in( 'author' );
+		get_userdata( $reader )->add_cap( 'read_private_posts' );
+		wp_set_current_user( 0 );
+		wp_set_current_user( $reader );
+
+		$this->assertSame( 200, $this->call( 'GET', '/reports/posts/' . $ids['post'] )->get_status() );
+		$this->assertSame( 404, $this->call( 'GET', '/reports/posts/' . $ids['page'] )->get_status() );
+		$this->assertSame( 404, $this->call( 'GET', '/reports/posts/' . $ids['eorb_case'] )->get_status() );
+		$data = $this->call( 'GET', '/reports/content', array( 'group_by' => 'post' ) )->get_data();
+		$this->assertSame( array( $ids['post'] ), array_column( $data['rows'], 'group_id' ) );
+		$this->assertSame( 10, $data['totals']['pageviews']['value'] );
+		unregister_post_type( 'eorb_case' );
+	}
+
+	/**
+	 * A report can't be filtered by, or name, a campaign the reader may not view.
+	 *
+	 * @covers TC-ANA-008l
+	 */
+	public function test_a_hidden_campaign_is_not_named_or_filtered_by(): void {
+		global $wpdb;
+		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- test fixture.
+			$wpdb->prefix . 'eorb_campaigns',
+			array(
+				'title'      => 'Secret acquisition',
+				'members'    => '{"users":[],"roles":["administrator"]}',
+				'path'       => '/',
+				'created_at' => '2026-10-01 00:00:00',
+				'updated_at' => '2026-10-01 00:00:00',
+			)
+		);
+		$campaign = (int) $wpdb->insert_id;
+		$wpdb->update( $wpdb->prefix . 'eorb_campaigns', array( 'path' => '/' . $campaign . '/' ), array( 'id' => $campaign ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- test fixture.
+		$post = $this->post( 'piece' );
+		$this->container()->get( TaskRepository::class )->insert(
+			array(
+				'title'       => 'Piece',
+				'post_id'     => $post,
+				'campaign_id' => $campaign,
+				'status'      => 'published',
+				'created_by'  => 1,
+			)
+		);
+		$this->metrics( $post, '2026-10-20', array( 'pageviews' => 7 ) );
+
+		$reader = $this->sign_in( 'author' );
+		get_userdata( $reader )->add_cap( 'eorb_manage_campaigns', false );
+		wp_set_current_user( 0 );
+		wp_set_current_user( $reader );
+		$rows = $this->call( 'GET', '/reports/content', array( 'group_by' => 'campaign' ) )->get_data()['rows'];
+		$this->assertStringNotContainsString( 'Secret', (string) wp_json_encode( $rows ) );
+		$this->assertSame( 404, $this->call( 'GET', '/reports/content', array( 'campaign' => array( $campaign ) ) )->get_status() );
+
+		$this->sign_in( 'administrator' );
+		$rows = $this->call( 'GET', '/reports/content', array( 'group_by' => 'campaign' ) )->get_data()['rows'];
+		$this->assertSame( 'Secret acquisition', $rows[0]['group_label'] );
+		$this->assertSame( 200, $this->call( 'GET', '/reports/content', array( 'campaign' => array( $campaign ) ) )->get_status() );
+	}
 }

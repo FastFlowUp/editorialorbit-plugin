@@ -1,5 +1,5 @@
 /**
- * Pure helpers for Settings › Single sign-on (SCR-SSO-01, SCR-SSO-02).
+ * Pure helpers for Settings › Single sign-on (SCR-SSO-01).
  */
 import { __, _n, sprintf } from '@wordpress/i18n';
 
@@ -32,7 +32,6 @@ export function readContext( raw ) {
 		administrators: list( source.administrators ),
 		workOwners: list( source.workOwners ),
 		currentUserId: Number( source.currentUserId ) || 0,
-		scimBaseUrl: String( source.scimBaseUrl || '' ),
 		siteName: String( source.siteName || '' ),
 	};
 }
@@ -41,7 +40,7 @@ export function readContext( raw ) {
  * The view the URL asks for.
  *
  * @param {string} search `location.search`.
- * @return {{name: string, step: number, connection: number, section: string}} View.
+ * @return {{name: string, step: number, connection: number}} View.
  */
 export function readView( search ) {
 	const params = new URLSearchParams( search || '' );
@@ -52,30 +51,21 @@ export function readView( search ) {
 			name: 'setup',
 			step: Math.min( 5, Math.max( 1, step || 1 ) ),
 			connection,
-			section: '',
 		};
 	}
-	if ( params.get( 'view' ) === 'provisioning' && connection ) {
-		const section = params.get( 'section' );
-		return {
-			name: 'provisioning',
-			step: 0,
-			connection,
-			section: [ 'people', 'groups', 'log' ].includes( section )
-				? section
-				: 'people',
-		};
+	if ( params.get( 'view' ) === 'people' ) {
+		return { name: 'people', step: 0, connection: 0 };
 	}
 	if ( connection ) {
-		return { name: 'connection', step: 0, connection, section: '' };
+		return { name: 'connection', step: 0, connection };
 	}
-	return { name: 'list', step: 0, connection: 0, section: '' };
+	return { name: 'list', step: 0, connection: 0 };
 }
 
 /**
  * A URL on this tab with view parameters (keeps `page` and `tab`).
  *
- * @param {Object} view   `{action?, step?, connection?, view?, section?}`.
+ * @param {Object} view   `{action?, step?, connection?, view?}`.
  * @param {string} [base] Current URL.
  * @return {string} The URL.
  */
@@ -297,27 +287,17 @@ export function requireConfirmLines( { providerLabel, adminName } ) {
 }
 
 /**
- * Whether saving these rules needs the Administrator confirmation (EO-SSO-006): a rule maps to
- * Administrator that wasn't there when the rules were loaded.
+ * Roles a sign-in provider may give, as picker options: never one that can manage the site.
  *
- * @param {Array} rules Rules now.
- * @param {Array} saved Rules as loaded.
- * @return {string[]} Groups newly mapped to Administrator.
+ * @param {Array} roles Roles `{key, name, provider}`.
+ * @return {Array<{value: string, label: string}>} Options.
  */
-export function newAdminGroups( rules, saved ) {
-	const before = new Set(
-		( saved || [] )
-			.filter( ( rule ) => rule.role === 'administrator' )
-			.map( ( rule ) => String( rule.group ).toLowerCase() )
-	);
-	return ( rules || [] )
+export function providerRoles( roles ) {
+	return ( roles || [] )
 		.filter(
-			( rule ) =>
-				rule.role === 'administrator' &&
-				String( rule.group ).trim() !== '' &&
-				! before.has( String( rule.group ).toLowerCase() )
+			( role ) => role.key !== 'administrator' && role.provider !== false
 		)
-		.map( ( rule ) => rule.group );
+		.map( ( role ) => ( { value: role.key, label: role.name } ) );
 }
 
 /**
@@ -423,10 +403,9 @@ export function normalizeConnection( raw ) {
 			: [],
 		jit_enabled: c.jit_enabled !== false && c.jit_enabled !== 0,
 		sync_roles: c.sync_roles !== false && c.sync_roles !== 0,
-		scim_enabled: c.scim_enabled === true || c.scim_enabled === 1,
 		default_role:
 			c.default_role === undefined || c.default_role === null
-				? 'contributor'
+				? 'subscriber'
 				: String( c.default_role ),
 		certificates: Array.isArray( c.certificates ) ? c.certificates : [],
 		endpoints: c.sp || c.rp || {},
@@ -686,77 +665,6 @@ export function attributeRows( attributes ) {
 		name,
 		values: ( Array.isArray( values ) ? values : [ values ] ).map( String ),
 	} ) );
-}
-
-/**
- * A provisioning key shown masked: `eorb_scim_••••a91c`.
- *
- * @param {string} last4 Last 4 characters.
- * @return {string} Text.
- */
-export function maskedKey( last4 ) {
-	return `eorb_scim_••••${ last4 || '' }`;
-}
-
-/**
- * Result chip words for a provisioning log row.
- *
- * @param {string} result `done`, `refused`, `failed`.
- * @return {{label: string, color: string}} Chip.
- */
-export function resultChip( result ) {
-	switch ( result ) {
-		case 'done':
-			return { label: __( 'Done', 'editorialorbit' ), color: '#1F7A4D' };
-		case 'refused':
-			return {
-				label: __( 'Refused', 'editorialorbit' ),
-				color: '#B42318',
-			};
-		default:
-			return {
-				label: __( 'Couldn’t apply', 'editorialorbit' ),
-				color: '#B45309',
-			};
-	}
-}
-
-/**
- * How many recent changes must all be refused before SCR-SSO-02 warns (EO-SSO-016).
- */
-export const REFUSED_STREAK = 20;
-
-/**
- * Whether the provider's last {@link REFUSED_STREAK} changes were all refused or couldn't
- * apply: the amber "last 20 changes were refused" notice on SCR-SSO-02.
- *
- * @param {Array|null} rows Recent changes, newest first.
- * @return {boolean} Show the notice.
- */
-export function refusedStreak( rows ) {
-	if ( ! Array.isArray( rows ) || rows.length < REFUSED_STREAK ) {
-		return false;
-	}
-	return rows
-		.slice( 0, REFUSED_STREAK )
-		.every( ( row ) => row && row.result !== 'done' );
-}
-
-/**
- * "Added by" words for a person.
- *
- * @param {string} source `sso`, `scim`, `manual`.
- * @return {string} Words.
- */
-export function sourceWords( source ) {
-	switch ( source ) {
-		case 'scim':
-			return __( 'Automatic account updates', 'editorialorbit' );
-		case 'manual':
-			return __( 'By hand', 'editorialorbit' );
-		default:
-			return __( 'First sign-in', 'editorialorbit' );
-	}
 }
 
 /**

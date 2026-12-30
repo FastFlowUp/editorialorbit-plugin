@@ -2,7 +2,7 @@
 /**
  * `eorb_campaign_health_recalc`: recalculate campaign health (EO-PLAN-027, EO-PLAN-020, jobs.md).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

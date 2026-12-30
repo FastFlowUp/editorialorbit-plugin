@@ -365,7 +365,7 @@ final class TasksController extends RestController {
 		$args = $request->get_params();
 
 		/**
-		 * Filters the `GET /tasks` arguments before they become a query (Pro expands `campaign`
+		 * Filters the `GET /tasks` arguments before they become a query (a module expands `campaign`
 		 * into `campaign_ids`).
 		 *
 		 * @param array           $args    Arguments.
@@ -651,7 +651,7 @@ final class TasksController extends RestController {
 			'post_id'            => $task->post_id,
 			'post_status'        => null === $post ? null : $post->post_status,
 			'page_url'           => Url::task( $task->id ),
-			'managed'            => null !== $post && (bool) get_post_meta( $post->ID, '_eorb_managed', true ),
+			'managed'            => null !== $post && $this->linker->is_gated( $post->post_type ) && (bool) get_post_meta( $post->ID, '_eorb_managed', true ),
 			'detached'           => null !== $post && '' !== get_post_meta( $post->ID, '_eorb_detached', true ),
 			'planned_at'         => Dates::to_iso( $task->planned_at ),
 			'planned_all_day'    => $task->planned_all_day,

@@ -12,10 +12,7 @@ import { StepHeading } from './StepHeading';
 export function IntroStep( { headingRef } ) {
 	const checks = [
 		__( 'Your WordPress is ready.', 'editorialorbit' ),
-		__(
-			'Editors and writers get the clean, light EditorialOrbit look.',
-			'editorialorbit'
-		),
+		__( 'Every feature on your site is free.', 'editorialorbit' ),
 	].filter( Boolean );
 
 	return (

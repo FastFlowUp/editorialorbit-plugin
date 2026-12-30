@@ -85,13 +85,13 @@ final class LoginBranding {
 	}
 
 	/**
-	 * `login_headertext`: on the Sign-in page, the uploaded logo replaces the mark and site name.
+	 * `login_headertext`: on the Sign-in page, the uploaded logo replaces the site icon and name.
 	 *
 	 * @param mixed $text Header text so far.
 	 * @return mixed
 	 */
 	public function header_text( $text ) {
-		if ( ! $this->settings->enabled() || ! is_string( $text ) || ! str_contains( $text, 'eo-login__mark' ) ) {
+		if ( ! $this->settings->enabled() || ! is_string( $text ) || ! str_contains( $text, 'eo-login__site' ) ) {
 			return $text;
 		}
 

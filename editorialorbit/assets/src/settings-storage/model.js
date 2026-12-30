@@ -23,8 +23,8 @@ export const ADVANCED_KEYS = [
 ];
 
 /**
- * The Provider menu: Amazon S3, Cloudflare R2 and other S3-compatible services, with
- * EditorialOrbit Cloud listed but disabled until it ships (TC-STO-001d).
+ * The Provider menu: Amazon S3, Cloudflare R2 and other S3-compatible services
+ * (TC-STO-001d).
  *
  * @return {Array<{value: string, label: string, description?: string, disabled?: boolean}>} Options.
  */
@@ -41,15 +41,6 @@ export function providerOptions() {
 		{
 			value: 'other',
 			label: __( 'Other S3-compatible', 'editorialorbit' ),
-		},
-		{
-			value: 'cloud',
-			label: __( 'EditorialOrbit Cloud', 'editorialorbit' ),
-			description: __(
-				'Coming in EditorialOrbit Cloud',
-				'editorialorbit'
-			),
-			disabled: true,
 		},
 	];
 }

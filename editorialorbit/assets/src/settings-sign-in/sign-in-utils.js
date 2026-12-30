@@ -9,7 +9,7 @@ import { __, sprintf } from '@wordpress/i18n';
  * safe defaults when it's missing.
  *
  * @param {Object|undefined} raw The printed object.
- * @return {{moduleOn: boolean, disabledByConstant: boolean, isEnterprise: boolean, notices: Object<string, string>, lockoutHandledBy: string|null, siteName: string, trustedProxies: boolean}} Context.
+ * @return {{moduleOn: boolean, disabledByConstant: boolean, ssoOn: boolean, notices: Object<string, string>, lockoutHandledBy: string|null, siteName: string, trustedProxies: boolean}} Context.
  */
 export function readContext( raw ) {
 	const value = raw && typeof raw === 'object' ? raw : {};
@@ -20,7 +20,7 @@ export function readContext( raw ) {
 	return {
 		moduleOn: value.moduleOn !== false,
 		disabledByConstant: value.disabledByConstant === true,
-		isEnterprise: value.isEnterprise === true,
+		ssoOn: value.ssoOn === true,
 		notices,
 		lockoutHandledBy:
 			typeof value.lockoutHandledBy === 'string'
@@ -65,10 +65,10 @@ export function readContext( raw ) {
 }
 
 /**
- * The rows of **Ways to sign in**: key, name, one line, tier and whether this site has it.
+ * The rows of **Ways to sign in**: key, name, one line and whether it is on.
  *
- * @param {{isEnterprise: boolean}} context Tiers.
- * @return {Array<{key: string, name: string, description: string, tier: string, available: boolean}>} Rows.
+ * @param {{ssoOn: boolean}} context Screen context.
+ * @return {Array<{key: string, name: string, description: string, available: boolean}>} Rows.
  */
 export function methodRows( context ) {
 	return [
@@ -79,14 +79,12 @@ export function methodRows( context ) {
 				'People sign in with their WordPress password.',
 				'editorialorbit'
 			),
-			tier: 'free',
 			available: true,
 		},
 		{
 			key: 'google',
 			name: __( 'Continue with Google', 'editorialorbit' ),
 			description: __( 'Company Google accounts.', 'editorialorbit' ),
-			tier: 'free',
 			available: true,
 		},
 		{
@@ -96,7 +94,6 @@ export function methodRows( context ) {
 				'Work or school Microsoft accounts.',
 				'editorialorbit'
 			),
-			tier: 'free',
 			available: true,
 		},
 		{
@@ -106,7 +103,6 @@ export function methodRows( context ) {
 				'A link that works once, for 15 minutes.',
 				'editorialorbit'
 			),
-			tier: 'free',
 			available: true,
 		},
 		{
@@ -116,15 +112,14 @@ export function methodRows( context ) {
 				'Your company’s sign-in provider.',
 				'editorialorbit'
 			),
-			tier: 'enterprise',
-			available: context.isEnterprise,
+			available: context.ssoOn,
 		},
 	];
 }
 
 /**
  * Whether Email and password may be switched off: another way on and an emergency admin
- * chosen (EO-AUTH-009). Never in Free.
+ * chosen (EO-AUTH-009).
  *
  * @param {Object} values Current values.
  * @return {boolean} Whether the switch can move.

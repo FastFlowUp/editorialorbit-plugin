@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Needs `eorb_view_plan` plus the object's view capability (`eorb_view_task` or
  * `eorb_view_campaign`). A reference that doesn't exist, or that the user can't see, answers
- * `404 eorb_not_found`; campaign references resolve only when Pro's campaign lookup is bound.
+ * `404 eorb_not_found`; campaign references resolve only when the module's campaign lookup is bound.
  */
 final class RefsController extends RestController {
 

@@ -3,7 +3,7 @@
  * Sub-campaigns: move a campaign to a new parent and delete a parent (EO-PLAN-012,
  * EO-PLAN-022, EO-PLAN-023).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

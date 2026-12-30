@@ -63,42 +63,22 @@ final class LoginPageTest extends AuthTestCase {
 	}
 
 	/**
-	 * Before WordPress 6.7 core prints the logo as a plain `<h1>`, a second level-one heading
-	 * next to "Sign in to {site}"; it gets 6.7's `role="presentation"` markup. On 6.7 and later
-	 * nothing is touched.
+	 * The header is the site's: its name, with its icon when it has one. EditorialOrbit's mark,
+	 * name and address never show (Guideline 10, R1002).
 	 *
-	 * @covers TC-AUTH-001c
+	 * @covers TC-AUTH-001d
 	 */
-	public function test_logo_heading_on_wordpress_before_6_7(): void {
-		global $wp_version;
+	public function test_header_never_credits_editorialorbit(): void {
+		$header = (string) apply_filters( 'login_headertext', 'Powered by WordPress' );
+		$this->assertStringNotContainsString( '<svg', $header );
+		$this->assertStringNotContainsString( '<img', $header );
+		$this->assertStringContainsString( esc_html( get_bloginfo( 'name' ) ), $header );
+		$this->assertStringNotContainsStringIgnoringCase( 'EditorialOrbit', wp_strip_all_tags( $header ) );
 
-		$screen = new LoginScreen( $this->container()->get( ConflictDetector::class ), $this->container()->get( Lockout::class ) );
-		$core   = "<div id=\"login\">\n\t\t<h1><a href=\"https://lumen.test/\">Lumen</a></h1>\n";
-		$kept   = $wp_version;
-
-		try {
-			// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- the test pretends to run on 6.6.
-			$wp_version = '6.6.2';
-			ob_start();
-			$screen->start_logo();
-			echo $core; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixture markup.
-			$this->assertSame( 'message', $screen->end_logo( 'message' ) );
-			$old = (string) ob_get_clean();
-
-			// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- and on 6.7.
-			$wp_version = '6.7.1';
-			ob_start();
-			$screen->start_logo();
-			echo $core; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixture markup.
-			$screen->end_logo( 'message' );
-			$new = (string) ob_get_clean();
-		} finally {
-			// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- restore.
-			$wp_version = $kept;
-		}
-
-		$this->assertStringContainsString( '<h1 role="presentation" class="wp-login-logo"><a href="https://lumen.test/">Lumen</a></h1>', $old );
-		$this->assertSame( $core, $new );
+		$icon = self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/canola.jpg' );
+		update_option( 'site_icon', $icon );
+		$this->assertStringContainsString( '<span class="eo-login__mark"><img', (string) apply_filters( 'login_headertext', '' ) );
+		delete_option( 'site_icon' );
 	}
 
 	/**
@@ -212,7 +192,7 @@ final class LoginPageTest extends AuthTestCase {
 	}
 
 	/**
-	 * An outside `redirect_to` is ignored (lands on Home); one on this site is honoured.
+	 * An outside `redirect_to` is ignored (WordPress's landing page); one on this site is honoured.
 	 *
 	 * @covers TC-AUTH-002e
 	 */
@@ -220,14 +200,16 @@ final class LoginPageTest extends AuthTestCase {
 		$user = self::factory()->user->create_and_get( array( 'role' => 'editor' ) );
 		$user->add_cap( 'eorb_view_plan' );
 
-		$home = admin_url( 'admin.php?page=eorb-home' );
-
-		$this->assertSame( $home, apply_filters( 'login_redirect', admin_url(), 'https://evil.example/', $user ) );
-		$this->assertSame( $home, apply_filters( 'login_redirect', admin_url(), admin_url(), $user ) );
+		$this->assertSame( admin_url(), apply_filters( 'login_redirect', admin_url(), 'https://evil.example/', $user ) );
+		$this->assertSame( admin_url(), apply_filters( 'login_redirect', admin_url(), admin_url(), $user ), 'WordPress\'s own landing page stays (R1002).' );
 		$this->assertSame( '/wp-admin/edit.php', apply_filters( 'login_redirect', admin_url(), '/wp-admin/edit.php', $user ) );
 
 		$subscriber = self::factory()->user->create_and_get( array( 'role' => 'subscriber' ) );
 		$this->assertSame( admin_url(), apply_filters( 'login_redirect', admin_url(), '', $subscriber ) );
+
+		// Someone who only reviews (no posts of their own) would get their profile page.
+		$subscriber->add_cap( 'eorb_view_plan' );
+		$this->assertSame( admin_url( 'admin.php?page=eorb-home' ), apply_filters( 'login_redirect', admin_url( 'profile.php' ), '', $subscriber ) );
 	}
 
 	/**

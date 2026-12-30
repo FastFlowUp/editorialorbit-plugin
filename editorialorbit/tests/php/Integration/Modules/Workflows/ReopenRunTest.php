@@ -12,7 +12,7 @@ namespace EditorialOrbit\Tests\Integration\Modules\Workflows;
 use EditorialOrbit\Core\Jobs\JobScheduler;
 use EditorialOrbit\Modules\Workflows\Jobs\ScheduledPublishJob;
 use EditorialOrbit\Modules\Workflows\Runs\Run;
-use EditorialOrbit\Modules\Workflows\Templates\DefaultWorkflowInstaller;
+use EditorialOrbit\Tests\Support\ReviewSteps;
 use WP_REST_Response;
 
 /**
@@ -22,7 +22,7 @@ final class ReopenRunTest extends WorkflowsTestCase {
 
 	public function tear_down(): void {
 		as_unschedule_all_actions( '', array(), JobScheduler::group( ScheduledPublishJob::MODULE ) );
-		delete_option( DefaultWorkflowInstaller::SETTINGS_OPTION );
+		ReviewSteps::reset_to( 'post' );
 		parent::tear_down();
 	}
 

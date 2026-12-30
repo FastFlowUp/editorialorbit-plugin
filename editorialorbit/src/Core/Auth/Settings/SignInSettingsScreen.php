@@ -52,17 +52,27 @@ final class SignInSettingsScreen {
 	private Closure $module_on;
 
 	/**
+	 * Whether module `sso` is on.
+	 *
+	 * @var (Closure(): bool)|null
+	 */
+	private ?Closure $sso_on;
+
+	/**
 	 * Build the screen helper.
 	 *
 	 * @param ConflictDetector $conflicts Conflict detection.
 	 * @param AuthEvents       $events    Activity log events.
 	 * @param Closure          $module_on Whether module `sign_in` is on.
+	 * @param Closure|null     $sso_on    Whether module `sso` is on.
 	 * @phpstan-param Closure(): bool $module_on
+	 * @phpstan-param (Closure(): bool)|null $sso_on
 	 */
-	public function __construct( ConflictDetector $conflicts, AuthEvents $events, Closure $module_on ) {
+	public function __construct( ConflictDetector $conflicts, AuthEvents $events, Closure $module_on, ?Closure $sso_on = null ) {
 		$this->conflicts = $conflicts;
 		$this->events    = $events;
 		$this->module_on = $module_on;
+		$this->sso_on    = $sso_on;
 	}
 
 	/**
@@ -101,8 +111,8 @@ final class SignInSettingsScreen {
 		$base = array(
 			'moduleOn'           => (bool) ( $this->module_on )(),
 			'disabledByConstant' => AuthServiceProvider::disabled_by_constant(),
-			// No Enterprise entitlement exists in Stage 1 yet; SSO shows its tier label.
-			'isEnterprise'       => false,
+			// Single sign-on is a feature switch like the others; its own tab sets it up.
+			'ssoOn'              => null !== $this->sso_on && (bool) ( $this->sso_on )(),
 			'notices'            => $this->conflicts->notices(),
 			'lockoutHandledBy'   => $this->conflicts->handled_by( 'lockout' ),
 			'siteName'           => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),

@@ -90,7 +90,7 @@ final class JsonRenderer extends Renderer {
 				$item['tags'] = $tags;
 			}
 
-			$ext = array( 'about' => Extension::ABOUT );
+			$ext = array();
 			if ( array() !== $feed->extensions['labels'] ) {
 				$ext['labels'] = (object) $entry['labels'];
 			}
@@ -100,7 +100,7 @@ final class JsonRenderer extends Renderer {
 			if ( null !== $data['image'] ) {
 				$ext['image_alt'] = $data['image']['alt'];
 			}
-			if ( count( $ext ) > 1 ) {
+			if ( array() !== $ext ) {
 				$item['_editorialorbit'] = $ext;
 			}
 			$items[] = $item;

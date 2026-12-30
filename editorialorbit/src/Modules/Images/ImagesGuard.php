@@ -340,7 +340,10 @@ final class ImagesGuard implements ServiceProvider {
 			esc_html( self::turned_off_message( $conflict ) )
 		);
 		// Dismissal is remembered per user; a tiny inline handler avoids a script bundle on upload.php.
-		wp_print_inline_script_tag(
+		wp_register_script( 'editorialorbit-image-conflict', false, array(), EORB_VERSION, array( 'in_footer' => true ) );
+		wp_enqueue_script( 'editorialorbit-image-conflict' );
+		wp_add_inline_script(
+			'editorialorbit-image-conflict',
 			'document.addEventListener("click",function(e){var n=e.target.closest(".eo-img-conflict-notice .notice-dismiss");if(!n){return;}var b=new FormData();b.append("action","eorb_img_dismiss_conflict");b.append("_wpnonce",n.parentNode.getAttribute("data-nonce"));fetch(' . wp_json_encode( admin_url( 'admin-ajax.php' ) ) . ',{method:"POST",body:b,credentials:"same-origin"});});'
 		);
 	}

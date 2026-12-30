@@ -2,7 +2,7 @@
 /**
  * `GET /workflows/rule-schema` (EO-WF-037).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

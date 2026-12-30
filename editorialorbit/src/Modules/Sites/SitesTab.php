@@ -2,7 +2,7 @@
 /**
  * Settings › Sites & feeds: defaults for new sites (M2-T46, EO-SET-013).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

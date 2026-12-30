@@ -2,7 +2,7 @@
 /**
  * `eorb_sla_check`: step SLAs on the hourly due check (`eorb_due_check_run`; jobs.md, EO-WF-013).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

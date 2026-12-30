@@ -236,7 +236,7 @@ export default function AddSiteWizard( { api, go } ) {
 						</h2>
 						<p className="eo-sites__intro">
 							{ __(
-								'It needs WordPress 6.6 or later. You can add staging and production copies of the same site as separate sites.',
+								'It needs WordPress 6.9 or later. You can add staging and production copies of the same site as separate sites.',
 								'editorialorbit'
 							) }
 						</p>

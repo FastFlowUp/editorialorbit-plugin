@@ -75,7 +75,7 @@ class RequireBrief {
 	}
 
 	/**
-	 * `eorb_step_required_fields` (priority 20, after Pro's fields): add the brief to what the
+	 * `eorb_step_required_fields` (priority 20, after the module's fields): add the brief to what the
 	 * step is missing, for Submit and Complete step.
 	 *
 	 * @param mixed $required `labels[]`, `fields[]`, `missing[]`.

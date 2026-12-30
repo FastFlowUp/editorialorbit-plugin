@@ -183,23 +183,14 @@ final class EmergencyAndSettingsTest extends SignInMethodsTestCase {
 	}
 
 	/**
-	 * Default role: never Administrator; Editor needs a confirmation.
+	 * There is no role to choose for accounts people make themselves: they are Subscribers (R999).
 	 *
 	 * @covers TC-AUTH-013g
 	 */
-	public function test_default_role(): void {
-		$this->assertSame( 400, $this->put( array( 'default_role' => 'administrator' ) )->get_status() );
-		$this->assertSame( 400, $this->put( array( 'default_role' => 'editor' ) )->get_status() );
-		$this->assertSame(
-			200,
-			$this->put(
-				array(
-					'default_role' => 'editor',
-					'confirm'      => true,
-				)
-			)->get_status()
-		);
-		$this->assertSame( 'editor', ( new AuthSettings() )->default_role() );
+	public function test_new_accounts_have_no_role_setting(): void {
+		$values = $this->put( array( 'default_role' => 'editor' ) );
+		$this->assertArrayNotHasKey( 'default_role', (array) get_option( AuthSettings::OPTION ), 'Status ' . $values->get_status() );
+		$this->assertSame( 'subscriber', \EditorialOrbit\Modules\SignIn\Social\IdentityLinker::NEW_ACCOUNT_ROLE );
 	}
 
 	/**

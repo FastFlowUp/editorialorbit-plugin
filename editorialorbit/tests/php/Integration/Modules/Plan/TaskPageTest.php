@@ -17,9 +17,9 @@ use EditorialOrbit\Core\Admin\Screen;
 use EditorialOrbit\Core\Admin\ScreenRegistry;
 use EditorialOrbit\Core\Rest\UserPreferences;
 use EditorialOrbit\Modules\Plan\Admin\TaskPageScreen;
-use EditorialOrbit\Modules\Workflows\Templates\DefaultWorkflowInstaller;
 use EditorialOrbit\Plugin;
 use EditorialOrbit\Tests\Integration\Modules\Workflows\WorkflowsTestCase;
+use EditorialOrbit\Tests\Support\ReviewSteps;
 use ReflectionMethod;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -37,7 +37,7 @@ final class TaskPageTest extends WorkflowsTestCase {
 	}
 
 	public function tear_down(): void {
-		delete_option( DefaultWorkflowInstaller::SETTINGS_OPTION );
+		ReviewSteps::reset_to( 'post' );
 		remove_all_filters( 'eorb_task_page_tabs' );
 		parent::tear_down();
 	}

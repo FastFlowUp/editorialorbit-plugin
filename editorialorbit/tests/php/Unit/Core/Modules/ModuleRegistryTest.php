@@ -35,7 +35,7 @@ final class ModuleRegistryTest extends TestCase {
 				'sso'           => false,
 				'agents'        => false,
 				'images'        => false,
-				'sign_in'       => true,
+				'sign_in'       => false,
 			),
 			ModuleRegistry::with_built_ins()->defaults()
 		);

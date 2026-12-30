@@ -1,8 +1,8 @@
 <?php
 /**
- * Pro's run routes: `POST /tasks/{id}/run/send-back` and `…/run/skip` (EO-WF-011, EO-WF-012).
+ * The module's run routes: `POST /tasks/{id}/run/send-back` and `…/run/skip` (EO-WF-011, EO-WF-012).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -25,7 +25,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Registered with `override` after the free RunController, which answers both routes with
- * `403 eorb_requires_pro` without Pro. Permissions (rest-api.md §4): `eorb_view_plan`, the task's
+ * Permissions (rest-api.md §4): `eorb_view_plan`, the task's
  * `eorb_view_task` (else `404`) and `eorb_act_on_step` on its current step (else `403`); on an
  * approval step StepActions also needs `eorb_approve`. Body params are checked in the callbacks,
  * after the permission check, so a signed-out call always gets `401`.
@@ -86,7 +86,7 @@ final class StepActionsController extends RestController {
 	}
 
 	/**
-	 * Register the routes, replacing the free plugin's Pro-required answers.
+	 * Register the routes.
 	 */
 	public function register_routes(): void {
 		$id_arg = array(

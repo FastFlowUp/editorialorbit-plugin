@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace EditorialOrbit\Modules\Agents\OAuth;
 
+use EditorialOrbit\Core\Admin\StandalonePage;
 use EditorialOrbit\Modules\Agents\AgentsSettings;
 use WP_User;
 
@@ -39,11 +40,13 @@ class ConsentScreen {
 	 * `admin_init`: handle the page and stop.
 	 */
 	public function maybe_handle(): void {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- routing only; the POST is checked below.
-		if ( ! isset( $_GET['page'] ) || self::PAGE !== $_GET['page'] ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- routing only; the POST is checked in handle().
+		$page = isset( $_GET['page'] ) && is_string( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		if ( self::PAGE !== $page ) {
 			return;
 		}
-		$result = $this->handle( wp_unslash( $_GET ), isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === $_SERVER['REQUEST_METHOD'] ? wp_unslash( $_POST ) : null, wp_get_current_user() ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing -- handle() verifies the nonce on POST.
+		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : 'GET';
+		$result = $this->handle( self::read_query(), 'POST' === $method ? self::read_post() : null, wp_get_current_user() );
 
 		if ( 'redirect' === $result['type'] ) {
 			wp_redirect( $result['url'] ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- the client's registered redirect URI, matched exactly.
@@ -56,6 +59,53 @@ class ConsentScreen {
 		status_header( $result['status'] );
 		echo $result['html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts in page().
 		exit;
+	}
+
+	/**
+	 * The authorization request's own parameters, sanitised. Anything else in the address is
+	 * left out.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function read_query(): array {
+		$query = array();
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- an OAuth authorization request: it changes nothing, and the address is checked against the client's registration.
+		foreach ( array( 'response_type', 'code_challenge', 'code_challenge_method', 'scope' ) as $key ) {
+			$query[ $key ] = isset( $_GET[ $key ] ) && is_string( $_GET[ $key ] ) ? sanitize_text_field( wp_unslash( $_GET[ $key ] ) ) : '';
+		}
+		$query['redirect_uri'] = isset( $_GET['redirect_uri'] ) && is_string( $_GET['redirect_uri'] ) ? esc_url_raw( wp_unslash( $_GET['redirect_uri'] ) ) : '';
+		$query['resource']     = isset( $_GET['resource'] ) && is_string( $_GET['resource'] ) ? esc_url_raw( wp_unslash( $_GET['resource'] ) ) : '';
+
+		// A registered ID (`eoc_…`), or the https address of a metadata document.
+		$client_id          = isset( $_GET['client_id'] ) && is_string( $_GET['client_id'] ) ? sanitize_text_field( wp_unslash( $_GET['client_id'] ) ) : '';
+		$query['client_id'] = str_starts_with( $client_id, 'https://' ) && isset( $_GET['client_id'] ) && is_string( $_GET['client_id'] ) ? esc_url_raw( wp_unslash( $_GET['client_id'] ) ) : $client_id;
+
+		// `state` goes back to the client unchanged (RFC 6749 §4.1.2), so a text sanitiser that
+		// drops parts of it would break the sign-in: only printable ASCII is accepted instead.
+		$state = isset( $_GET['state'] ) && is_string( $_GET['state'] ) ? wp_unslash( $_GET['state'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- checked against a strict pattern on the next line.
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		$query['state'] = 1 === preg_match( '/^[\x20-\x7E]{1,2048}$/D', $state ) ? $state : '';
+
+		return $query;
+	}
+
+	/**
+	 * The consent form's fields, sanitised. handle() checks the nonce before it uses the rest.
+	 *
+	 * @return array{_wpnonce: string, abilities: list<string>, cancel?: string}
+	 */
+	public static function read_post(): array {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- handle() verifies this nonce first.
+		$post = array(
+			'_wpnonce'  => isset( $_POST['_wpnonce'] ) && is_string( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '',
+			'abilities' => isset( $_POST['abilities'] ) && is_array( $_POST['abilities'] ) ? array_values( array_map( 'sanitize_key', wp_unslash( $_POST['abilities'] ) ) ) : array(),
+		);
+		if ( isset( $_POST['cancel'] ) ) {
+			$post['cancel'] = '1';
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+
+		return $post;
 	}
 
 	/**
@@ -93,14 +143,14 @@ class ConsentScreen {
 			return $page( 200, $this->form( $check['client'], $check['params'], $user ) );
 		}
 
-		if ( ! isset( $post['_wpnonce'] ) || ! wp_verify_nonce( (string) $post['_wpnonce'], self::NONCE ) ) {
+		if ( ! isset( $post['_wpnonce'] ) || ! is_string( $post['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( $post['_wpnonce'] ), self::NONCE ) ) {
 			return $page( 400, $this->message( __( 'This page expired. Start again from your AI app.', 'editorialorbit' ) ) );
 		}
 		if ( isset( $post['cancel'] ) ) {
 			return $this->back( $check['params'], array( 'error' => 'access_denied' ) );
 		}
 
-		$ticked    = isset( $post['abilities'] ) && is_array( $post['abilities'] ) ? array_map( 'strval', $post['abilities'] ) : array();
+		$ticked    = isset( $post['abilities'] ) && is_array( $post['abilities'] ) ? array_map( 'sanitize_key', $post['abilities'] ) : array();
 		$abilities = array();
 		foreach ( AgentsSettings::rows() as $key => [ , , $names ] ) {
 			foreach ( $names as $name ) {
@@ -216,8 +266,7 @@ class ConsentScreen {
 	 * @param string $body Escaped body.
 	 */
 	private function page( string $body ): string {
-		$tokens = defined( 'EORB_FILE' ) ? plugins_url( 'build/orbit-tokens.css', EORB_FILE ) : '';
-		$css    = <<<'CSS'
+		$css = <<<'CSS'
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--eo-color-page,#F9FAFB);color:var(--eo-color-ink,#0F172A);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 .eo-consent{box-sizing:border-box;width:min(480px,calc(100vw - 32px));margin:32px 0;padding:32px;background:var(--eo-color-surface,#fff);border:1px solid var(--eo-color-line,#E5E7EB);border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06)}
 .eo-consent h1{font-size:20px;line-height:1.3;margin:16px 0 8px;outline:none}
@@ -244,13 +293,23 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--
 .eo-button:focus-visible,.eo-consent__ability input:focus-visible{outline:2px solid var(--eo-color-accent,#6D3FD6);outline-offset:2px}
 CSS;
 
+		$deps = array();
+		if ( defined( 'EORB_FILE' ) ) {
+			$deps[] = 'editorialorbit-tokens';
+			if ( ! wp_style_is( 'editorialorbit-tokens', 'registered' ) ) {
+				wp_register_style( 'editorialorbit-tokens', plugins_url( 'build/orbit-tokens.css', EORB_FILE ), array(), EORB_VERSION );
+			}
+		}
+		StandalonePage::inline_style( 'editorialorbit-agent-consent', $css, $deps );
+		StandalonePage::inline_script( 'editorialorbit-agent-consent', 'document.getElementById("eo-consent-title").focus();' );
+
 		return sprintf(
-			'<!DOCTYPE html><html %1$s><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" /><title>%2$s</title>%3$s<style>%4$s</style></head><body class="eo-root"><main class="eo-consent" aria-labelledby="eo-consent-title">%5$s</main><script>document.getElementById("eo-consent-title").focus();</script></body></html>',
+			'<!DOCTYPE html><html %1$s><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" /><title>%2$s</title>%3$s</head><body class="eo-root"><main class="eo-consent" aria-labelledby="eo-consent-title">%4$s</main>%5$s</body></html>',
 			get_language_attributes(),
 			esc_html__( 'Connect an agent', 'editorialorbit' ),
-			'' === $tokens ? '' : '<link rel="stylesheet" href="' . esc_url( $tokens ) . '" />', // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- a standalone page outside wp-admin's head.
-			$css,
-			$body
+			StandalonePage::styles( 'editorialorbit-agent-consent' ),
+			$body,
+			StandalonePage::scripts( 'editorialorbit-agent-consent' )
 		);
 	}
 }

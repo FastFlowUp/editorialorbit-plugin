@@ -122,6 +122,9 @@ final class SignInTest extends AgentsTestCase {
 		$this->assertStringContainsString( 'Wants to connect from claude.ai', $page['html'] );
 		$this->assertStringContainsString( 'Find and read tasks', $page['html'] );
 		$this->assertStringNotContainsString( 'Approve tasks', $page['html'] ); // Off on the site.
+		$this->assertStringContainsString( 'id="editorialorbit-agent-consent-inline-css"', str_replace( "'", '"', $page['html'] ), 'WordPress prints the page\'s registered style…' );
+		$this->assertStringContainsString( 'orbit-tokens.css', $page['html'] );
+		$this->assertStringContainsString( 'editorialorbit-agent-consent-js-after', $page['html'], '…and script.' );
 
 		$flow = $this->authorize( 'daniel' );
 		$this->assertSame( 'xyz', $flow['query']['state'] );
@@ -366,5 +369,80 @@ final class SignInTest extends AgentsTestCase {
 		$this->assertSame( 200, $token->get_status(), (string) wp_json_encode( $token->get_data() ) );
 		$names = array_column( self::body( ( new McpClient( 'Bearer ' . $token->get_data()['access_token'] ) )->send( 'tools/list' ) )['result']['tools'], 'name' );
 		$this->assertSame( array( 'eorb_list_tasks', 'eorb_get_task' ), $names ); // Only what was ticked.
+	}
+
+	/**
+	 * Redirect addresses are kept only when sanitising leaves them as they are, from a
+	 * registration and from a metadata document, and are compared character for character.
+	 *
+	 * @covers TC-AGT-007m
+	 */
+	public function test_redirect_addresses_are_sanitised_before_they_are_kept(): void {
+		wp_set_current_user( 0 );
+		foreach ( array( 'https://claude.ai/cb?x=<script>', "https://claude.ai/cb\n", 'https://user:pw@claude.ai/cb', 'javascript://claude.ai/%0aalert(1)', 'https://claude.ai/"onload' ) as $bad ) {
+			$answer = $this->call(
+				'POST',
+				'/oauth/register',
+				array(
+					'client_name'   => 'X',
+					'redirect_uris' => array( $bad ),
+				)
+			);
+			$this->assertSame( 400, $answer->get_status(), $bad );
+		}
+
+		$url = 'https://agent.example/client.json';
+		add_filter(
+			'eorb_agent_client_metadata',
+			static fn() => array(
+				'client_id'     => $url,
+				'client_name'   => 'Agent <b>One</b>',
+				'redirect_uris' => array( 'https://agent.example/cb?a=1', 'https://agent.example/<img>', 'http://127.0.0.1:8123/cb', array( 'x' ) ),
+			)
+		);
+		$client = $this->container()->get( \EditorialOrbit\Modules\Agents\OAuth\AuthorizationServer::class )->client( $url );
+		remove_all_filters( 'eorb_agent_client_metadata' );
+		$this->assertSame( array( 'https://agent.example/cb?a=1', 'http://127.0.0.1:8123/cb' ), $client['redirect_uris'] );
+		$this->assertSame( $client, get_transient( 'eorb_agt_cimd_' . md5( $url ) ), 'What is stored is what was checked.' );
+	}
+
+	/**
+	 * The consent page reads only its own parameters, sanitised; `state` comes back unchanged.
+	 *
+	 * @covers TC-AGT-007c
+	 */
+	public function test_consent_reads_named_parameters_only(): void {
+		$screen = \EditorialOrbit\Modules\Agents\OAuth\ConsentScreen::class;
+		$_GET   = wp_slash(
+			array(
+				'page'         => 'eorb-agent-connect',
+				'client_id'    => 'https://agent.example/client.json',
+				'redirect_uri' => 'https://agent.example/cb?a=1&b=2',
+				'state'        => 'a%20b<c>"d\'',
+				'extra'        => 'dropped',
+			)
+		);
+		$_POST  = wp_slash(
+			array(
+				'_wpnonce'  => 'abc<b>',
+				'abilities' => array( 'Find<i>', 'read' ),
+				'extra'     => 'dropped',
+			)
+		);
+		$query  = $screen::read_query();
+		$post   = $screen::read_post();
+		$_GET   = array( 'state' => "bad\0" );
+		$bad    = $screen::read_query()['state'];
+		$_GET   = array();
+		$_POST  = array();
+
+		$this->assertArrayNotHasKey( 'extra', $query );
+		$this->assertSame( 'https://agent.example/client.json', $query['client_id'] );
+		$this->assertSame( 'https://agent.example/cb?a=1&b=2', $query['redirect_uri'] );
+		$this->assertSame( 'a%20b<c>"d\'', $query['state'] );
+		$this->assertSame( '', $bad );
+		$this->assertSame( array( '_wpnonce', 'abilities' ), array_keys( $post ) );
+		$this->assertSame( 'abc', $post['_wpnonce'] );
+		$this->assertSame( array( 'findi', 'read' ), $post['abilities'] );
 	}
 }

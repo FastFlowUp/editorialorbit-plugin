@@ -26,6 +26,12 @@ final class Connection {
 	public const SCOPES    = array( 'site', 'network' );
 
 	/**
+	 * Role of an account made at first sign-in, until an administrator chooses another one or a
+	 * group rule gives one (R1004): it can only read.
+	 */
+	public const DEFAULT_ROLE = 'subscriber';
+
+	/**
 	 * Added to a network connection's ID in identity links.
 	 */
 	public const NETWORK_LINK_OFFSET = 1000000000;
@@ -266,7 +272,7 @@ final class Connection {
 	 * Role for new people, or '' (no access until a group matches).
 	 */
 	public function default_role(): string {
-		return (string) ( $this->row['default_role'] ?? 'contributor' );
+		return (string) ( $this->row['default_role'] ?? self::DEFAULT_ROLE );
 	}
 
 	/**

@@ -350,14 +350,36 @@ class WorkflowService {
 	}
 
 	/**
+	 * A task made before its type had review steps gets them when it is opened (R1002). A task
+	 * that was already Approved without them goes back to In review; Scheduled, Published and
+	 * archived tasks are left alone.
+	 *
+	 * @param Task $task Task.
+	 * @return Task The task as it is now.
+	 */
+	public function start_missing( Task $task ): Task {
+		if ( $task->is_archived() || in_array( $task->status, array( StatusRegistry::SCHEDULED, StatusRegistry::PUBLISHED ), true )
+			|| ! $this->linker->is_gated( $task->post_type ) || null !== $task->current_run_id || null !== $this->runs->open_for_task( $task->id ) ) {
+			return $task;
+		}
+
+		if ( StatusRegistry::APPROVED === $task->status ) {
+			$task = $this->write( $task, StatusRegistry::IN_REVIEW, ActivityLogger::detect_source() );
+		}
+		$this->start_run( $task );
+
+		return $this->tasks->get( $task->id ) ?? $task;
+	}
+
+	/**
 	 * The workflow a new run of the task would follow now: the default, or the post type's
-	 * (`eorb_workflow_for_task`, Pro, EO-WF-014).
+	 * (`eorb_workflow_for_task`, EO-WF-014).
 	 *
 	 * @param Task $task Task.
 	 */
 	public function workflow_for_task( Task $task ): int {
 		/**
-		 * Filters which workflow a new task runs (Pro: per post type, EO-WF-014).
+		 * Filters which workflow a new task runs (per post type, EO-WF-014).
 		 *
 		 * @param int  $workflow_id Workflow ID.
 		 * @param Task $task        The task.
@@ -710,7 +732,7 @@ class WorkflowService {
 	 * With `$with_undo` (the run routes, R51e) the approval is saved at once but stays undoable
 	 * for UNDO_SECONDS: the gate and the `approved` notification wait for finalize_approval().
 	 *
-	 * A step with several reviewers (EO-WF-036, Pro) completes only when its rule is met: until
+	 * A step with several reviewers (EO-WF-036) completes only when its rule is met: until
 	 * then `eorb_approval_completes_step` records the reviewer's approval and the step stays open.
 	 *
 	 * @param Task        $task         Task.
@@ -737,7 +759,7 @@ class WorkflowService {
 		$source = '' === $source ? ActivityLogger::detect_source() : $source;
 
 		/**
-		 * Filters whether this approval completes the approval step. Pro's several reviewers
+		 * Filters whether this approval completes the approval step. The module's several reviewers
 		 * (EO-WF-036) record the reviewer row's approval here and answer false while the step's
 		 * rule ("Everyone listed", "Any one of them", two different people) isn't met yet; it
 		 * may refuse with a RestError (`400 eorb_reviewer_key_required`, `409`).
@@ -905,7 +927,7 @@ class WorkflowService {
 			self::fail_transition( __( 'There\'s no approval of yours to undo here.', 'editorialorbit' ) );
 		}
 
-		// A later step that started on this approval (Pro) is reset.
+		// A later step that started on this approval is reset.
 		foreach ( $this->latest_step_runs( $run ) as $later ) {
 			if ( $later->id !== $row->id && StepRun::IN_PROGRESS === $later->status ) {
 				$this->step_runs->update( $later->id, array( 'status' => StepRun::RESET ) );
@@ -948,7 +970,7 @@ class WorkflowService {
 		);
 
 		/**
-		 * Fires after an approval is undone inside its Undo window (R51e). Pro's several
+		 * Fires after an approval is undone inside its Undo window (R51e). The module's several
 		 * reviewers (EO-WF-036) put the reviewer rows that approval closed back to Waiting.
 		 *
 		 * @param StepRun $step_run The step run as it was approved.
@@ -981,7 +1003,7 @@ class WorkflowService {
 			return false;
 		}
 		if ( ! $this->engine->is_approved( $this->steps( $run ), $this->latest_step_runs( $run ) ) ) {
-			return false; // A later approval step (Pro) is still open.
+			return false; // A later approval step is still open.
 		}
 
 		$this->runs->update(
@@ -1038,7 +1060,7 @@ class WorkflowService {
 
 		/**
 		 * Fires before an Ask for changes is saved, once the approver checks passed and before
-		 * the comment is posted. Pro's several reviewers (EO-WF-036) pick the reviewer row that
+		 * the comment is posted. The module's several reviewers (EO-WF-036) pick the reviewer row that
 		 * asks and may refuse with a RestError.
 		 *
 		 * @param StepRun     $step_run     The approval step run, in progress.
@@ -1130,7 +1152,7 @@ class WorkflowService {
 
 	/**
 	 * The open run, its current step and that step's in-progress run, or `409` (also for a
-	 * Published task that wasn't reopened, EO-WF-022). Pro's send back and skip (EO-WF-011,
+	 * Published task that wasn't reopened, EO-WF-022). The module's send back and skip (EO-WF-011,
 	 * EO-WF-012) start from here too.
 	 *
 	 * @param Task   $task    Task.
@@ -1302,7 +1324,7 @@ class WorkflowService {
 	}
 
 	/**
-	 * Write a task status as the run moves (Pro's step actions use it): the linked post
+	 * Write a task status as the run moves (the module's step actions use it): the linked post
 	 * follows, and the status-change listener leaves it alone.
 	 *
 	 * @param Task   $task   Task.
@@ -1770,7 +1792,7 @@ class WorkflowService {
 	 * Switch the task to another workflow (EO-WF-023, EO-WF-009): the open run closes with reason
 	 * `switched`, a run of the chosen workflow's current version starts at step 1 (approvals are
 	 * not carried over) and its first assignee is notified; `run.switched` is logged and
-	 * `eorb_run_switched` fires. A Published task stays published. Pro exposes it
+	 * `eorb_run_switched` fires. A Published task stays published. A module exposes it
 	 * (`POST /tasks/{id}/run/switch`); callers have checked who may.
 	 *
 	 * @param Task   $task        Task.
@@ -2082,7 +2104,9 @@ class WorkflowService {
 			}
 		);
 
-		$this->record_pass( $post, $user_id, $path, $result, $task->id );
+		if ( $result->applies ) {
+			$this->record_pass( $post, $user_id, $path, $result, $task->id );
+		}
 
 		return $updated;
 	}
@@ -2275,7 +2299,7 @@ class WorkflowService {
 		 *
 		 * @param Workflow $wf                   The workflow.
 		 * @param int      $version              The new version number.
-		 * @param bool     $applied_to_in_flight Whether running tasks moved to it (Pro).
+		 * @param bool     $applied_to_in_flight Whether running tasks moved to it.
 		 */
 		do_action( 'eorb_workflow_saved', $saved, $saved->current_version, $apply );
 
@@ -2429,7 +2453,7 @@ class WorkflowService {
 
 		/**
 		 * Filters a step's due date (UTC, `Y-m-d H:i:s`, or null for none) as it starts. Free
-		 * counts calendar days from the start; Pro's SlaCalculator applies the due mode,
+		 * counts calendar days from the start; the module's SlaCalculator applies the due mode,
 		 * business days and the site's timezone (EO-WF-013).
 		 *
 		 * @param string|null $due_at     Due date.
@@ -2680,7 +2704,7 @@ class WorkflowService {
 
 	/**
 	 * What a step needs before it can be completed: a linked post (Plan rule 5) and the
-	 * step's required labels and fields (`eorb_step_required_fields`, Pro fills them).
+	 * step's required labels and fields (`eorb_step_required_fields`, a module fills them).
 	 * Approving needs only the step's labels and fields (EO-WF-020): the linked post and the
 	 * brief (EO-BRF-005) are asked for before the task reaches review.
 	 *
@@ -2699,7 +2723,7 @@ class WorkflowService {
 		}
 
 		/**
-		 * Filters what a step requires (EO-WF-020). Pro fills in its labels and fields.
+		 * Filters what a step requires (EO-WF-020). A module fills in its labels and fields.
 		 *
 		 * @param array $required `labels[]`, `fields[]`.
 		 * @param Step  $step     The step.

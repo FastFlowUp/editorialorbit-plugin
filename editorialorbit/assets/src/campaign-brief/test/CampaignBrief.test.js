@@ -437,6 +437,40 @@ describe( 'CampaignBrief', () => {
 		).toBeTruthy();
 	} );
 
+	it( 'says why a DOCX can’t be shown when the server misses an extension', async () => {
+		const calls = {
+			get: jest.fn().mockResolvedValue(
+				brief( {
+					kind: 'document',
+					source: 'upload',
+					document: {
+						attachment_id: 91,
+						mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+						url: '/uploads/brief.docx',
+						filename: 'brief.docx',
+						size: 2048,
+					},
+					document_html: '',
+					document_note: 'No zip extension here.',
+				} )
+			),
+			save: jest.fn(),
+			upload: jest.fn(),
+		};
+		render(
+			<CampaignBrief
+				campaignId={ 3 }
+				api={ jest.fn() }
+				boot={ {} }
+				uploads={ UPLOADS }
+				calls={ calls }
+			/>
+		);
+		await act( async () => {} );
+
+		expect( screen.getByText( 'No zip extension here.' ) ).toBeTruthy();
+	} );
+
 	it( 'shows a DOCX as read-only HTML with the original to download', async () => {
 		const calls = {
 			get: jest.fn().mockResolvedValue(

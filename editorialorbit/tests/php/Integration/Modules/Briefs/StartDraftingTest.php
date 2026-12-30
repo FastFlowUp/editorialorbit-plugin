@@ -14,6 +14,7 @@ use EditorialOrbit\Modules\Briefs\BriefsServiceProvider;
 use EditorialOrbit\Modules\Briefs\BriefTemplates;
 use EditorialOrbit\Plugin;
 use EditorialOrbit\Tests\Integration\Modules\Workflows\WorkflowsTestCase;
+use EditorialOrbit\Tests\Support\ReviewSteps;
 use WP_REST_Response;
 
 /**
@@ -47,7 +48,7 @@ final class StartDraftingTest extends WorkflowsTestCase {
 
 	public function tear_down(): void {
 		delete_option( BriefTemplates::OPTION );
-		delete_option( 'eorb_settings_workflows' );
+		ReviewSteps::reset_to( 'post' );
 		parent::tear_down();
 	}
 

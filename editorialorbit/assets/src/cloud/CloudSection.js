@@ -4,10 +4,10 @@
  * Not connected: what the cloud does, "Nothing is sent until you connect.", What's sent, and
  * the cloud code field (no request is made on load besides this site's own REST API).
  * Connected: organisation, plan, sites used, one switch per service with this period's usage,
- * managed updates, the last update's health check with Roll back, and Disconnect.
+ * the last update's health check, and Disconnect.
  *
- * Routes: `GET /cloud`, `POST /cloud/connect`, `PATCH /cloud/services`, `POST /cloud/disconnect`,
- * `POST /cloud/rollback` (rest-api.md §13c).
+ * Routes: `GET /cloud`, `POST /cloud/connect`, `PATCH /cloud/services`, `POST /cloud/disconnect`
+ * (rest-api.md §13c).
  */
 import { useCallback, useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
@@ -49,7 +49,6 @@ import {
 	serviceName,
 	sitesUsedLine,
 	updateSummary,
-	updatesLine,
 	usageLine,
 } from './model';
 import ReportsCard from './ReportsCard';
@@ -160,7 +159,7 @@ function ConnectCard( { state, onConnect } ) {
 			) }
 			<p className="eo-cloud__intro">
 				{ __(
-					'Everything in EditorialOrbit works without this. Cloud plans add services that run on our servers: managed AI, publishing relay, notifications, monitoring and managed updates, with reports, backups and single sign-on coming.',
+					'Everything in EditorialOrbit works without this. EditorialOrbit Cloud is an optional service on our servers, with its own plans: managed AI, publishing relay, notifications, monitoring, reports and backups.',
 					'editorialorbit'
 				) }
 			</p>
@@ -272,7 +271,6 @@ function ServiceRow( { service, state, disabled, saving, onChange } ) {
  * @param {Function} props.onSwitch     `( service, on ) => Promise`.
  * @param {string}   props.saving       Service saving now.
  * @param {Function} props.onDisconnect Opens the dialog.
- * @param {Function} props.onRollback   Opens the roll back dialog.
  * @param {Function} props.onRelayMode  `( mode ) => Promise`.
  */
 function ConnectedCard( {
@@ -281,7 +279,6 @@ function ConnectedCard( {
 	onRelayMode,
 	saving,
 	onDisconnect,
-	onRollback,
 } ) {
 	const serving = isServing( state );
 	const update = updateSummary( state.update );
@@ -367,18 +364,6 @@ function ConnectedCard( {
 								  )
 								: sites,
 					},
-					{
-						term: __( 'Managed updates', 'editorialorbit' ),
-						value: updatesLine( state.updates ),
-						action: (
-							<OutLink href={ ACCOUNT_URL }>
-								{ __(
-									'Change in your account',
-									'editorialorbit'
-								) }
-							</OutLink>
-						),
-					},
 				] }
 			/>
 
@@ -462,7 +447,7 @@ function ConnectedCard( {
 
 			<p className="eo-cloud__muted">
 				{ __(
-					'A service switched off is never called: this site uses its own way instead (direct publishing, WordPress email, your own AI key). Reports, backups and single sign-on are coming soon.',
+					'A service switched off is never called: this site uses its own way instead (direct publishing, WordPress email, your own AI key).',
 					'editorialorbit'
 				) }
 			</p>
@@ -471,21 +456,6 @@ function ConnectedCard( {
 				<Banner
 					kind={ update.failed ? 'error' : 'info' }
 					dismissible={ false }
-					actions={
-						state.update?.can_rollback && update.failed ? (
-							<Button
-								size="sm"
-								variant="secondary"
-								onClick={ onRollback }
-							>
-								{ sprintf(
-									/* translators: %s: version. */
-									__( 'Roll back to %s', 'editorialorbit' ),
-									state.update.previous
-								) }
-							</Button>
-						) : null
-					}
 				>
 					{ update.text }
 				</Banner>
@@ -523,7 +493,6 @@ export default function CloudSection() {
 	const [ loadError, setLoadError ] = useState( '' );
 	const [ saving, setSaving ] = useState( '' );
 	const [ leaving, setLeaving ] = useState( false );
-	const [ rollingBack, setRollingBack ] = useState( false );
 
 	const load = useCallback( async () => {
 		setLoadError( '' );
@@ -611,22 +580,6 @@ export default function CloudSection() {
 		}
 	};
 
-	const rollback = async () => {
-		try {
-			await api( '/cloud/rollback', { method: 'POST' } );
-			setRollingBack( false );
-			toast.show( {
-				message: __(
-					'The previous version is installed.',
-					'editorialorbit'
-				),
-			} );
-			load();
-		} catch ( error ) {
-			toast.show( { message: errorMessage( error ), variant: 'error' } );
-		}
-	};
-
 	if ( loadError ) {
 		return (
 			<Banner
@@ -660,7 +613,6 @@ export default function CloudSection() {
 					onSwitch={ toggle }
 					onRelayMode={ changeRelayMode }
 					onDisconnect={ () => setLeaving( true ) }
-					onRollback={ () => setRollingBack( true ) }
 				/>
 			) : (
 				<ConnectCard state={ state } onConnect={ connect } />
@@ -694,25 +646,6 @@ export default function CloudSection() {
 					label: __( 'Disconnect this site', 'editorialorbit' ),
 					tone: 'danger',
 					onAction: disconnect,
-				} }
-			/>
-
-			<Dialog
-				open={ rollingBack }
-				onOpenChange={ ( open ) => ! open && setRollingBack( false ) }
-				title={ sprintf(
-					/* translators: %s: version. */
-					__( 'Roll back to %s?', 'editorialorbit' ),
-					state.update?.previous || ''
-				) }
-				description={ __(
-					'WordPress reinstalls the previous version from wordpress.org. Your content and settings stay.',
-					'editorialorbit'
-				) }
-				size="sm"
-				primaryAction={ {
-					label: __( 'Roll back', 'editorialorbit' ),
-					onAction: rollback,
 				} }
 			/>
 		</div>

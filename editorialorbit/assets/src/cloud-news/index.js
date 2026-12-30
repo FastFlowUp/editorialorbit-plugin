@@ -1,6 +1,6 @@
 /**
  * What's new (SCR-CLD-07, M8-T07): the panel behind the admin bar's What's new button on
- * EditorialOrbit screens, and Dismiss on the important notice and the dashboard widget.
+ * EditorialOrbit screens, and Dismiss on the important notice.
  * The items come with the page (the cached feed); dismissing calls
  * `POST /cloud/announcements/{id}/dismiss`. No request goes to editorialorbit.com.
  */
@@ -26,7 +26,7 @@ export function dismiss( id ) {
 	} );
 }
 
-// Notice and widget: remove the item at once, then tell the site.
+// The notice: remove the item at once, then tell the site.
 document.addEventListener( 'click', ( event ) => {
 	const button = event.target?.closest?.( '[data-eo-dismiss]' );
 	if ( ! button || button.closest( '#eo-whats-new-panel' ) ) {
@@ -37,13 +37,6 @@ document.addEventListener( 'click', ( event ) => {
 	const holder = button.closest( '[data-eo-announcement]' );
 	if ( holder ) {
 		holder.remove();
-	}
-	const list = document.querySelector( '.eo-cloud-widget__list' );
-	if ( list && ! list.children.length ) {
-		list.outerHTML = `<p class="eo-cloud-widget__empty">${
-			window.wp?.i18n?.__?.( 'Nothing new.', 'editorialorbit' ) ||
-			'Nothing new.'
-		}</p>`;
 	}
 	dismiss( id ).catch( () => {} );
 } );

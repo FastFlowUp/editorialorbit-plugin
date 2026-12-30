@@ -2,7 +2,7 @@
 /**
  * Checklist rule "Required custom fields" (EO-WF-015, R174).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

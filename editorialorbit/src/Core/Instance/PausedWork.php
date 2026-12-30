@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Counts from Action Scheduler: scheduled tasks (their `eorb_scheduled_publish` jobs), emails
- * waiting, and every other pending EditorialOrbit job. Pro adds `connected_sites` through
+ * waiting, and every other pending EditorialOrbit job. A module adds `connected_sites` through
  * `eorb_instance_paused_counts`.
  */
 class PausedWork {
@@ -43,7 +43,7 @@ class PausedWork {
 		);
 
 		/**
-		 * Filters the paused-work counts (Pro adds `connected_sites`).
+		 * Filters the paused-work counts (a module adds `connected_sites`).
 		 *
 		 * @param array<string, mixed> $counts Counts (non-negative numbers).
 		 */

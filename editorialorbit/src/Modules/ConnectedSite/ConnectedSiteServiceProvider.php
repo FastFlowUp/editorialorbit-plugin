@@ -1,6 +1,6 @@
 <?php
 /**
- * Connected-site mode and the upgrade from the old Pro and Connector plugins (M7-T08, M7-T09).
+ * Connected-site mode (M7-T08).
  *
  * @package EditorialOrbit
  */
@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  * module is off (ModuleLoader), the EditorialOrbit menu holds only Main site (MainSiteScreen),
  * and connector-core boots as this site's receiving side, the same code a main site uses when
  * it is itself a destination (DestinationSide; no Registry: one plugin, one copy). The wire
- * protocol is unchanged (R313–R315). In both modes it retires the old plugins (LegacyPlugins).
+ * protocol is unchanged (R313–R315).
  */
 final class ConnectedSiteServiceProvider implements ServiceProvider {
 
@@ -43,8 +43,6 @@ final class ConnectedSiteServiceProvider implements ServiceProvider {
 	 * Add the hooks.
 	 */
 	public function boot(): void {
-		LegacyPlugins::add_hooks();
-
 		if ( ! SiteMode::is_connected() ) {
 			return;
 		}
@@ -61,7 +59,7 @@ final class ConnectedSiteServiceProvider implements ServiceProvider {
 	}
 
 	/**
-	 * Nothing to set up on activation (the Activator retires the old plugins).
+	 * Nothing to set up on activation.
 	 */
 	public function activate(): void {}
 

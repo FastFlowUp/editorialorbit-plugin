@@ -220,9 +220,9 @@ export function ConnectionsOverview( { api, context, navigate, readOnly } ) {
 			cert: expiringCertificate( connection.certificates ),
 		} ) )
 		.find( ( row ) => row.cert );
-	const scimConnection = connections.find(
-		( c ) => c.preset !== 'google' && c.status !== 'draft'
-	);
+	const showPeople =
+		! networkAdmin &&
+		( usingNetwork || connections.some( ( c ) => c.status !== 'draft' ) );
 	const firstActive =
 		connections.find( ( c ) => c.status === 'active' ) || connections[ 0 ];
 
@@ -378,54 +378,23 @@ export function ConnectionsOverview( { api, context, navigate, readOnly } ) {
 				/>
 			) }
 
-			{ ! networkAdmin && scimConnection && (
+			{ showPeople && (
 				<Card className="eo-sso__strip" padding="sm">
 					<div className="eo-sso__strip-row">
 						<div>
 							<p className="eo-sso__strip-title">
+								{ __( 'People', 'editorialorbit' ) }
+							</p>
+							<p className="eo-sso__muted">
 								{ __(
-									'Automatic account updates',
+									'See who has signed in with single sign-on, and turn off access when someone leaves.',
 									'editorialorbit'
 								) }
 							</p>
-							<p className="eo-sso__muted">
-								{ sprintf(
-									/* translators: %s: provider product, e.g. "Okta". */
-									__(
-										'%s adds, changes and turns off accounts here by itself.',
-										'editorialorbit'
-									),
-									providerName(
-										findPreset(
-											context.presets,
-											scimConnection.preset
-										)
-									).replace( /^./, ( c ) => c.toUpperCase() )
-								) }
-							</p>
 						</div>
-						<StatusPill
-							variant="custom"
-							size="sm"
-							label={
-								scimConnection.scim_enabled
-									? __( 'On', 'editorialorbit' )
-									: __( 'Off', 'editorialorbit' )
-							}
-							color={
-								scimConnection.scim_enabled
-									? '#1F7A4D'
-									: '#6B7280'
-							}
-						/>
 						<Button
 							variant="secondary"
-							onClick={ () =>
-								navigate( {
-									view: 'provisioning',
-									connection: scimConnection.id,
-								} )
-							}
+							onClick={ () => navigate( { view: 'people' } ) }
 						>
 							{ __( 'Open', 'editorialorbit' ) }
 						</Button>

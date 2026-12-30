@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace EditorialOrbit\Modules\Workflows\Editor;
 
 use EditorialOrbit\Core\Rest\RestError;
+use EditorialOrbit\Core\Security\Kses;
 use EditorialOrbit\Support\Json;
 use JsonException;
 
@@ -411,20 +412,25 @@ class DocSchema {
 	);
 
 	/**
-	 * A doc saved by someone without `unfiltered_html`, with the markup it carries filtered the
-	 * way WordPress filters their post content (`wp_kses_post()`, which also filters block
-	 * attributes). The stored doc is written to the post later, possibly while someone who has
-	 * `unfiltered_html` saves or syncs it, so it is filtered when it is saved, not when it is
-	 * written (security.md §5, M9 security review).
+	 * A submitted doc with the markup it carries filtered by `wp_kses_post()` (which also filters
+	 * block attributes), whoever submits it: nobody saves a script through EditorialOrbit, not
+	 * even with `unfiltered_html`. The stored doc is written to the post later, possibly while
+	 * someone else saves or syncs it, so it is filtered when it is saved, not when it is written
+	 * (security.md §5, M9 security review, R998).
 	 *
-	 * @param array<string, mixed> $doc A valid doc.
+	 * Markup in `$keep` (markup_of() of what is stored now) stays byte for byte: a block nobody
+	 * touched in a post that already had, say, an embed script isn't broken by editing the text
+	 * around it. One changed character makes it new markup, which is filtered.
+	 *
+	 * @param array<string, mixed>               $doc  A valid doc.
+	 * @param array<string, array<string, true>> $keep Markup kept as it is.
 	 * @return array<string, mixed>
 	 */
-	public static function filter_markup( array $doc ): array {
+	public static function filter_markup( array $doc, array $keep = array() ): array {
 		$type = is_string( $doc['type'] ?? null ) ? $doc['type'] : '';
 		if ( isset( self::MARKUP_ATTRS[ $type ] ) && is_array( $doc['attrs'] ?? null ) ) {
 			foreach ( self::MARKUP_ATTRS[ $type ] as $name ) {
-				if ( is_string( $doc['attrs'][ $name ] ?? null ) && '' !== $doc['attrs'][ $name ] ) {
+				if ( is_string( $doc['attrs'][ $name ] ?? null ) && '' !== $doc['attrs'][ $name ] && ! isset( $keep[ $type ][ hash( 'sha256', $doc['attrs'][ $name ] ) ] ) ) {
 					$doc['attrs'][ $name ] = wp_kses_post( $doc['attrs'][ $name ] );
 				}
 			}
@@ -432,12 +438,60 @@ class DocSchema {
 		if ( is_array( $doc['content'] ?? null ) ) {
 			foreach ( $doc['content'] as $index => $child ) {
 				if ( is_array( $child ) ) {
-					$doc['content'][ $index ] = self::filter_markup( $child );
+					$doc['content'][ $index ] = self::filter_markup( $child, $keep );
 				}
 			}
 		}
 
 		return $doc;
+	}
+
+	/**
+	 * The markup a stored doc carries, as filter_markup() takes it: `[node type => [sha256 => true]]`.
+	 *
+	 * @param array<string, mixed> $doc A stored doc.
+	 * @return array<string, array<string, true>>
+	 */
+	public static function markup_of( array $doc ): array {
+		$found = array();
+		self::walk(
+			$doc,
+			static function ( array $node ) use ( &$found ): void {
+				$type = is_string( $node['type'] ?? null ) ? $node['type'] : '';
+				foreach ( self::MARKUP_ATTRS[ $type ] ?? array() as $name ) {
+					$markup = is_array( $node['attrs'] ?? null ) ? ( $node['attrs'][ $name ] ?? null ) : null;
+					if ( is_string( $markup ) && '' !== $markup ) {
+						$found[ $type ][ hash( 'sha256', $markup ) ] = true;
+					}
+				}
+			}
+		);
+
+		return $found;
+	}
+
+	/**
+	 * Whether filtering a doc took code out of it (not only tidied its spacing), so the writer
+	 * can be told.
+	 *
+	 * @param array<string, mixed> $before Submitted doc.
+	 * @param array<string, mixed> $after  Filtered doc.
+	 */
+	public static function lost_markup( array $before, array $after ): bool {
+		$markup = static function ( array $doc ): string {
+			$all = '';
+			self::walk(
+				$doc,
+				static function ( array $node ) use ( &$all ): void {
+					foreach ( self::MARKUP_ATTRS[ is_string( $node['type'] ?? null ) ? $node['type'] : '' ] ?? array() as $name ) {
+						$all .= is_array( $node['attrs'] ?? null ) && is_string( $node['attrs'][ $name ] ?? null ) ? $node['attrs'][ $name ] : '';
+					}
+				}
+			);
+			return $all;
+		};
+
+		return Kses::removed_code( $markup( $before ), $markup( $after ) );
 	}
 
 	/**

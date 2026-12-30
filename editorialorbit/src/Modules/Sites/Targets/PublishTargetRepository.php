@@ -2,7 +2,7 @@
 /**
  * SQL for `eorb_publish_targets`.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

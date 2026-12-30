@@ -3,7 +3,7 @@
  * "Save as template": the payload of an existing campaign or task (EO-PLAN-029 AC1,
  * SCR-PLAN-15).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

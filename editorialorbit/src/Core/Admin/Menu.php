@@ -24,8 +24,6 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Menu {
 
-	public const POSITION = 3;
-
 	/**
 	 * Notices from WordPress and other plugins, folded on our screens (R280).
 	 *
@@ -80,8 +78,8 @@ final class Menu {
 			$top->capability, // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- from the screen definition.
 			$top->slug,
 			$this->callback( $top ),
-			self::icon(),
-			self::POSITION
+			self::icon()
+			// No position: WordPress puts the item after its own (below Settings), like other plugins'.
 		);
 
 		foreach ( $items as $screen ) {
@@ -186,6 +184,22 @@ final class Menu {
 	}
 
 	/**
+	 * Where WordPress serves one of its own scripts.
+	 *
+	 * @param string $handle Script handle.
+	 */
+	private static function core_script_url( string $handle ): string {
+		$scripts = wp_scripts();
+		$script  = $scripts->registered[ $handle ] ?? null;
+		if ( null === $script || ! is_string( $script->src ) || '' === $script->src ) {
+			return '';
+		}
+		$src = str_starts_with( $script->src, '/' ) && ! str_starts_with( $script->src, '//' ) ? $scripts->base_url . $script->src : $script->src;
+
+		return esc_url_raw( is_string( $script->ver ) ? add_query_arg( 'ver', $script->ver, $src ) : $src );
+	}
+
+	/**
 	 * Data every screen's script starts from.
 	 *
 	 * @param Screen $screen Screen being rendered.
@@ -243,6 +257,8 @@ final class Menu {
 		if ( 'eorb-task' === $screen->slug ) {
 			$data['task'] = array(
 				'prefs'     => ( new UserPreferences() )->task_page( $user->ID ),
+				// The SEO analysis worker uses WordPress's own lodash, not a second copy (R1003).
+				'lodash'    => self::core_script_url( 'lodash' ),
 				// The Files panel checks size before uploading (EO-PLAN-035); the route checks again.
 				'uploads'   => array(
 					'max_size'   => wp_max_upload_size(),

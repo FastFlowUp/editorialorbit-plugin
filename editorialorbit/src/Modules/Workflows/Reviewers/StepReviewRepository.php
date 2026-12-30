@@ -2,7 +2,7 @@
 /**
  * Reviewer rows of running approval steps (`eorb_step_reviews`, EO-WF-036).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

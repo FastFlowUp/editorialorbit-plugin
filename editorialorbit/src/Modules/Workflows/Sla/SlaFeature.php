@@ -2,7 +2,7 @@
 /**
  * Step due dates, SLA warnings and escalation (EO-WF-013, M1-T44).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -84,7 +84,7 @@ final class SlaFeature {
 	/**
 	 * `eorb_step_due_at`: the due date by the step's mode and the set's business-days setting.
 	 *
-	 * @param mixed $due_at     Free's due date.
+	 * @param mixed $due_at     Core's due date.
 	 * @param mixed $step       Step.
 	 * @param mixed $task       Task.
 	 * @param mixed $started_at When it starts, UTC.
@@ -130,7 +130,7 @@ final class SlaFeature {
 	}
 
 	/**
-	 * `eorb_task_status_changed`: put back the step flag Free's own refresh cleared.
+	 * `eorb_task_status_changed`: put back the step flag Core's own refresh cleared.
 	 *
 	 * @param mixed $task Task.
 	 */

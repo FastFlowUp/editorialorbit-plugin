@@ -14,8 +14,8 @@ use WP_Block_Type_Registry;
 
 /**
  * - An HTML block, a shortcode block and the `raw` markup of a gallery, pull quote, video or any
- *   other block saved by someone without `unfiltered_html` are filtered when saved, so a later
- *   save or sync by an administrator doesn't write their script into the post.
+ *   other block are filtered when saved, whoever saves them, so neither that save nor a later
+ *   one writes a script into the post. What the post had already stays (R998).
  * - `raw` markup that holds more than one block is never trusted as one block.
  * - The preview never runs a shortcode that runs code, even when a block's output or a JSON
  *   escape produces it.
@@ -133,12 +133,23 @@ final class EditorElementsSecurityTest extends WorkflowsTestCase {
 		kses_init();
 	}
 
-	public function test_markup_saved_with_unfiltered_html_is_kept(): void {
+	/**
+	 * Sign in an administrator who has `unfiltered_html`, as the block editor would let them.
+	 */
+	private function sign_in_unfiltered(): void {
 		$this->sign_in( 'administrator' );
 		if ( is_multisite() ) {
 			grant_super_admin( get_current_user_id() );
 		}
 		kses_remove_filters();
+		$this->assertTrue( current_user_can( 'unfiltered_html' ) );
+	}
+
+	/**
+	 * Nobody saves a script through EditorialOrbit, not even with `unfiltered_html` (R998).
+	 */
+	public function test_markup_saved_with_unfiltered_html_is_filtered_too(): void {
+		$this->sign_in_unfiltered();
 		$id  = $this->make_task();
 		$get = $this->call( 'GET', '/tasks/' . $id . '/content' );
 		$put = $this->call(
@@ -150,7 +161,72 @@ final class EditorElementsSecurityTest extends WorkflowsTestCase {
 			)
 		);
 		$this->assertSame( 200, $put->get_status(), (string) wp_json_encode( $put->get_data() ) );
-		$this->assertStringContainsString( '<script', (string) get_post_field( 'post_content', (int) $this->task( $id )->post_id ), 'Administrators keep their scripts, as in the block editor.' );
+		$this->assertTrue( $put->get_data()['removed_code'], 'The writer is told.' );
+
+		$content = (string) get_post_field( 'post_content', (int) $this->task( $id )->post_id );
+		$this->assertStringContainsString( 'Kept', $content );
+		$this->assertStringNotContainsString( '<script', $content );
+		$this->assertStringNotContainsString( 'onerror', $content );
+		kses_init();
+	}
+
+	/**
+	 * A post that already has a script in it: its untouched blocks stay byte for byte when the
+	 * text around them changes; the script can't be edited into another one.
+	 */
+	public function test_scripts_already_in_the_post_survive_an_edit_around_them(): void {
+		$this->sign_in_unfiltered();
+		$widget  = "<!-- wp:html -->\n<div id=\"w\"  data-x='1'></div><script async src=\"https://widgets.lumen.example/w.js\"></script>\n<!-- /wp:html -->"; // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- post content under test.
+		$custom  = '<!-- wp:acme/note --><div class="note">Note<script>note()</script></div><!-- /wp:acme/note -->';
+		$id      = $this->make_task();
+		$post_id = (int) $this->task( $id )->post_id;
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $post_id,
+					'post_content' => "<!-- wp:paragraph -->\n<p>Before</p>\n<!-- /wp:paragraph -->\n\n" . $widget . "\n\n" . $custom,
+				)
+			)
+		);
+		global $wpdb;
+		$wpdb->delete( $wpdb->prefix . 'eorb_contents', array( 'task_id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the content is made again from the post, as for a post that was there first.
+		$get = $this->call( 'GET', '/tasks/' . $id . '/content' )->get_data();
+		$doc = $get['doc'];
+		$this->assertStringContainsString( 'w.js', (string) wp_json_encode( $doc ) );
+
+		$doc['content'][0]['content'][0]['text'] = 'After';
+		$put                                     = $this->call(
+			'PUT',
+			'/tasks/' . $id . '/content',
+			array(
+				'doc'              => $doc,
+				'expected_version' => $get['version'],
+			)
+		);
+		$this->assertSame( 200, $put->get_status(), (string) wp_json_encode( $put->get_data() ) );
+		$this->assertArrayNotHasKey( 'removed_code', $put->get_data() );
+		$content = (string) get_post_field( 'post_content', $post_id );
+		$this->assertStringContainsString( '<p>After</p>', $content );
+		$this->assertStringContainsString( $widget, $content, 'The HTML block is byte for byte the same.' );
+		$this->assertStringContainsString( $custom, $content, 'So is the other plugin\'s block.' );
+
+		// Change the script itself: it is new markup now.
+		array_walk_recursive(
+			$doc,
+			static function ( &$value ): void {
+				$value = is_string( $value ) ? str_replace( 'widgets.lumen.example', 'evil.example', $value ) : $value;
+			}
+		);
+		$put = $this->call(
+			'PUT',
+			'/tasks/' . $id . '/content',
+			array(
+				'doc'              => $doc,
+				'expected_version' => $put->get_data()['version'],
+			)
+		);
+		$this->assertTrue( $put->get_data()['removed_code'] );
+		$this->assertStringNotContainsString( 'evil.example', (string) get_post_field( 'post_content', $post_id ) );
 		kses_init();
 	}
 

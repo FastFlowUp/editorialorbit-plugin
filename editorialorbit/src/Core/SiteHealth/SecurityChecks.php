@@ -336,7 +336,7 @@ final class SecurityChecks {
 		}
 		$uploads = wp_upload_dir( null, false );
 		$open    = array();
-		foreach ( array( 'exports', 'imports' ) as $folder ) {
+		foreach ( array( 'exports', 'imports', 'post-imports', 'tmp' ) as $folder ) {
 			$dir = trailingslashit( (string) $uploads['basedir'] ) . 'editorialorbit/' . $folder . '/';
 			if ( ! is_dir( $dir ) ) {
 				continue;

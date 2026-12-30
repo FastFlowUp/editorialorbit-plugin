@@ -12,7 +12,7 @@ namespace EditorialOrbit\Core\Settings\Tabs;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * A stored settings tab (settings-schema.md). Free registers General; later tasks and Pro
+ * A stored settings tab (settings-schema.md). Core registers General; modules
  * add theirs through SettingsRegistry::add_schema().
  *
  * Field spec keys:
@@ -23,7 +23,6 @@ defined( 'ABSPATH' ) || exit;
  * - `min` / `max`: int range, or string length.
  * - `pattern`: regex every `string_list` item must match; `max_items`: list length.
  * - `constant`: wp-config constant that overrides the field and makes it read-only.
- * - `pro`: true when the field is ignored (and reads as its default) without Pro.
  * - `validate`: for `custom`, `fn( mixed $value, mixed $current ): mixed` that returns the
  *   clean value or throws InvalidArgumentException with the inline error message.
  * - `normalize`: `fn( mixed $stored ): mixed`, applied when a stored value is read.

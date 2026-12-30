@@ -2,7 +2,7 @@
 /**
  * Whether a step or a reviewer row applies to a task (EO-WF-037).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

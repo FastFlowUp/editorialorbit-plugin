@@ -289,9 +289,16 @@ final class ChoiceTest extends InstanceTestCase {
 		$this->assertSame( 'Choose what this site is', $state['banner']['button'] );
 		$this->assertTrue( $state['first'] );
 
+		set_current_screen( 'dashboard' );
+		ob_start();
+		( new InstanceBanner( $this->service() ) )->render();
+		$this->assertSame( '', (string) ob_get_clean(), 'Never on WordPress\'s own screens.' );
+
+		$_GET['page'] = 'eorb-home';
 		ob_start();
 		( new InstanceBanner( $this->service() ) )->render();
 		$html = (string) ob_get_clean();
+		unset( $_GET['page'] );
 		$this->assertStringContainsString( 'role="alert"', $html );
 		$this->assertStringContainsString( '<!--eorb-page-banner-->', $html );
 

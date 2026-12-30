@@ -126,10 +126,14 @@ class LoginController {
 	public function acs(): void {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended -- SAML POST binding; authenticity comes from the signature, RelayState HMAC and request store.
 		$slug     = isset( $_GET['connection'] ) ? sanitize_key( wp_unslash( $_GET['connection'] ) ) : '';
-		$encoded  = isset( $_POST['SAMLResponse'] ) ? preg_replace( '/\s+/', '', (string) wp_unslash( $_POST['SAMLResponse'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- base64, validated by the SAML library.
-		$relay_in = isset( $_POST['RelayState'] ) ? (string) wp_unslash( $_POST['RelayState'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- checked by its HMAC.
+		$encoded  = isset( $_POST['SAMLResponse'] ) && is_string( $_POST['SAMLResponse'] ) ? sanitize_text_field( wp_unslash( $_POST['SAMLResponse'] ) ) : '';
+		$relay_in = isset( $_POST['RelayState'] ) && is_string( $_POST['RelayState'] ) ? sanitize_text_field( wp_unslash( $_POST['RelayState'] ) ) : '';
 		// phpcs:enable
-		$this->handle( $slug, (string) $encoded, $relay_in );
+		// Text sanitising leaves base64 as it is (it only folds the line breaks some providers add);
+		// anything outside the alphabet is refused before the XML is read.
+		$encoded = (string) preg_replace( '/\s+/', '', $encoded );
+		$encoded = 1 === preg_match( '#^[A-Za-z0-9+/]+={0,2}$#D', $encoded ) ? $encoded : '';
+		$this->handle( $slug, $encoded, $relay_in );
 	}
 
 	/**

@@ -267,7 +267,7 @@ final class AssetLoader {
 	 * or dialog that loads later as its own chunk (task-details.js…) would stay in English.
 	 * The build lists those chunks in `<entry>.asset.php` under `chunks`; their translation
 	 * JSON is merged into the entry's when WordPress prints it. Call this after
-	 * `wp_set_script_translations()`. Pro uses it for its own entries.
+	 * `wp_set_script_translations()`. A module uses it for its own entries.
 	 *
 	 * @param string               $handle        Entry script handle.
 	 * @param array<string, mixed> $asset         The entry's `.asset.php` array.

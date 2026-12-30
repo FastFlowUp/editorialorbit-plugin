@@ -374,10 +374,6 @@ final class DecayController extends RestController {
 	 * @param \WP_Post $post Post.
 	 */
 	private function can_read( \WP_Post $post ): bool {
-		if ( 'private' === $post->post_status ) {
-			return current_user_can( 'read_private_posts' ) || get_current_user_id() === (int) $post->post_author;
-		}
-
 		return current_user_can( 'read_post', $post->ID );
 	}
 

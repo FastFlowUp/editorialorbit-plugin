@@ -11,7 +11,6 @@ namespace EditorialOrbit\Bootstrap;
 
 use EditorialOrbit\Core\Jobs\NetworkMigrateJob;
 use EditorialOrbit\Core\Onboarding\OnboardingService;
-use EditorialOrbit\Modules\ConnectedSite\LegacyPlugins;
 use EditorialOrbit\Modules\ConnectedSite\SiteMode;
 use EditorialOrbit\Plugin;
 
@@ -35,9 +34,6 @@ final class Activator {
 				array( 'back_link' => true )
 			);
 		}
-
-		// EditorialOrbit Pro and EditorialOrbit Connector are part of this plugin now (M7-T09).
-		LegacyPlugins::migrate();
 
 		if ( is_multisite() && $network_wide ) {
 			foreach ( get_sites(

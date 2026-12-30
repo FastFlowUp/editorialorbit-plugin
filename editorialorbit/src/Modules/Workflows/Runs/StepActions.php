@@ -2,7 +2,7 @@
 /**
  * Ask for changes to any earlier step (send back) and skip a step (EO-WF-011, EO-WF-012; M1-T43).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- RestError messages go out as JSON; the screens escape them where they show them.
 
 /**
- * The run moves Pro adds on top of the free WorkflowService (which owns runs, statuses and the
+ * The run moves added on top of WorkflowService (which owns runs, statuses and the
  * gate). Rules (workflows.md business rules 3, 5, 7):
  *
  * - Send back: from the current step to an earlier one, with a required comment. The current
@@ -264,11 +264,11 @@ final class StepActions {
 	}
 
 	/**
-	 * What Pro adds to `available_actions` for the current user (`eorb_run_actions`):
+	 * What is added to `available_actions` for the current user (`eorb_run_actions`):
 	 * `send_back` when there is an earlier step and the user may ask for changes here, `skip`
 	 * when the user may act on the step (approval steps: approvers only).
 	 *
-	 * @param array        $actions Free's actions.
+	 * @param array        $actions Core's actions.
 	 * @param Task         $task    Task.
 	 * @param Run          $run     Run.
 	 * @param Step|null    $current Current step.

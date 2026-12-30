@@ -20,7 +20,7 @@ final class Endpoints {
 	/**
 	 * Service choices in the Provider menu. `cloud` is listed but can't be chosen (Stage 2).
 	 */
-	public const CHOICES = array( 'aws', 'r2', 'wasabi', 'b2', 'spaces', 'other', 'cloud' );
+	public const CHOICES = array( 'aws', 'r2', 'wasabi', 'b2', 'spaces', 'other' );
 
 	/**
 	 * Defaults for a choice.
@@ -88,7 +88,7 @@ final class Endpoints {
 	 */
 	public static function table(): array {
 		$out = array();
-		foreach ( array_diff( self::CHOICES, array( 'cloud' ) ) as $choice ) {
+		foreach ( self::CHOICES as $choice ) {
 			$out[ $choice ] = self::defaults( $choice );
 		}
 

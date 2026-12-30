@@ -2,7 +2,7 @@
 /**
  * SQL for `eorb_integration_errors` (EO-HUB-015).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * `group_key = sha1(code|site_id|target_id)`: a repeat of an open error adds to `occurrences`;
- * a repeat of a resolved one reopens it (data-model.md §3.39). The table is the free plugin's.
+ * a repeat of a resolved one reopens it (data-model.md §3.39). The table is Core's.
  *
  * @phpstan-type ErrorRow array{id: int, code: string, site_id: int|null, task_id: int|null, target_id: int|null, group_key: string, message: string, detail: array<string, mixed>, occurrences: int, first_at: string, last_at: string, resolved_at: string|null, resolved_by: int|null, note: string|null}
  * @phpstan-type ErrorFilters array{status?: string, site_id?: int, code?: string, from?: string, to?: string, page?: int, per_page?: int}

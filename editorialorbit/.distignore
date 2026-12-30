@@ -24,3 +24,5 @@ webpack.config.js
 webpack.chunk-map.js
 jest.config.js
 .plugin-check-accepted.md
+AGENTS.md
+CLAUDE.md

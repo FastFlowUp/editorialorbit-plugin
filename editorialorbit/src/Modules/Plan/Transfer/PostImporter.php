@@ -15,6 +15,7 @@ use EditorialOrbit\Core\Fields\FieldValues;
 use EditorialOrbit\Core\Fields\TaskFields;
 use EditorialOrbit\Core\Media\RemoteMediaFetcher;
 use EditorialOrbit\Core\Rest\RestError;
+use EditorialOrbit\Core\Security\Kses;
 use EditorialOrbit\Core\Statuses\StatusRegistry;
 use EditorialOrbit\Modules\Plan\Campaigns\TaskCampaigns;
 use EditorialOrbit\Modules\Plan\Tasks\PostLinker;
@@ -262,6 +263,19 @@ final class PostImporter {
 					'title' => trim( (string) preg_replace( '/\s+/u', ' ', $values[ $key ] ) ),
 					default => $values[ $key ],
 				};
+			}
+		}
+
+		// Imported text is filtered like submitted text, whoever imports it (R998). Text that is
+		// the post's own already stays as it is, so an exported file can be imported back.
+		$stored = 'update' === $plan['action'] ? get_post( (int) $plan['post_id'] ) : null;
+		foreach ( array( 'post_content', 'post_excerpt' ) as $field ) {
+			if ( isset( $postarr[ $field ] ) ) {
+				$sent              = $postarr[ $field ];
+				$postarr[ $field ] = Kses::clean_post( $sent, $stored instanceof WP_Post ? (string) $stored->{$field} : '' );
+				if ( Kses::removed_code( $sent, $postarr[ $field ] ) ) {
+					$plan = self::issue( $plan, 'warning', 'post_content' === $field ? 'content' : 'excerpt', __( 'Scripts and other code that WordPress doesn\'t allow in posts were left out.', 'editorialorbit' ) );
+				}
 			}
 		}
 
@@ -830,12 +844,12 @@ final class PostImporter {
 	}
 
 	/**
-	 * Whether EditorialOrbit writes this post (its title, content and excerpt are kept).
+	 * Whether only EditorialOrbit writes this post (its title, content and excerpt are kept).
 	 *
 	 * @param int $post_id Post.
 	 */
 	private function is_managed( int $post_id ): bool {
-		return '1' === (string) get_post_meta( $post_id, '_eorb_managed', true ) && '' === (string) get_post_meta( $post_id, '_eorb_detached', true );
+		return $this->linker->is_gated( (string) get_post_type( $post_id ) ) && '1' === (string) get_post_meta( $post_id, '_eorb_managed', true ) && '' === (string) get_post_meta( $post_id, '_eorb_detached', true );
 	}
 
 	/**

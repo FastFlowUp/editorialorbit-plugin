@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace EditorialOrbit\Modules\Storage;
 
 use EditorialOrbit\Core\Activity\ActivityLogger;
+use EditorialOrbit\Core\Admin\OwnScreens;
 use EditorialOrbit\Core\Container;
 use EditorialOrbit\Core\Modules\ModuleLoader;
 use EditorialOrbit\Core\ServiceProvider;
@@ -226,10 +227,10 @@ final class StorageGuard implements ServiceProvider {
 	}
 
 	/**
-	 * `admin_notices`: explain the pause.
+	 * `admin_notices`: explain the pause, on EditorialOrbit screens, Media and Plugins.
 	 */
 	public function conflict_notice(): void {
-		if ( ! self::switched_on() || ! current_user_can( 'eorb_manage_integrations' ) || ! $this->conflict_active() ) {
+		if ( ! OwnScreens::current_or( 'upload', 'plugins' ) || ! self::switched_on() || ! current_user_can( 'eorb_manage_integrations' ) || ! $this->conflict_active() ) {
 			return;
 		}
 

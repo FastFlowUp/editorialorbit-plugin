@@ -2,7 +2,7 @@
 /**
  * SQL for `eorb_sync_events`: pushes out and webhooks in.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

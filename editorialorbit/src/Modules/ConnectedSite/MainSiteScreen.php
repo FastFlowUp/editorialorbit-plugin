@@ -52,8 +52,7 @@ final class MainSiteScreen {
 			'manage_options',
 			SiteMode::PAGE,
 			array( $this, 'render' ),
-			'dashicons-admin-site-alt3',
-			59
+			'dashicons-admin-site-alt3'
 		);
 		add_submenu_page( SiteMode::PAGE, __( 'Main site', 'editorialorbit' ), __( 'Main site', 'editorialorbit' ), 'manage_options', SiteMode::PAGE, array( $this, 'render' ) );
 		$this->hook = $hook;

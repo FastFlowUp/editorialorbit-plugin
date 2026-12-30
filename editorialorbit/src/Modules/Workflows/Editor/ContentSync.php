@@ -223,6 +223,10 @@ class ContentSync {
 		if ( ! $post instanceof WP_Post || $content->is_detached() || $content->hold_sync ) {
 			return self::result( $content->sync_state, $content->synced_at, false, array(), null );
 		}
+		if ( ! $force && OutsideEdits::pending( $post->ID ) ) {
+			// Someone changed the post in WordPress since: the editor takes that text first (R1002).
+			return self::result( $content->sync_state, $content->synced_at, false, array(), null );
+		}
 
 		try {
 			$converted = $this->to_blocks( $content->doc, $content, $post->post_content );
@@ -244,6 +248,7 @@ class ContentSync {
 				return $this->failed( $content, $result );
 			}
 			$written = true;
+			OutsideEdits::taken( $post->ID );
 		}
 
 		if ( '1' !== get_post_meta( $post->ID, self::MANAGED_META, true ) ) {

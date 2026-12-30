@@ -11,6 +11,7 @@ declare(strict_types=1);
 namespace EditorialOrbit\Core\Instance;
 
 use EditorialOrbit\Core\Admin\AssetLoader;
+use EditorialOrbit\Core\Admin\OwnScreens;
 use EditorialOrbit\Core\Notifications\AdminBarItem;
 
 defined( 'ABSPATH' ) || exit;
@@ -113,7 +114,7 @@ class InstanceBanner {
 	 * dialog was asked for with `?eorb_dialog=instance`.
 	 */
 	public function enqueue(): void {
-		if ( null === $this->assets || null === $this->state() ) {
+		if ( null === $this->assets || ! self::here() || null === $this->state() ) {
 			return;
 		}
 
@@ -124,7 +125,7 @@ class InstanceBanner {
 	 * `admin_notices` p0.
 	 */
 	public function render(): void {
-		$state = $this->state();
+		$state = self::here() ? $this->state() : null;
 		if ( null === $state ) {
 			return;
 		}
@@ -141,6 +142,14 @@ class InstanceBanner {
 			esc_attr( (string) wp_json_encode( $state ) ),
 			$markup // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts in fallback().
 		);
+	}
+
+	/**
+	 * EditorialOrbit screens only (Guideline 11, R1002): Home, Plan and the rest are where the
+	 * paused publishing matters, and a link with `eorb_dialog` opens the dialog there.
+	 */
+	private static function here(): bool {
+		return OwnScreens::current();
 	}
 
 	/**

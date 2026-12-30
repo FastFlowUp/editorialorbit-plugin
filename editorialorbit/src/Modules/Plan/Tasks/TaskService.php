@@ -166,7 +166,7 @@ class TaskService implements TaskStatusMover {
 		$title = $this->valid_title( $input['title'] ?? null, $errors );
 
 		$post_type = isset( $input['post_type'] ) && is_string( $input['post_type'] ) && '' !== $input['post_type'] ? $input['post_type'] : 'post';
-		if ( ! $this->linker->is_gated( $post_type ) ) {
+		if ( ! $this->linker->takes_tasks( $post_type ) ) {
 			$errors['post_type'] = __( 'Choose a type of content that goes through approval.', 'editorialorbit' );
 		}
 
@@ -271,7 +271,7 @@ class TaskService implements TaskStatusMover {
 		}
 		if ( array_key_exists( 'post_type', $input ) ) {
 			$type = is_string( $input['post_type'] ) ? $input['post_type'] : '';
-			if ( ! $this->linker->is_gated( $type ) ) {
+			if ( ! $this->linker->takes_tasks( $type ) ) {
 				$errors['post_type'] = __( 'Choose a type of content that goes through approval.', 'editorialorbit' );
 			}
 			$columns['post_type'] = $type;

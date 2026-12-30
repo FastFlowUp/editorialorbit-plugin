@@ -2,7 +2,7 @@
 /**
  * "Apply to in-flight tasks": move running tasks to a workflow's current version (EO-WF-009).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

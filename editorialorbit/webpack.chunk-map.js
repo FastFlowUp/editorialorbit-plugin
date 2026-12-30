@@ -8,7 +8,7 @@
  * chunk the entry can load later, relative to the build folder. AssetLoader
  * reads it and merges each chunk's translation JSON into the entry's.
  *
- * Used by Free's and Pro's webpack configs.
+ * Used by webpack.config.js.
  *
  * @see docs/03-architecture/codebase.md §5
  */

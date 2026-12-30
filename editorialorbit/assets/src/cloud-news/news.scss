@@ -1,6 +1,6 @@
 /**
- * What's new (SCR-CLD-07): the admin bar button, the panel, the important
- * notice on EditorialOrbit screens and the dashboard widget.
+ * What's new (SCR-CLD-07): the admin bar button, the panel and the important
+ * notice on EditorialOrbit screens.
  */
 
 // The admin bar button (outside .eo-root, like the bell).
@@ -137,34 +137,4 @@ body.admin-color-editorialorbit #wpadminbar #wp-admin-bar-eo-whats-new .eo-whats
 .eo-cloud-notice__dismiss:focus-visible {
 	outline: 2px solid #6d3fd6;
 	outline-offset: 2px;
-}
-
-// The dashboard widget.
-.eo-cloud-widget__list {
-	margin: 0;
-}
-
-.eo-cloud-widget__item {
-	margin: 0;
-	padding: 10px 0;
-	border-bottom: 1px solid #f0f0f1;
-}
-
-.eo-cloud-widget__item:last-child {
-	border-bottom: 0;
-}
-
-.eo-cloud-widget__meta {
-	margin: 0;
-	color: #646970;
-	font-size: 12px;
-}
-
-.eo-cloud-widget__title {
-	margin: 2px 0 4px;
-	font-size: 14px;
-}
-
-.eo-cloud-widget__body p {
-	margin: 0 0 6px;
 }

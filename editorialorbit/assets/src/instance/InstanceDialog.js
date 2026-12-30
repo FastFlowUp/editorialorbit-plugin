@@ -35,7 +35,7 @@ export function consequences( choice, instance ) {
 			sprintf(
 				/* translators: %s: the original address. */
 				__(
-					'Connections and the license from %s are removed here only. The original keeps them.',
+					'Connections from %s are removed here only. The original keeps them.',
 					'editorialorbit'
 				),
 				original

@@ -194,7 +194,6 @@ export const EVENT_TILES = {
 	import_finished: [ IconImport, 'teal' ],
 	google_reconnect: [ IconChartLine, 'peach' ],
 	sync_failing: [ IconChartLine, 'peach' ],
-	license_changed: [ IconShield, 'lilac' ],
 	agent_disconnected: [ IconAgent, 'peach' ],
 	publishing_paused: [ IconOff, 'peach' ],
 };

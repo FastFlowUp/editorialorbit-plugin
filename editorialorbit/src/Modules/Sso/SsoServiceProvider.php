@@ -1,6 +1,6 @@
 <?php
 /**
- * The Single sign-on module (key `sso`): SAML and OpenID Connect sign-in, SCIM provisioning and
+ * The Single sign-on module (key `sso`): SAML and OpenID Connect sign-in and
  * the sign-in rules that go with them (M6, sso.md, R520).
  *
  * @package EditorialOrbit
@@ -42,8 +42,8 @@ use Throwable;
  * keeps every setting and link (SSO rule 10).
  *
  * The protocol parts register themselves through small module classes so each part can be
- * built and tested on its own: `Saml\SamlModule`, `Oidc\OidcModule`, `Scim\ScimModule`,
- * `Admin\SsoAdmin` and `Login\LoginModule`.
+ * built and tested on its own: `Saml\SamlModule`, `Oidc\OidcModule`,
+ * `Deprovision\DeprovisionModule`, `Admin\SsoAdmin` and `Login\LoginModule`.
  */
 final class SsoServiceProvider implements ServiceProvider {
 
@@ -54,7 +54,7 @@ final class SsoServiceProvider implements ServiceProvider {
 		'EditorialOrbit\\Modules\\Sso\\Login\\LoginModule',
 		'EditorialOrbit\\Modules\\Sso\\Saml\\SamlModule',
 		'EditorialOrbit\\Modules\\Sso\\Oidc\\OidcModule',
-		'EditorialOrbit\\Modules\\Sso\\Scim\\ScimModule',
+		'EditorialOrbit\\Modules\\Sso\\Deprovision\\DeprovisionModule',
 		'EditorialOrbit\\Modules\\Sso\\Admin\\SsoAdmin',
 		'EditorialOrbit\\Modules\\Sso\\Network\\NetworkAdminPage',
 	);

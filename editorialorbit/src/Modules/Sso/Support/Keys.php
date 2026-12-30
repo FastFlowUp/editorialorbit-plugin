@@ -16,12 +16,11 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * The OIDC client secret and the site's SAML private keys are stored encrypted with the plugin's
- * SecretBox (`eo1:`). Keyed hashes (provisioning keys, RelayState) use a key derived with HKDF
+ * SecretBox (`eo1:`). Keyed hashes (RelayState) use a key derived with HKDF
  * and a purpose string, so no key is ever stored.
  */
 final class Keys {
 
-	public const INFO_SCIM  = 'editorialorbit/scim/v1';
 	public const INFO_RELAY = 'editorialorbit/sso-relay/v1';
 
 	/**

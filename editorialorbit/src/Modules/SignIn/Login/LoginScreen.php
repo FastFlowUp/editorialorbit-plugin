@@ -1,6 +1,6 @@
 <?php
 /**
- * The page frame of wp-login.php: mark, site name, body classes and the browser title
+ * The page frame of wp-login.php: site icon, site name, body classes and the browser title
  * (auth.md §2, EO-AUTH-001).
  *
  * @package EditorialOrbit
@@ -17,15 +17,10 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Core's form, field names and actions stay as they are (ADR-023); this only changes what
- * the hooks allow. When another plugin styles the login page, the mark and body classes are
- * left alone too.
+ * the hooks allow. When another plugin styles the login page, the header and body classes are
+ * left alone too. The page never shows EditorialOrbit's name, mark or links (Guideline 10, R1002).
  */
 final class LoginScreen {
-
-	/**
-	 * The EditorialOrbit mark (brand.md), drawn in ink.
-	 */
-	private const MARK_SVG = '<svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor" aria-hidden="true" focusable="false"><path d="M26.07 14.04A10.5 10.5 0 1 1 19.33 7.04" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="16" cy="17" r="3.5"/><circle cx="24.4" cy="8.9" r="3.1"/></svg>';
 
 	/**
 	 * Conflict detection.
@@ -40,13 +35,6 @@ final class LoginScreen {
 	 * @var Lockout
 	 */
 	private Lockout $lockout;
-
-	/**
-	 * Whether the logo heading is being buffered (WordPress before 6.7).
-	 *
-	 * @var bool
-	 */
-	private bool $buffering = false;
 
 	/**
 	 * Build the screen.
@@ -67,48 +55,10 @@ final class LoginScreen {
 		add_filter( 'login_headertext', array( $this, 'header_text' ) );
 		add_filter( 'login_body_class', array( $this, 'body_class' ), 10, 2 );
 		add_filter( 'login_title', array( $this, 'title' ), 10, 2 );
-		add_action( 'login_header', array( $this, 'start_logo' ), PHP_INT_MAX );
-		add_filter( 'login_message', array( $this, 'end_logo' ), PHP_INT_MIN );
 	}
 
 	/**
-	 * `login_header`: start buffering the logo heading core prints next.
-	 *
-	 * WordPress 6.7 prints the logo as `<h1 role="presentation" class="wp-login-logo">`, so the
-	 * page's one heading is ours ("Sign in to Lumen"). Before 6.7 it is a plain `<h1>`, which
-	 * made two level-one headings (TC-AUTH-001c on WordPress 6.6, R262).
-	 */
-	public function start_logo(): void {
-		if ( $this->buffering || $this->conflicts->styles_login() || version_compare( (string) get_bloginfo( 'version' ), '6.7-alpha', '>=' ) ) {
-			return;
-		}
-
-		$this->buffering = ob_start();
-	}
-
-	/**
-	 * `login_message` (core applies it right after the logo): print the buffered logo with the
-	 * markup WordPress 6.7 uses.
-	 *
-	 * @param mixed $message Message above the form.
-	 * @return mixed The same message.
-	 */
-	public function end_logo( $message ) {
-		if ( ! $this->buffering ) {
-			return $message;
-		}
-
-		$this->buffering = false;
-		$html            = (string) ob_get_clean();
-		$logo            = preg_replace( '/<h1>(\s*<a\b)/', '<h1 role="presentation" class="wp-login-logo">$1', $html, 1 );
-
-		echo null === $logo ? $html : $logo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core's own markup, already escaped by wp-login.php.
-
-		return $message;
-	}
-
-	/**
-	 * The mark links to the site's home page.
+	 * The header links to the site's home page.
 	 *
 	 * @param mixed $url Core's URL (wordpress.org).
 	 * @return mixed
@@ -122,7 +72,7 @@ final class LoginScreen {
 	}
 
 	/**
-	 * The mark (site icon, else the EditorialOrbit mark) and the site name.
+	 * The site icon, when the site has one, and the site name.
 	 *
 	 * @param mixed $text Core's text ("Powered by WordPress").
 	 * @return mixed
@@ -132,16 +82,9 @@ final class LoginScreen {
 			return $text;
 		}
 
-		$mark = self::MARK_SVG;
-		if ( has_site_icon() ) {
-			$mark = sprintf( '<img src="%s" width="30" height="30" alt="" />', esc_url( get_site_icon_url( 64 ) ) );
-		}
+		$icon = has_site_icon() ? sprintf( '<span class="eo-login__mark"><img src="%s" width="30" height="30" alt="" /></span>', esc_url( get_site_icon_url( 64 ) ) ) : '';
 
-		return sprintf(
-			'<span class="eo-login__mark">%1$s</span><span class="eo-login__site">%2$s</span>',
-			$mark,
-			esc_html( self::site_name() )
-		);
+		return $icon . '<span class="eo-login__site">' . esc_html( self::site_name() ) . '</span>';
 	}
 
 	/**

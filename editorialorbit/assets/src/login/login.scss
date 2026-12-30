@@ -163,7 +163,7 @@ body.login.eo-login {
 		}
 	}
 
-	// ---- mark and site name
+	// ---- site icon and site name
 	#login h1.wp-login-logo {
 		grid-column: full-start / full-end;
 		grid-row: logo;
@@ -204,13 +204,9 @@ body.login.eo-login {
 		height: 30px;
 		color: $ink;
 
-		svg,
 		img {
 			width: 30px;
 			height: 30px;
-		}
-
-		img {
 			border-radius: 6px;
 			object-fit: cover;
 		}
@@ -281,6 +277,8 @@ body.login.eo-login {
 			min-width: 0;
 			margin: 0;
 			padding: 0;
+			// From WordPress 7.0 core sets its own line height on these.
+			line-height: inherit;
 		}
 
 		p + p {

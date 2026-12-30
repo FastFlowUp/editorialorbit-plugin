@@ -103,7 +103,7 @@ final class SettingsControllerTest extends RestTestCase {
 		$this->assertFalse( $values['delete_data_on_uninstall'] );
 		$this->assertFalse( $values['require_campaign'] );
 		$this->assertSame( array(), $values['canonical_allowed_params'] );
-		$this->assertTrue( $values['color_scheme_default'] );
+		$this->assertFalse( $values['color_scheme_default'] );
 		$this->assertSame( 10, $values['editor_version_interval_minutes'] );
 
 		$notifications = $values['notifications'];

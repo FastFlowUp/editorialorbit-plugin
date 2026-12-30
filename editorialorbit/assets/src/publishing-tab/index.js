@@ -1,6 +1,6 @@
 /**
  * "Where to publish" on the task page (SCR-WF-10, M2-T39): the connected-site cards,
- * registered into the free plugin's Publish tab. Loaded after `editorialorbit-task`.
+ * registered into Core's Publish tab. Loaded after `editorialorbit-task`.
  */
 import { SiteCards } from './SiteCards';
 import './publishing-tab.scss';

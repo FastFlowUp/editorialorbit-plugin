@@ -4,7 +4,7 @@
  * Plugin URI:        https://editorialorbit.com
  * Description:       Plan, write, approve and publish your editorial work in one calm place inside WordPress.
  * Version:           1.0.0
- * Requires at least: 6.6
+ * Requires at least: 6.9
  * Requires PHP:      8.1
  * Author:            Rhythm Shahriar
  * Author URI:        https://rhy.io
@@ -59,9 +59,5 @@ if ( is_readable( EORB_PATH . 'vendor/woocommerce/action-scheduler/action-schedu
 
 register_activation_hook( EORB_FILE, array( EditorialOrbit\Bootstrap\Activator::class, 'activate' ) );
 register_deactivation_hook( EORB_FILE, array( EditorialOrbit\Bootstrap\Deactivator::class, 'deactivate' ) );
-
-// EditorialOrbit Pro and EditorialOrbit Connector are part of this plugin now: while either is
-// still active, keep it from loading a second copy (M7-T09; LegacyPlugins turns them off).
-add_action( 'plugins_loaded', array( EditorialOrbit\Modules\ConnectedSite\LegacyPlugins::class, 'neutralise' ), 4 );
 
 add_action( 'plugins_loaded', array( EditorialOrbit\Plugin::class, 'load' ), 5 );

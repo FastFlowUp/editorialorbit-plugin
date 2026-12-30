@@ -17,8 +17,8 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- messages become REST errors sent as JSON; screens escape them.
 
 /**
- * Free registers no rules: a checklist stored while Pro was active is kept but not checked
- * when Pro is off (an unknown rule is left out of every result).
+ * Core registers no rules: a checklist stored while its feature was on is kept but not checked
+ * when it is off (an unknown rule is left out of every result).
  *
  * A stored rule is `{rule, mode: blocking|advisory, when: before_approval|before_publish, args}`.
  * A result is `{rule, label, mode, when, status: pass|fail|skipped, passed, detail, fix}`.
@@ -55,7 +55,7 @@ class ChecklistRegistry {
 		}
 
 		/**
-		 * Filters the checklist rules (EO-WF-015). Pro adds the built-in rules; other modules
+		 * Filters the checklist rules (EO-WF-015). A module adds the built-in rules; other modules
 		 * add theirs (brand check, expired assets).
 		 *
 		 * @param array<string, class-string<ChecklistRule>> $rules Key => class name.

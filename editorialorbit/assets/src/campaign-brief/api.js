@@ -1,5 +1,5 @@
 /**
- * Campaign brief calls (rest-api.md Plan Pro, EO-BRF-008): `GET|PUT /campaigns/{id}/brief`,
+ * Campaign brief calls (rest-api.md Campaigns, EO-BRF-008): `GET|PUT /campaigns/{id}/brief`,
  * and uploads of the PDF or DOCX through `POST /wp/v2/media` (XMLHttpRequest, so the file row
  * shows progress). The brief's History is the campaign's (`campaign.brief_updated`).
  */

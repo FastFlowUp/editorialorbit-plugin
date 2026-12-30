@@ -13,7 +13,7 @@
  * for themselves (`eorb_task_page_prefs.field_order`).
  *
  * Every change saves on its own with `PATCH /tasks/{id}` (`assignee_id`, `due_at`,
- * `campaign_id`, `labels`, `fields`). Free never loads `/fields` and shows no custom fields.
+ * `campaign_id`, `labels`, `fields`). Without custom fields `/fields` isn't loaded.
  */
 import { DetailsSections } from '../extra-slots';
 import {

@@ -2,7 +2,7 @@
 /**
  * The main site's MasterClient, built on first use (M2-T34).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);
@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace EditorialOrbit\Modules\Sites;
 
 use EditorialOrbit\Core\Media\AddressGuard;
+use EditorialOrbit\Support\RemoteData;
 use EditorialOrbit\Vendor\EditorialOrbit\ConnectorCore\Http\Reply;
 use EditorialOrbit\Vendor\EditorialOrbit\ConnectorCore\Master\MasterClient;
 use RuntimeException;
@@ -121,8 +122,8 @@ class SitesClient {
 			return self::outcome( 'unreachable', 502, 'eorb_site_unreachable', __( 'The site didn’t answer.', 'editorialorbit' ), null );
 		}
 
-		$code    = (string) ( $reply->error_code() ?? '' );
-		$message = is_array( $reply->data ) && is_string( $reply->data['message'] ?? null ) ? $reply->data['message'] : '';
+		$code    = RemoteData::text( $reply->error_code() ?? '', 100 );
+		$message = is_array( $reply->data ) && is_string( $reply->data['message'] ?? null ) ? RemoteData::text( $reply->data['message'], 1000 ) : '';
 
 		if ( $reply->ok() ) {
 			return self::outcome( 'ok', $reply->status, '', '', $reply->data );

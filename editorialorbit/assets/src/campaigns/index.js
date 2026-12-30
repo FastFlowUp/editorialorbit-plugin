@@ -1,6 +1,6 @@
 /**
- * The Campaigns list (SCR-PLAN-07). Mounts into the node the free plugin prints on
- * `admin.php?page=eorb-campaigns`; loaded by PlanPro/Admin/CampaignScreens.php.
+ * The Campaigns list (SCR-PLAN-07). Mounts into the node Core prints on
+ * `admin.php?page=eorb-campaigns`; loaded by Plan/Admin/CampaignScreens.php.
  */
 import { mount } from '@editorialorbit/ui/wp';
 import { readBoot, shortcutsOn } from '../common/boot';

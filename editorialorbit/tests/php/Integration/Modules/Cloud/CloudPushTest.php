@@ -179,4 +179,36 @@ final class CloudPushTest extends CloudTestCase {
 
 		return $caught;
 	}
+
+	/**
+	 * The reference is random and stored: other salts give the same one, it can't be worked out
+	 * from the user ID, and a sign-up from before it was stored is renewed by the profile screen.
+	 *
+	 * @covers TC-CLD-011d
+	 */
+	public function test_user_ref_survives_a_salt_change_and_old_sign_ups_are_renewed(): void {
+		$this->connect();
+		$me  = get_current_user_id();
+		$old = self::SUBSCRIPTION['endpoint'];
+		update_user_meta( $me, CloudPush::META, array( $old ) ); // Signed up by a version without stored references.
+
+		$state = $this->rest( 'GET', '/cloud/push' )->get_data();
+		$this->assertSame( array(), $state['endpoints'] );
+		$this->assertSame( array( $old ), $state['renew'], 'The browser is asked to sign up again.' );
+
+		$ref = CloudPush::user_ref( $me );
+		add_filter( 'salt', static fn(): string => 'rotated' );
+		wp_cache_flush();
+		$this->assertSame( $ref, CloudPush::user_ref( $me ) );
+		$this->assertNotSame( $ref, CloudPush::user_ref( self::factory()->user->create() ) );
+
+		$state = $this->rest( 'POST', '/cloud/push', array( 'subscription' => self::SUBSCRIPTION ) )->get_data();
+		$this->assertSame( array( $old ), $state['endpoints'] );
+		$this->assertSame( array(), $state['renew'] );
+		$sent = $this->cloud->requests_to( '/v1/notifications/push-subscriptions' );
+		$this->assertSame( $ref, end( $sent )['body']['user_ref'] );
+
+		CloudPush::forget_all();
+		$this->assertNotSame( $ref, CloudPush::user_ref( $me ), 'A new connection starts with a new reference.' );
+	}
 }

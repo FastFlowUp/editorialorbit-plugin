@@ -92,14 +92,14 @@ final class AnthropicProvider extends HttpProvider {
 
 		$models = array();
 		foreach ( (array) ( $reply['body']['data'] ?? array() ) as $row ) {
-			$id = is_array( $row ) && is_string( $row['id'] ?? null ) ? $row['id'] : '';
+			$id = is_array( $row ) && is_string( $row['id'] ?? null ) ? sanitize_text_field( $row['id'] ) : '';
 			if ( ! str_starts_with( $id, 'claude-' ) ) {
 				continue;
 			}
 			$images   = $row['capabilities']['image_input']['supported'] ?? true; // Every current Claude model reads images.
 			$models[] = array(
 				'id'              => $id,
-				'name'            => is_string( $row['display_name'] ?? null ) ? $row['display_name'] : $id,
+				'name'            => is_string( $row['display_name'] ?? null ) ? sanitize_text_field( $row['display_name'] ) : $id,
 				'supports_images' => (bool) $images,
 			);
 		}

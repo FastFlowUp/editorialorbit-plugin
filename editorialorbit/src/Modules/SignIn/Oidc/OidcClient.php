@@ -94,7 +94,7 @@ class OidcClient {
 		}
 
 		$url_of = static function ( string $field ) use ( $doc ): string {
-			$value = isset( $doc[ $field ] ) && is_string( $doc[ $field ] ) ? $doc[ $field ] : '';
+			$value = isset( $doc[ $field ] ) && is_string( $doc[ $field ] ) ? esc_url_raw( $doc[ $field ], array( 'http', 'https' ) ) : '';
 			if ( ! Http::allowed_url( $value ) ) {
 				throw new SignInFailure( 'provider_error', 'provider_error', array(), 'discovery missing ' . $field );
 			}
@@ -104,7 +104,7 @@ class OidcClient {
 			'authorization_endpoint' => $url_of( 'authorization_endpoint' ),
 			'token_endpoint'         => $url_of( 'token_endpoint' ),
 			'jwks_uri'               => $url_of( 'jwks_uri' ),
-			'issuer'                 => isset( $doc['issuer'] ) && is_string( $doc['issuer'] ) ? $doc['issuer'] : '',
+			'issuer'                 => isset( $doc['issuer'] ) && is_string( $doc['issuer'] ) ? sanitize_text_field( $doc['issuer'] ) : '', // Not a URL sanitiser: Entra's shared issuer holds `{tenantid}`.
 		);
 
 		set_transient( $key, $config, self::DISCOVERY_TTL );

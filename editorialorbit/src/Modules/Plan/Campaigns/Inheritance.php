@@ -2,7 +2,7 @@
 /**
  * Sub-campaigns inherit members and labels from their parent (EO-PLAN-024).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

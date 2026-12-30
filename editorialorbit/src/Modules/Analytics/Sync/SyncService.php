@@ -424,7 +424,7 @@ class SyncService {
 		$by_post = array();
 		foreach ( $result->rows as $row ) {
 			$post_id = $matcher->match( (string) $row['url'], $source );
-			$value   = (string) ( $row['value'] ?? '' );
+			$value   = sanitize_text_field( (string) ( $row['value'] ?? '' ) );
 			if ( '' === $value ) {
 				continue;
 			}

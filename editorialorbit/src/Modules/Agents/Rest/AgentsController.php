@@ -332,7 +332,6 @@ final class AgentsController extends RestController {
 
 		return rest_ensure_response(
 			array(
-				'wp_abilities_api'        => function_exists( 'wp_register_ability' ),
 				'abilities'               => $list,
 				'rows'                    => $rows,
 				'mcp_url'                 => Metadata::mcp_url(),
@@ -341,7 +340,7 @@ final class AgentsController extends RestController {
 				'off'                     => $this->settings->is_off(),
 				'off_by_constant'         => $this->settings->disabled_by_constant(),
 				'connections'             => count( $this->clients->connections() ),
-				'app_passwords_available' => function_exists( 'wp_is_application_passwords_available' ) && wp_is_application_passwords_available(),
+				'app_passwords_available' => wp_is_application_passwords_available(),
 			)
 		);
 	}

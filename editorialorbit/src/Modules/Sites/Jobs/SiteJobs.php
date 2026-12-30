@@ -2,7 +2,7 @@
 /**
  * Job names of the Sites module (jobs.md "Sites", group `editorialorbit-sites`).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

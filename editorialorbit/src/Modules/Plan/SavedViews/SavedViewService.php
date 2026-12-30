@@ -2,7 +2,7 @@
 /**
  * Saved view rules: validation, who sees what, pins and filter values that no longer exist.
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

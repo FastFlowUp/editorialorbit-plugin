@@ -1,6 +1,6 @@
 <?php
 /**
- * One checklist rule (EO-WF-015; overview.md §2 "the free plugin owns the contracts").
+ * One checklist rule (EO-WF-015; overview.md §2 "Core owns the contracts").
  *
  * @package EditorialOrbit
  */
@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * A rule a workflow's checklist can list. Rules are registered by class name through
  * `eorb_checklist_rules` (hooks.md §1.3) and built without arguments, so everything they
- * read comes in the ChecklistSubject. Pro ships the built-in rules (featured image, alt
+ * read comes in the ChecklistSubject. A module ships the built-in rules (featured image, alt
  * text, excerpt, word count, required labels and fields, brief attached, focus keyword).
  */
 interface ChecklistRule {

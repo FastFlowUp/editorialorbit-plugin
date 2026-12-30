@@ -2,7 +2,7 @@
 /**
  * Campaigns and their task links (`eorb_campaigns`, `eorb_task_campaigns`).
  *
- * @package EditorialOrbit\Pro
+ * @package EditorialOrbit
  */
 
 declare(strict_types=1);

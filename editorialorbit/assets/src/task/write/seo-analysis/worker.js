@@ -13,6 +13,7 @@
  */
 /* eslint-env worker */
 /* global OffscreenCanvas */
+import './core-lodash'; // First: the rest needs WordPress's lodash.
 import Paper from 'yoastseo/build/values/Paper';
 import SeoAssessor from 'yoastseo/build/scoring/assessors/seoAssessor';
 import ContentAssessor from 'yoastseo/build/scoring/assessors/contentAssessor';

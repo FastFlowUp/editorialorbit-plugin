@@ -47,77 +47,107 @@ class ManagedPostNotice {
 	public const ROOT_ID = 'eo-managed-post';
 
 	/**
-	 * The post this request shows the notice for (set on `load-post.php`).
-	 *
-	 * @var int
+	 * The notice's own admin page: hidden from the menu, opened from `post.php`.
 	 */
-	private int $post_id = 0;
+	public const PAGE = 'eorb-managed-post';
 
 	/**
-	 * Whether `post.php` is about to pick its editor (the last `load-post.php` callback ran).
+	 * Leaves for another address (replaceable in tests).
 	 *
-	 * @var bool
+	 * @var callable(string): void
 	 */
-	private bool $ready = false;
-
-	/**
-	 * Whether the notice was printed in this request.
-	 *
-	 * @var bool
-	 */
-	private bool $printed = false;
-
-	/**
-	 * Prints the admin header (replaceable in tests).
-	 *
-	 * @var callable(): void
-	 */
-	private $header;
+	private $redirect;
 
 	/**
 	 * Build the notice.
 	 *
-	 * @param ManagedPostGuard $guard  Which posts are managed, and their tasks.
-	 * @param AssetLoader|null $assets Enqueues the script (absent outside wp-admin).
-	 * @param callable|null    $header Prints the admin header; defaults to core's admin-header.php.
+	 * @param ManagedPostGuard $guard    Which posts are managed, and their tasks.
+	 * @param AssetLoader|null $assets   Enqueues the script (absent outside wp-admin).
+	 * @param callable|null    $redirect Leaves for an address; defaults to wp_safe_redirect() and exit.
 	 */
-	public function __construct( private ManagedPostGuard $guard, private ?AssetLoader $assets, ?callable $header = null ) {
-		$this->header = $header ?? static function (): void {
-			require_once ABSPATH . 'wp-admin/admin-header.php';
+	public function __construct( private ManagedPostGuard $guard, private ?AssetLoader $assets, ?callable $redirect = null ) {
+		$this->redirect = $redirect ?? static function ( string $url ): void {
+			wp_safe_redirect( $url );
+			exit;
 		};
 	}
 
 	/**
-	 * `load-post.php`: on `action=edit` of a managed post, enqueue the notice's script and
-	 * mark the screen, before the admin header prints.
+	 * `admin_menu`: the hidden page. Anyone signed in may ask for it; page() checks the post.
 	 */
-	public function load(): void {
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- reading which screen loads.
-		$action  = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
-		$post_id = isset( $_GET['post'] ) && is_numeric( $_GET['post'] ) ? (int) $_GET['post'] : 0;
-		// phpcs:enable WordPress.Security.NonceVerification.Recommended
-
-		if ( 'edit' !== $action || ! $this->guard->is_managed( $post_id ) ) {
-			return;
-		}
-
-		$this->post_id = $post_id;
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
-		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
-
-		// No editor and no meta boxes here: Yoast SEO's editor scripts would look for them and
-		// throw (its documented per-post-type switch, read when it enqueues).
-		$post_type = get_post_type( $post_id );
-		if ( is_string( $post_type ) ) {
-			add_filter( 'wpseo_enable_editor_features_' . $post_type, '__return_false' );
+	public function register(): void {
+		$hook = add_submenu_page( 'options.php', __( 'Managed in EditorialOrbit', 'editorialorbit' ), '', 'read', self::PAGE, array( $this, 'page' ) );
+		if ( is_string( $hook ) ) {
+			add_action( 'load-' . $hook, array( $this, 'open' ) );
 		}
 	}
 
 	/**
-	 * `load-post.php` (last priority): post.php picks its editor next.
+	 * The notice's address for a post.
+	 *
+	 * @param int $post_id Post.
 	 */
-	public function ready(): void {
-		$this->ready = true;
+	public static function url( int $post_id ): string {
+		return Url::admin( self::PAGE, array( 'post' => $post_id ) );
+	}
+
+	/**
+	 * `load-post.php`: `action=edit` of a managed post opens the notice instead of an editor.
+	 */
+	public function load(): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reading which screen loads.
+		$action  = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
+		$post_id = self::requested_post();
+
+		if ( 'edit' === $action && $this->guard->is_managed( $post_id ) && current_user_can( 'edit_post', $post_id ) ) {
+			( $this->redirect )( self::url( $post_id ) );
+		}
+	}
+
+	/**
+	 * `replace_editor` (priority 1): a managed post never opens an editor (EO-WF-030 AC2,
+	 * TC-WF-032d). load() has left the page before core asks here; this answers WP_Screen, and
+	 * keeps the lock when another plugin opens an editor its own way.
+	 *
+	 * @param mixed $replace Whether another plugin replaces the editor.
+	 * @param mixed $post    The post.
+	 * @return mixed
+	 */
+	public function replace_editor( $replace, $post = null ) {
+		return true !== $replace && $post instanceof WP_Post && $this->guard->is_managed( $post->ID ) ? true : $replace;
+	}
+
+	/**
+	 * `load-{page}`: a post that isn't managed (any more) goes to its editor, someone who can't
+	 * edit it is refused; else enqueue the script and mark the screen.
+	 */
+	public function open(): void {
+		$post_id = self::requested_post();
+		if ( $post_id > 0 && ! $this->guard->is_managed( $post_id ) && current_user_can( 'edit_post', $post_id ) ) {
+			( $this->redirect )( self::editor_url( $post_id ) );
+			return;
+		}
+		$this->managed_post(); // Refuses here, before any output, so the answer is a real 403.
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
+		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
+	}
+
+	/**
+	 * The page's content.
+	 */
+	public function page(): void {
+		$this->render( $this->managed_post() );
+	}
+
+	/**
+	 * The managed post in the address; anyone who can't edit it is refused.
+	 */
+	private function managed_post(): WP_Post {
+		$post = get_post( self::requested_post() );
+		if ( ! $post instanceof WP_Post || ! $this->guard->is_managed( $post->ID ) || ! current_user_can( 'edit_post', $post->ID ) ) {
+			wp_die( esc_html__( 'Sorry, you can\'t edit this post.', 'editorialorbit' ), '', array( 'response' => 403 ) );
+		}
+		return $post;
 	}
 
 	/**
@@ -138,35 +168,26 @@ class ManagedPostNotice {
 	}
 
 	/**
-	 * `replace_editor` (priority 1): show the notice instead of the block editor or the
-	 * Classic Editor (EO-WF-030 AC2, TC-WF-032d).
-	 *
-	 * @param mixed $replace Whether another plugin replaces the editor.
-	 * @param mixed $post    The post.
-	 * @return mixed
+	 * The post in the address.
 	 */
-	public function replace_editor( $replace, $post = null ) {
-		if ( true === $replace || ! $post instanceof WP_Post || ! $this->guard->is_managed( $post->ID ) ) {
-			return $replace;
-		}
+	private static function requested_post(): int {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reading which post to show.
+		return isset( $_GET['post'] ) && is_numeric( $_GET['post'] ) ? absint( wp_unslash( $_GET['post'] ) ) : 0;
+	}
 
-		if ( ! $this->ready || $this->printed ) {
-			return true; // WP_Screen asking, or already shown.
-		}
-		$this->printed = true;
-
-		if ( 0 === $this->post_id ) {
-			// `load-post.php` didn't set it up (the post came another way): enqueue before the header prints.
-			$this->post_id = $post->ID;
-			$this->enqueue();
-			add_filter( 'admin_body_class', array( $this, 'body_class' ) );
-		}
-
-		$GLOBALS['title'] = __( 'Managed in EditorialOrbit', 'editorialorbit' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- the admin page title.
-		( $this->header )();
-		$this->render( $post );
-
-		return true;
+	/**
+	 * WordPress's own editor address for a post (get_edit_post_link() goes to the task).
+	 *
+	 * @param int $post_id Post.
+	 */
+	private static function editor_url( int $post_id ): string {
+		return add_query_arg(
+			array(
+				'post'   => $post_id,
+				'action' => 'edit',
+			),
+			admin_url( 'post.php' )
+		);
 	}
 
 	/**
@@ -224,7 +245,7 @@ class ManagedPostNotice {
 	 * What the notice shows (also the script's data).
 	 *
 	 * @param WP_Post $post The managed post.
-	 * @return array{postId: int, postTitle: string, postExcerpt: string, postsUrl: string, taskMissing: bool, taskUrl: string|null, summary: array{ref: string, title: string, campaign: string, status: string, statusLabel: string, step: string, people: list<array{id: int, name: string, avatar: string}>, sites: int}|null, canDetach: bool, detachUrl: string|null, taskId: int|null}
+	 * @return array{postId: int, editorUrl: string, postTitle: string, postExcerpt: string, postsUrl: string, taskMissing: bool, taskUrl: string|null, summary: array{ref: string, title: string, campaign: string, status: string, statusLabel: string, step: string, people: list<array{id: int, name: string, avatar: string}>, sites: int}|null, canDetach: bool, detachUrl: string|null, taskId: int|null}
 	 */
 	public function data( WP_Post $post ): array {
 		$task       = $this->guard->task_of( $post->ID );
@@ -234,6 +255,7 @@ class ManagedPostNotice {
 
 		return array(
 			'postId'      => $post->ID,
+			'editorUrl'   => self::editor_url( $post->ID ), // Where the script goes once the post is moved to WordPress.
 			'postTitle'   => '' === $post->post_title ? __( '(no title)', 'editorialorbit' ) : $post->post_title,
 			'postExcerpt' => wp_trim_words( $text, 60 ),
 			'postsUrl'    => 'post' === $post->post_type ? admin_url( 'edit.php' ) : add_query_arg( 'post_type', $post->post_type, admin_url( 'edit.php' ) ),
